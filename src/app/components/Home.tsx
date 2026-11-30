@@ -289,7 +289,8 @@ export default function Home({ locale }: { locale: Locale }) {
 
             <h1 className="text-balance text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.035em] text-foreground sm:text-5xl lg:text-6xl">
               {t.headline.map((line, li) => (
-                <span key={li} className={t.headline.length > 1 ? "block" : undefined}>
+                <span key={li}>
+                  {li > 0 && <br />}
                   {line.map((word, wi) => {
                     const n = t.headline.slice(0, li).reduce((sum, l) => sum + l.length, 0) + wi;
                     return (
@@ -306,7 +307,7 @@ export default function Home({ locale }: { locale: Locale }) {
 
             <TypedLine
               phrases={t.phrases}
-              className="min-h-[3em] font-mono text-sm leading-normal text-zinc-600 dark:text-zinc-400 sm:min-h-0"
+              className="min-h-[3em] font-mono text-xs leading-normal text-zinc-600 dark:text-zinc-400 sm:min-h-0 sm:text-sm"
             />
 
             <p className="max-w-[560px] text-pretty text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
