@@ -194,7 +194,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme:dark)").matches)){d.classList.add("dark")}}catch(e){}d.classList.add("js");setTimeout(function(){if(!window.__hydrated){d.classList.remove("js")}},4000)})()`,
+            __html: `(function(){var d=document.documentElement,p=location.pathname;if(p==="/es"||p.indexOf("/es/")===0){d.lang="es"}try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme:dark)").matches)){d.classList.add("dark")}}catch(e){}d.classList.add("js");setTimeout(function(){if(!window.__hydrated){d.classList.remove("js")}},4000)})()`,
           }}
         />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context" />

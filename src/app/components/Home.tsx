@@ -166,6 +166,7 @@ const COPY = {
     ctaTitle: "Let’s build something",
     ctaBody: "I’m open to CTO, Head of AI, and senior AI engineering roles, plus advisory and consulting.",
     city: "Panama City",
+    panamaLink: "AI engineer in Panama",
   },
   es: {
     available: "Disponible para nuevos proyectos",
@@ -251,6 +252,7 @@ const COPY = {
     ctaTitle: "Construyamos algo",
     ctaBody: "Estoy abierto a roles de CTO, Head of AI e ingeniería de IA senior, además de asesoría y consultoría.",
     city: "Ciudad de Panamá",
+    panamaLink: "Ingeniero de IA en Panamá",
   },
 };
 
@@ -553,7 +555,10 @@ export default function Home({ locale }: { locale: Locale }) {
       <footer className="mx-auto mt-16 max-w-6xl px-4 pb-8 sm:px-6">
         <div className="flex flex-wrap justify-between gap-x-6 gap-y-3 border-t border-line pt-6 text-sm text-muted">
           <span>
-            © {new Date().getFullYear()} Osvaldo Restrepo · {t.city}
+            © {new Date().getFullYear()} Osvaldo Restrepo ·{" "}
+            <Link href={to("/ai-engineer-panama")} className="transition-colors hover:text-foreground">
+              {t.panamaLink}
+            </Link>
           </span>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             {SOCIALS.map((s) => (

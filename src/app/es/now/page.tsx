@@ -4,7 +4,7 @@ import { ArrowRight, MapPin, Briefcase, BookOpen, Code, Mic, Brain } from "lucid
 import Reveal from "@/components/motion/Reveal";
 
 export const metadata: Metadata = {
-  title: "Ahora — Osvaldo Restrepo",
+  title: "Ahora",
   description:
     "En qué está trabajando Osvaldo Restrepo ahora mismo: proyectos actuales, aprendizaje, escritura y áreas de enfoque. Se actualiza con frecuencia.",
   openGraph: {

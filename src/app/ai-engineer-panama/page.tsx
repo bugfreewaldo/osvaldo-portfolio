@@ -4,7 +4,7 @@ import { ArrowRight, Brain, Cpu, MessageSquare, Zap, MapPin, Globe, CheckCircle 
 import Reveal from "@/components/motion/Reveal";
 
 export const metadata: Metadata = {
-  title: "AI Engineer in Panama — Osvaldo Restrepo",
+  title: "AI Engineer in Panama",
   description:
     "Osvaldo Restrepo is one of the few AI engineers based in Panama, building production LLMs, RAG systems, AI agents, and voice AI for companies across Latin America and the US. 10+ years of experience, 20+ AI products shipped.",
   keywords: [
@@ -93,6 +93,36 @@ const jsonLd = {
   ],
 };
 
+const faqs = [
+  {
+    q: "Are there AI engineers in Panama?",
+    a: "Yes, though there are still only a few of us. Panama's artificial intelligence ecosystem is small and growing. I work from Panama City as CTO of TheGreyMatter.ai and I am a PhD candidate in artificial intelligence at the University of the Cumberlands, expected 2027.",
+  },
+  {
+    q: "What does an AI engineer do?",
+    a: "An AI engineer designs, builds, and runs AI systems that work with real users: applications built on large language models (LLMs), retrieval-augmented generation (RAG), autonomous agents, and voice assistants. My work covers the whole path, from prototype to the system running in production.",
+  },
+  {
+    q: "Do you work with companies in Panama or only with clients abroad?",
+    a: "Both. I work with companies in Panama and with clients in the United States, Canada, and the rest of Latin America, in English or Spanish.",
+  },
+  {
+    q: "How can I hire an AI engineer in Panama?",
+    a: "Write to me through the contact page and tell me what you want to build. I am open to CTO, Head of AI, and senior AI engineering roles, as well as advisory and consulting work.",
+  },
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: "en",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
 const services = [
   {
     icon: Brain,
@@ -145,6 +175,10 @@ export default function AIEngineerPanama() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
       <main className="min-h-screen">
@@ -365,8 +399,28 @@ export default function AIEngineerPanama() {
           </div>
         </section>
 
-        {/* Final CTA */}
+        {/* FAQ */}
         <section className="py-20 px-4">
+          <div className="max-w-3xl mx-auto">
+            <h2 className="text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-white text-center">
+              Frequently asked questions
+            </h2>
+            <Reveal staggerMs={70} className="mt-10 space-y-4">
+              {faqs.map((f) => (
+                <div
+                  key={f.q}
+                  className="p-6 rounded-2xl bg-white dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-800"
+                >
+                  <h3 className="font-semibold text-zinc-900 dark:text-white">{f.q}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{f.a}</p>
+                </div>
+              ))}
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Final CTA */}
+        <section className="py-20 px-4 bg-zinc-50/50 dark:bg-zinc-900/30">
           <Reveal className="max-w-3xl mx-auto text-center">
             <h2 className="text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-white">
               Let&apos;s Build Something Together

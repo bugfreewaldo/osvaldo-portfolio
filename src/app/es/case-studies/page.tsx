@@ -4,7 +4,7 @@ import { ArrowRight, TrendingUp, Clock, Users, DollarSign, CheckCircle, Zap } fr
 import Reveal from "@/components/motion/Reveal";
 
 export const metadata: Metadata = {
-  title: "Casos de estudio — Osvaldo Restrepo",
+  title: "Casos de estudio",
   description:
     "Casos de estudio reales de ingeniería de IA por Osvaldo Restrepo. Análisis detallados de sistemas en producción: el problema, el enfoque, las decisiones de arquitectura y los resultados medibles.",
   keywords: [

@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     absolute: "Osvaldo Restrepo — CTO e ingeniero de IA (LLMs, agentes de IA, IA de voz)",
   },
   description:
-    "Portafolio de Osvaldo (Waldo) Restrepo — CTO e ingeniero de IA especializado en LLMs, sistemas RAG, agentes de voz con IA y ML en producción. Construyo sistemas inteligentes que resuelven problemas reales.",
+    "Portafolio de Osvaldo (Waldo) Restrepo — CTO e ingeniero de IA en Panamá, especializado en LLMs, sistemas RAG, agentes de voz con IA y ML en producción. Construyo sistemas inteligentes que resuelven problemas reales.",
   openGraph: {
     title: "Osvaldo Restrepo — CTO e ingeniero de IA",
     description:

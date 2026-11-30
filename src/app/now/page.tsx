@@ -4,7 +4,7 @@ import { ArrowRight, MapPin, Briefcase, BookOpen, Code, Mic, Brain } from "lucid
 import Reveal from "@/components/motion/Reveal";
 
 export const metadata: Metadata = {
-  title: "Now — Osvaldo Restrepo",
+  title: "Now",
   description:
     "What Osvaldo Restrepo is working on right now. Current projects, learning, writing, and focus areas. Updated regularly.",
   alternates: {
