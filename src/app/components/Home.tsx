@@ -361,12 +361,12 @@ export default function Home({ locale }: { locale: Locale }) {
           <div className="floaty relative mx-auto w-full max-w-[340px]">
             <div className="photo-in aspect-square overflow-hidden rounded-2xl border border-line bg-surface-2">
               <Image
-                src="/images/waldoprofilepic.png"
+                src="/images/osvaldo-restrepo.jpg"
                 alt="Osvaldo Restrepo"
-                width={320}
-                height={320}
+                width={752}
+                height={752}
                 sizes="(min-width: 768px) 340px, 90vw"
-                className="h-full w-full origin-bottom scale-[1.13] object-cover object-bottom"
+                className="h-full w-full object-cover"
                 priority
               />
             </div>
