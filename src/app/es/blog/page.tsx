@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   description:
     "Guías prácticas sobre ingeniería de IA, desde sistemas RAG en producción hasta agentes de voz. Lecciones reales de proyectos reales.",
   openGraph: {
+    images: ["/og.png"],
     title: "Blog — Osvaldo Restrepo",
     description:
       "Guías prácticas sobre ingeniería de IA, desde sistemas RAG en producción hasta agentes de voz. Lecciones reales de proyectos reales.",

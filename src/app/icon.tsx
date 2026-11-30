@@ -6,41 +6,24 @@ export const size = {
 };
 export const contentType = "image/png";
 
+// Favicon: the header's terminal mark (">_") in white on near-black.
 export default function Icon() {
   return new ImageResponse(
     (
       <div
         style={{
-          fontSize: 24,
-          background: "linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #06b6d4 100%)",
+          background: "#18181b",
           width: "100%",
           height: "100%",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          borderRadius: "8px",
+          borderRadius: "7px",
         }}
       >
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="white"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          {/* Brain/neural network icon */}
-          <circle cx="12" cy="12" r="3" fill="white" />
-          <circle cx="4" cy="6" r="2" />
-          <circle cx="20" cy="6" r="2" />
-          <circle cx="4" cy="18" r="2" />
-          <circle cx="20" cy="18" r="2" />
-          <line x1="9.5" y1="10" x2="5.5" y2="7" />
-          <line x1="14.5" y1="10" x2="18.5" y2="7" />
-          <line x1="9.5" y1="14" x2="5.5" y2="17" />
-          <line x1="14.5" y1="14" x2="18.5" y2="17" />
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fafafa" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+          <polyline points="5 7 11 12 5 17" />
+          <line x1="13" y1="17.5" x2="19.5" y2="17.5" />
         </svg>
       </div>
     ),

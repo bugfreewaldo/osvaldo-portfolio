@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   description:
     "El stack de Osvaldo Restrepo: lenguajes, LLMs, voice AI, frameworks, cloud, observabilidad y herramientas que usa a diario para construir sistemas de IA y productos full-stack en producción.",
   openGraph: {
+    images: ["/og.png"],
     title: "Lo que uso — Osvaldo Restrepo",
     description:
       "Los lenguajes, frameworks, plataformas y herramientas que Osvaldo Restrepo usa en ingeniería de IA y desarrollo full-stack.",

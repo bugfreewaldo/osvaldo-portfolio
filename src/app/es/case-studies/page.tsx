@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     "LLM en producción",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Casos de estudio — Osvaldo Restrepo",
     description:
       "Análisis detallados de sistemas de IA en producción: el problema, el enfoque, la arquitectura y los resultados medibles.",

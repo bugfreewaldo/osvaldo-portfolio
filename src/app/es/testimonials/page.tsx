@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   description:
     "Lo que dicen clientes, colegas y colaboradores sobre trabajar con Osvaldo Restrepo — CTO, ingeniero de IA y candidato a PhD en IA, con base en Panamá.",
   openGraph: {
+    images: ["/og.png"],
     title: "Testimonios — Osvaldo Restrepo",
     description:
       "Lo que dicen clientes, colegas y colaboradores sobre trabajar con Osvaldo Restrepo.",

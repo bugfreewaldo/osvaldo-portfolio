@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   description:
     "Get in touch with Osvaldo Restrepo for AI consulting, software development, or collaboration opportunities. Available for projects involving LLMs, voice AI, RAG systems, and full-stack development.",
   openGraph: {
+    images: ["/og.png"],
     title: "Contact Osvaldo Restrepo",
     description:
       "Get in touch for AI consulting, software development, or collaboration opportunities.",

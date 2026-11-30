@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     "CV ingeniero de software",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Currículum — Osvaldo Restrepo",
     description:
       "CTO e ingeniero de IA. Más de 10 años construyendo LLMs, RAG, agentes de IA e IA de voz en producción.",

@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   description:
     "En qué está trabajando Osvaldo Restrepo ahora mismo: proyectos actuales, aprendizaje, escritura y áreas de enfoque. Se actualiza con frecuencia.",
   openGraph: {
+    images: ["/og.png"],
     title: "Ahora — Osvaldo Restrepo",
     description:
       "En qué está trabajando Osvaldo Restrepo ahora mismo: proyectos actuales, aprendizaje y áreas de enfoque.",

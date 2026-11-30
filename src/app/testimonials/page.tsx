@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   description:
     "What clients, colleagues, and collaborators say about working with Osvaldo Restrepo — CTO, AI engineer, and PhD candidate in AI based in Panama.",
   openGraph: {
+    images: ["/og.png"],
     title: "Testimonials — Osvaldo Restrepo",
     description:
       "What clients, colleagues, and collaborators say about working with Osvaldo Restrepo.",

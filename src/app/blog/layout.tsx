@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   description:
     "Articles on AI engineering, LLMs, RAG systems, voice AI, and full-stack development. Practical guides from production experience.",
   openGraph: {
+    images: ["/og.png"],
     title: "Blog — Osvaldo Restrepo",
     description:
       "Articles on AI engineering, LLMs, RAG systems, voice AI, and full-stack development.",

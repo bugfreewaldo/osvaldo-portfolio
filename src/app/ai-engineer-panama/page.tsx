@@ -27,6 +27,7 @@ export const metadata: Metadata = {
     languages: { en: "/ai-engineer-panama", es: "/es/ai-engineer-panama", "x-default": "/ai-engineer-panama" },
   },
   openGraph: {
+    images: ["/og.png"],
     title: "AI Engineer in Panama — Osvaldo Restrepo",
     description:
       "One of the few AI engineers based in Panama. Building production LLMs, RAG systems, AI agents, and voice AI for companies across Latin America and the US.",
