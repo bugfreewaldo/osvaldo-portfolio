@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X, FileDown } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { saveLangPref } from "./LanguageBanner";
@@ -22,12 +21,31 @@ const NAV = [
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const navRef = useRef<HTMLDivElement>(null);
+  // Position of the highlight behind the active nav link. It is one element
+  // that slides between links with a CSS transition (no animation library).
+  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
 
   // Tells the inline script in layout.tsx that hydration happened, so scroll
   // reveals keep their hidden-until-seen state.
   useEffect(() => {
     (window as unknown as { __hydrated?: boolean }).__hydrated = true;
   }, []);
+
+  useEffect(() => {
+    const measure = () => {
+      const el = navRef.current?.querySelector<HTMLElement>('[aria-current="page"]');
+      setPill(el ? { left: el.offsetLeft, width: el.offsetWidth } : null);
+    };
+    const frame = requestAnimationFrame(measure);
+    window.addEventListener("resize", measure);
+    document.fonts?.ready.then(measure).catch(() => {});
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", measure);
+    };
+  }, [pathname]);
+
   const locale = localeFromPath(pathname);
   const es = locale === "es";
   const navLinks = NAV.map((l) => ({ href: localHref(l.href, locale), base: l.href, label: es ? l.es : l.en }));
@@ -49,11 +67,11 @@ export default function Header() {
       href={switchHref}
       onClick={() => saveLangPref(otherLocale)}
       hrefLang={otherLocale}
-      aria-label={es ? "View this page in English" : "Ver esta página en español"}
       className="inline-flex items-center rounded-lg bg-surface-2 p-[3px] text-xs font-medium"
     >
       <span className={seg(!es)}>EN</span>
       <span className={seg(es)}>ES</span>
+      <span className="sr-only">{es ? ", view this page in English" : ", ver esta página en español"}</span>
     </Link>
   );
 
@@ -69,29 +87,27 @@ export default function Header() {
             &gt;_
           </span>
           <span className="font-mono font-semibold text-[17px] tracking-tight text-foreground">
-            waldo<span className="caret text-zinc-600 dark:text-zinc-400">_</span>
+            waldo<span className="caret text-zinc-400 dark:text-zinc-500">_</span>
           </span>
         </Link>
 
         {/* Desktop navigation */}
-        <div className="hidden md:flex items-center">
+        <div ref={navRef} className="relative isolate hidden md:flex items-center">
+          <span
+            aria-hidden="true"
+            className="absolute top-1/2 -z-10 h-9 -translate-y-1/2 rounded-lg bg-surface-2 transition-[left,width,opacity] duration-300 ease-out"
+            style={pill ? { left: pill.left, width: pill.width, opacity: 1 } : { opacity: 0 }}
+          />
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               aria-current={isActive(link.base) ? "page" : undefined}
-              className={`relative px-2.5 lg:px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
-                isActive(link.base) ? "text-foreground" : "text-muted hover:text-foreground"
+              className={`px-2.5 lg:px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
+                isActive(link.base) ? `text-foreground ${pill ? "" : "bg-surface-2"}` : "text-muted hover:text-foreground"
               }`}
             >
               {link.label}
-              {isActive(link.base) && (
-                <motion.div
-                  layoutId="activeTab"
-                  className="absolute inset-0 bg-surface-2 rounded-lg -z-10"
-                  transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
-                />
-              )}
             </Link>
           ))}
         </div>
@@ -100,7 +116,7 @@ export default function Header() {
         <div className="hidden md:flex items-center gap-2">
           <Link
             href={localHref("/contact", locale)}
-            className="hidden xl:inline-flex items-center gap-2 px-3 py-1 rounded-full border border-green-200 bg-green-50 text-green-700 dark:border-green-500/30 dark:bg-green-500/10 dark:text-green-400 text-xs font-medium transition-colors hover:bg-green-100 dark:hover:bg-green-500/15"
+            className="hidden xl:inline-flex items-center gap-2 px-3 py-1 rounded-full border border-green-200 bg-green-50 text-green-800 dark:border-green-500/30 dark:bg-green-500/10 dark:text-green-400 text-xs font-medium transition-colors hover:bg-green-100 dark:hover:bg-green-500/15"
           >
             <span className="relative flex h-1.5 w-1.5">
               <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
@@ -138,44 +154,41 @@ export default function Header() {
         </div>
       </nav>
 
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-            id="mobile-menu"
-            className="md:hidden overflow-hidden bg-background border-t border-line"
-          >
-            <div className="px-4 py-4 space-y-1">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  aria-current={isActive(link.base) ? "page" : undefined}
-                  className={`block px-4 py-3 rounded-lg text-base font-medium transition-colors ${
-                    isActive(link.base) ? "bg-surface-2 text-foreground" : "text-muted hover:bg-surface-2"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <a
-                href={cvHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 mt-4 px-4 py-3 rounded-lg text-base font-medium bg-accent text-accent-fg"
+      {/* Mobile menu: height animates through grid rows; inert while closed */}
+      <div
+        id="mobile-menu"
+        inert={!mobileMenuOpen}
+        className={`md:hidden grid bg-background transition-[grid-template-rows,opacity] duration-300 ease-out ${
+          mobileMenuOpen ? "grid-rows-[1fr] opacity-100 border-t border-line" : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="px-4 py-4 space-y-1">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                aria-current={isActive(link.base) ? "page" : undefined}
+                className={`block px-4 py-3 rounded-lg text-base font-medium transition-colors ${
+                  isActive(link.base) ? "bg-surface-2 text-foreground" : "text-muted hover:bg-surface-2"
+                }`}
               >
-                <FileDown className="w-5 h-5" />
-                {es ? "Descargar CV" : "Download CV"}
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                {link.label}
+              </Link>
+            ))}
+            <a
+              href={cvHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 mt-4 px-4 py-3 rounded-lg text-base font-medium bg-accent text-accent-fg"
+            >
+              <FileDown className="w-5 h-5" />
+              {es ? "Descargar CV" : "Download CV"}
+            </a>
+          </div>
+        </div>
+      </div>
     </header>
   );
 }

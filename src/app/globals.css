@@ -486,6 +486,9 @@ html {
 }
 
 
+/* Typed terminal line: text comes from a data attribute (see TypedLine.tsx). */
+.typed::after { content: attr(data-text); }
+
 /* ============================================
    Motion
    Opacity, translate and scale only (compositor-friendly). Everything here
@@ -539,6 +542,7 @@ html {
       float var(--badge-speed, 5s) ease-in-out var(--badge-delay, 1s) infinite;
   }
   .caret { animation: blink 1s steps(1) infinite; }
+  .banner-in { animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
 }
 
 /* ============================================

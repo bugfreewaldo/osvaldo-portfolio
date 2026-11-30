@@ -69,8 +69,13 @@ export default function LanguageBanner() {
   const t = COPY[target.locale];
 
   return (
-    <div className="print:hidden border-b border-accent/20 bg-accent/10">
-      <div className="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+    // Fixed to the bottom so showing it never shifts the page content.
+    <div className="print:hidden pointer-events-none fixed inset-x-0 bottom-0 z-40 p-3 sm:p-4">
+      <div
+        role="region"
+        aria-label={target.locale === "es" ? "Idioma" : "Language"}
+        className="banner-in pointer-events-auto mx-auto flex max-w-2xl flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-line bg-background px-4 py-3 text-sm shadow-lg"
+      >
         <span className="flex items-center gap-2 text-foreground">
           <Languages className="w-4 h-4 text-accent shrink-0" />
           {t.prompt}
