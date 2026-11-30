@@ -79,11 +79,11 @@ function MDXImage({
         alt={alt}
         width={800}
         height={450}
-        className="rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm"
+        className="rounded-xl border border-zinc-200 dark:border-zinc-700 shadow-sm"
         {...props}
       />
       {caption && (
-        <figcaption className="mt-3 text-center text-sm text-slate-500 dark:text-slate-400 italic">
+        <figcaption className="mt-3 text-center text-sm text-zinc-500 dark:text-zinc-400 italic">
           {caption}
         </figcaption>
       )}
@@ -93,7 +93,7 @@ function MDXImage({
 
 function YouTube({ id }: { id: string }) {
   return (
-    <div className="my-8 relative aspect-video rounded-xl overflow-hidden shadow-lg border border-slate-200 dark:border-slate-700">
+    <div className="my-8 relative aspect-video rounded-xl overflow-hidden shadow-lg border border-zinc-200 dark:border-zinc-700">
       <iframe
         src={`https://www.youtube.com/embed/${id}`}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -116,12 +116,12 @@ function LinkCard({
   return (
     <Link
       href={href}
-      className="block my-6 p-5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-[#FF8A5B] dark:hover:border-[#FF6A3D] bg-white dark:bg-slate-900/50 hover:shadow-md transition-all duration-200 group no-underline"
+      className="block my-6 p-5 rounded-xl border border-zinc-200 dark:border-zinc-700 hover:border-accent-soft dark:hover:border-accent bg-white dark:bg-zinc-900/50 hover:shadow-md transition-all duration-200 group no-underline"
     >
-      <p className="font-semibold text-slate-900 dark:text-white group-hover:text-[#FF6A3D] dark:group-hover:text-[#FF8A5B] transition-colors m-0">
+      <p className="font-semibold text-zinc-900 dark:text-white group-hover:text-accent dark:group-hover:text-accent-soft transition-colors m-0">
         {title}
       </p>
-      <p className="text-sm text-slate-600 dark:text-slate-400 mt-1.5 m-0 leading-relaxed">
+      <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1.5 m-0 leading-relaxed">
         {description}
       </p>
     </Link>
@@ -131,7 +131,7 @@ function LinkCard({
 // Table components with proper styling
 function Table({ children, ...props }: React.HTMLAttributes<HTMLTableElement>) {
   return (
-    <div className="my-6 overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
+    <div className="my-6 overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-700">
       <table className="w-full text-sm" {...props}>
         {children}
       </table>
@@ -141,7 +141,7 @@ function Table({ children, ...props }: React.HTMLAttributes<HTMLTableElement>) {
 
 function TableHead({ children, ...props }: React.HTMLAttributes<HTMLTableSectionElement>) {
   return (
-    <thead className="bg-slate-50 dark:bg-slate-800/50" {...props}>
+    <thead className="bg-zinc-50 dark:bg-zinc-800/50" {...props}>
       {children}
     </thead>
   );
@@ -149,7 +149,7 @@ function TableHead({ children, ...props }: React.HTMLAttributes<HTMLTableSection
 
 function TableBody({ children, ...props }: React.HTMLAttributes<HTMLTableSectionElement>) {
   return (
-    <tbody className="divide-y divide-slate-200 dark:divide-slate-700" {...props}>
+    <tbody className="divide-y divide-zinc-200 dark:divide-zinc-700" {...props}>
       {children}
     </tbody>
   );
@@ -157,7 +157,7 @@ function TableBody({ children, ...props }: React.HTMLAttributes<HTMLTableSection
 
 function TableRow({ children, ...props }: React.HTMLAttributes<HTMLTableRowElement>) {
   return (
-    <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors" {...props}>
+    <tr className="hover:bg-zinc-50 dark:hover:bg-zinc-800/30 transition-colors" {...props}>
       {children}
     </tr>
   );
@@ -166,7 +166,7 @@ function TableRow({ children, ...props }: React.HTMLAttributes<HTMLTableRowEleme
 function TableHeader({ children, ...props }: React.ThHTMLAttributes<HTMLTableCellElement>) {
   return (
     <th
-      className="px-4 py-3 text-left font-semibold text-slate-900 dark:text-slate-100 border-b border-slate-200 dark:border-slate-700"
+      className="px-4 py-3 text-left font-semibold text-zinc-900 dark:text-zinc-100 border-b border-zinc-200 dark:border-zinc-700"
       {...props}
     >
       {children}
@@ -176,7 +176,7 @@ function TableHeader({ children, ...props }: React.ThHTMLAttributes<HTMLTableCel
 
 function TableCell({ children, ...props }: React.TdHTMLAttributes<HTMLTableCellElement>) {
   return (
-    <td className="px-4 py-3 text-slate-700 dark:text-slate-300" {...props}>
+    <td className="px-4 py-3 text-zinc-700 dark:text-zinc-300" {...props}>
       {children}
     </td>
   );

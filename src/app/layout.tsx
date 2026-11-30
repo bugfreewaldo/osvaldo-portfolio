@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import LanguageBanner from "./components/LanguageBanner";
 import Header from "./components/Header";
-import SiteBackground from "@/components/motion/SiteBackground";
 
-const display = Space_Grotesk({
+const display = Geist({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
+const mono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
   display: "swap",
@@ -202,7 +201,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="bg-background text-foreground antialiased">
-        <SiteBackground />
         <Header />
         <LanguageBanner />
 

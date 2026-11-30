@@ -104,7 +104,7 @@ export default function BlogPostsList({
         animate={{ opacity: 1 }}
         className="text-center py-16"
       >
-        <p className="text-slate-500 dark:text-slate-400">
+        <p className="text-zinc-500 dark:text-zinc-400">
           {locale === "es"
             ? "Aún no hay publicaciones. ¡Vuelve pronto!"
             : "No posts yet. Check back soon!"}
@@ -117,19 +117,19 @@ export default function BlogPostsList({
     <div>
       {/* Search Bar */}
       <div className="relative mb-6">
-        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+        <Search className="absolute left-3.5 top-1/2 -tranzinc-y-1/2 w-4 h-4 text-zinc-400" />
         <input
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder={locale === "es" ? "Buscar artículos..." : "Search articles..."}
-          className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FF6A3D] focus:border-transparent transition-all text-sm"
+          className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all text-sm"
         />
         {searchQuery && (
           <button
             onClick={() => setSearchQuery("")}
             aria-label={locale === "es" ? "Borrar búsqueda" : "Clear search"}
-            className="absolute right-3 top-1/2 -translate-y-1/2 p-0.5 rounded-md text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
+            className="absolute right-3 top-1/2 -tranzinc-y-1/2 p-0.5 rounded-md text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -153,7 +153,7 @@ export default function BlogPostsList({
           animate={{ opacity: 1 }}
           className="text-center py-16"
         >
-          <p className="text-slate-500 dark:text-slate-400">
+          <p className="text-zinc-500 dark:text-zinc-400">
             {searchQuery
               ? locale === "es"
                 ? `No se encontraron artículos para "${searchQuery}".`
@@ -184,9 +184,9 @@ export default function BlogPostsList({
                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                 disabled={currentPage === 1}
                 className="flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-lg
-                  bg-slate-100 dark:bg-slate-800
-                  text-slate-700 dark:text-slate-300
-                  hover:bg-slate-200 dark:hover:bg-slate-700
+                  bg-zinc-100 dark:bg-zinc-800
+                  text-zinc-700 dark:text-zinc-300
+                  hover:bg-zinc-200 dark:hover:bg-zinc-700
                   disabled:opacity-50 disabled:cursor-not-allowed
                   transition-colors"
                 aria-label={locale === "es" ? "Página anterior" : "Previous page"}
@@ -216,7 +216,7 @@ export default function BlogPostsList({
                     return (
                       <span
                         key={`ellipsis-${page}`}
-                        className="px-2 text-slate-400 dark:text-slate-500"
+                        className="px-2 text-zinc-400 dark:text-zinc-500"
                       >
                         ...
                       </span>
@@ -232,8 +232,8 @@ export default function BlogPostsList({
                       className={`w-10 h-10 text-sm font-medium rounded-lg transition-colors
                         ${
                           currentPage === page
-                            ? "bg-teal-500 text-white"
-                            : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
+                            ? "bg-accent text-accent-fg"
+                            : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700"
                         }`}
                       aria-label={
                         locale === "es" ? `Página ${page}` : `Page ${page}`
@@ -251,9 +251,9 @@ export default function BlogPostsList({
                 onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                 disabled={currentPage === totalPages}
                 className="flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-lg
-                  bg-slate-100 dark:bg-slate-800
-                  text-slate-700 dark:text-slate-300
-                  hover:bg-slate-200 dark:hover:bg-slate-700
+                  bg-zinc-100 dark:bg-zinc-800
+                  text-zinc-700 dark:text-zinc-300
+                  hover:bg-zinc-200 dark:hover:bg-zinc-700
                   disabled:opacity-50 disabled:cursor-not-allowed
                   transition-colors"
                 aria-label={locale === "es" ? "Página siguiente" : "Next page"}
@@ -268,7 +268,7 @@ export default function BlogPostsList({
 
           {/* Post Count Info */}
           {totalPages > 1 && (
-            <p className="text-center text-sm text-slate-500 dark:text-slate-400 mt-4">
+            <p className="text-center text-sm text-zinc-500 dark:text-zinc-400 mt-4">
               {locale === "es"
                 ? `Mostrando ${(currentPage - 1) * POSTS_PER_PAGE + 1}-${Math.min(
                     currentPage * POSTS_PER_PAGE,

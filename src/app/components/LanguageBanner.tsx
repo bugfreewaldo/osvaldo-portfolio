@@ -79,7 +79,7 @@ export default function LanguageBanner() {
           <Link
             href={target.path}
             onClick={() => saveLangPref(target.locale)}
-            className="px-3 py-1 rounded-md bg-accent text-white font-medium hover:bg-accent-soft transition-colors"
+            className="px-3 py-1 rounded-md bg-accent text-accent-fg font-medium hover:bg-accent-soft transition-colors"
           >
             {t.go}
           </Link>

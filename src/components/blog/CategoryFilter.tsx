@@ -42,8 +42,8 @@ export default function CategoryFilter({
       {/* Category Filter */}
       <div>
         <div className="flex items-center gap-2 mb-3">
-          <Filter className="w-4 h-4 text-slate-500 dark:text-slate-400" />
-          <span className="text-sm font-medium text-slate-600 dark:text-slate-400">
+          <Filter className="w-4 h-4 text-zinc-500 dark:text-zinc-400" />
+          <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
             {locale === "es" ? "Filtrar por categoría" : "Filter by category"}
           </span>
         </div>
@@ -54,8 +54,8 @@ export default function CategoryFilter({
             onClick={() => onCategoryChange(null)}
             className={`px-3 py-1.5 text-sm font-medium rounded-lg transition-colors ${
               selectedCategory === null
-                ? "bg-[#FF6A3D] text-white"
-                : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700"
+                ? "bg-accent text-accent-fg"
+                : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700"
             }`}
           >
             {allLabel}
@@ -68,8 +68,8 @@ export default function CategoryFilter({
               onClick={() => onCategoryChange(category)}
               className={`px-3 py-1.5 text-sm font-medium rounded-lg transition-colors ${
                 selectedCategory === category
-                  ? "bg-[#FF6A3D] text-white"
-                  : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700"
+                  ? "bg-accent text-accent-fg"
+                  : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700"
               }`}
             >
               {category}
@@ -81,8 +81,8 @@ export default function CategoryFilter({
       {/* Sort Options */}
       <div>
         <div className="flex items-center gap-2 mb-3">
-          <ArrowUpDown className="w-4 h-4 text-slate-500 dark:text-slate-400" />
-          <span className="text-sm font-medium text-slate-600 dark:text-slate-400">
+          <ArrowUpDown className="w-4 h-4 text-zinc-500 dark:text-zinc-400" />
+          <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
             {locale === "es" ? "Ordenar por" : "Sort by"}
           </span>
         </div>
@@ -95,8 +95,8 @@ export default function CategoryFilter({
               onClick={() => onSortChange(option.value)}
               className={`px-3 py-1.5 text-sm font-medium rounded-lg transition-colors ${
                 sortBy === option.value
-                  ? "bg-purple-600 text-white"
-                  : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700"
+                  ? "bg-accent text-accent-fg"
+                  : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700"
               }`}
             >
               {option.label}

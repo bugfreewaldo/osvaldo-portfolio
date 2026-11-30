@@ -170,8 +170,6 @@ export default async function BlogPostPage({ params }: PageProps) {
       <main className="relative min-h-screen">
         {/* Background */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute inset-0 bg-[linear-gradient(rgba(99,102,241,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.03)_1px,transparent_1px)] bg-[size:60px_60px]" />
-          <div className="absolute top-20 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
         </div>
 
         <article className="relative max-w-4xl mx-auto px-4 py-12">
@@ -179,7 +177,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           <div className="flex items-center justify-between mb-8">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-[#FF6A3D] dark:hover:text-[#FF8A5B] transition-colors"
+              className="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-accent dark:hover:text-accent-soft transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Blog
@@ -188,7 +186,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             {spanishPost && (
               <Link
                 href={spanishPost.url}
-                className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
               >
                 <span className="text-base">🇪🇸</span>
                 Leer en Español
@@ -199,28 +197,28 @@ export default async function BlogPostPage({ params }: PageProps) {
           {/* Header */}
           <header className="mb-8">
             {post.frontmatter.category && (
-              <span className="inline-block px-3 py-1 text-sm font-medium bg-[#FF6A3D]/10 dark:bg-[#FF6A3D]/15 text-[#FF6A3D] dark:text-[#FF8A5B] rounded-full mb-4">
+              <span className="inline-block px-3 py-1 text-sm font-medium bg-accent/10 dark:bg-accent/15 text-accent dark:text-accent-soft rounded-full mb-4">
                 {post.frontmatter.category}
               </span>
             )}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white leading-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-zinc-900 dark:text-white leading-tight">
               {post.frontmatter.title}
             </h1>
 
             {/* TL;DR for AI/quick readers */}
             {post.frontmatter.tldr && (
-              <div className="mt-6 p-4 rounded-xl bg-[#FF6A3D]/8 dark:bg-[#FF6A3D]/12 border border-[#FF6A3D]/30 dark:border-[#FF6A3D]/30">
-                <p className="text-sm font-medium text-[#FF6A3D] dark:text-[#FF8A5B] mb-1">
+              <div className="mt-6 p-4 rounded-xl bg-accent/8 dark:bg-accent/12 border border-accent/30 dark:border-accent/30">
+                <p className="text-sm font-medium text-accent dark:text-accent-soft mb-1">
                   TL;DR
                 </p>
-                <p className="text-slate-700 dark:text-slate-300">
+                <p className="text-zinc-700 dark:text-zinc-300">
                   {post.frontmatter.tldr}
                 </p>
               </div>
             )}
 
             {/* Meta */}
-            <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-slate-500">
+            <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-zinc-500">
               <span className="flex items-center gap-1">
                 <Calendar className="w-4 h-4" />
                 {format(new Date(post.frontmatter.date), "MMMM d, yyyy")}
@@ -237,7 +235,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 {post.frontmatter.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center gap-1 text-xs px-2 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                    className="inline-flex items-center gap-1 text-xs px-2 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400"
                   >
                     <Tag className="w-3 h-3" />
                     {tag}
@@ -250,7 +248,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           {/* Two-column layout for larger screens */}
           <div className="lg:grid lg:grid-cols-[1fr_220px] lg:gap-8">
             {/* Main content */}
-            <div className="min-w-0 prose prose-slate dark:prose-invert prose-headings:scroll-mt-20 prose-a:text-[#FF6A3D] dark:prose-a:text-[#FF8A5B] max-w-none">
+            <div className="min-w-0 prose prose-slate dark:prose-invert prose-headings:scroll-mt-20 prose-a:text-accent dark:prose-a:text-accent-soft max-w-none">
               <PostContent source={post.content} />
             </div>
 
@@ -275,8 +273,8 @@ export default async function BlogPostPage({ params }: PageProps) {
               .filter(Boolean);
             if (related.length === 0) return null;
             return (
-              <div className="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">
+              <div className="mt-12 pt-8 border-t border-zinc-200 dark:border-zinc-800">
+                <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">
                   Related Articles
                 </h2>
                 <div className="grid sm:grid-cols-2 gap-4">
@@ -284,18 +282,18 @@ export default async function BlogPostPage({ params }: PageProps) {
                     <Link
                       key={rp!.slug}
                       href={`/blog/${rp!.slug}`}
-                      className="group p-5 rounded-xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 hover:border-[#FF6A3D]/50 transition-all"
+                      className="group p-5 rounded-xl bg-white/50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 hover:border-accent/50 transition-all"
                     >
-                      <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-[#FF6A3D] dark:group-hover:text-[#FF8A5B] transition-colors line-clamp-2">
+                      <h3 className="font-semibold text-zinc-900 dark:text-white group-hover:text-accent dark:group-hover:text-accent-soft transition-colors line-clamp-2">
                         {rp!.frontmatter.title}
                       </h3>
-                      <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 line-clamp-2">
+                      <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400 line-clamp-2">
                         {rp!.frontmatter.description}
                       </p>
                       {rp!.frontmatter.tags && (
                         <div className="mt-3 flex flex-wrap gap-1.5">
                           {rp!.frontmatter.tags.slice(0, 3).map((tag) => (
-                            <span key={tag} className="px-2 py-0.5 text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded">
+                            <span key={tag} className="px-2 py-0.5 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 rounded">
                               {tag}
                             </span>
                           ))}

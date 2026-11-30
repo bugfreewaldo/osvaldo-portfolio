@@ -715,11 +715,11 @@ function ToolCard({ tool }: { tool: Tool }) {
       href={tool.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex items-start gap-4 p-4 rounded-xl bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 hover:border-[#FF6A3D]/50 hover:shadow-lg hover:shadow-[#FF6A3D]/5 transition-all duration-300"
+      className="group flex items-start gap-4 p-4 rounded-xl bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 hover:border-accent/50 hover:shadow-lg transition-all duration-300"
     >
-      <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center p-2.5 group-hover:bg-slate-200 dark:group-hover:bg-slate-700 transition-colors">
+      <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center p-2.5 group-hover:bg-zinc-200 dark:group-hover:bg-zinc-700 transition-colors">
         {tool.useFallback ? (
-          <Database className="w-7 h-7 text-[#FF6A3D]" />
+          <Database className="w-7 h-7 text-accent" />
         ) : (
           <Image
             src={getIconUrl(tool.logo)}
@@ -732,10 +732,10 @@ function ToolCard({ tool }: { tool: Tool }) {
         )}
       </div>
       <div className="flex-1 min-w-0">
-        <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-[#FF6A3D] dark:group-hover:text-[#FF8A5B] transition-colors">
+        <h3 className="font-semibold text-zinc-900 dark:text-white group-hover:text-accent dark:group-hover:text-accent-soft transition-colors">
           {tool.name}
         </h3>
-        <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+        <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-0.5">
           {tool.description}
         </p>
       </div>
@@ -748,9 +748,6 @@ export default function UsesPageEs() {
     <main className="relative min-h-screen">
       {/* Background effects */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(99,102,241,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.03)_1px,transparent_1px)] bg-[size:60px_60px]" />
-        <div className="absolute top-20 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 left-1/4 w-96 h-96 bg-[#FF6A3D]/10 rounded-full blur-3xl" />
       </div>
 
       {/* Header */}
@@ -762,23 +759,23 @@ export default function UsesPageEs() {
             transition={{ duration: 0.6 }}
           >
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-2 rounded-xl bg-gradient-to-br from-[#FF6A3D] to-[#FF8A4C]">
-                <Wrench className="w-5 h-5 text-white" />
+              <div className="p-2 rounded-xl bg-gradient-to-br from-accent to-accent-soft">
+                <Wrench className="w-5 h-5 text-accent-fg" />
               </div>
-              <span className="text-sm font-medium text-[#FF6A3D] dark:text-[#FF8A5B]">
+              <span className="text-sm font-medium text-accent dark:text-accent-soft">
                 Stack tecnológico
               </span>
             </div>
-            <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white">
+            <h1 className="text-4xl sm:text-5xl font-bold text-zinc-900 dark:text-white">
               Lo que uso
             </h1>
-            <p className="mt-4 text-lg text-slate-600 dark:text-slate-400 max-w-2xl">
+            <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl">
               Los lenguajes, frameworks, plataformas y herramientas que realmente uso —
               en ingeniería de IA, web full-stack, móvil nativo, datos y streaming de
               eventos, observabilidad y operaciones. La mayoría se gana su lugar en
               producción; algunas viven en mis estudios, proyectos personales y cursos.
             </p>
-            <p className="mt-3 text-sm text-slate-500 dark:text-slate-500 max-w-2xl">
+            <p className="mt-3 text-sm text-zinc-500 dark:text-zinc-500 max-w-2xl">
               Lo actualizo con frecuencia. No es exhaustivo — aquí está lo que uso
               activamente o con lo que he lanzado algo que importa.
             </p>
@@ -792,10 +789,10 @@ export default function UsesPageEs() {
           {toolCategories.map((category) => (
             <div key={category.title}>
               <div className="mb-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="text-2xl font-bold text-zinc-900 dark:text-white">
                   {category.title}
                 </h2>
-                <p className="text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-zinc-600 dark:text-zinc-400 mt-1">
                   {category.description}
                 </p>
               </div>
@@ -812,12 +809,12 @@ export default function UsesPageEs() {
       {/* Footer note */}
       <section className="relative px-4 pb-16">
         <Reveal className="max-w-4xl mx-auto">
-          <div className="p-6 rounded-2xl bg-gradient-to-r from-[#FF6A3D]/10 to-[#2DD4BF]/10 border border-[#FF6A3D]/20">
-            <p className="text-slate-600 dark:text-slate-400 text-center">
+          <div className="p-6 rounded-2xl bg-gradient-to-r from-accent/10 to-accent-soft/10 border border-accent/20">
+            <p className="text-zinc-600 dark:text-zinc-400 text-center">
               ¿Te intriga por qué elegí cierta herramienta — o qué usaría en su lugar?{" "}
               <a
                 href="/es/contact"
-                className="text-[#FF6A3D] dark:text-[#FF8A5B] font-medium hover:underline"
+                className="text-accent dark:text-accent-soft font-medium hover:underline"
               >
                 Escríbeme
               </a>

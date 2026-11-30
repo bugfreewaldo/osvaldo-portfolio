@@ -19,7 +19,7 @@ export default function ThemeToggle() {
   }, []);
 
   if (!mounted) {
-    return <span className="w-11 h-11 inline-block" aria-hidden />;
+    return <span className="w-11 h-11 md:w-9 md:h-9 inline-block" aria-hidden />;
   }
 
   function toggle() {
@@ -39,7 +39,7 @@ export default function ThemeToggle() {
     <button
       onClick={toggle}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className="grid place-items-center w-11 h-11 rounded-lg border border-line text-muted hover:text-accent hover:border-accent/50 transition-colors"
+      className="grid place-items-center w-11 h-11 md:w-9 md:h-9 rounded-lg border border-line text-muted hover:text-foreground hover:bg-surface-2 transition-colors"
     >
       {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
     </button>

@@ -22,36 +22,36 @@ export default function PostCard({ post, index, locale = "en" }: PostCardProps) 
       transition={{ duration: 0.4, delay: 0.05 * index }}
     >
       <Link href={post.url} className="group block">
-        <div className={`relative p-6 rounded-2xl bg-white dark:bg-slate-900/50 border transition-all duration-300 hover:shadow-xl hover:shadow-[#FF6A3D]/10 ${
+        <div className={`relative p-6 rounded-2xl bg-white dark:bg-zinc-900/50 border transition-all duration-300 hover:shadow-xl ${
             post.frontmatter.pinned
-              ? "border-[#FF8A5B] dark:border-[#FF6A3D]/40 ring-1 ring-[#FF8A5B]/20"
-              : "border-slate-200 dark:border-slate-800 hover:border-[#FF6A3D]/50"
+              ? "border-accent-soft dark:border-accent/40 ring-1 ring-accent-soft/20"
+              : "border-zinc-200 dark:border-zinc-800 hover:border-accent/50"
           }`}>
           <div className="flex items-start justify-between gap-3 mb-3">
             <div className="flex items-center gap-2">
               {post.frontmatter.pinned && (
-                <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-[#FF6A3D] text-white rounded">
+                <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-accent text-accent-fg rounded">
                   <Pin className="w-3 h-3" />
                   {isEs ? "Destacado" : "Pinned"}
                 </span>
               )}
               {post.frontmatter.category && (
-                <span className="inline-block px-2 py-1 text-xs font-medium bg-[#FF6A3D]/10 dark:bg-[#FF6A3D]/15 text-[#FF6A3D] dark:text-[#FF8A5B] rounded">
+                <span className="inline-block px-2 py-1 text-xs font-medium bg-accent/10 dark:bg-accent/15 text-accent dark:text-accent-soft rounded">
                   {post.frontmatter.category}
                 </span>
               )}
             </div>
           </div>
 
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-[#FF6A3D] dark:group-hover:text-[#FF8A5B] transition-colors">
+          <h2 className="text-xl font-bold text-zinc-900 dark:text-white group-hover:text-accent dark:group-hover:text-accent-soft transition-colors">
             {post.frontmatter.title}
           </h2>
 
-          <p className="mt-2 text-slate-600 dark:text-slate-400 line-clamp-2">
+          <p className="mt-2 text-zinc-600 dark:text-zinc-400 line-clamp-2">
             {post.frontmatter.description}
           </p>
 
-          <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-slate-500">
+          <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-zinc-500">
             <span className="flex items-center gap-1">
               <Calendar className="w-4 h-4" />
               {isEs
@@ -69,7 +69,7 @@ export default function PostCard({ post, index, locale = "en" }: PostCardProps) 
               {post.frontmatter.tags.slice(0, 4).map((tag) => (
                 <span
                   key={tag}
-                  className="text-xs px-2 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                  className="text-xs px-2 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400"
                 >
                   {tag}
                 </span>
@@ -77,9 +77,9 @@ export default function PostCard({ post, index, locale = "en" }: PostCardProps) 
             </div>
           )}
 
-          <div className="mt-4 flex items-center gap-1 text-sm text-[#FF6A3D] dark:text-[#FF8A5B] opacity-0 group-hover:opacity-100 transition-opacity">
+          <div className="mt-4 flex items-center gap-1 text-sm text-accent dark:text-accent-soft opacity-0 group-hover:opacity-100 transition-opacity">
             {isEs ? "Leer artículo" : "Read article"}
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-4 h-4 group-hover:tranzinc-x-1 transition-transform" />
           </div>
         </div>
       </Link>

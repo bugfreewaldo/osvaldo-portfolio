@@ -59,12 +59,12 @@ export default function Testimonials({ locale = "en" }: { locale?: "en" | "es" }
       <h2 className="text-2xl font-bold">{es ? "Testimonios" : "Testimonials"}</h2>
       <div className="grid sm:grid-cols-2 gap-6 mt-6">
         {TESTIMONIALS.map((t) => (
-          <figure key={t.name} className="p-5 rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800">
-            <blockquote className="text-slate-700 dark:text-slate-200" lang={es ? "en" : undefined}>
+          <figure key={t.name} className="p-5 rounded-2xl ring-1 ring-zinc-200 dark:ring-zinc-800">
+            <blockquote className="text-zinc-700 dark:text-zinc-200" lang={es ? "en" : undefined}>
               “{t.quote}”
             </blockquote>
-            <figcaption className="mt-4 text-sm text-slate-500">
-              <div className="font-medium text-slate-700 dark:text-slate-300">
+            <figcaption className="mt-4 text-sm text-zinc-500">
+              <div className="font-medium text-zinc-700 dark:text-zinc-300">
                 {t.link ? (
                   <a href={t.link} target="_blank" rel="noopener noreferrer" className="underline">
                     {t.name}

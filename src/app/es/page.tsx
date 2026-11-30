@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import HomeClient from "@/app/es/HomeClient";
+import Home from "@/app/components/Home";
 
 export const metadata: Metadata = {
   title: {
@@ -32,5 +32,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <HomeClient />;
+  return <Home locale="es" />;
 }

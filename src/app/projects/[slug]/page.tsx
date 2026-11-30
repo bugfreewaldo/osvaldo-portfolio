@@ -27,7 +27,7 @@ const DATA: Record<string, Project> = {
   "mila-neonatal-llm": {
     title: "MILA",
     subtitle: "Neonatal LLM Assistant",
-    gradient: "from-purple-500 to-indigo-500",
+    gradient: "from-accent to-accent-soft",
     summary:
       "An AI assistant that helps hospital staff communicate more clearly with parents of babies in the NICU.",
     story:
@@ -56,7 +56,7 @@ const DATA: Record<string, Project> = {
   "ai-voice-agent": {
     title: "Voice Agent",
     subtitle: "Shining Image",
-    gradient: "from-[#FF6A3D] to-cyan-500",
+    gradient: "from-accent to-accent-soft",
     summary:
       "An AI phone agent that answers calls 24/7, books appointments, and knows when to transfer to a human.",
     story:
@@ -85,7 +85,7 @@ const DATA: Record<string, Project> = {
   "stripe-qb-reconcile": {
     title: "Reconciler",
     subtitle: "Stripe → QuickBooks",
-    gradient: "from-emerald-500 to-teal-500",
+    gradient: "from-accent to-accent-soft",
     summary:
       "Automatically syncs Stripe payments to QuickBooks so the books are always clean and audit-ready.",
     story:
@@ -112,7 +112,7 @@ const DATA: Record<string, Project> = {
   "9vectors": {
     title: "9Vectors.ai",
     subtitle: "Strategic Assessment Platform",
-    gradient: "from-rose-500 to-orange-500",
+    gradient: "from-accent to-accent-soft",
     summary:
       "An AI platform that helps large organizations make better strategic decisions through data-driven assessments.",
     story:
@@ -139,7 +139,7 @@ const DATA: Record<string, Project> = {
   "measurement13": {
     title: "Measurement13.ai",
     subtitle: "Leadership Assessment Platform",
-    gradient: "from-blue-500 to-indigo-500",
+    gradient: "from-accent to-accent-soft",
     summary:
       "Leadership assessment platform built around 13 core attributes — 360° feedback, 9-Box positioning, and team dynamics analytics for talent development and succession planning.",
     story:
@@ -167,7 +167,7 @@ const DATA: Record<string, Project> = {
   "snapshot9": {
     title: "Snapshot9.ai",
     subtitle: "Business Transformation Platform",
-    gradient: "from-violet-500 to-[#2DD4BF]",
+    gradient: "from-accent to-accent-soft",
     summary:
       "Helps companies visualize and optimize how their organization actually operates.",
     story:
@@ -194,7 +194,7 @@ const DATA: Record<string, Project> = {
   "thegreymatter": {
     title: "TheGreyMatter.ai",
     subtitle: "Business Intelligence Platform",
-    gradient: "from-slate-500 to-zinc-600",
+    gradient: "from-accent to-accent-soft",
     summary:
       "Makes business data accessible to leadership teams without requiring technical expertise.",
     story:
@@ -222,7 +222,7 @@ const DATA: Record<string, Project> = {
   "forecast9": {
     title: "Forecast9.ai",
     subtitle: "AI Forecasting Platform",
-    gradient: "from-amber-500 to-orange-500",
+    gradient: "from-accent to-accent-soft",
     summary:
       "AI-driven forecasting platform within TheGreyMatter.ai ecosystem that turns historical data into reliable business projections.",
     story:
@@ -249,7 +249,7 @@ const DATA: Record<string, Project> = {
   "duediligence9": {
     title: "DueDiligence9.ai",
     subtitle: "AI Due Diligence Platform",
-    gradient: "from-teal-500 to-cyan-500",
+    gradient: "from-accent to-accent-soft",
     summary:
       "AI-powered due diligence platform within TheGreyMatter.ai ecosystem that accelerates deal evaluation and risk assessment.",
     story:
@@ -276,7 +276,7 @@ const DATA: Record<string, Project> = {
   "benchmarkedoutcomes": {
     title: "BenchmarkedOutcomes.ai",
     subtitle: "Hiring & Talent Benchmarking",
-    gradient: "from-lime-500 to-green-500",
+    gradient: "from-accent to-accent-soft",
     summary:
       "AI-powered hiring benchmarking platform within TheGreyMatter.ai ecosystem that helps companies evaluate candidates against role-specific standards.",
     story:
@@ -303,7 +303,7 @@ const DATA: Record<string, Project> = {
   "integration9": {
     title: "Integration9.ai",
     subtitle: "AI Integration Platform",
-    gradient: "from-fuchsia-500 to-pink-500",
+    gradient: "from-accent to-accent-soft",
     summary:
       "AI platform within TheGreyMatter.ai ecosystem that streamlines post-merger and system integration across complex organizations.",
     story:
@@ -330,7 +330,7 @@ const DATA: Record<string, Project> = {
   "exitready9": {
     title: "ExitReady9.ai",
     subtitle: "Exit Readiness Platform",
-    gradient: "from-[#FF6A3D] to-violet-500",
+    gradient: "from-accent to-accent-soft",
     summary:
       "AI-powered exit readiness platform within TheGreyMatter.ai ecosystem that prepares companies for acquisition or IPO.",
     story:
@@ -357,7 +357,7 @@ const DATA: Record<string, Project> = {
   "board9": {
     title: "Board9.ai",
     subtitle: "AI Board Operating System",
-    gradient: "from-slate-600 to-zinc-500",
+    gradient: "from-accent to-accent-soft",
     summary:
       "A full production board operating system for portfolio companies — managing board pack preparation, governance reporting, financial/KPI ingestion, and AI-assisted drafting.",
     story:
@@ -384,7 +384,7 @@ const DATA: Record<string, Project> = {
   "contracts9": {
     title: "Contracts9.ai",
     subtitle: "Contract Lifecycle Intelligence",
-    gradient: "from-rose-500 to-red-500",
+    gradient: "from-accent to-accent-soft",
     summary:
       "AI-powered contract lifecycle management and compliance engine — analyzing, extracting, and monitoring obligations across an entire contract portfolio with intelligent risk scoring.",
     story:
@@ -411,7 +411,7 @@ const DATA: Record<string, Project> = {
   "ddq9": {
     title: "DDQ9.ai",
     subtitle: "Due Diligence Questionnaire Platform",
-    gradient: "from-sky-500 to-blue-500",
+    gradient: "from-accent to-accent-soft",
     summary:
       "A comprehensive due diligence questionnaire and fund assessment platform for LP investors and fund managers — automating document collection, workflow management, and AI-powered analysis.",
     story:
@@ -438,7 +438,7 @@ const DATA: Record<string, Project> = {
   "orgdesign9": {
     title: "OrgDesign9.ai",
     subtitle: "Organizational Design Platform",
-    gradient: "from-violet-500 to-[#2DD4BF]",
+    gradient: "from-accent to-accent-soft",
     summary:
       "AI-powered organizational design platform — workforce structure analysis, structural health benchmarking, scenario modeling with costing, RACI generation, and transition planning.",
     story:
@@ -465,7 +465,7 @@ const DATA: Record<string, Project> = {
   "pipeline9": {
     title: "Pipeline9.ai",
     subtitle: "Sales Pipeline Intelligence",
-    gradient: "from-orange-500 to-amber-500",
+    gradient: "from-accent to-accent-soft",
     summary:
       "Comprehensive sales pipeline health assessment platform with AI-powered revenue forecasting, conversion bottleneck identification, deal risk detection, and AI coaching for sales reps.",
     story:
@@ -492,7 +492,7 @@ const DATA: Record<string, Project> = {
   "swotanalysis9": {
     title: "SWOTAnalysis9.ai",
     subtitle: "Strategic Analysis Platform",
-    gradient: "from-teal-500 to-emerald-500",
+    gradient: "from-accent to-accent-soft",
     summary:
       "AI-powered SWOT analysis platform for strategic assessment — conducting comprehensive strengths, weaknesses, opportunities, and threats analysis with AI-assisted insights and competitive positioning.",
     story:
@@ -519,7 +519,7 @@ const DATA: Record<string, Project> = {
   "operate9": {
     title: "Operate9.ai",
     subtitle: "Operational Value Creation Engine",
-    gradient: "from-lime-500 to-green-500",
+    gradient: "from-accent to-accent-soft",
     summary:
       "AI-powered operational diagnostic tool for PE portfolio companies — identifying margin leakage and prioritizing value creation levers in the first 100 days post-close.",
     story:
@@ -546,7 +546,7 @@ const DATA: Record<string, Project> = {
   "culture9": {
     title: "Culture9.ai",
     subtitle: "Culture Assessment & Transformation",
-    gradient: "from-pink-500 to-rose-500",
+    gradient: "from-accent to-accent-soft",
     summary:
       "AI-powered culture assessment platform — Competing Values Framework mapping, values alignment analysis, change readiness scoring, and M&A culture compatibility.",
     story:
@@ -573,7 +573,7 @@ const DATA: Record<string, Project> = {
   "interview9": {
     title: "Interview9.ai",
     subtitle: "Structured Interview Assessment",
-    gradient: "from-[#FF6A3D] to-blue-500",
+    gradient: "from-accent to-accent-soft",
     summary:
       "Structured interview platform — rubric-driven evaluation, bias-aware scoring, and AI-assisted synthesis of candidate feedback across panels.",
     story:
@@ -600,7 +600,7 @@ const DATA: Record<string, Project> = {
   "supplychain9": {
     title: "SupplyChain9.ai",
     subtitle: "Supply Chain Assessment",
-    gradient: "from-orange-500 to-red-500",
+    gradient: "from-accent to-accent-soft",
     summary:
       "End-to-end supply chain assessment — network mapping, KPI tracking, bottleneck detection, risk vulnerability mapping, and optimization scenario modeling.",
     story:
@@ -628,7 +628,7 @@ const DATA: Record<string, Project> = {
   "fundraise9": {
     title: "Fundraise9",
     subtitle: "LP/GP DDQ Portal for PE Fundraising",
-    gradient: "from-amber-500 to-rose-500",
+    gradient: "from-accent to-accent-soft",
     summary:
       "ILPA DDQ 2.0 management for PE fundraising — GPs complete structured due diligence questionnaires backed by Claude, LPs review and annotate in real time.",
     story:
@@ -656,7 +656,7 @@ const DATA: Record<string, Project> = {
   "nps9": {
     title: "NPS9.ai",
     subtitle: "NPS & Customer Sentiment",
-    gradient: "from-emerald-500 to-teal-500",
+    gradient: "from-accent to-accent-soft",
     summary:
       "Net Promoter Score and customer sentiment analysis — survey orchestration, cohort segmentation, AI theme extraction from free-text feedback, and trend tracking.",
     story:
@@ -683,7 +683,7 @@ const DATA: Record<string, Project> = {
   "budgetcopilot": {
     title: "BudgetCopilot",
     subtitle: "AI Financial Agent",
-    gradient: "from-green-500 to-emerald-500",
+    gradient: "from-accent to-accent-soft",
     summary:
       "A personal AI that helps you manage money, kill debt, and build wealth—without expensive financial advisors.",
     story:
@@ -712,7 +712,7 @@ const DATA: Record<string, Project> = {
   "waldoscodelab": {
     title: "Waldo's Code Lab",
     subtitle: "Free Coding School",
-    gradient: "from-amber-500 to-yellow-500",
+    gradient: "from-accent to-accent-soft",
     summary:
       "A free, hands-on coding school that teaches kids and teens real programming skills.",
     story:
@@ -740,7 +740,7 @@ const DATA: Record<string, Project> = {
   "babybloom": {
     title: "BabyBloom",
     subtitle: "Smart Baby Tracker",
-    gradient: "from-pink-500 to-rose-500",
+    gradient: "from-accent to-accent-soft",
     summary:
       "An AI-powered baby tracking app that helps families monitor feedings, sleep, milestones, and growth—all in one place.",
     story:
@@ -768,7 +768,7 @@ const DATA: Record<string, Project> = {
   "shining-image-platform": {
     title: "Shining Image Platform",
     subtitle: "Business Operations Suite",
-    gradient: "from-cyan-500 to-teal-500",
+    gradient: "from-accent to-accent-soft",
     summary:
       "A complete business management platform with booking, invoicing, scheduling, and customer management.",
     story:
@@ -796,7 +796,7 @@ const DATA: Record<string, Project> = {
   "autospa-bqt": {
     title: "AutoSpa BQT",
     subtitle: "Mobile Car Detailing Platform",
-    gradient: "from-red-500 to-rose-500",
+    gradient: "from-accent to-accent-soft",
     summary:
       "A complete booking, invoicing, and scheduling system for a mobile luxury car detailing business.",
     story:
@@ -832,8 +832,6 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
     <main className="relative min-h-screen">
       {/* Background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(99,102,241,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.03)_1px,transparent_1px)] bg-[size:60px_60px]" />
-        <div className="absolute top-20 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
       </div>
 
       <div className="relative max-w-4xl mx-auto px-4 py-12">
@@ -845,7 +843,7 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
         >
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-[#FF6A3D] dark:hover:text-[#FF8A5B] transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-accent dark:hover:text-accent-soft transition-colors mb-8"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Projects
@@ -858,13 +856,13 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <div className={`inline-block px-3 py-1 rounded-full bg-gradient-to-r ${proj.gradient} text-white text-sm font-medium mb-4`}>
+          <div className={`inline-block px-3 py-1 rounded-full bg-gradient-to-r ${proj.gradient} text-accent-fg text-sm font-medium mb-4`}>
             {proj.subtitle}
           </div>
-          <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white">
+          <h1 className="text-4xl sm:text-5xl font-bold text-zinc-900 dark:text-white">
             {proj.title}
           </h1>
-          <p className="mt-4 text-xl text-slate-600 dark:text-slate-400">
+          <p className="mt-4 text-xl text-zinc-600 dark:text-zinc-400">
             {proj.summary}
           </p>
         </motion.div>
@@ -879,10 +877,10 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
           >
             <div className="flex items-center gap-2 mb-4">
               <Heart className="w-5 h-5 text-rose-500" />
-              <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Why I Built This</h2>
+              <h2 className="text-2xl font-bold text-zinc-900 dark:text-white">Why I Built This</h2>
             </div>
-            <div className="p-6 rounded-2xl bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-800/50 dark:to-slate-900/50 border border-slate-200 dark:border-slate-700">
-              <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
+            <div className="p-6 rounded-2xl bg-gradient-to-br from-accent to-accent-soft dark:from-accent/50 dark:to-accent-soft/50 border border-zinc-200 dark:border-zinc-700">
+              <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed">
                 {proj.story}
               </p>
             </div>
@@ -897,8 +895,8 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">The Problem</h2>
-            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+            <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-4">The Problem</h2>
+            <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
               {proj.problem}
             </p>
           </motion.section>
@@ -912,12 +910,12 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
           >
-            <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">How It Works</h2>
+            <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-4">How It Works</h2>
             <ul className="space-y-3">
               {proj.approach.map((item, i) => (
                 <li key={i} className="flex items-start gap-3">
                   <span className={`mt-1.5 w-2 h-2 rounded-full bg-gradient-to-r ${proj.gradient} shrink-0`} />
-                  <span className="text-slate-600 dark:text-slate-400">{item}</span>
+                  <span className="text-zinc-600 dark:text-zinc-400">{item}</span>
                 </li>
               ))}
             </ul>
@@ -932,14 +930,14 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.4 }}
           >
-            <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">The Impact</h2>
+            <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-4">The Impact</h2>
             <div className="grid gap-4">
               {proj.impact.map((item, i) => (
                 <div
                   key={i}
-                  className="p-4 rounded-xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700"
+                  className="p-4 rounded-xl bg-white dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700"
                 >
-                  <p className="text-slate-700 dark:text-slate-300">{item}</p>
+                  <p className="text-zinc-700 dark:text-zinc-300">{item}</p>
                 </div>
               ))}
             </div>
@@ -953,12 +951,12 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.5 }}
         >
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">Built With</h2>
+          <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-4">Built With</h2>
           <div className="flex flex-wrap gap-2">
             {proj.stack.map((tech) => (
               <span
                 key={tech}
-                className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm font-medium"
+                className="px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 text-sm font-medium"
               >
                 {tech}
               </span>
@@ -981,7 +979,7 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r ${proj.gradient} text-white font-medium hover:opacity-90 transition-opacity shadow-lg`}
+                  className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r ${proj.gradient} text-accent-fg font-medium hover:opacity-90 transition-opacity shadow-lg`}
                 >
                   {link.label}
                   <ExternalLink className="w-4 h-4" />
@@ -998,31 +996,31 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.6 }}
           >
-            <div className="inline-flex flex-wrap items-center gap-3 px-5 py-3 rounded-xl border border-dashed border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-400">
+            <div className="inline-flex flex-wrap items-center gap-3 px-5 py-3 rounded-xl border border-dashed border-zinc-300 dark:border-zinc-600 text-zinc-600 dark:text-zinc-400">
               <Lock className="w-4 h-4" />
               <span className="font-medium">Private deployment — under NDA</span>
-              <span className="text-sm text-slate-500">Live demo and source available on request.</span>
+              <span className="text-sm text-zinc-500">Live demo and source available on request.</span>
             </div>
           </motion.section>
         )}
 
         {/* CTA */}
         <motion.section
-          className="mt-16 pt-12 border-t border-slate-200 dark:border-slate-800"
+          className="mt-16 pt-12 border-t border-zinc-200 dark:border-zinc-800"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.7 }}
         >
           <div className="text-center">
-            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+            <h2 className="text-2xl font-bold text-zinc-900 dark:text-white">
               Interested in working together?
             </h2>
-            <p className="mt-2 text-slate-600 dark:text-slate-400">
+            <p className="mt-2 text-zinc-600 dark:text-zinc-400">
               Let&apos;s talk about how I can help with your project.
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-xl bg-gradient-to-r from-[#FF6A3D] to-[#FF8A4C] text-white font-medium hover:from-[#FF7E54] hover:to-[#FF9B63] transition-all shadow-lg shadow-[#FF6A3D]/25"
+              className="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-xl bg-gradient-to-r from-accent to-accent-soft text-accent-fg font-medium hover:from-accent-soft hover:to-accent-soft transition-all shadow-lg"
             >
               Get in Touch
             </Link>

@@ -10,9 +10,6 @@ export default function ProjectsPage() {
     <main className="relative min-h-screen">
       {/* Background effects */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(99,102,241,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.03)_1px,transparent_1px)] bg-[size:60px_60px]" />
-        <div className="absolute top-20 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 left-1/4 w-96 h-96 bg-[#FF6A3D]/10 rounded-full blur-3xl" />
       </div>
 
       {/* Header */}
@@ -24,16 +21,16 @@ export default function ProjectsPage() {
             transition={{ duration: 0.6 }}
             className="flex items-center gap-3 mb-4"
           >
-            <div className="p-2 rounded-xl bg-gradient-to-br from-[#FF6A3D] to-[#FF8A4C]">
-              <Sparkles className="w-5 h-5 text-white" />
+            <div className="p-2 rounded-xl bg-gradient-to-br from-accent to-accent-soft">
+              <Sparkles className="w-5 h-5 text-accent-fg" />
             </div>
-            <span className="text-sm font-medium text-[#FF6A3D] dark:text-[#FF8A5B]">
+            <span className="text-sm font-medium text-accent dark:text-accent-soft">
               Featured Work
             </span>
           </motion.div>
 
           <motion.h1
-            className="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white"
+            className="text-4xl sm:text-5xl font-bold text-zinc-900 dark:text-white"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
@@ -42,7 +39,7 @@ export default function ProjectsPage() {
           </motion.h1>
 
           <motion.p
-            className="mt-4 text-lg text-slate-600 dark:text-slate-400 max-w-2xl"
+            className="mt-4 text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -63,22 +60,22 @@ export default function ProjectsPage() {
                   href={`/projects/${project.slug}`}
                   className="group block h-full"
                 >
-                  <div className="relative h-full p-6 rounded-2xl bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 hover:border-[#FF6A3D]/50 transition-all duration-300 hover:shadow-xl hover:shadow-[#FF6A3D]/10">
+                  <div className="relative h-full p-6 rounded-2xl bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 hover:border-accent/50 transition-all duration-300 hover:shadow-xl">
                     {/* Header */}
                     <div className="flex items-start gap-3 mb-4">
                       <div className={`p-2.5 rounded-xl bg-gradient-to-br ${project.gradient} shrink-0`}>
-                        <project.icon className="w-5 h-5 text-white" />
+                        <project.icon className="w-5 h-5 text-accent-fg" />
                       </div>
                       <div className="min-w-0">
-                        <h2 className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#FF6A3D] dark:group-hover:text-[#FF8A5B] transition-colors truncate">
+                        <h2 className="text-lg font-bold text-zinc-900 dark:text-white group-hover:text-accent dark:group-hover:text-accent-soft transition-colors truncate">
                           {project.title}
                         </h2>
-                        <p className="text-sm text-slate-500">{project.subtitle}</p>
+                        <p className="text-sm text-zinc-500">{project.subtitle}</p>
                       </div>
                     </div>
 
                     {/* Description */}
-                    <p className="text-sm text-slate-600 dark:text-slate-400 mb-4 line-clamp-3">
+                    <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-4 line-clamp-3">
                       {project.description}
                     </p>
 
@@ -87,7 +84,7 @@ export default function ProjectsPage() {
                       {project.stack.map((tech) => (
                         <span
                           key={tech}
-                          className="text-xs px-2 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                          className="text-xs px-2 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400"
                         >
                           {tech}
                         </span>
@@ -101,7 +98,7 @@ export default function ProjectsPage() {
       </section>
 
       {/* CTA */}
-      <section className="relative py-16 px-4 border-t border-slate-200 dark:border-slate-800">
+      <section className="relative py-16 px-4 border-t border-zinc-200 dark:border-zinc-800">
         <motion.div
           className="max-w-3xl mx-auto text-center"
           initial={{ opacity: 0, y: 20 }}
@@ -109,16 +106,16 @@ export default function ProjectsPage() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+          <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white">
             Have a project in mind?
           </h2>
-          <p className="mt-3 text-slate-600 dark:text-slate-400">
+          <p className="mt-3 text-zinc-600 dark:text-zinc-400">
             Let&apos;s discuss how AI can solve your specific challenges.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-4">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#FF6A3D] to-[#FF8A4C] text-white font-medium hover:from-[#FF7E54] hover:to-[#FF9B63] transition-all shadow-lg shadow-[#FF6A3D]/25"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-accent to-accent-soft text-accent-fg font-medium hover:from-accent-soft hover:to-accent-soft transition-all shadow-lg"
             >
               Get in Touch
               <ArrowRight className="w-4 h-4" />
@@ -139,7 +136,7 @@ const projects = [
     description:
       "RAG-powered assistant helping NICU clinicians draft parent-facing updates aligned with hospital policies. Reduced drafting time by 42% with zero hallucinations in sent messages.",
     icon: Brain,
-    gradient: "from-purple-500 to-indigo-500",
+    gradient: "from-accent to-accent-soft",
     stack: ["Python", "LangChain", "Pinecone", "FastAPI", "OpenAI"],
     external: "https://mila-drab.vercel.app/",
   },
@@ -150,7 +147,7 @@ const projects = [
     description:
       "24/7 AI phone agent handling inbound calls, booking jobs, and handing off to humans when needed. Live on Twilio SIP with real-time transcripts to CRM.",
     icon: Phone,
-    gradient: "from-[#FF6A3D] to-cyan-500",
+    gradient: "from-accent to-accent-soft",
     stack: ["Python", "Twilio", "Whisper", "GPT-4", "WebSockets"],
   },
   {
@@ -160,7 +157,7 @@ const projects = [
     description:
       "Automated financial reconciliation that aggregates Stripe fees by payout and creates clean QuickBooks entries. Cut monthly reconciliation time by 68%.",
     icon: CreditCard,
-    gradient: "from-emerald-500 to-teal-500",
+    gradient: "from-accent to-accent-soft",
     stack: ["Node.js", "Stripe API", "QuickBooks API", "PostgreSQL"],
   },
   {
@@ -170,7 +167,7 @@ const projects = [
     description:
       "AI-powered strategic assessment platform helping enterprises make data-driven decisions. As Technical Co-Founder, built the core AI infrastructure powering organizational intelligence at scale.",
     icon: Target,
-    gradient: "from-rose-500 to-orange-500",
+    gradient: "from-accent to-accent-soft",
     stack: ["Next.js", "Python", "OpenAI", "PostgreSQL", "AWS"],
   },
   {
@@ -180,7 +177,7 @@ const projects = [
     description:
       "Leadership assessment built around 13 core attributes — 360° feedback across rater groups, 9-Box positioning grounded in structured scoring, and team dynamics analytics for talent reviews and succession planning.",
     icon: BarChart3,
-    gradient: "from-blue-500 to-indigo-500",
+    gradient: "from-accent to-accent-soft",
     stack: ["React 18", "TypeScript", "Vite", "Node.js", "Azure Functions", "PostgreSQL", "Claude AI"],
   },
   {
@@ -190,7 +187,7 @@ const projects = [
     description:
       "Comprehensive business transformation platform that captures, analyzes, and optimizes organizational processes using AI. Enables companies to visualize and improve their operational efficiency.",
     icon: Camera,
-    gradient: "from-violet-500 to-[#2DD4BF]",
+    gradient: "from-accent to-accent-soft",
     stack: ["Next.js", "Python", "OpenAI", "PostgreSQL", "Vercel"],
   },
   {
@@ -200,7 +197,7 @@ const projects = [
     description:
       "AI-driven business intelligence platform that turns complex data into clear, actionable insights. Designed to help leadership teams make faster, smarter decisions with confidence.",
     icon: Lightbulb,
-    gradient: "from-slate-500 to-zinc-600",
+    gradient: "from-accent to-accent-soft",
     stack: ["React", "Node.js", "OpenAI", "MongoDB", "AWS"],
     external: "https://thegreymatter.ai",
   },
@@ -211,7 +208,7 @@ const projects = [
     description:
       "Part of TheGreyMatter.ai ecosystem. AI-driven forecasting that turns historical data and market signals into accurate business projections for confident planning.",
     icon: TrendingUp,
-    gradient: "from-amber-500 to-orange-500",
+    gradient: "from-accent to-accent-soft",
     stack: ["Next.js", "Python", "OpenAI", "PostgreSQL", "Vercel"],
   },
   {
@@ -221,7 +218,7 @@ const projects = [
     description:
       "Part of TheGreyMatter.ai ecosystem. Accelerates deal evaluation by automatically analyzing financials, risks, and opportunities across target companies.",
     icon: Search,
-    gradient: "from-teal-500 to-cyan-500",
+    gradient: "from-accent to-accent-soft",
     stack: ["Next.js", "Python", "OpenAI", "PostgreSQL", "Vercel"],
   },
   {
@@ -231,7 +228,7 @@ const projects = [
     description:
       "Part of TheGreyMatter.ai ecosystem. AI-powered hiring benchmarking that evaluates candidates against role-specific standards to help companies make better, faster talent decisions.",
     icon: Award,
-    gradient: "from-lime-500 to-green-500",
+    gradient: "from-accent to-accent-soft",
     stack: ["Next.js", "Python", "OpenAI", "PostgreSQL", "Vercel"],
   },
   {
@@ -241,7 +238,7 @@ const projects = [
     description:
       "Part of TheGreyMatter.ai ecosystem. Streamlines post-merger and system integration by mapping dependencies, identifying risks, and tracking progress.",
     icon: Link2,
-    gradient: "from-fuchsia-500 to-pink-500",
+    gradient: "from-accent to-accent-soft",
     stack: ["Next.js", "Python", "OpenAI", "PostgreSQL", "Vercel"],
   },
   {
@@ -251,7 +248,7 @@ const projects = [
     description:
       "Part of TheGreyMatter.ai ecosystem. Helps companies prepare for acquisition or IPO by identifying gaps, strengthening value drivers, and building exit narratives.",
     icon: DoorOpen,
-    gradient: "from-[#FF6A3D] to-violet-500",
+    gradient: "from-accent to-accent-soft",
     stack: ["Next.js", "Python", "OpenAI", "PostgreSQL", "Vercel"],
   },
   {
@@ -261,7 +258,7 @@ const projects = [
     description:
       "Part of TheGreyMatter.ai ecosystem. Full board operating system — board pack preparation, governance reporting, financial/KPI ingestion, and AI-assisted drafting with multi-format export.",
     icon: LayoutGrid,
-    gradient: "from-slate-600 to-zinc-500",
+    gradient: "from-accent to-accent-soft",
     stack: ["React", "TypeScript", "Node.js", "Cosmos DB", "Claude AI"],
   },
   {
@@ -271,7 +268,7 @@ const projects = [
     description:
       "Part of TheGreyMatter.ai ecosystem. AI-powered contract lifecycle management — clause extraction, risk scoring across 6 dimensions, obligation tracking, and compliance monitoring.",
     icon: FileText,
-    gradient: "from-rose-500 to-red-500",
+    gradient: "from-accent to-accent-soft",
     stack: ["React", "TypeScript", "Node.js", "Cosmos DB", "Claude AI"],
   },
   {
@@ -281,7 +278,7 @@ const projects = [
     description:
       "Part of TheGreyMatter.ai ecosystem. Comprehensive due diligence questionnaire platform for LP investors and fund managers — multi-phase workflows, document management, and AI-powered analysis.",
     icon: ClipboardList,
-    gradient: "from-sky-500 to-blue-500",
+    gradient: "from-accent to-accent-soft",
     stack: ["React", "TypeScript", "Node.js", "Azure SQL", "Cosmos DB", "Claude AI"],
   },
   {
@@ -291,7 +288,7 @@ const projects = [
     description:
       "Part of TheGreyMatter.ai ecosystem. AI-powered org design — workforce structure analysis, structural health benchmarking, scenario modeling with costing, RACI generation, and transition planning.",
     icon: Users,
-    gradient: "from-violet-500 to-[#2DD4BF]",
+    gradient: "from-accent to-accent-soft",
     stack: ["React", "TypeScript", "Node.js", "Cosmos DB", "Claude AI"],
   },
   {
@@ -301,7 +298,7 @@ const projects = [
     description:
       "Part of TheGreyMatter.ai ecosystem. Sales pipeline health assessment with AI-powered revenue forecasting, conversion bottleneck detection, deal risk scoring, and AI coaching for sales reps.",
     icon: PieChart,
-    gradient: "from-orange-500 to-amber-500",
+    gradient: "from-accent to-accent-soft",
     stack: ["React", "TypeScript", "Node.js", "PostgreSQL", "Prisma", "Claude AI"],
   },
   {
@@ -311,7 +308,7 @@ const projects = [
     description:
       "Part of TheGreyMatter.ai ecosystem. AI-powered SWOT analysis — strengths, weaknesses, opportunities, threats with competitive positioning, initiative tracking, and board-ready exports.",
     icon: Shield,
-    gradient: "from-teal-500 to-emerald-500",
+    gradient: "from-accent to-accent-soft",
     stack: ["React", "TypeScript", "Node.js", "Cosmos DB", "Claude AI"],
   },
   {
@@ -321,7 +318,7 @@ const projects = [
     description:
       "Part of TheGreyMatter.ai ecosystem. Operational diagnostic for PE portfolio companies — EBITDA waterfall, margin leakage identification, value creation lever prioritization, and First 100 Days tracking.",
     icon: Factory,
-    gradient: "from-lime-500 to-green-500",
+    gradient: "from-accent to-accent-soft",
     stack: ["React", "TypeScript", "Node.js", "Cosmos DB", "Claude AI"],
   },
   {
@@ -331,7 +328,7 @@ const projects = [
     description:
       "Part of TheGreyMatter.ai ecosystem. AI-driven culture assessment — Competing Values Framework mapping, values alignment analysis, change readiness scoring, and M&A culture compatibility.",
     icon: Heart,
-    gradient: "from-pink-500 to-rose-500",
+    gradient: "from-accent to-accent-soft",
     stack: ["React", "TypeScript", "Node.js", "Cosmos DB", "Claude AI"],
   },
   {
@@ -341,7 +338,7 @@ const projects = [
     description:
       "Part of TheGreyMatter.ai ecosystem. Structured interview platform — rubric-driven evaluation, bias-aware scoring, and AI-assisted synthesis of candidate feedback across panels.",
     icon: MessageSquare,
-    gradient: "from-[#FF6A3D] to-blue-500",
+    gradient: "from-accent to-accent-soft",
     stack: ["React", "TypeScript", "Node.js", "Cosmos DB", "Claude AI"],
   },
   {
@@ -351,7 +348,7 @@ const projects = [
     description:
       "Part of TheGreyMatter.ai ecosystem. End-to-end supply chain assessment — network mapping, KPI tracking, bottleneck detection, risk vulnerability mapping, and optimization scenario modeling.",
     icon: Truck,
-    gradient: "from-orange-500 to-red-500",
+    gradient: "from-accent to-accent-soft",
     stack: ["React", "TypeScript", "Node.js", "Socket.io", "Cosmos DB", "Claude AI"],
   },
   {
@@ -361,7 +358,7 @@ const projects = [
     description:
       "Part of TheGreyMatter.ai ecosystem. Net Promoter Score and customer sentiment analysis — survey orchestration, cohort segmentation, AI theme extraction from free-text feedback, and trend tracking.",
     icon: Gauge,
-    gradient: "from-emerald-500 to-teal-500",
+    gradient: "from-accent to-accent-soft",
     stack: ["React", "TypeScript", "Node.js", "Cosmos DB", "Claude AI"],
   },
   {
@@ -371,7 +368,7 @@ const projects = [
     description:
       "Part of TheGreyMatter.ai ecosystem. ILPA DDQ 2.0 management for PE fundraising — GPs complete structured due diligence questionnaires backed by Claude, LPs review and annotate in real time, all anchored to the firm's source documents via 9Vectors tagging.",
     icon: ClipboardList,
-    gradient: "from-amber-500 to-rose-500",
+    gradient: "from-accent to-accent-soft",
     stack: ["React", "TypeScript", "Vite", "Node.js", "Express", "Socket.io", "Azure Cosmos DB", "Claude AI", "JWT", "Stripe"],
   },
   {
@@ -381,7 +378,7 @@ const projects = [
     description:
       "Your personal AI financial agent that helps you take control of your money. Manage budgets, track debts, set savings goals, and get personalized advice to kill debt faster and build wealth.",
     icon: Wallet,
-    gradient: "from-green-500 to-emerald-500",
+    gradient: "from-accent to-accent-soft",
     stack: ["Next.js", "OpenAI", "Plaid", "PostgreSQL", "Vercel"],
     external: "https://budgetcopilot.app",
   },
@@ -392,7 +389,7 @@ const projects = [
     description:
       "A hands-on, free coding school helping teens and kids learn programming step by step. Built live with no fluff—focused on practical skills that prepare young developers for real-world opportunities.",
     icon: GraduationCap,
-    gradient: "from-amber-500 to-yellow-500",
+    gradient: "from-accent to-accent-soft",
     stack: ["Next.js", "TypeScript", "Tailwind", "Vercel"],
     external: "https://waldoscodelab.com",
   },
@@ -403,7 +400,7 @@ const projects = [
     description:
       "AI-powered baby tracking app for families. Log feedings, sleep, diapers, milestones, and growth with natural language input. Generates pediatrician-ready reports.",
     icon: Baby,
-    gradient: "from-pink-500 to-rose-500",
+    gradient: "from-accent to-accent-soft",
     stack: ["Next.js", "TypeScript", "OpenAI", "Tailwind", "Vercel"],
     external: "https://baby-tracking-app-silk.vercel.app",
   },
@@ -414,7 +411,7 @@ const projects = [
     description:
       "Complete business operations platform with booking, invoicing, and scheduling for Shining Image of Texas. Streamlines customer management and automates business workflows.",
     icon: Sparkle,
-    gradient: "from-cyan-500 to-teal-500",
+    gradient: "from-accent to-accent-soft",
     stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Stripe"],
     external: "https://shining-image.vercel.app",
   },
@@ -425,7 +422,7 @@ const projects = [
     description:
       "Full booking, invoicing, and scheduling system for AutoSpa—a mobile business that brings luxury car cleaning directly to your home.",
     icon: Car,
-    gradient: "from-red-500 to-rose-500",
+    gradient: "from-accent to-accent-soft",
     stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Stripe", "Vercel"],
   },
 ];

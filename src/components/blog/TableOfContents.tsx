@@ -52,7 +52,7 @@ export default function TableOfContents({ locale = "en" }: TableOfContentsProps)
 
   return (
     <nav className="text-sm">
-      <div className="flex items-center gap-2 mb-3 text-slate-900 dark:text-white font-medium">
+      <div className="flex items-center gap-2 mb-3 text-zinc-900 dark:text-white font-medium">
         <List className="w-4 h-4" />
         {locale === "es" ? "En esta página" : "On this page"}
       </div>
@@ -64,10 +64,10 @@ export default function TableOfContents({ locale = "en" }: TableOfContentsProps)
           >
             <a
               href={`#${heading.id}`}
-              className={`block py-1 transition-colors hover:text-[#FF6A3D] dark:hover:text-[#FF8A5B] ${
+              className={`block py-1 transition-colors hover:text-accent dark:hover:text-accent-soft ${
                 activeId === heading.id
-                  ? "text-[#FF6A3D] dark:text-[#FF8A5B] font-medium"
-                  : "text-slate-600 dark:text-slate-400"
+                  ? "text-accent dark:text-accent-soft font-medium"
+                  : "text-zinc-600 dark:text-zinc-400"
               }`}
               onClick={(e) => {
                 e.preventDefault();

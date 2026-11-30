@@ -50,21 +50,21 @@ export default async function CategoryPage({ params }: PageProps) {
       <div className="max-w-4xl mx-auto">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors mb-6"
+          className="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors mb-6"
         >
           <ArrowLeft className="w-4 h-4" />
           All Articles
         </Link>
 
         <div className="mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF6A3D]/10 dark:bg-[#FF6A3D]/15 text-[#FF6A3D] dark:text-[#FF8A5B] text-sm font-medium mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 dark:bg-accent/15 text-accent dark:text-accent-soft text-sm font-medium mb-3">
             <Tag className="w-3.5 h-3.5" />
             Category
           </div>
-          <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
+          <h1 className="text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-white">
             {decoded}
           </h1>
-          <p className="mt-2 text-slate-500 dark:text-slate-400">
+          <p className="mt-2 text-zinc-500 dark:text-zinc-400">
             {posts.length} article{posts.length !== 1 ? "s" : ""}
           </p>
         </div>
@@ -74,15 +74,15 @@ export default async function CategoryPage({ params }: PageProps) {
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="group block p-5 rounded-xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 hover:border-[#FF6A3D]/50 transition-all"
+              className="group block p-5 rounded-xl bg-white/50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 hover:border-accent/50 transition-all"
             >
-              <h2 className="text-lg font-semibold text-slate-900 dark:text-white group-hover:text-[#FF6A3D] dark:group-hover:text-[#FF8A5B] transition-colors">
+              <h2 className="text-lg font-semibold text-zinc-900 dark:text-white group-hover:text-accent dark:group-hover:text-accent-soft transition-colors">
                 {post.frontmatter.title}
               </h2>
-              <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 line-clamp-2">
+              <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400 line-clamp-2">
                 {post.frontmatter.description}
               </p>
-              <div className="mt-3 flex items-center gap-4 text-xs text-slate-400">
+              <div className="mt-3 flex items-center gap-4 text-xs text-zinc-400">
                 <span className="flex items-center gap-1">
                   <Calendar className="w-3 h-3" />
                   {format(new Date(post.frontmatter.date), "MMM d, yyyy")}
@@ -91,7 +91,7 @@ export default async function CategoryPage({ params }: PageProps) {
                   <Clock className="w-3 h-3" />
                   {post.readingTimeMinutes} min read
                 </span>
-                <span className="ml-auto flex items-center gap-1 text-[#FF6A3D] opacity-0 group-hover:opacity-100 transition-opacity">
+                <span className="ml-auto flex items-center gap-1 text-accent opacity-0 group-hover:opacity-100 transition-opacity">
                   Read <ArrowRight className="w-3 h-3" />
                 </span>
               </div>
@@ -100,8 +100,8 @@ export default async function CategoryPage({ params }: PageProps) {
         </div>
 
         {/* Other Categories */}
-        <div className="mt-16 pt-8 border-t border-slate-200 dark:border-slate-800">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4">
+        <div className="mt-16 pt-8 border-t border-zinc-200 dark:border-zinc-800">
+          <h2 className="text-lg font-bold text-zinc-900 dark:text-white mb-4">
             Other Categories
           </h2>
           <div className="flex flex-wrap gap-2">
@@ -114,7 +114,7 @@ export default async function CategoryPage({ params }: PageProps) {
                   <Link
                     key={cat}
                     href={`/blog/category/${encodeURIComponent(cat)}`}
-                    className="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-sm text-slate-600 dark:text-slate-400 hover:bg-[#FF6A3D]/10 dark:hover:bg-[#FF6A3D]/20 hover:text-[#FF6A3D] dark:hover:text-[#FF8A5B] transition-colors"
+                    className="px-3 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-sm text-zinc-600 dark:text-zinc-400 hover:bg-accent/10 dark:hover:bg-accent/20 hover:text-accent dark:hover:text-accent-soft transition-colors"
                   >
                     {cat} ({count})
                   </Link>

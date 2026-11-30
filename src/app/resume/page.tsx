@@ -113,15 +113,15 @@ export default function ResumePage() {
       <main className="min-h-screen py-12 px-4 print:min-h-0 print:py-0 print:px-0">
         <div className="max-w-4xl mx-auto">
           {/* Header */}
-          <Reveal className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-8 pb-8 print:mb-5 print:pb-4 border-b border-slate-200 dark:border-slate-800">
+          <Reveal className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-8 pb-8 print:mb-5 print:pb-4 border-b border-zinc-200 dark:border-zinc-800">
             <div>
-              <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
+              <h1 className="text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-white">
                 Osvaldo Restrepo
               </h1>
-              <p className="text-lg text-[#FF6A3D] dark:text-[#FF8A5B] font-medium mt-1">
+              <p className="text-lg text-accent dark:text-accent-soft font-medium mt-1">
                 CTO & AI Engineer
               </p>
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-500 dark:text-slate-400">
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-zinc-500 dark:text-zinc-400">
                 <span className="flex items-center gap-1">
                   <MapPin className="w-3.5 h-3.5" />
                   Panama City, Panama
@@ -130,11 +130,11 @@ export default function ResumePage() {
                   <Mail className="w-3.5 h-3.5" />
                   me@osvaldorestrepo.dev
                 </span>
-                <a href="https://github.com/bugfreewaldo" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-slate-900 dark:hover:text-white transition-colors">
+                <a href="https://github.com/bugfreewaldo" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-zinc-900 dark:hover:text-white transition-colors">
                   <Github className="w-3.5 h-3.5" />
                   bugfreewaldo
                 </a>
-                <a href="https://linkedin.com/in/osvaldorestrepo" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-slate-900 dark:hover:text-white transition-colors">
+                <a href="https://linkedin.com/in/osvaldorestrepo" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-zinc-900 dark:hover:text-white transition-colors">
                   <Linkedin className="w-3.5 h-3.5" />
                   osvaldorestrepo
                 </a>
@@ -145,7 +145,7 @@ export default function ResumePage() {
               href="/Osvaldo_Restrepo_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="print:hidden inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#FF6A3D]/10 dark:bg-[#FF6A3D]/15 text-[#FF6A3D] dark:text-[#FF8A5B] text-sm font-medium hover:bg-[#FF6A3D]/20 dark:hover:bg-[#FF6A3D]/25 transition-colors flex-shrink-0"
+              className="print:hidden inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent/10 dark:bg-accent/15 text-accent dark:text-accent-soft text-sm font-medium hover:bg-accent/20 dark:hover:bg-accent/25 transition-colors flex-shrink-0"
             >
               <Download className="w-4 h-4" />
               Download PDF
@@ -154,23 +154,23 @@ export default function ResumePage() {
 
           {/* Summary */}
           <section className="mb-10">
-            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
               CTO and hands-on AI engineer with 10+ years building production software and 4+ years focused on applied AI. Currently CTO of TheGreyMatter.ai, leading the technology behind its AI ecosystem — 17+ vertical AI apps, shared identity/file/comms services, MCP servers, agentic systems, and iOS + Android clients — on a unified Azure + Cosmos DB + Claude stack. I build LLMs, RAG pipelines, AI agents, and voice systems that run in production, not demos. 20+ AI products shipped across healthcare, fintech, SaaS, and enterprise. PhD candidate in AI with medical research focus. Based in Panama, serving clients in the US, Canada, Europe, and Latin America.
             </p>
           </section>
 
           {/* Skills */}
           <section className="mb-10">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">
+            <h2 className="text-xl font-bold text-zinc-900 dark:text-white mb-4">
               Technical Skills
             </h2>
             <div className="space-y-3">
               {Object.entries(coreSkills).map(([category, items]) => (
                 <div key={category} className="flex items-baseline gap-x-2">
-                  <span className="text-sm font-semibold text-slate-700 dark:text-slate-300 w-32 flex-shrink-0">
+                  <span className="text-sm font-semibold text-zinc-700 dark:text-zinc-300 w-32 flex-shrink-0">
                     {category}:
                   </span>
-                  <span className="flex-1 text-sm text-slate-600 dark:text-slate-400">
+                  <span className="flex-1 text-sm text-zinc-600 dark:text-zinc-400">
                     {items.join(" · ")}
                   </span>
                 </div>
@@ -180,37 +180,37 @@ export default function ResumePage() {
 
           {/* Experience */}
           <section className="mb-10">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6">
+            <h2 className="text-xl font-bold text-zinc-900 dark:text-white mb-6">
               Experience
             </h2>
             <Reveal staggerMs={80} className="space-y-8">
               {experience.map((exp) => (
-                <div key={exp.company + exp.role} className="break-inside-avoid relative pl-4 border-l-2 border-[#FF6A3D]/30 dark:border-[#FF6A3D]/30">
+                <div key={exp.company + exp.role} className="break-inside-avoid relative pl-4 border-l-2 border-accent/30 dark:border-accent/30">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-1">
                     <div>
-                      <h3 className="font-semibold text-slate-900 dark:text-white">
+                      <h3 className="font-semibold text-zinc-900 dark:text-white">
                         {exp.role}
                       </h3>
-                      <p className="text-[#FF6A3D] dark:text-[#FF8A5B] text-sm font-medium">
+                      <p className="text-accent dark:text-accent-soft text-sm font-medium">
                         {exp.company}
                       </p>
                     </div>
-                    <div className="text-sm text-slate-500 text-right">
+                    <div className="text-sm text-zinc-500 text-right">
                       <div>{exp.period}</div>
                       <div>{exp.location}</div>
                     </div>
                   </div>
                   <ul className="mt-2 space-y-1">
                     {exp.bullets.map((bullet, i) => (
-                      <li key={i} className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-400">
-                        <span className="text-slate-400 mt-0.5">•</span>
+                      <li key={i} className="flex items-start gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+                        <span className="text-zinc-400 mt-0.5">•</span>
                         {bullet}
                       </li>
                     ))}
                   </ul>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {exp.skills.map((skill) => (
-                      <span key={skill} className="px-2 py-0.5 text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded">
+                      <span key={skill} className="px-2 py-0.5 text-xs font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 rounded">
                         {skill}
                       </span>
                     ))}
@@ -222,17 +222,17 @@ export default function ResumePage() {
 
           {/* Education */}
           <section className="mb-10">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">
+            <h2 className="text-xl font-bold text-zinc-900 dark:text-white mb-4">
               Education
             </h2>
             <div className="space-y-3">
               {education.map((edu) => (
                 <div key={edu.degree + edu.school} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <div>
-                    <span className="font-medium text-slate-900 dark:text-white text-sm">{edu.degree}</span>
-                    <span className="text-slate-500 text-sm ml-2">— {edu.school}</span>
+                    <span className="font-medium text-zinc-900 dark:text-white text-sm">{edu.degree}</span>
+                    <span className="text-zinc-500 text-sm ml-2">— {edu.school}</span>
                   </div>
-                  <span className="text-sm text-slate-500">{edu.period}</span>
+                  <span className="text-sm text-zinc-500">{edu.period}</span>
                 </div>
               ))}
             </div>
@@ -240,40 +240,40 @@ export default function ResumePage() {
 
           {/* Certifications */}
           <section className="mb-10">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">
+            <h2 className="text-xl font-bold text-zinc-900 dark:text-white mb-4">
               Certifications
             </h2>
-            <div className="text-sm text-slate-600 dark:text-slate-400">
-              Professional Certificate in Python for Data Science and Machine Learning — <span className="text-slate-900 dark:text-white font-medium">Harvard University</span>
+            <div className="text-sm text-zinc-600 dark:text-zinc-400">
+              Professional Certificate in Python for Data Science and Machine Learning — <span className="text-zinc-900 dark:text-white font-medium">Harvard University</span>
             </div>
           </section>
 
           {/* Languages */}
           <section className="mb-10">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">
+            <h2 className="text-xl font-bold text-zinc-900 dark:text-white mb-4">
               Languages
             </h2>
-            <div className="text-sm text-slate-600 dark:text-slate-400">
+            <div className="text-sm text-zinc-600 dark:text-zinc-400">
               English (Native/Bilingual) · Spanish (Native/Bilingual)
             </div>
           </section>
 
           {/* CTA */}
-          <Reveal className="print:hidden pt-8 border-t border-slate-200 dark:border-slate-800 text-center">
-            <p className="text-slate-600 dark:text-slate-400 mb-4">
+          <Reveal className="print:hidden pt-8 border-t border-zinc-200 dark:border-zinc-800 text-center">
+            <p className="text-zinc-600 dark:text-zinc-400 mb-4">
               Interested in working together?
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#FF6A3D] to-[#FF8A4C] text-white font-medium hover:from-[#FF7E54] hover:to-[#FF9B63] transition-all shadow-lg shadow-[#FF6A3D]/25"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-accent to-accent-soft text-accent-fg font-medium hover:from-accent-soft hover:to-accent-soft transition-all shadow-lg"
               >
                 Get in Touch
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
               >
                 View Projects
               </Link>

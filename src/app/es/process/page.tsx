@@ -13,9 +13,6 @@ import {
 function GridBackground() {
   return (
     <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(99,102,241,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.03)_1px,transparent_1px)] bg-[size:60px_60px]" />
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#FF6A3D]/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-1/3 left-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
     </div>
   );
 }
@@ -76,7 +73,7 @@ const phases = [
       "Te diré si la IA es siquiera la solución correcta",
       "Alcance claro con métricas de éxito acordadas entre los dos",
     ],
-    gradient: "from-[#FF6A3D] to-[#FF8A4C]",
+    gradient: "from-accent to-accent-soft",
   },
   {
     icon: Code,
@@ -88,7 +85,7 @@ const phases = [
       "Puedes usarlo, probarlo y romperlo",
       "Feedback temprano antes de invertir más tiempo",
     ],
-    gradient: "from-purple-500 to-pink-500",
+    gradient: "from-accent to-accent-soft",
   },
   {
     icon: BarChart3,
@@ -100,7 +97,7 @@ const phases = [
       "Encontrar y corregir lo raro",
       "Asegurar que sea seguro y confiable",
     ],
-    gradient: "from-pink-500 to-rose-500",
+    gradient: "from-accent to-accent-soft",
   },
   {
     icon: Settings,
@@ -112,7 +109,7 @@ const phases = [
       "Monitoreo para detectar problemas rápido",
       "Iterar con base en datos de uso reales",
     ],
-    gradient: "from-rose-500 to-orange-500",
+    gradient: "from-accent to-accent-soft",
   },
 ];
 
@@ -130,10 +127,10 @@ export default function ProcessPageEs() {
             transition={{ duration: 0.6 }}
             className="flex items-center gap-3 mb-4"
           >
-            <div className="p-2 rounded-xl bg-gradient-to-br from-[#FF6A3D] to-[#FF8A4C]">
-              <Target className="w-5 h-5 text-white" />
+            <div className="p-2 rounded-xl bg-gradient-to-br from-accent to-accent-soft">
+              <Target className="w-5 h-5 text-accent-fg" />
             </div>
-            <span className="text-sm font-medium text-[#FF6A3D] dark:text-[#FF8A5B]">
+            <span className="text-sm font-medium text-accent dark:text-accent-soft">
               Cómo trabajo
             </span>
           </motion.div>
@@ -144,14 +141,14 @@ export default function ProcessPageEs() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <span className="text-slate-900 dark:text-white">Sin relleno. </span>
-            <span className="bg-gradient-to-r from-[#FF6A3D] via-[#FF7E54] to-[#2DD4BF] bg-clip-text text-transparent">
+            <span className="text-zinc-900 dark:text-white">Sin relleno. </span>
+            <span className="bg-gradient-to-r from-accent via-accent-soft to-accent-soft bg-clip-text text-transparent">
               Solo resultados.
             </span>
           </motion.h1>
 
           <motion.p
-            className="mt-4 text-xl text-slate-600 dark:text-slate-400 max-w-2xl"
+            className="mt-4 text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -167,7 +164,7 @@ export default function ProcessPageEs() {
       <section className="relative py-12 px-4">
         <div className="max-w-4xl mx-auto">
           <motion.h2
-            className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-8"
+            className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white mb-8"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -180,17 +177,17 @@ export default function ProcessPageEs() {
             {promises.map((promise) => (
               <div
                 key={promise.title}
-                className="p-6 rounded-2xl bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm border border-slate-200 dark:border-slate-800 hover:border-[#FF6A3D]/30 transition-all"
+                className="p-6 rounded-2xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm border border-zinc-200 dark:border-zinc-800 hover:border-accent/30 transition-all"
               >
                 <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-xl bg-gradient-to-br from-[#FF6A3D] to-[#FF8A4C]">
-                    <promise.icon className="w-6 h-6 text-white" />
+                  <div className="p-3 rounded-xl bg-gradient-to-br from-accent to-accent-soft">
+                    <promise.icon className="w-6 h-6 text-accent-fg" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-slate-900 dark:text-white text-lg">
+                    <h3 className="font-semibold text-zinc-900 dark:text-white text-lg">
                       {promise.title}
                     </h3>
-                    <p className="text-slate-600 dark:text-slate-400 mt-1">
+                    <p className="text-zinc-600 dark:text-zinc-400 mt-1">
                       {promise.description}
                     </p>
                   </div>
@@ -202,12 +199,12 @@ export default function ProcessPageEs() {
       </section>
 
       {/* No BS Section */}
-      <section className="relative py-12 px-4 bg-slate-50/50 dark:bg-slate-900/30">
+      <section className="relative py-12 px-4 bg-zinc-50/50 dark:bg-zinc-900/30">
         <div className="max-w-4xl mx-auto">
           <Reveal staggerMs={120} className="grid md:grid-cols-2 gap-8">
             {/* What I Don't Do */}
             <div>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+              <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
                 <XCircle className="w-6 h-6 text-red-500" />
                 Lo que no hago
               </h3>
@@ -215,7 +212,7 @@ export default function ProcessPageEs() {
                 {noBs.map((item) => (
                   <li
                     key={item}
-                    className="flex items-center gap-3 text-slate-600 dark:text-slate-400"
+                    className="flex items-center gap-3 text-zinc-600 dark:text-zinc-400"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-red-500 flex-shrink-0" />
                     {item}
@@ -226,7 +223,7 @@ export default function ProcessPageEs() {
 
             {/* What You Get */}
             <div>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+              <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
                 <CheckCircle className="w-6 h-6 text-green-500" />
                 Lo que realmente obtienes
               </h3>
@@ -234,7 +231,7 @@ export default function ProcessPageEs() {
                 {deliverables.map((item) => (
                   <li
                     key={item}
-                    className="flex items-center gap-3 text-slate-600 dark:text-slate-400"
+                    className="flex items-center gap-3 text-zinc-600 dark:text-zinc-400"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-green-500 flex-shrink-0" />
                     {item}
@@ -256,10 +253,10 @@ export default function ProcessPageEs() {
             transition={{ duration: 0.6 }}
             className="text-center mb-12"
           >
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white">
               El proceso (simple)
             </h2>
-            <p className="mt-3 text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
+            <p className="mt-3 text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto">
               Cuatro fases. Objetivos claros. Sin misterio. Siempre sabes dónde estamos y qué sigue.
             </p>
           </motion.div>
@@ -267,35 +264,35 @@ export default function ProcessPageEs() {
           <Reveal staggerMs={80} className="space-y-6">
             {phases.map((phase) => (
               <div key={phase.step} className="group">
-                <div className="p-6 sm:p-8 rounded-2xl bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm border border-slate-200 dark:border-slate-800 hover:border-[#FF6A3D]/30 transition-all duration-300">
+                <div className="p-6 sm:p-8 rounded-2xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm border border-zinc-200 dark:border-zinc-800 hover:border-accent/30 transition-all duration-300">
                   <div className="flex flex-col sm:flex-row gap-6">
                     {/* Step Number */}
                     <div className="flex-shrink-0">
                       <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${phase.gradient} flex items-center justify-center`}>
-                        <phase.icon className="w-8 h-8 text-white" />
+                        <phase.icon className="w-8 h-8 text-accent-fg" />
                       </div>
                     </div>
 
                     {/* Content */}
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-2">
-                        <span className="text-sm font-mono text-[#FF6A3D] dark:text-[#FF8A5B]">
+                        <span className="text-sm font-mono text-accent dark:text-accent-soft">
                           {phase.step}
                         </span>
-                        <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                        <h3 className="text-xl font-bold text-zinc-900 dark:text-white">
                           {phase.title}
                         </h3>
                       </div>
-                      <p className="text-slate-600 dark:text-slate-400 mb-4">
+                      <p className="text-zinc-600 dark:text-zinc-400 mb-4">
                         {phase.description}
                       </p>
                       <ul className="space-y-2">
                         {phase.details.map((detail, j) => (
                           <li
                             key={j}
-                            className="flex items-start gap-2 text-sm text-slate-500 dark:text-slate-500"
+                            className="flex items-start gap-2 text-sm text-zinc-500 dark:text-zinc-500"
                           >
-                            <CheckCircle className="w-4 h-4 text-[#FF6A3D] mt-0.5 flex-shrink-0" />
+                            <CheckCircle className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
                             {detail}
                           </li>
                         ))}
@@ -310,29 +307,29 @@ export default function ProcessPageEs() {
       </section>
 
       {/* Timeline Expectation */}
-      <section className="relative py-12 px-4 bg-gradient-to-br from-[#FF6A3D]/5 to-[#2DD4BF]/5">
+      <section className="relative py-12 px-4 bg-gradient-to-br from-accent/5 to-accent-soft/5">
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="p-8 rounded-2xl bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm border border-[#FF6A3D]/20"
+            className="p-8 rounded-2xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm border border-accent/20"
           >
             <div className="flex items-start gap-4">
-              <div className="p-3 rounded-xl bg-gradient-to-br from-[#FF6A3D] to-[#FF8A4C]">
-                <Clock className="w-6 h-6 text-white" />
+              <div className="p-3 rounded-xl bg-gradient-to-br from-accent to-accent-soft">
+                <Clock className="w-6 h-6 text-accent-fg" />
               </div>
               <div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                <h3 className="text-xl font-bold text-zinc-900 dark:text-white">
                   Tiempos típicos
                 </h3>
-                <p className="text-slate-600 dark:text-slate-400 mt-2">
+                <p className="text-zinc-600 dark:text-zinc-400 mt-2">
                   <strong>Primer demo funcional:</strong> 1-2 semanas. <strong>Listo para producción:</strong> 4-8 semanas,
                   según la complejidad. Te doy una estimación honesta desde el inicio y te aviso de inmediato
                   si algo cambia.
                 </p>
-                <p className="text-sm text-slate-500 mt-3">
+                <p className="text-sm text-zinc-500 mt-3">
                   Cada proyecto es distinto. A veces va más rápido. A veces descubrimos complejidad.
                   Sea como sea, nunca te llevarás sorpresas.
                 </p>
@@ -350,56 +347,56 @@ export default function ProcessPageEs() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="p-8 rounded-2xl bg-gradient-to-br from-[#FF6A3D]/10 to-[#2DD4BF]/10 border border-purple-500/20"
+            className="p-8 rounded-2xl bg-gradient-to-br from-accent/10 to-accent-soft/10 border border-zinc-500/20"
           >
             <div className="flex items-start gap-4">
-              <div className="p-3 rounded-xl bg-gradient-to-br from-purple-500 to-cyan-500">
-                <Bot className="w-6 h-6 text-white" />
+              <div className="p-3 rounded-xl bg-gradient-to-br from-accent to-accent-soft">
+                <Bot className="w-6 h-6 text-accent-fg" />
               </div>
               <div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                <h3 className="text-xl font-bold text-zinc-900 dark:text-white">
                   Sí, uso IA para construir. Y tú también deberías.
                 </h3>
-                <p className="text-slate-600 dark:text-slate-400 mt-3">
+                <p className="text-zinc-600 dark:text-zinc-400 mt-3">
                   Seamos realistas: soy ingeniero de IA. Claro que uso IA en mi flujo de trabajo.
                   Copilot, Claude, GPT — están en mi caja de herramientas todos los días. Sería absurdo no hacerlo.
                 </p>
-                <p className="text-slate-600 dark:text-slate-400 mt-3">
-                  <strong className="text-slate-900 dark:text-white">Qué significa esto para ti:</strong> Trabajas con alguien que sabe aprovechar estas herramientas
+                <p className="text-zinc-600 dark:text-zinc-400 mt-3">
+                  <strong className="text-zinc-900 dark:text-white">Qué significa esto para ti:</strong> Trabajas con alguien que sabe aprovechar estas herramientas
                   para avanzar más rápido sin sacrificar calidad. No copio y pego a ciegas lo que genera la IA —
                   reviso, pruebo y asumo total responsabilidad por cada línea de código que sale a producción.
                 </p>
                 <div className="mt-6 grid sm:grid-cols-2 gap-4">
                   <div className="flex items-start gap-3">
-                    <Brain className="w-5 h-5 text-purple-500 mt-0.5 flex-shrink-0" />
+                    <Brain className="w-5 h-5 text-zinc-500 mt-0.5 flex-shrink-0" />
                     <div>
-                      <p className="font-medium text-slate-900 dark:text-white text-sm">Asistido por IA, verificado por humanos</p>
-                      <p className="text-sm text-slate-500">Cada resultado lo reviso, lo pruebo y me hago responsable.</p>
+                      <p className="font-medium text-zinc-900 dark:text-white text-sm">Asistido por IA, verificado por humanos</p>
+                      <p className="text-sm text-zinc-500">Cada resultado lo reviso, lo pruebo y me hago responsable.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Zap className="w-5 h-5 text-cyan-500 mt-0.5 flex-shrink-0" />
+                    <Zap className="w-5 h-5 text-zinc-500 mt-0.5 flex-shrink-0" />
                     <div>
-                      <p className="font-medium text-slate-900 dark:text-white text-sm">Iteración más rápida</p>
-                      <p className="text-sm text-slate-500">Más prototipos, más opciones, menos tiempo perdido.</p>
+                      <p className="font-medium text-zinc-900 dark:text-white text-sm">Iteración más rápida</p>
+                      <p className="text-sm text-zinc-500">Más prototipos, más opciones, menos tiempo perdido.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Shield className="w-5 h-5 text-[#FF6A3D] mt-0.5 flex-shrink-0" />
+                    <Shield className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
                     <div>
-                      <p className="font-medium text-slate-900 dark:text-white text-sm">Uso responsable</p>
-                      <p className="text-sm text-slate-500">Nada de datos sensibles en los prompts. Nada de confianza ciega en los resultados.</p>
+                      <p className="font-medium text-zinc-900 dark:text-white text-sm">Uso responsable</p>
+                      <p className="text-sm text-zinc-500">Nada de datos sensibles en los prompts. Nada de confianza ciega en los resultados.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <div>
-                      <p className="font-medium text-slate-900 dark:text-white text-sm">Responsabilidad total</p>
-                      <p className="text-sm text-slate-500">¿Lo escribió la IA? No importa. Si lo entrego, es mío.</p>
+                      <p className="font-medium text-zinc-900 dark:text-white text-sm">Responsabilidad total</p>
+                      <p className="text-sm text-zinc-500">¿Lo escribió la IA? No importa. Si lo entrego, es mío.</p>
                     </div>
                   </div>
                 </div>
-                <p className="text-sm text-slate-500 mt-6 pt-4 border-t border-slate-200 dark:border-slate-700">
+                <p className="text-sm text-zinc-500 mt-6 pt-4 border-t border-zinc-200 dark:border-zinc-700">
                   Si buscas a alguien que finja que la IA no existe, no soy la persona indicada.
                   Pero si quieres a alguien que sepa usarla <em>bien</em> para darte resultados más rápido — hablemos.
                 </p>
@@ -418,23 +415,23 @@ export default function ProcessPageEs() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+          <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white">
             ¿Listo para construir algo real?
           </h2>
-          <p className="mt-3 text-slate-600 dark:text-slate-400">
+          <p className="mt-3 text-zinc-600 dark:text-zinc-400">
             Cuéntame qué quieres resolver. Sin compromiso, sin necesidad de pitch deck.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
               href="/es/contact"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#FF6A3D] to-[#FF8A4C] text-white font-medium hover:from-[#FF7E54] hover:to-[#FF9B63] transition-all shadow-lg shadow-[#FF6A3D]/25"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-accent to-accent-soft text-accent-fg font-medium hover:from-accent-soft hover:to-accent-soft transition-all shadow-lg"
             >
               Hablemos
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/es/projects"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
             >
               Ver trabajos anteriores
             </Link>

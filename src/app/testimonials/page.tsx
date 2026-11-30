@@ -73,9 +73,6 @@ const TESTIMONIALS: Testimonial[] = [
 function GridBackground() {
   return (
     <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(99,102,241,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.03)_1px,transparent_1px)] bg-[size:60px_60px]" />
-      <div className="absolute top-20 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-20 left-1/4 w-96 h-96 bg-[#FF6A3D]/10 rounded-full blur-3xl" />
     </div>
   );
 }
@@ -117,14 +114,14 @@ export default function TestimonialsPage() {
         {/* Hero */}
         <section className="relative pt-16 pb-8 px-4">
           <Reveal className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FF6A3D]/10 dark:bg-[#FF6A3D]/15 text-[#FF6A3D] dark:text-[#FF8A5B] text-sm font-medium mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 dark:bg-accent/15 text-accent dark:text-accent-soft text-sm font-medium mb-6">
               <Star className="w-4 h-4" />
               Social Proof
             </div>
-            <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white">
+            <h1 className="text-4xl sm:text-5xl font-bold text-zinc-900 dark:text-white">
               What People Say
             </h1>
-            <p className="mt-4 text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+            <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto">
               Real feedback from clients, colleagues, and collaborators I&apos;ve worked with on AI systems, full-stack products, and everything in between.
             </p>
           </Reveal>
@@ -137,14 +134,14 @@ export default function TestimonialsPage() {
               {TESTIMONIALS.map((t) => (
                 <figure
                   key={t.name}
-                  className="relative p-6 rounded-2xl bg-white dark:bg-slate-900/50 backdrop-blur-sm border border-slate-200 dark:border-slate-800 hover:border-[#FF6A3D]/30 transition-colors group"
+                  className="relative p-6 rounded-2xl bg-white dark:bg-zinc-900/50 backdrop-blur-sm border border-zinc-200 dark:border-zinc-800 hover:border-accent/30 transition-colors group"
                 >
-                  <Quote className="absolute top-4 right-4 w-8 h-8 text-[#FFC79A] dark:text-[#FF6A3D]/50" />
-                  <blockquote className="relative text-slate-700 dark:text-slate-200 leading-relaxed">
+                  <Quote className="absolute top-4 right-4 w-8 h-8 text-zinc-300 dark:text-accent/50" />
+                  <blockquote className="relative text-zinc-700 dark:text-zinc-200 leading-relaxed">
                     &ldquo;{t.quote}&rdquo;
                   </blockquote>
                   <figcaption className="mt-5 flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#FF6A3D] to-[#FF8A4C] flex items-center justify-center text-white font-bold text-sm">
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-accent-soft flex items-center justify-center text-accent-fg font-bold text-sm">
                       {t.name
                         .split(" ")
                         .map((n) => n[0])
@@ -152,13 +149,13 @@ export default function TestimonialsPage() {
                         .slice(0, 2)}
                     </div>
                     <div>
-                      <div className="font-medium text-slate-900 dark:text-white">
+                      <div className="font-medium text-zinc-900 dark:text-white">
                         {t.link ? (
                           <a
                             href={t.link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="hover:text-[#FF6A3D] dark:hover:text-[#FF8A5B] transition-colors"
+                            className="hover:text-accent dark:hover:text-accent-soft transition-colors"
                           >
                             {t.name}
                           </a>
@@ -166,7 +163,7 @@ export default function TestimonialsPage() {
                           t.name
                         )}
                       </div>
-                      <div className="text-sm text-slate-500 dark:text-slate-400">
+                      <div className="text-sm text-zinc-500 dark:text-zinc-400">
                         {t.title}
                       </div>
                     </div>
@@ -175,13 +172,13 @@ export default function TestimonialsPage() {
               ))}
 
               {/* Placeholder for more testimonials */}
-              <figure className="relative p-6 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-center justify-center text-center min-h-[200px]">
-                <p className="text-slate-400 dark:text-slate-500 text-sm">
+              <figure className="relative p-6 rounded-2xl border-2 border-dashed border-zinc-300 dark:border-zinc-700 flex flex-col items-center justify-center text-center min-h-[200px]">
+                <p className="text-zinc-400 dark:text-zinc-500 text-sm">
                   More testimonials coming soon.
                 </p>
                 <Link
                   href="/contact"
-                  className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-[#FF6A3D] dark:text-[#FF8A5B] hover:text-[#FF6A3D] transition-colors"
+                  className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-accent dark:text-accent-soft hover:text-accent transition-colors"
                 >
                   Worked with me? Let me know
                   <ArrowRight className="w-4 h-4" />
@@ -194,16 +191,16 @@ export default function TestimonialsPage() {
         {/* CTA */}
         <section className="relative py-12 px-4">
           <Reveal className="max-w-2xl mx-auto text-center">
-            <div className="p-8 rounded-2xl bg-gradient-to-br from-[#FF6A3D]/10 to-[#2DD4BF]/10 dark:from-[#FF6A3D]/12 dark:to-[#2DD4BF]/10 border border-[#FF6A3D]/30 dark:border-[#FF6A3D]/30">
-              <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">
+            <div className="p-8 rounded-2xl bg-gradient-to-br from-accent/10 to-accent-soft/10 dark:from-accent/12 dark:to-accent-soft/10 border border-accent/30 dark:border-accent/30">
+              <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-3">
                 Want to work together?
               </h2>
-              <p className="text-slate-600 dark:text-slate-400 mb-6">
+              <p className="text-zinc-600 dark:text-zinc-400 mb-6">
                 I build AI-powered products, full-stack applications, and production ML systems from Panama.
               </p>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium rounded-xl bg-gradient-to-r from-[#FF6A3D] to-[#FF8A4C] text-white hover:from-[#FF7E54] hover:to-[#FF9B63] transition-all shadow-md shadow-[#FF6A3D]/20"
+                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium rounded-xl bg-gradient-to-r from-accent to-accent-soft text-accent-fg hover:from-accent-soft hover:to-accent-soft transition-all shadow-md"
               >
                 Get in Touch
                 <ArrowRight className="w-4 h-4" />

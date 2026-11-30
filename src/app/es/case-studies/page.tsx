@@ -35,7 +35,7 @@ const caseStudies = [
     client: "Sistema hospitalario (Panamá)",
     duration: "4 meses",
     category: "IA en salud",
-    gradient: "from-purple-500 to-indigo-500",
+    gradient: "from-accent to-accent-soft",
     problem:
       "El personal del hospital no lograba redactar de forma consistente actualizaciones claras y empáticas para los padres en la UCIN. Los mensajes eran demasiado técnicos, demasiado breves o les faltaban referencias críticas a las políticas. Los padres quedaban confundidos en el momento más estresante de sus vidas.",
     approach: [
@@ -60,7 +60,7 @@ const caseStudies = [
     client: "Shining Image of Texas (pequeña empresa)",
     duration: "3 meses",
     category: "IA de voz",
-    gradient: "from-[#FF6A3D] to-cyan-500",
+    gradient: "from-accent to-accent-soft",
     problem:
       "Una empresa de limpieza de ventanas perdía el 30-40% de las llamadas al buzón de voz — quienes llamaban durante los trabajos, fuera de horario o los fines de semana simplemente llamaban a la siguiente empresa. Cada llamada perdida eran $200-500 en ingresos perdidos.",
     approach: [
@@ -85,7 +85,7 @@ const caseStudies = [
     client: "Shining Image of Texas",
     duration: "2 meses",
     category: "Automatización",
-    gradient: "from-cyan-500 to-emerald-500",
+    gradient: "from-accent to-accent-soft",
     problem:
       "La conciliación manual entre los pagos de Stripe y QuickBooks tomaba más de 8 horas por semana. Las comisiones se agrupaban por payout, lo que hacía casi imposible cuadrar partida por partida. Los errores contables eran frecuentes.",
     approach: [
@@ -111,10 +111,10 @@ export default function CaseStudiesPageEs() {
     <main className="min-h-screen py-12 px-4">
       <div className="max-w-5xl mx-auto">
         <Reveal className="text-center mb-16">
-          <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white">
+          <h1 className="text-4xl sm:text-5xl font-bold text-zinc-900 dark:text-white">
             Casos de estudio
           </h1>
-          <p className="mt-4 text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+          <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto">
             Análisis detallados de sistemas reales que he construido y están en producción. El problema, el enfoque,
             las decisiones de arquitectura y los resultados medibles.
           </p>
@@ -124,10 +124,10 @@ export default function CaseStudiesPageEs() {
           {caseStudies.map((cs, idx) => (
             <article
               key={cs.slug}
-              className="relative rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden"
+              className="relative rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden"
             >
               {/* Header */}
-              <div className={`bg-gradient-to-r ${cs.gradient} p-8 text-white`}>
+              <div className={`bg-gradient-to-r ${cs.gradient} p-8 text-accent-fg`}>
                 <div className="flex flex-wrap items-center gap-3 text-sm opacity-90 mb-3">
                   <span>{cs.category}</span>
                   <span>·</span>
@@ -141,23 +141,23 @@ export default function CaseStudiesPageEs() {
               <div className="p-8 space-y-8">
                 {/* Problem */}
                 <section>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-3">
+                  <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-3">
                     El problema
                   </h3>
-                  <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+                  <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
                     {cs.problem}
                   </p>
                 </section>
 
                 {/* Approach */}
                 <section>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-3">
+                  <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-3">
                     El enfoque
                   </h3>
                   <ul className="space-y-2">
                     {cs.approach.map((step, i) => (
-                      <li key={i} className="flex items-start gap-3 text-slate-600 dark:text-slate-400">
-                        <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[#FF6A3D]/10 dark:bg-[#FF6A3D]/15 text-[#FF6A3D] dark:text-[#FF8A5B] text-sm font-bold flex items-center justify-center mt-0.5">
+                      <li key={i} className="flex items-start gap-3 text-zinc-600 dark:text-zinc-400">
+                        <span className="flex-shrink-0 w-6 h-6 rounded-full bg-accent/10 dark:bg-accent/15 text-accent dark:text-accent-soft text-sm font-bold flex items-center justify-center mt-0.5">
                           {i + 1}
                         </span>
                         {step}
@@ -168,20 +168,20 @@ export default function CaseStudiesPageEs() {
 
                 {/* Results */}
                 <section>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">
+                  <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-4">
                     Los resultados
                   </h3>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                     {cs.results.map((r) => (
                       <div
                         key={r.label}
-                        className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 text-center"
+                        className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 text-center"
                       >
-                        <r.icon className="w-5 h-5 text-[#FF6A3D] mx-auto mb-2" />
-                        <div className="text-2xl font-bold text-slate-900 dark:text-white">
+                        <r.icon className="w-5 h-5 text-accent mx-auto mb-2" />
+                        <div className="text-2xl font-bold text-zinc-900 dark:text-white">
                           {r.metric}
                         </div>
-                        <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                        <div className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
                           {r.label}
                         </div>
                       </div>
@@ -191,14 +191,14 @@ export default function CaseStudiesPageEs() {
 
                 {/* Tech Stack */}
                 <section>
-                  <h3 className="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
+                  <h3 className="text-sm font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2">
                     Stack tecnológico
                   </h3>
                   <div className="flex flex-wrap gap-2">
                     {cs.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="px-3 py-1 text-sm bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg"
+                        className="px-3 py-1 text-sm bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 rounded-lg"
                       >
                         {tech}
                       </span>
@@ -211,7 +211,7 @@ export default function CaseStudiesPageEs() {
                   <h3 className="text-sm font-semibold text-amber-700 dark:text-amber-400 uppercase tracking-wider mb-2">
                     Lección clave
                   </h3>
-                  <p className="text-slate-700 dark:text-slate-300 text-sm leading-relaxed italic">
+                  <p className="text-zinc-700 dark:text-zinc-300 text-sm leading-relaxed italic">
                     &ldquo;{cs.lesson}&rdquo;
                   </p>
                 </section>
@@ -219,7 +219,7 @@ export default function CaseStudiesPageEs() {
                 {/* Link to project */}
                 <Link
                   href={`/es/projects/${cs.slug}`}
-                  className="inline-flex items-center gap-2 text-[#FF6A3D] dark:text-[#FF8A5B] font-medium hover:underline text-sm"
+                  className="inline-flex items-center gap-2 text-accent dark:text-accent-soft font-medium hover:underline text-sm"
                 >
                   Ver detalles completos del proyecto
                   <ArrowRight className="w-4 h-4" />
@@ -231,23 +231,23 @@ export default function CaseStudiesPageEs() {
 
         {/* CTA */}
         <Reveal className="mt-20 text-center">
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+          <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white">
             ¿Tienes un reto similar?
           </h2>
-          <p className="mt-4 text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
+          <p className="mt-4 text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto">
             Construyo sistemas de IA que resuelven problemas reales de negocio. Hablemos del tuyo.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-4">
             <Link
               href="/es/contact"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#FF6A3D] to-[#FF8A4C] text-white font-medium hover:from-[#FF7E54] hover:to-[#FF9B63] transition-all shadow-lg shadow-[#FF6A3D]/25"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-accent to-accent-soft text-accent-fg font-medium hover:from-accent-soft hover:to-accent-soft transition-all shadow-lg"
             >
               Escríbeme
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/es/projects"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
             >
               Todos los proyectos
             </Link>

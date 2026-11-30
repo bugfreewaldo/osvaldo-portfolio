@@ -149,30 +149,27 @@ export default function AIEngineerPanama() {
       <main className="min-h-screen">
         {/* Hero */}
         <section className="relative py-20 px-4 overflow-hidden">
-          <div className="absolute inset-0 bg-[linear-gradient(rgba(99,102,241,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.03)_1px,transparent_1px)] bg-[size:60px_60px]" />
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#FF6A3D]/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl" />
 
           <div className="relative max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FF6A3D]/10 dark:bg-[#FF6A3D]/15 text-[#FF6A3D] dark:text-[#FF8A5B] text-sm font-medium mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 dark:bg-accent/15 text-accent dark:text-accent-soft text-sm font-medium mb-6">
               <MapPin className="w-4 h-4" />
               Based in Panama City, Panama
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-zinc-900 dark:text-white">
               AI Engineer in{" "}
-              <span className="bg-gradient-to-r from-[#FF6A3D] via-[#FF7E54] to-[#2DD4BF] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-accent via-accent-soft to-accent-soft bg-clip-text text-transparent">
                 Panama
               </span>
             </h1>
 
-            <p className="mt-6 text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto">
+            <p className="mt-6 text-lg sm:text-xl text-zinc-600 dark:text-zinc-400 max-w-3xl mx-auto">
               I&apos;m Osvaldo Restrepo — one of the few AI engineers based in Panama building production-grade
               LLMs, RAG systems, autonomous agents, and voice AI for companies across Latin America and the
               United States.
             </p>
 
-            <div className="mt-4 flex items-center justify-center gap-2 text-slate-500 dark:text-slate-400">
+            <div className="mt-4 flex items-center justify-center gap-2 text-zinc-500 dark:text-zinc-400">
               <Globe className="w-4 h-4" />
               <span className="text-sm">
                 Serving clients in Panama, USA, Canada, Colombia, Mexico, Costa Rica, and across Latin America
@@ -182,14 +179,14 @@ export default function AIEngineerPanama() {
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#FF6A3D] to-[#FF8A4C] text-white font-medium hover:from-[#FF7E54] hover:to-[#FF9B63] transition-all shadow-lg shadow-[#FF6A3D]/25"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-accent to-accent-soft text-accent-fg font-medium hover:from-accent-soft hover:to-accent-soft transition-all shadow-lg"
               >
                 Work With Me
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
               >
                 View Projects
               </Link>
@@ -198,14 +195,14 @@ export default function AIEngineerPanama() {
         </section>
 
         {/* Stats */}
-        <section className="py-12 px-4 bg-slate-50/50 dark:bg-slate-900/30">
+        <section className="py-12 px-4 bg-zinc-50/50 dark:bg-zinc-900/30">
           <Reveal staggerMs={60} className="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-6">
             {stats.map((stat) => (
               <div key={stat.label} className="text-center p-4">
-                <div className="text-3xl font-bold bg-gradient-to-r from-[#FF6A3D] to-[#FF8A4C] bg-clip-text text-transparent">
+                <div className="text-3xl font-bold bg-gradient-to-r from-accent to-accent-soft bg-clip-text text-transparent">
                   {stat.value}
                 </div>
-                <div className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                <div className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
                   {stat.label}
                 </div>
               </div>
@@ -217,10 +214,10 @@ export default function AIEngineerPanama() {
         <section className="py-20 px-4">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-14">
-              <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
+              <h2 className="text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-white">
                 AI Engineering Services
               </h2>
-              <p className="mt-4 text-lg text-slate-600 dark:text-slate-400">
+              <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400">
                 Production AI systems — not demos, not proofs of concept. Systems that run 24/7 and handle real traffic.
               </p>
             </div>
@@ -229,22 +226,22 @@ export default function AIEngineerPanama() {
               {services.map((service) => (
                 <div
                   key={service.title}
-                  className="p-6 rounded-2xl bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm border border-slate-200 dark:border-slate-800"
+                  className="p-6 rounded-2xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm border border-zinc-200 dark:border-zinc-800"
                 >
-                  <div className="inline-flex p-3 rounded-xl bg-gradient-to-br from-[#FF6A3D] to-[#FF8A4C] mb-4">
-                    <service.icon className="w-6 h-6 text-white" />
+                  <div className="inline-flex p-3 rounded-xl bg-gradient-to-br from-accent to-accent-soft mb-4">
+                    <service.icon className="w-6 h-6 text-accent-fg" />
                   </div>
-                  <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+                  <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">
                     {service.title}
                   </h3>
-                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
                     {service.description}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {service.tech.map((t) => (
                       <span
                         key={t}
-                        className="px-2 py-0.5 text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-md"
+                        className="px-2 py-0.5 text-xs font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 rounded-md"
                       >
                         {t}
                       </span>
@@ -257,20 +254,20 @@ export default function AIEngineerPanama() {
         </section>
 
         {/* Why Panama */}
-        <section className="py-20 px-4 bg-slate-50/50 dark:bg-slate-900/30">
+        <section className="py-20 px-4 bg-zinc-50/50 dark:bg-zinc-900/30">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white text-center">
+            <h2 className="text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-white text-center">
               Why an AI Engineer in Panama?
             </h2>
-            <p className="mt-4 text-lg text-slate-600 dark:text-slate-400 text-center max-w-3xl mx-auto">
+            <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400 text-center max-w-3xl mx-auto">
               Panama sits at the crossroads of the Americas — the same timezone as the US East Coast, bilingual
               (English/Spanish), and a growing tech hub. I bring Silicon Valley-grade AI engineering with Latin
               American cultural understanding and competitive rates.
             </p>
 
             <Reveal staggerMs={80} className="mt-12 grid sm:grid-cols-2 gap-6">
-              <div className="p-6 rounded-2xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800">
-                <h3 className="font-semibold text-slate-900 dark:text-white mb-3">
+              <div className="p-6 rounded-2xl bg-white dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-800">
+                <h3 className="font-semibold text-zinc-900 dark:text-white mb-3">
                   For US & Canadian Companies
                 </h3>
                 <ul className="space-y-2">
@@ -281,16 +278,16 @@ export default function AIEngineerPanama() {
                     "Cost-effective without quality compromise",
                     "HIPAA, GDPR compliance experience",
                   ].map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-400">
-                      <CheckCircle className="w-4 h-4 text-[#FF6A3D] mt-0.5 flex-shrink-0" />
+                    <li key={item} className="flex items-start gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+                      <CheckCircle className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
                       {item}
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="p-6 rounded-2xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800">
-                <h3 className="font-semibold text-slate-900 dark:text-white mb-3">
+              <div className="p-6 rounded-2xl bg-white dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-800">
+                <h3 className="font-semibold text-zinc-900 dark:text-white mb-3">
                   For Latin American Companies
                 </h3>
                 <ul className="space-y-2">
@@ -301,8 +298,8 @@ export default function AIEngineerPanama() {
                     "Research methodology from ongoing PhD work",
                     "Proven track record with LATAM clients",
                   ].map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-400">
-                      <CheckCircle className="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0" />
+                    <li key={item} className="flex items-start gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+                      <CheckCircle className="w-4 h-4 text-zinc-500 mt-0.5 flex-shrink-0" />
                       {item}
                     </li>
                   ))}
@@ -315,14 +312,14 @@ export default function AIEngineerPanama() {
         {/* Industries */}
         <section className="py-20 px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
+            <h2 className="text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-white">
               Industries I&apos;ve Worked With
             </h2>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               {clients.map((client) => (
                 <span
                   key={client}
-                  className="px-4 py-2 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-700 dark:text-slate-300"
+                  className="px-4 py-2 rounded-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-sm text-zinc-700 dark:text-zinc-300"
                 >
                   {client}
                 </span>
@@ -332,33 +329,33 @@ export default function AIEngineerPanama() {
         </section>
 
         {/* Blog CTA */}
-        <section className="py-16 px-4 bg-slate-50/50 dark:bg-slate-900/30">
+        <section className="py-16 px-4 bg-zinc-50/50 dark:bg-zinc-900/30">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white">
               Read More About AI Engineering from Panama
             </h2>
-            <p className="mt-4 text-slate-600 dark:text-slate-400">
+            <p className="mt-4 text-zinc-600 dark:text-zinc-400">
               I write about building production AI systems, engineering best practices, and the state of AI in
               Latin America.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-4">
               <Link
                 href="/blog/ai-engineering-panama"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF6A3D]/10 dark:bg-[#FF6A3D]/15 text-[#FF6A3D] dark:text-[#FF8A5B] font-medium hover:bg-[#FF6A3D]/20 dark:hover:bg-[#FF6A3D]/25 transition-colors text-sm"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent/10 dark:bg-accent/15 text-accent dark:text-accent-soft font-medium hover:bg-accent/20 dark:hover:bg-accent/25 transition-colors text-sm"
               >
                 AI Engineering in Panama
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/blog/building-ai-agents-production"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 font-medium hover:bg-purple-200 dark:hover:bg-purple-900/50 transition-colors text-sm"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900/30 text-zinc-600 dark:text-zinc-400 font-medium hover:bg-zinc-200 dark:hover:bg-zinc-900/50 transition-colors text-sm"
               >
                 Building AI Agents
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/blog"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-sm"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors text-sm"
               >
                 All Articles
                 <ArrowRight className="w-4 h-4" />
@@ -370,17 +367,17 @@ export default function AIEngineerPanama() {
         {/* Final CTA */}
         <section className="py-20 px-4">
           <Reveal className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
+            <h2 className="text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-white">
               Let&apos;s Build Something Together
             </h2>
-            <p className="mt-4 text-lg text-slate-600 dark:text-slate-400">
+            <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400">
               Looking for an AI engineer who ships production systems? Whether you&apos;re in Panama, Latin America,
               or anywhere in the world — let&apos;s talk.
             </p>
             <div className="mt-8">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-[#FF6A3D] to-[#FF8A4C] text-white font-medium text-lg hover:from-[#FF7E54] hover:to-[#FF9B63] transition-all shadow-lg shadow-[#FF6A3D]/25"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-accent to-accent-soft text-accent-fg font-medium text-lg hover:from-accent-soft hover:to-accent-soft transition-all shadow-lg"
               >
                 Get in Touch
                 <ArrowRight className="w-5 h-5" />

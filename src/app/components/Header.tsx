@@ -28,11 +28,15 @@ export default function Header() {
   const otherLocale = es ? "en" : "es";
   const switchHref = toLocalePath(pathname, otherLocale);
   const basePath = stripLocale(pathname);
+  const cvHref = es ? "/Osvaldo_Restrepo_Resume_ES.pdf" : "/Osvaldo_Restrepo_Resume.pdf";
 
   const isActive = (base: string) => {
     if (base === "/") return basePath === "/";
     return basePath.startsWith(base);
   };
+
+  const seg = (on: boolean) =>
+    `rounded-md px-2.5 py-1.5 transition-colors ${on ? "bg-background text-foreground shadow-sm" : "text-muted"}`;
 
   const langSwitch = (
     <Link
@@ -40,44 +44,46 @@ export default function Header() {
       onClick={() => saveLangPref(otherLocale)}
       hrefLang={otherLocale}
       aria-label={es ? "View this page in English" : "Ver esta página en español"}
-      className="inline-flex items-center rounded-lg border border-line/70 font-mono text-xs overflow-hidden"
+      className="inline-flex items-center rounded-lg bg-surface-2 p-[3px] text-xs font-medium"
     >
-      <span className={`px-2 py-1.5 ${!es ? "bg-accent/15 text-accent" : "text-muted"}`}>EN</span>
-      <span className={`px-2 py-1.5 ${es ? "bg-accent/15 text-accent" : "text-muted"}`}>ES</span>
+      <span className={seg(!es)}>EN</span>
+      <span className={seg(es)}>ES</span>
     </Link>
   );
 
   return (
-    <header className="print:hidden sticky top-0 z-50 border-b border-line/70 bg-background/75 backdrop-blur-xl">
-      <nav className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-        {/* Logo — terminal wordmark */}
-        <Link href={localHref("/", locale)} className="flex items-center gap-2 group">
-          <span className="grid place-items-center w-8 h-8 rounded-md border border-accent/40 bg-accent/10 font-mono text-accent text-sm font-bold transition-colors group-hover:bg-accent/20">
+    <header className="print:hidden sticky top-0 z-50 border-b border-line bg-background/85 backdrop-blur-md">
+      <nav className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        {/* Logo: terminal mark + wordmark */}
+        <Link href={localHref("/", locale)} aria-label={es ? "waldo, inicio" : "waldo, home"} className="flex items-center gap-2.5">
+          <span
+            aria-hidden="true"
+            className="grid place-items-center w-7 h-7 rounded-md bg-accent text-accent-fg font-mono text-xs font-semibold"
+          >
             &gt;_
           </span>
-          <span className="font-mono font-bold text-lg text-foreground">
-            waldo<span className="text-accent animate-pulse">_</span>
+          <span className="font-mono font-semibold text-[17px] tracking-tight text-foreground">
+            waldo<span className="caret text-zinc-400">_</span>
           </span>
         </Link>
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-1">
+        {/* Desktop navigation */}
+        <div className="hidden md:flex items-center">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`relative px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
-                isActive(link.base)
-                  ? "text-accent"
-                  : "text-muted hover:text-foreground hover:bg-surface-2"
+              aria-current={isActive(link.base) ? "page" : undefined}
+              className={`relative px-2.5 lg:px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
+                isActive(link.base) ? "text-foreground" : "text-muted hover:text-foreground"
               }`}
             >
               {link.label}
               {isActive(link.base) && (
                 <motion.div
                   layoutId="activeTab"
-                  className="absolute inset-0 bg-accent/10 ring-1 ring-accent/20 rounded-lg -z-10"
-                  transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                  className="absolute inset-0 bg-surface-2 rounded-lg -z-10"
+                  transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
                 />
               )}
             </Link>
@@ -88,24 +94,25 @@ export default function Header() {
         <div className="hidden md:flex items-center gap-2">
           <Link
             href={localHref("/contact", locale)}
-            className="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-500/10 border border-green-500/30 text-green-600 dark:text-green-400 text-xs font-medium hover:bg-green-500/15 transition-colors"
+            className="hidden xl:inline-flex items-center gap-2 px-3 py-1 rounded-full border border-green-200 bg-green-50 text-green-700 dark:border-green-500/30 dark:bg-green-500/10 dark:text-green-400 text-xs font-medium transition-colors hover:bg-green-100 dark:hover:bg-green-500/15"
           >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-green-600 dark:bg-green-400"></span>
             </span>
             {es ? "Disponible" : "Available"}
           </Link>
           {langSwitch}
           <ThemeToggle />
           <a
-            href={es ? "/Osvaldo_Restrepo_Resume_ES.pdf" : "/Osvaldo_Restrepo_Resume.pdf"}
+            href={cvHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg bg-accent text-white hover:bg-accent-soft transition-colors shadow-md shadow-accent/20"
+            className="inline-flex items-center gap-2 h-9 px-3.5 text-sm font-medium rounded-lg border border-line text-foreground hover:bg-surface-2 transition-colors"
           >
-            <FileDown className="w-4 h-4" />
-            CV
+            <FileDown className="w-[15px] h-[15px]" />
+            <span className="lg:hidden">CV</span>
+            <span className="hidden lg:inline">{es ? "Descargar CV" : "Download CV"}</span>
           </a>
         </div>
 
@@ -115,17 +122,17 @@ export default function Header() {
           <ThemeToggle />
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2.5 rounded-lg text-muted hover:bg-surface-2 transition-colors"
+            className="grid place-items-center w-11 h-11 rounded-lg text-muted hover:bg-surface-2 transition-colors"
             aria-label={mobileMenuOpen ? (es ? "Cerrar menú" : "Close menu") : es ? "Abrir menú" : "Open menu"}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-menu"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile Menu */}
+      {/* Mobile menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -134,7 +141,7 @@ export default function Header() {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
             id="mobile-menu"
-            className="md:hidden overflow-hidden bg-background/95 backdrop-blur-xl border-t border-line/70"
+            className="md:hidden overflow-hidden bg-background border-t border-line"
           >
             <div className="px-4 py-4 space-y-1">
               {navLinks.map((link) => (
@@ -142,20 +149,19 @@ export default function Header() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`block px-4 py-3 rounded-xl text-base font-medium transition-colors ${
-                    isActive(link.base)
-                      ? "bg-accent/10 text-accent ring-1 ring-accent/20"
-                      : "text-muted hover:bg-surface-2"
+                  aria-current={isActive(link.base) ? "page" : undefined}
+                  className={`block px-4 py-3 rounded-lg text-base font-medium transition-colors ${
+                    isActive(link.base) ? "bg-surface-2 text-foreground" : "text-muted hover:bg-surface-2"
                   }`}
                 >
                   {link.label}
                 </Link>
               ))}
               <a
-                href={es ? "/Osvaldo_Restrepo_Resume_ES.pdf" : "/Osvaldo_Restrepo_Resume.pdf"}
+                href={cvHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 mt-4 px-4 py-3 rounded-xl text-base font-medium bg-accent text-white"
+                className="flex items-center justify-center gap-2 mt-4 px-4 py-3 rounded-lg text-base font-medium bg-accent text-accent-fg"
               >
                 <FileDown className="w-5 h-5" />
                 {es ? "Descargar CV" : "Download CV"}

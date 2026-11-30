@@ -20,10 +20,10 @@ export default function FAQSection({ faqs, locale = "en" }: FAQSectionProps) {
   if (!faqs || faqs.length === 0) return null;
 
   return (
-    <section className="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+    <section className="mt-12 pt-8 border-t border-zinc-200 dark:border-zinc-800">
       <div className="flex items-center gap-2 mb-6">
-        <HelpCircle className="w-5 h-5 text-[#FF6A3D]" />
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+        <HelpCircle className="w-5 h-5 text-accent" />
+        <h2 className="text-xl font-bold text-zinc-900 dark:text-white">
           {locale === "es" ? "Preguntas frecuentes" : "Frequently Asked Questions"}
         </h2>
       </div>
@@ -31,17 +31,17 @@ export default function FAQSection({ faqs, locale = "en" }: FAQSectionProps) {
         {faqs.map((faq, index) => (
           <div
             key={index}
-            className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden"
+            className="rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-hidden"
           >
             <button
               onClick={() => setOpenIndex(openIndex === index ? null : index)}
-              className="w-full flex items-center justify-between p-4 text-left bg-white dark:bg-slate-900/50 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors"
+              className="w-full flex items-center justify-between p-4 text-left bg-white dark:bg-zinc-900/50 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors"
             >
-              <span className="font-medium text-slate-900 dark:text-white pr-4">
+              <span className="font-medium text-zinc-900 dark:text-white pr-4">
                 {faq.question}
               </span>
               <ChevronDown
-                className={`w-5 h-5 text-slate-400 transition-transform flex-shrink-0 ${
+                className={`w-5 h-5 text-zinc-400 transition-transform flex-shrink-0 ${
                   openIndex === index ? "rotate-180" : ""
                 }`}
               />
@@ -54,7 +54,7 @@ export default function FAQSection({ faqs, locale = "en" }: FAQSectionProps) {
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <div className="p-4 pt-0 text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-900/50">
+                  <div className="p-4 pt-0 text-zinc-600 dark:text-zinc-400 bg-white dark:bg-zinc-900/50">
                     {faq.answer}
                   </div>
                 </motion.div>

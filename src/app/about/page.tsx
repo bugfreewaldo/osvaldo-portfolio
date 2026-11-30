@@ -226,10 +226,6 @@ const highlights = [
 function GridBackground() {
   return (
     <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(99,102,241,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.03)_1px,transparent_1px)] bg-[size:60px_60px]" />
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#FF6A3D]/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-1/3 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 left-1/3 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
     </div>
   );
 }
@@ -247,8 +243,8 @@ function EducationCard({ edu, index }: { edu: Education; index: number }) {
       className="group"
     >
       <motion.div
-        className={`p-5 rounded-2xl bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm border border-slate-200 dark:border-slate-800 cursor-pointer transition-all duration-300 ${
-          isExpanded ? "border-[#FF6A3D]/50 shadow-lg shadow-[#FF6A3D]/5" : "hover:border-[#FF6A3D]/30"
+        className={`p-5 rounded-2xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm border border-zinc-200 dark:border-zinc-800 cursor-pointer transition-all duration-300 ${
+          isExpanded ? "border-accent/50 shadow-lg" : "hover:border-accent/30"
         }`}
         onClick={() => setIsExpanded(!isExpanded)}
         whileHover={{ scale: 1.01 }}
@@ -257,7 +253,7 @@ function EducationCard({ edu, index }: { edu: Education; index: number }) {
         <div className="flex items-start justify-between gap-4">
           <div className="flex-1">
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-[#FF6A3D] dark:group-hover:text-[#FF8A5B] transition-colors">
+              <h3 className="font-semibold text-zinc-900 dark:text-white group-hover:text-accent dark:group-hover:text-accent-soft transition-colors">
                 {edu.degree}
               </h3>
               {edu.highlight && (
@@ -266,8 +262,8 @@ function EducationCard({ edu, index }: { edu: Education; index: number }) {
                 </span>
               )}
             </div>
-            <p className="text-slate-600 dark:text-slate-400 mt-1">{edu.school}</p>
-            <div className="flex flex-wrap items-center gap-3 mt-2 text-sm text-slate-500">
+            <p className="text-zinc-600 dark:text-zinc-400 mt-1">{edu.school}</p>
+            <div className="flex flex-wrap items-center gap-3 mt-2 text-sm text-zinc-500">
               <span className="flex items-center gap-1">
                 <Calendar className="w-3.5 h-3.5" />
                 {edu.period}
@@ -281,9 +277,9 @@ function EducationCard({ edu, index }: { edu: Education; index: number }) {
           <motion.div
             animate={{ rotate: isExpanded ? 180 : 0 }}
             transition={{ duration: 0.2 }}
-            className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800"
+            className="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800"
           >
-            <ChevronDown className="w-4 h-4 text-slate-500" />
+            <ChevronDown className="w-4 h-4 text-zinc-500" />
           </motion.div>
         </div>
 
@@ -294,16 +290,16 @@ function EducationCard({ edu, index }: { edu: Education; index: number }) {
           className="overflow-hidden"
         >
           {edu.notes?.length > 0 && (
-            <ul className="mt-4 pt-4 border-t border-slate-200 dark:border-slate-700 space-y-2">
+            <ul className="mt-4 pt-4 border-t border-zinc-200 dark:border-zinc-700 space-y-2">
               {edu.notes.map((note, i) => (
                 <motion.li
                   key={i}
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: isExpanded ? 1 : 0, x: isExpanded ? 0 : -10 }}
                   transition={{ delay: i * 0.1 }}
-                  className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-400"
+                  className="flex items-start gap-2 text-sm text-zinc-600 dark:text-zinc-400"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#FF6A3D] mt-1.5 flex-shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" />
                   {note}
                 </motion.li>
               ))}
@@ -330,9 +326,9 @@ function ExperienceCard({ exp, index }: { exp: typeof experience[0]; index: numb
       <motion.div
         className={`p-6 rounded-2xl backdrop-blur-sm cursor-pointer transition-all duration-300 ${
           "type" in exp && exp.type === "current"
-            ? "bg-gradient-to-br from-[#FF6A3D]/5 to-[#2DD4BF]/5 border border-[#FF6A3D]/20"
-            : "bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 hover:border-[#FF6A3D]/30"
-        } ${isExpanded ? "shadow-lg shadow-[#FF6A3D]/5" : ""}`}
+            ? "bg-gradient-to-br from-accent/5 to-accent-soft/5 border border-accent/20"
+            : "bg-white/50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 hover:border-accent/30"
+        } ${isExpanded ? "shadow-lg" : ""}`}
         onClick={() => setIsExpanded(!isExpanded)}
         whileHover={{ scale: 1.005 }}
         whileTap={{ scale: 0.995 }}
@@ -340,7 +336,7 @@ function ExperienceCard({ exp, index }: { exp: typeof experience[0]; index: numb
         <div className="flex flex-wrap items-start justify-between gap-4 mb-2">
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">{exp.role}</h3>
+              <h3 className="text-lg font-bold text-zinc-900 dark:text-white">{exp.role}</h3>
               {"type" in exp && exp.type === "current" && (
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-medium">
                   <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
@@ -348,10 +344,10 @@ function ExperienceCard({ exp, index }: { exp: typeof experience[0]; index: numb
                 </span>
               )}
             </div>
-            <p className="text-[#FF6A3D] dark:text-[#FF8A5B] font-medium">{exp.company}</p>
+            <p className="text-accent dark:text-accent-soft font-medium">{exp.company}</p>
           </div>
           <div className="flex items-center gap-4">
-            <div className="flex flex-col items-end gap-1 text-sm text-slate-500">
+            <div className="flex flex-col items-end gap-1 text-sm text-zinc-500">
               <span className="flex items-center gap-1">
                 <Calendar className="w-3.5 h-3.5" />
                 {exp.period}
@@ -364,9 +360,9 @@ function ExperienceCard({ exp, index }: { exp: typeof experience[0]; index: numb
             <motion.div
               animate={{ rotate: isExpanded ? 180 : 0 }}
               transition={{ duration: 0.2 }}
-              className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800"
+              className="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800"
             >
-              <ChevronDown className="w-4 h-4 text-slate-500" />
+              <ChevronDown className="w-4 h-4 text-zinc-500" />
             </motion.div>
           </div>
         </div>
@@ -377,7 +373,7 @@ function ExperienceCard({ exp, index }: { exp: typeof experience[0]; index: numb
           transition={{ duration: 0.3 }}
           className="overflow-hidden"
         >
-          <p className="text-slate-600 dark:text-slate-400 mb-4">{exp.description}</p>
+          <p className="text-zinc-600 dark:text-zinc-400 mb-4">{exp.description}</p>
 
           <ul className="space-y-2 mb-4">
             {exp.highlights.map((highlight, j) => (
@@ -386,19 +382,19 @@ function ExperienceCard({ exp, index }: { exp: typeof experience[0]; index: numb
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: isExpanded ? 1 : 0, x: isExpanded ? 0 : -10 }}
                 transition={{ delay: j * 0.05 }}
-                className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-400"
+                className="flex items-start gap-2 text-sm text-zinc-600 dark:text-zinc-400"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#FF6A3D] mt-1.5 flex-shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" />
                 {highlight}
               </motion.li>
             ))}
           </ul>
 
-          <div className="flex flex-wrap gap-2 pt-4 border-t border-slate-200 dark:border-slate-700">
+          <div className="flex flex-wrap gap-2 pt-4 border-t border-zinc-200 dark:border-zinc-700">
             {exp.skills.map((skill) => (
               <span
                 key={skill}
-                className="px-2.5 py-1 text-xs font-medium bg-[#FF6A3D]/10 dark:bg-[#FF6A3D]/15 text-[#FF6A3D] dark:text-[#FFB068] rounded-full"
+                className="px-2.5 py-1 text-xs font-medium bg-accent/10 dark:bg-accent/15 text-accent dark:text-accent-soft rounded-full"
               >
                 {skill}
               </span>
@@ -424,12 +420,12 @@ export default function AboutPage() {
             transition={{ duration: 0.6 }}
           >
             <h1 className="text-4xl sm:text-5xl font-bold">
-              <span className="text-slate-900 dark:text-white">About </span>
-              <span className="bg-gradient-to-r from-[#FF6A3D] via-[#FF7E54] to-[#2DD4BF] bg-clip-text text-transparent">
+              <span className="text-zinc-900 dark:text-white">About </span>
+              <span className="bg-gradient-to-r from-accent via-accent-soft to-accent-soft bg-clip-text text-transparent">
                 Me
               </span>
             </h1>
-            <p className="mt-4 text-lg text-slate-600 dark:text-slate-400 max-w-2xl">
+            <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl">
               Full Stack AI Engineer specializing in production LLM systems, autonomous agents, and cloud-native platforms.
               Currently CTO of TheGreyMatter.ai (since March 2026), where I lead the technology behind a multi-product SaaS ecosystem — 17+ vertical AI apps,
               shared identity and file services, MCP servers, agentic workflows, and native mobile clients, all orchestrated by a central AI brain.
@@ -446,19 +442,19 @@ export default function AboutPage() {
             {skills.map((skill) => (
               <div
                 key={skill.label}
-                className="p-4 rounded-xl bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm border border-slate-200 dark:border-slate-800 hover:border-[#FF6A3D]/30 transition-colors"
+                className="p-4 rounded-xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm border border-zinc-200 dark:border-zinc-800 hover:border-accent/30 transition-colors"
               >
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="p-2 rounded-lg bg-gradient-to-br from-[#FF6A3D] to-[#FF8A4C]">
-                    <skill.icon className="w-4 h-4 text-white" />
+                  <div className="p-2 rounded-lg bg-gradient-to-br from-accent to-accent-soft">
+                    <skill.icon className="w-4 h-4 text-accent-fg" />
                   </div>
-                  <h3 className="font-semibold text-slate-900 dark:text-white text-sm">{skill.label}</h3>
+                  <h3 className="font-semibold text-zinc-900 dark:text-white text-sm">{skill.label}</h3>
                 </div>
                 <div className="flex flex-wrap gap-1">
                   {skill.items.map((item) => (
                     <span
                       key={item}
-                      className="px-2 py-0.5 text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded"
+                      className="px-2 py-0.5 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 rounded"
                     >
                       {item}
                     </span>
@@ -478,13 +474,13 @@ export default function AboutPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="p-6 rounded-2xl bg-gradient-to-br from-yellow-500/5 to-orange-500/5 border border-yellow-500/20 backdrop-blur-sm"
+            className="p-6 rounded-2xl bg-gradient-to-br from-accent/5 to-accent-soft/5 border border-yellow-500/20 backdrop-blur-sm"
           >
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-2 rounded-xl bg-gradient-to-br from-yellow-500 to-orange-500">
-                <Star className="w-5 h-5 text-white" />
+              <div className="p-2 rounded-xl bg-gradient-to-br from-accent to-accent-soft">
+                <Star className="w-5 h-5 text-accent-fg" />
               </div>
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white">Selected Highlights</h2>
+              <h2 className="text-xl font-bold text-zinc-900 dark:text-white">Selected Highlights</h2>
             </div>
             <ul className="space-y-3">
               {highlights.map((highlight, i) => (
@@ -494,7 +490,7 @@ export default function AboutPage() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="flex items-start gap-3 text-slate-600 dark:text-slate-400"
+                  className="flex items-start gap-3 text-zinc-600 dark:text-zinc-400"
                 >
                   <span className="w-2 h-2 rounded-full bg-yellow-500 mt-2 flex-shrink-0" />
                   {highlight}
@@ -506,7 +502,7 @@ export default function AboutPage() {
       </section>
 
       {/* AI Tools & Leverage */}
-      <section className="relative py-8 px-4 bg-slate-50/50 dark:bg-slate-900/30">
+      <section className="relative py-8 px-4 bg-zinc-50/50 dark:bg-zinc-900/30">
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -516,12 +512,12 @@ export default function AboutPage() {
             className="mb-6"
           >
             <div className="flex items-center gap-3 mb-2">
-              <div className="p-2 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500">
-                <Zap className="w-5 h-5 text-white" />
+              <div className="p-2 rounded-xl bg-gradient-to-br from-accent to-accent-soft">
+                <Zap className="w-5 h-5 text-accent-fg" />
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">AI-Powered Development</h2>
+              <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white">AI-Powered Development</h2>
             </div>
-            <p className="text-slate-600 dark:text-slate-400 mt-2">
+            <p className="text-zinc-600 dark:text-zinc-400 mt-2">
               I leverage cutting-edge AI tools to accelerate development, improve code quality, and ship faster. These tools are force multipliers that let me focus on architecture and problem-solving.
             </p>
           </motion.div>
@@ -530,10 +526,10 @@ export default function AboutPage() {
             {aiTools.map((tool) => (
               <div
                 key={tool.name}
-                className="p-4 rounded-xl bg-white/70 dark:bg-slate-800/50 backdrop-blur-sm border border-slate-200 dark:border-slate-700 hover:border-violet-500/30 transition-colors"
+                className="p-4 rounded-xl bg-white/70 dark:bg-zinc-800/50 backdrop-blur-sm border border-zinc-200 dark:border-zinc-700 hover:border-zinc-500/30 transition-colors"
               >
-                <h3 className="font-semibold text-slate-900 dark:text-white">{tool.name}</h3>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{tool.description}</p>
+                <h3 className="font-semibold text-zinc-900 dark:text-white">{tool.name}</h3>
+                <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">{tool.description}</p>
               </div>
             ))}
           </Reveal>
@@ -550,12 +546,12 @@ export default function AboutPage() {
             transition={{ duration: 0.6 }}
             className="flex items-center gap-3 mb-6"
           >
-            <div className="p-2 rounded-xl bg-gradient-to-br from-[#FF6A3D] to-[#FF8A4C]">
-              <Briefcase className="w-5 h-5 text-white" />
+            <div className="p-2 rounded-xl bg-gradient-to-br from-accent to-accent-soft">
+              <Briefcase className="w-5 h-5 text-accent-fg" />
             </div>
             <div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Experience</h2>
-              <p className="text-sm text-slate-500 mt-1">Click to expand/collapse</p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white">Experience</h2>
+              <p className="text-sm text-zinc-500 mt-1">Click to expand/collapse</p>
             </div>
           </motion.div>
 
@@ -568,7 +564,7 @@ export default function AboutPage() {
       </section>
 
       {/* Education */}
-      <section className="relative py-10 px-4 bg-slate-50/50 dark:bg-slate-900/30">
+      <section className="relative py-10 px-4 bg-zinc-50/50 dark:bg-zinc-900/30">
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -577,12 +573,12 @@ export default function AboutPage() {
             transition={{ duration: 0.6 }}
             className="flex items-center gap-3 mb-6"
           >
-            <div className="p-2 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500">
-              <GraduationCap className="w-5 h-5 text-white" />
+            <div className="p-2 rounded-xl bg-gradient-to-br from-accent to-accent-soft">
+              <GraduationCap className="w-5 h-5 text-accent-fg" />
             </div>
             <div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Education</h2>
-              <p className="text-sm text-slate-500 mt-1">Click to expand details</p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white">Education</h2>
+              <p className="text-sm text-zinc-500 mt-1">Click to expand details</p>
             </div>
           </motion.div>
 
@@ -600,10 +596,10 @@ export default function AboutPage() {
             transition={{ duration: 0.6 }}
             className="flex items-center gap-3 mt-10 mb-4"
           >
-            <div className="p-2 rounded-xl bg-gradient-to-br from-amber-500 to-yellow-500">
-              <Award className="w-5 h-5 text-white" />
+            <div className="p-2 rounded-xl bg-gradient-to-br from-accent to-accent-soft">
+              <Award className="w-5 h-5 text-accent-fg" />
             </div>
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">Certifications</h2>
+            <h2 className="text-xl font-bold text-zinc-900 dark:text-white">Certifications</h2>
           </motion.div>
 
           <div className="space-y-3">
@@ -614,10 +610,10 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="p-4 rounded-xl bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm border border-slate-200 dark:border-slate-800"
+                className="p-4 rounded-xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm border border-zinc-200 dark:border-zinc-800"
               >
-                <h3 className="font-semibold text-slate-900 dark:text-white">{cert.name}</h3>
-                <p className="text-sm text-slate-500 mt-1">{cert.issuer}</p>
+                <h3 className="font-semibold text-zinc-900 dark:text-white">{cert.name}</h3>
+                <p className="text-sm text-zinc-500 mt-1">{cert.issuer}</p>
               </motion.div>
             ))}
           </div>
@@ -634,20 +630,20 @@ export default function AboutPage() {
             transition={{ duration: 0.6 }}
             className="flex items-center gap-3 mb-6"
           >
-            <div className="p-2 rounded-xl bg-gradient-to-br from-pink-500 to-rose-500">
-              <Globe className="w-5 h-5 text-white" />
+            <div className="p-2 rounded-xl bg-gradient-to-br from-accent to-accent-soft">
+              <Globe className="w-5 h-5 text-accent-fg" />
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Languages</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white">Languages</h2>
           </motion.div>
 
           <Reveal staggerMs={80} className="flex flex-wrap gap-4">
             {languages.map((lang) => (
               <div
                 key={lang.name}
-                className="px-5 py-3 rounded-xl bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm border border-slate-200 dark:border-slate-800"
+                className="px-5 py-3 rounded-xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm border border-zinc-200 dark:border-zinc-800"
               >
-                <span className="font-semibold text-slate-900 dark:text-white">{lang.name}</span>
-                <span className="text-slate-500 ml-2">— {lang.level}</span>
+                <span className="font-semibold text-zinc-900 dark:text-white">{lang.name}</span>
+                <span className="text-zinc-500 ml-2">— {lang.level}</span>
               </div>
             ))}
           </Reveal>
@@ -655,7 +651,7 @@ export default function AboutPage() {
       </section>
 
       {/* Testimonials */}
-      <section className="relative py-10 px-4 bg-slate-50/50 dark:bg-slate-900/30">
+      <section className="relative py-10 px-4 bg-zinc-50/50 dark:bg-zinc-900/30">
         <div className="max-w-4xl mx-auto">
           <Testimonials />
         </div>
