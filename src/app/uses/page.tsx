@@ -775,7 +775,7 @@ export default function UsesPage() {
               streaming, observability, and ops. Most of it earns its keep in
               production; some lives in studies, side projects, and course work.
             </p>
-            <p className="mt-3 text-sm text-zinc-500 dark:text-zinc-500 max-w-2xl">
+            <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400 max-w-2xl">
               Updated regularly. Not exhaustive — the things below are the ones I
               actively use or have meaningfully shipped with.
             </p>

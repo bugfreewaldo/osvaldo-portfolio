@@ -13,7 +13,7 @@
   --surface: #ffffff;
   --surface-2: #f4f4f5;
   --line: #e4e4e7;
-  --muted: #71717a;
+  --muted: #63636b;
 
   /* Accent = primary ink. --accent-fg is the text colour on top of it. */
   --accent: #18181b;
@@ -487,47 +487,59 @@ html {
 
 
 /* ============================================
-   Motion (home hero, wordmark, availability dot)
-   Transform and opacity only; all of it is skipped under reduced motion.
+   Motion
+   Opacity, translate and scale only (compositor-friendly). Everything here
+   is skipped under prefers-reduced-motion, where content simply shows.
    ============================================ */
-.rot { display: grid; }
-.rot > span { grid-area: 1 / 1; opacity: 0; }
-.rot > span:first-child { opacity: 1; }
-
 @media (prefers-reduced-motion: no-preference) {
+  /* Scroll reveal: src/components/motion/Reveal.tsx toggles the attributes.
+     Hidden state needs html.js so content is never lost without JavaScript. */
+  html.js [data-reveal="self"]:not([data-revealed]),
+  html.js [data-reveal="stagger"] > :not([data-revealed]) {
+    opacity: 0;
+    translate: 0 var(--reveal-y, 24px);
+  }
+  [data-revealed]:not([data-reveal-done]) {
+    transition:
+      opacity var(--reveal-d, 800ms) cubic-bezier(0.16, 1, 0.3, 1) var(--rv-delay, 0ms),
+      translate var(--reveal-d, 800ms) cubic-bezier(0.16, 1, 0.3, 1) var(--rv-delay, 0ms);
+  }
+
   @keyframes rise {
-    from { opacity: 0; translate: 0 14px; }
+    from { opacity: 0; translate: 0 22px; }
     to { opacity: 1; translate: 0 0; }
   }
   @keyframes pop {
-    from { opacity: 0; scale: 0.96; }
+    from { opacity: 0; scale: 0.9; }
     to { opacity: 1; scale: 1; }
   }
   @keyframes blink {
-    0%, 49% { opacity: 1; }
-    50%, 100% { opacity: 0; }
+    0%, 55% { opacity: 1; }
+    56%, 100% { opacity: 0; }
   }
-  @keyframes rot {
-    0% { opacity: 0; translate: 0 8px; }
-    2.5%, 14.5% { opacity: 1; translate: 0 0; }
-    16.66%, 100% { opacity: 0; translate: 0 -8px; }
+  @keyframes float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -9px; }
   }
-  .hero-in > * { animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
-  .hero-in > :nth-child(2) { animation-delay: 70ms; }
-  .hero-in > :nth-child(3) { animation-delay: 140ms; }
-  .hero-in > :nth-child(4) { animation-delay: 210ms; }
-  .hero-in > :nth-child(5) { animation-delay: 280ms; }
-  .hero-in > :nth-child(6) { animation-delay: 350ms; }
-  .photo-in { animation: pop 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
-  .caret { animation: blink 1.1s steps(1) infinite; }
-  .rot > span { animation: rot 18s linear infinite both; }
-  .rot > :nth-child(2) { animation-delay: 3s; }
-  .rot > :nth-child(3) { animation-delay: 6s; }
-  .rot > :nth-child(4) { animation-delay: 9s; }
-  .rot > :nth-child(5) { animation-delay: 12s; }
-  .rot > :nth-child(6) { animation-delay: 15s; }
-}
 
+  /* Home hero: children rise in one after another; the headline goes word by word. */
+  .hero-in > * { animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .hero-in > :nth-child(3) { animation-delay: 420ms; }
+  .hero-in > :nth-child(4) { animation-delay: 520ms; }
+  .hero-in > :nth-child(5) { animation-delay: 620ms; }
+  .hero-in > :nth-child(6) { animation-delay: 720ms; }
+  .hero-in > h1 { animation: none; }
+  .word { display: inline-block; animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+  .photo-in { animation: pop 1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both; }
+  .floaty { animation: float 7s ease-in-out infinite; }
+  .badge {
+    animation:
+      pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) var(--badge-delay, 1s) both,
+      float var(--badge-speed, 5s) ease-in-out var(--badge-delay, 1s) infinite;
+  }
+  .caret { animation: blink 1s steps(1) infinite; }
+}
 
 /* ============================================
    Print (used for /resume → Osvaldo_Restrepo_Resume.pdf)
@@ -549,6 +561,8 @@ html {
   *::after {
     opacity: 1 !important;
     transform: none !important;
+    translate: none !important;
+    scale: none !important;
     filter: none !important;
     animation: none !important;
     transition: none !important;
@@ -559,8 +573,5 @@ html {
   }
   h2 {
     break-after: avoid;
-  }
-  .rot > span:not(:first-child) {
-    display: none;
   }
 }

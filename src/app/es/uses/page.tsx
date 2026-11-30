@@ -775,7 +775,7 @@ export default function UsesPageEs() {
               eventos, observabilidad y operaciones. La mayoría se gana su lugar en
               producción; algunas viven en mis estudios, proyectos personales y cursos.
             </p>
-            <p className="mt-3 text-sm text-zinc-500 dark:text-zinc-500 max-w-2xl">
+            <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400 max-w-2xl">
               Lo actualizo con frecuencia. No es exhaustivo — aquí está lo que uso
               activamente o con lo que he lanzado algo que importa.
             </p>

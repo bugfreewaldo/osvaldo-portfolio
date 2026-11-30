@@ -21,10 +21,10 @@ export default function NowPage() {
           <h1 className="text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-white">
             What I&apos;m Doing Now
           </h1>
-          <p className="mt-2 text-zinc-500 dark:text-zinc-400">
-            Last updated: November 2026 · <span className="text-green-600 dark:text-green-400 font-medium">Available for new work</span> · <span className="inline-flex items-center gap-1"><MapPin className="w-3.5 h-3.5" /> Panama City, Panama</span>
+          <p className="mt-2 text-zinc-600 dark:text-zinc-400">
+            Last updated: November 2026 · <span className="text-green-700 dark:text-green-400 font-medium">Available for new work</span> · <span className="inline-flex items-center gap-1"><MapPin className="w-3.5 h-3.5" /> Panama City, Panama</span>
           </p>
-          <p className="mt-1 text-sm text-zinc-400 dark:text-zinc-500">
+          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
             This is a <a href="https://nownownow.com/about" target="_blank" rel="noopener noreferrer" className="underline hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors">now page</a>. It&apos;s like an about page, but for what I&apos;m focused on at this point in my life.
           </p>
         </Reveal>
@@ -145,7 +145,7 @@ export default function NowPage() {
 
         {/* CTA */}
         <Reveal className="mt-16 pt-8 border-t border-zinc-200 dark:border-zinc-800 text-center">
-          <p className="text-zinc-500 dark:text-zinc-400 mb-4">
+          <p className="text-zinc-600 dark:text-zinc-400 mb-4">
             Want to work together or just say hi?
           </p>
           <Link

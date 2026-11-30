@@ -27,7 +27,7 @@ export default function AuthorCard({ locale = "en" }: AuthorCardProps) {
               href="https://github.com/bugfreewaldo"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors"
+              className="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
             >
               <Github className="w-5 h-5" />
             </a>
@@ -35,7 +35,7 @@ export default function AuthorCard({ locale = "en" }: AuthorCardProps) {
               href="https://linkedin.com/in/osvaldorestrepo"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors"
+              className="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
             >
               <Linkedin className="w-5 h-5" />
             </a>

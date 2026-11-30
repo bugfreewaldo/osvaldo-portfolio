@@ -843,7 +843,7 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
         >
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-accent dark:hover:text-accent-soft transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-accent dark:hover:text-accent-soft transition-colors mb-8"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Projects
@@ -879,7 +879,7 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
               <Heart className="w-5 h-5 text-rose-500" />
               <h2 className="text-2xl font-bold text-zinc-900 dark:text-white">Why I Built This</h2>
             </div>
-            <div className="p-6 rounded-2xl bg-gradient-to-br from-accent to-accent-soft dark:from-accent/50 dark:to-accent-soft/50 border border-zinc-200 dark:border-zinc-700">
+            <div className="p-6 rounded-2xl bg-surface-2 border border-line">
               <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed">
                 {proj.story}
               </p>
@@ -999,7 +999,7 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
             <div className="inline-flex flex-wrap items-center gap-3 px-5 py-3 rounded-xl border border-dashed border-zinc-300 dark:border-zinc-600 text-zinc-600 dark:text-zinc-400">
               <Lock className="w-4 h-4" />
               <span className="font-medium">Private deployment — under NDA</span>
-              <span className="text-sm text-zinc-500">Live demo and source available on request.</span>
+              <span className="text-sm text-zinc-600 dark:text-zinc-400">Live demo and source available on request.</span>
             </div>
           </motion.section>
         )}

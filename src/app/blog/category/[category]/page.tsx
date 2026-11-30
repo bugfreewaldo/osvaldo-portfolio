@@ -50,7 +50,7 @@ export default async function CategoryPage({ params }: PageProps) {
       <div className="max-w-4xl mx-auto">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors mb-6"
+          className="inline-flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors mb-6"
         >
           <ArrowLeft className="w-4 h-4" />
           All Articles
@@ -64,7 +64,7 @@ export default async function CategoryPage({ params }: PageProps) {
           <h1 className="text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-white">
             {decoded}
           </h1>
-          <p className="mt-2 text-zinc-500 dark:text-zinc-400">
+          <p className="mt-2 text-zinc-600 dark:text-zinc-400">
             {posts.length} article{posts.length !== 1 ? "s" : ""}
           </p>
         </div>
@@ -79,10 +79,10 @@ export default async function CategoryPage({ params }: PageProps) {
               <h2 className="text-lg font-semibold text-zinc-900 dark:text-white group-hover:text-accent dark:group-hover:text-accent-soft transition-colors">
                 {post.frontmatter.title}
               </h2>
-              <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400 line-clamp-2">
+              <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2">
                 {post.frontmatter.description}
               </p>
-              <div className="mt-3 flex items-center gap-4 text-xs text-zinc-400">
+              <div className="mt-3 flex items-center gap-4 text-xs text-zinc-600 dark:text-zinc-400">
                 <span className="flex items-center gap-1">
                   <Calendar className="w-3 h-3" />
                   {format(new Date(post.frontmatter.date), "MMM d, yyyy")}

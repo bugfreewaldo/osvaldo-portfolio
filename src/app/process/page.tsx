@@ -290,7 +290,7 @@ export default function ProcessPage() {
                         {phase.details.map((detail, j) => (
                           <li
                             key={j}
-                            className="flex items-start gap-2 text-sm text-zinc-500 dark:text-zinc-500"
+                            className="flex items-start gap-2 text-sm text-zinc-600 dark:text-zinc-400"
                           >
                             <CheckCircle className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
                             {detail}
@@ -329,7 +329,7 @@ export default function ProcessPage() {
                   depending on complexity. I&apos;ll give you an honest estimate upfront, and I&apos;ll tell you immediately
                   if anything changes.
                 </p>
-                <p className="text-sm text-zinc-500 mt-3">
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-3">
                   Every project is different. Sometimes it&apos;s faster. Sometimes we discover complexity.
                   Either way, you&apos;ll never be surprised.
                 </p>
@@ -368,35 +368,35 @@ export default function ProcessPage() {
                 </p>
                 <div className="mt-6 grid sm:grid-cols-2 gap-4">
                   <div className="flex items-start gap-3">
-                    <Brain className="w-5 h-5 text-zinc-500 mt-0.5 flex-shrink-0" />
+                    <Brain className="w-5 h-5 text-zinc-600 dark:text-zinc-400 mt-0.5 flex-shrink-0" />
                     <div>
                       <p className="font-medium text-zinc-900 dark:text-white text-sm">AI-Assisted, Human-Verified</p>
-                      <p className="text-sm text-zinc-500">Every output is reviewed, tested, and owned by me.</p>
+                      <p className="text-sm text-zinc-600 dark:text-zinc-400">Every output is reviewed, tested, and owned by me.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Zap className="w-5 h-5 text-zinc-500 mt-0.5 flex-shrink-0" />
+                    <Zap className="w-5 h-5 text-zinc-600 dark:text-zinc-400 mt-0.5 flex-shrink-0" />
                     <div>
                       <p className="font-medium text-zinc-900 dark:text-white text-sm">Faster Iteration</p>
-                      <p className="text-sm text-zinc-500">More prototypes, more options, less wasted time.</p>
+                      <p className="text-sm text-zinc-600 dark:text-zinc-400">More prototypes, more options, less wasted time.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <Shield className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
                     <div>
                       <p className="font-medium text-zinc-900 dark:text-white text-sm">Responsible Use</p>
-                      <p className="text-sm text-zinc-500">No sensitive data in prompts. No blind trust in outputs.</p>
+                      <p className="text-sm text-zinc-600 dark:text-zinc-400">No sensitive data in prompts. No blind trust in outputs.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <div>
                       <p className="font-medium text-zinc-900 dark:text-white text-sm">Full Accountability</p>
-                      <p className="text-sm text-zinc-500">AI wrote it? Doesn&apos;t matter. I ship it, I own it.</p>
+                      <p className="text-sm text-zinc-600 dark:text-zinc-400">AI wrote it? Doesn&apos;t matter. I ship it, I own it.</p>
                     </div>
                   </div>
                 </div>
-                <p className="text-sm text-zinc-500 mt-6 pt-4 border-t border-zinc-200 dark:border-zinc-700">
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-6 pt-4 border-t border-zinc-200 dark:border-zinc-700">
                   If you want someone who pretends AI doesn&apos;t exist, I&apos;m not your guy.
                   But if you want someone who knows how to use it <em>properly</em> to get you results faster — let&apos;s talk.
                 </p>

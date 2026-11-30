@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, FileDown } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
@@ -22,6 +22,12 @@ const NAV = [
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+
+  // Tells the inline script in layout.tsx that hydration happened, so scroll
+  // reveals keep their hidden-until-seen state.
+  useEffect(() => {
+    (window as unknown as { __hydrated?: boolean }).__hydrated = true;
+  }, []);
   const locale = localeFromPath(pathname);
   const es = locale === "es";
   const navLinks = NAV.map((l) => ({ href: localHref(l.href, locale), base: l.href, label: es ? l.es : l.en }));
@@ -63,7 +69,7 @@ export default function Header() {
             &gt;_
           </span>
           <span className="font-mono font-semibold text-[17px] tracking-tight text-foreground">
-            waldo<span className="caret text-zinc-400">_</span>
+            waldo<span className="caret text-zinc-600 dark:text-zinc-400">_</span>
           </span>
         </Link>
 

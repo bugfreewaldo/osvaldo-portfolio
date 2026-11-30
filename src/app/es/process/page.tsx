@@ -290,7 +290,7 @@ export default function ProcessPageEs() {
                         {phase.details.map((detail, j) => (
                           <li
                             key={j}
-                            className="flex items-start gap-2 text-sm text-zinc-500 dark:text-zinc-500"
+                            className="flex items-start gap-2 text-sm text-zinc-600 dark:text-zinc-400"
                           >
                             <CheckCircle className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
                             {detail}
@@ -329,7 +329,7 @@ export default function ProcessPageEs() {
                   según la complejidad. Te doy una estimación honesta desde el inicio y te aviso de inmediato
                   si algo cambia.
                 </p>
-                <p className="text-sm text-zinc-500 mt-3">
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-3">
                   Cada proyecto es distinto. A veces va más rápido. A veces descubrimos complejidad.
                   Sea como sea, nunca te llevarás sorpresas.
                 </p>
@@ -368,35 +368,35 @@ export default function ProcessPageEs() {
                 </p>
                 <div className="mt-6 grid sm:grid-cols-2 gap-4">
                   <div className="flex items-start gap-3">
-                    <Brain className="w-5 h-5 text-zinc-500 mt-0.5 flex-shrink-0" />
+                    <Brain className="w-5 h-5 text-zinc-600 dark:text-zinc-400 mt-0.5 flex-shrink-0" />
                     <div>
                       <p className="font-medium text-zinc-900 dark:text-white text-sm">Asistido por IA, verificado por humanos</p>
-                      <p className="text-sm text-zinc-500">Cada resultado lo reviso, lo pruebo y me hago responsable.</p>
+                      <p className="text-sm text-zinc-600 dark:text-zinc-400">Cada resultado lo reviso, lo pruebo y me hago responsable.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Zap className="w-5 h-5 text-zinc-500 mt-0.5 flex-shrink-0" />
+                    <Zap className="w-5 h-5 text-zinc-600 dark:text-zinc-400 mt-0.5 flex-shrink-0" />
                     <div>
                       <p className="font-medium text-zinc-900 dark:text-white text-sm">Iteración más rápida</p>
-                      <p className="text-sm text-zinc-500">Más prototipos, más opciones, menos tiempo perdido.</p>
+                      <p className="text-sm text-zinc-600 dark:text-zinc-400">Más prototipos, más opciones, menos tiempo perdido.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <Shield className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
                     <div>
                       <p className="font-medium text-zinc-900 dark:text-white text-sm">Uso responsable</p>
-                      <p className="text-sm text-zinc-500">Nada de datos sensibles en los prompts. Nada de confianza ciega en los resultados.</p>
+                      <p className="text-sm text-zinc-600 dark:text-zinc-400">Nada de datos sensibles en los prompts. Nada de confianza ciega en los resultados.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <div>
                       <p className="font-medium text-zinc-900 dark:text-white text-sm">Responsabilidad total</p>
-                      <p className="text-sm text-zinc-500">¿Lo escribió la IA? No importa. Si lo entrego, es mío.</p>
+                      <p className="text-sm text-zinc-600 dark:text-zinc-400">¿Lo escribió la IA? No importa. Si lo entrego, es mío.</p>
                     </div>
                   </div>
                 </div>
-                <p className="text-sm text-zinc-500 mt-6 pt-4 border-t border-zinc-200 dark:border-zinc-700">
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-6 pt-4 border-t border-zinc-200 dark:border-zinc-700">
                   Si buscas a alguien que finja que la IA no existe, no soy la persona indicada.
                   Pero si quieres a alguien que sepa usarla <em>bien</em> para darte resultados más rápido — hablemos.
                 </p>

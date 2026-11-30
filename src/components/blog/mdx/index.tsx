@@ -83,7 +83,7 @@ function MDXImage({
         {...props}
       />
       {caption && (
-        <figcaption className="mt-3 text-center text-sm text-zinc-500 dark:text-zinc-400 italic">
+        <figcaption className="mt-3 text-center text-sm text-zinc-600 dark:text-zinc-400 italic">
           {caption}
         </figcaption>
       )}

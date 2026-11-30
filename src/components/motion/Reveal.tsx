@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { animate, stagger } from "animejs";
+import { useEffect, useRef, type CSSProperties } from "react";
 
 type RevealProps = {
   children: React.ReactNode;
@@ -10,124 +9,93 @@ type RevealProps = {
   y?: number;
   /** initial delay in ms */
   delay?: number;
-  /** if set, stagger the direct children by this many ms */
+  /** if set, reveal the direct children one by one, this many ms apart */
   staggerMs?: number;
   duration?: number;
   /** animate every time it enters the viewport (default: once) */
   repeat?: boolean;
 };
 
-function prefersReducedMotion() {
-  return (
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-}
-
 /**
- * Fail-visible scroll reveal: content is always rendered. If anime.js or
- * IntersectionObserver are missing or throw, a 1.5 s safety timer restores
- * opacity so nothing is ever permanently invisible on mobile or older browsers.
+ * Scroll reveal driven by CSS transitions (see "Scroll reveal" in globals.css),
+ * so the browser animates opacity and translate without per-frame JavaScript.
+ *
+ * Fail-visible: the hidden state only applies while <html> has the `js` class,
+ * which the inline script in layout.tsx removes again if the app never hydrates.
+ * Under prefers-reduced-motion nothing is hidden or moved.
+ *
+ * In stagger mode each child is observed on its own, so cards further down a
+ * long grid still animate when they scroll into view (not only the first row).
  */
-export default function Reveal({
-  children,
-  className,
-  y = 24,
-  delay = 0,
-  staggerMs,
-  duration = 700,
-  repeat = false,
-}: RevealProps) {
+export default function Reveal({ children, className, y = 24, delay = 0, staggerMs, duration = 800, repeat = false }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const root = ref.current;
     if (!root) return;
-    if (prefersReducedMotion()) return; // content stays visible, no motion
-    if (typeof IntersectionObserver === "undefined") return; // legacy browser fallback
 
-    const targets: HTMLElement[] = staggerMs
-      ? (Array.from(root.children) as HTMLElement[])
-      : [root];
+    const targets: HTMLElement[] = staggerMs ? (Array.from(root.children) as HTMLElement[]) : [root];
+    const timers = new Map<HTMLElement, number>();
 
-    const restore = () => {
-      targets.forEach((node) => {
-        node.style.opacity = "";
-        node.style.transform = "";
-        node.style.willChange = "";
-      });
-    };
-
-    let played = false;
-    let safetyTimer: number | null = null;
-    let io: IntersectionObserver | null = null;
-
-    const reveal = () => {
-      if (played && !repeat) return;
-      played = true;
-      if (safetyTimer !== null) {
-        window.clearTimeout(safetyTimer);
-        safetyTimer = null;
-      }
-      try {
-        animate(targets, {
-          opacity: [0, 1],
-          translateY: [y, 0],
-          duration,
-          delay: staggerMs ? stagger(staggerMs, { start: delay }) : delay,
-          ease: "out(3)",
-        });
-      } catch {
-        restore();
-      }
-    };
-
-    try {
-      // Hide initial state
-      targets.forEach((node) => {
-        node.style.opacity = "0";
-        node.style.willChange = "transform, opacity";
-      });
-
-      // Hard fallback: if the animation hasn't started in 1.5 s for any reason
-      // (IO never fires, anime.js bundle failed, etc), force content visible.
-      safetyTimer = window.setTimeout(() => {
-        if (!played) {
-          played = true;
-          restore();
-        }
-      }, 1500);
-
-      io = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              reveal();
-              if (!repeat) io?.disconnect();
-            } else if (repeat) {
-              targets.forEach((node) => {
-                node.style.opacity = "0";
-              });
-            }
-          }
-        },
-        { threshold: 0.12, rootMargin: "0px 0px 0px 0px" }
+    const show = (node: HTMLElement, wait: number) => {
+      node.style.setProperty("--rv-delay", `${wait}ms`);
+      node.setAttribute("data-revealed", "");
+      // Once the transition is over, hand the element back to its own styles
+      // (hover transitions and so on).
+      timers.set(
+        node,
+        window.setTimeout(() => node.setAttribute("data-reveal-done", ""), wait + duration + 60)
       );
+    };
 
-      io.observe(root);
-    } catch {
-      // Anything in the setup path threw — bail out fully visible.
-      restore();
+    const hide = (node: HTMLElement) => {
+      const t = timers.get(node);
+      if (t) window.clearTimeout(t);
+      node.removeAttribute("data-revealed");
+      node.removeAttribute("data-reveal-done");
+    };
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || typeof IntersectionObserver === "undefined") {
+      targets.forEach((node) => {
+        node.setAttribute("data-revealed", "");
+        node.setAttribute("data-reveal-done", "");
+      });
+      return;
     }
 
+    const io = new IntersectionObserver(
+      (entries) => {
+        let order = 0;
+        for (const entry of entries) {
+          const node = entry.target as HTMLElement;
+          if (entry.isIntersecting) {
+            show(node, delay + (staggerMs ? staggerMs * order++ : 0));
+            if (!repeat) io.unobserve(node);
+          } else if (repeat) {
+            hide(node);
+          }
+        }
+      },
+      // Fire as soon as any part is on screen: a margin here would leave a short
+      // block at the very bottom of a page hidden forever.
+      { threshold: 0 }
+    );
+    targets.forEach((node) => io.observe(node));
+
     return () => {
-      if (safetyTimer !== null) window.clearTimeout(safetyTimer);
-      io?.disconnect();
+      io.disconnect();
+      timers.forEach((t) => window.clearTimeout(t));
     };
-  }, [y, delay, staggerMs, duration, repeat]);
+  }, [delay, staggerMs, duration, repeat]);
 
   return (
-    <div ref={ref} className={className}>
+    <div
+      ref={ref}
+      className={className}
+      data-reveal={staggerMs ? "stagger" : "self"}
+      style={{ "--reveal-y": `${y}px`, "--reveal-d": `${duration}ms` } as CSSProperties}
+    >
       {children}
     </div>
   );

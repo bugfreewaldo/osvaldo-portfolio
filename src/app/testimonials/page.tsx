@@ -164,7 +164,7 @@ export default function TestimonialsPage() {
                           t.name
                         )}
                       </div>
-                      <div className="text-sm text-zinc-500 dark:text-zinc-400">
+                      <div className="text-sm text-zinc-600 dark:text-zinc-400">
                         {t.title}
                       </div>
                     </div>
@@ -174,7 +174,7 @@ export default function TestimonialsPage() {
 
               {/* Placeholder for more testimonials */}
               <figure className="relative p-6 rounded-2xl border-2 border-dashed border-zinc-300 dark:border-zinc-700 flex flex-col items-center justify-center text-center min-h-[200px]">
-                <p className="text-zinc-400 dark:text-zinc-500 text-sm">
+                <p className="text-zinc-600 dark:text-zinc-400 text-sm">
                   More testimonials coming soon.
                 </p>
                 <Link

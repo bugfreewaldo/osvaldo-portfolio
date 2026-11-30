@@ -78,7 +78,7 @@ export default function SpanishBlogPage() {
               <p className="text-zinc-600 dark:text-zinc-400 mb-4">
                 Aún no hay publicaciones en español.
               </p>
-              <p className="text-sm text-zinc-500 dark:text-zinc-500 mb-6">
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-6">
                 Hay {englishPostCount} publicaciones disponibles en inglés.
               </p>
               <Link

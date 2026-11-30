@@ -42,7 +42,7 @@ export default function CategoryFilter({
       {/* Category Filter */}
       <div>
         <div className="flex items-center gap-2 mb-3">
-          <Filter className="w-4 h-4 text-zinc-500 dark:text-zinc-400" />
+          <Filter className="w-4 h-4 text-zinc-600 dark:text-zinc-400" />
           <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
             {locale === "es" ? "Filtrar por categoría" : "Filter by category"}
           </span>
@@ -81,7 +81,7 @@ export default function CategoryFilter({
       {/* Sort Options */}
       <div>
         <div className="flex items-center gap-2 mb-3">
-          <ArrowUpDown className="w-4 h-4 text-zinc-500 dark:text-zinc-400" />
+          <ArrowUpDown className="w-4 h-4 text-zinc-600 dark:text-zinc-400" />
           <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
             {locale === "es" ? "Ordenar por" : "Sort by"}
           </span>

@@ -38,7 +38,7 @@ export default function NewsletterSignup({ locale = "en" }: NewsletterSignupProp
 
   if (status === "sent") {
     return (
-      <div className="mt-12 p-6 rounded-2xl bg-gradient-to-br from-accent to-accent-soft dark:from-accent/20 dark:to-accent-soft/20 border border-emerald-200 dark:border-emerald-800">
+      <div className="mt-12 p-6 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800">
         <div className="flex items-center gap-3">
           <CheckCircle className="w-6 h-6 text-emerald-500" />
           <div>

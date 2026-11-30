@@ -179,7 +179,7 @@ export default async function SpanishBlogPostPage({ params }: PageProps) {
           <div className="flex items-center justify-between mb-8">
             <Link
               href="/es/blog"
-              className="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-accent dark:hover:text-accent-soft transition-colors"
+              className="inline-flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-accent dark:hover:text-accent-soft transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               Volver al Blog
@@ -220,7 +220,7 @@ export default async function SpanishBlogPostPage({ params }: PageProps) {
             )}
 
             {/* Meta */}
-            <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-zinc-500">
+            <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-zinc-600 dark:text-zinc-400">
               <span className="flex items-center gap-1">
                 <Calendar className="w-4 h-4" />
                 {format(new Date(post.frontmatter.date), "d 'de' MMMM, yyyy", {
@@ -291,7 +291,7 @@ export default async function SpanishBlogPostPage({ params }: PageProps) {
                       <h3 className="font-semibold text-zinc-900 dark:text-white group-hover:text-accent dark:group-hover:text-accent-soft transition-colors line-clamp-2">
                         {rp!.frontmatter.title}
                       </h3>
-                      <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400 line-clamp-2">
+                      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2">
                         {rp!.frontmatter.description}
                       </p>
                       {rp!.frontmatter.tags && (

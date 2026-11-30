@@ -136,7 +136,7 @@ export default function AIEngineerPanamaES() {
               Estados Unidos.
             </p>
 
-            <div className="mt-4 flex items-center justify-center gap-2 text-zinc-500 dark:text-zinc-400">
+            <div className="mt-4 flex items-center justify-center gap-2 text-zinc-600 dark:text-zinc-400">
               <Globe className="w-4 h-4" />
               <span className="text-sm">
                 Sirviendo clientes en Panamá, EE.UU., Canadá, Colombia, México, Costa Rica y toda Latinoamérica
@@ -169,7 +169,7 @@ export default function AIEngineerPanamaES() {
                 <div className="text-3xl font-bold bg-gradient-to-r from-accent to-accent-soft bg-clip-text text-transparent">
                   {stat.value}
                 </div>
-                <div className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+                <div className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
                   {stat.label}
                 </div>
               </div>
@@ -263,7 +263,7 @@ export default function AIEngineerPanamaES() {
                     "Track record comprobado con clientes LATAM",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2 text-sm text-zinc-600 dark:text-zinc-400">
-                      <CheckCircle className="w-4 h-4 text-zinc-500 mt-0.5 flex-shrink-0" />
+                      <CheckCircle className="w-4 h-4 text-zinc-600 dark:text-zinc-400 mt-0.5 flex-shrink-0" />
                       {item}
                     </li>
                   ))}

@@ -41,7 +41,7 @@ export default function FAQSection({ faqs, locale = "en" }: FAQSectionProps) {
                 {faq.question}
               </span>
               <ChevronDown
-                className={`w-5 h-5 text-zinc-400 transition-transform flex-shrink-0 ${
+                className={`w-5 h-5 text-zinc-600 dark:text-zinc-400 transition-transform flex-shrink-0 ${
                   openIndex === index ? "rotate-180" : ""
                 }`}
               />

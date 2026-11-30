@@ -263,7 +263,7 @@ function EducationCard({ edu, index }: { edu: Education; index: number }) {
               )}
             </div>
             <p className="text-zinc-600 dark:text-zinc-400 mt-1">{edu.school}</p>
-            <div className="flex flex-wrap items-center gap-3 mt-2 text-sm text-zinc-500">
+            <div className="flex flex-wrap items-center gap-3 mt-2 text-sm text-zinc-600 dark:text-zinc-400">
               <span className="flex items-center gap-1">
                 <Calendar className="w-3.5 h-3.5" />
                 {edu.period}
@@ -279,7 +279,7 @@ function EducationCard({ edu, index }: { edu: Education; index: number }) {
             transition={{ duration: 0.2 }}
             className="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800"
           >
-            <ChevronDown className="w-4 h-4 text-zinc-500" />
+            <ChevronDown className="w-4 h-4 text-zinc-600 dark:text-zinc-400" />
           </motion.div>
         </div>
 
@@ -338,7 +338,7 @@ function ExperienceCard({ exp, index }: { exp: typeof experience[0]; index: numb
             <div className="flex items-center gap-2 flex-wrap">
               <h3 className="text-lg font-bold text-zinc-900 dark:text-white">{exp.role}</h3>
               {"type" in exp && exp.type === "current" && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-medium">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400 text-xs font-medium">
                   <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
                   Actual
                 </span>
@@ -347,7 +347,7 @@ function ExperienceCard({ exp, index }: { exp: typeof experience[0]; index: numb
             <p className="text-accent dark:text-accent-soft font-medium">{exp.company}</p>
           </div>
           <div className="flex items-center gap-4">
-            <div className="flex flex-col items-end gap-1 text-sm text-zinc-500">
+            <div className="flex flex-col items-end gap-1 text-sm text-zinc-600 dark:text-zinc-400">
               <span className="flex items-center gap-1">
                 <Calendar className="w-3.5 h-3.5" />
                 {exp.period}
@@ -362,7 +362,7 @@ function ExperienceCard({ exp, index }: { exp: typeof experience[0]; index: numb
               transition={{ duration: 0.2 }}
               className="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800"
             >
-              <ChevronDown className="w-4 h-4 text-zinc-500" />
+              <ChevronDown className="w-4 h-4 text-zinc-600 dark:text-zinc-400" />
             </motion.div>
           </div>
         </div>
@@ -529,7 +529,7 @@ export default function AboutPageEs() {
                 className="p-4 rounded-xl bg-white/70 dark:bg-zinc-800/50 backdrop-blur-sm border border-zinc-200 dark:border-zinc-700 hover:border-zinc-500/30 transition-colors"
               >
                 <h3 className="font-semibold text-zinc-900 dark:text-white">{tool.name}</h3>
-                <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">{tool.description}</p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">{tool.description}</p>
               </div>
             ))}
           </Reveal>
@@ -551,7 +551,7 @@ export default function AboutPageEs() {
             </div>
             <div>
               <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white">Experiencia</h2>
-              <p className="text-sm text-zinc-500 mt-1">Haz clic para expandir o contraer</p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">Haz clic para expandir o contraer</p>
             </div>
           </motion.div>
 
@@ -578,7 +578,7 @@ export default function AboutPageEs() {
             </div>
             <div>
               <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white">Educación</h2>
-              <p className="text-sm text-zinc-500 mt-1">Haz clic para ver los detalles</p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">Haz clic para ver los detalles</p>
             </div>
           </motion.div>
 
@@ -613,7 +613,7 @@ export default function AboutPageEs() {
                 className="p-4 rounded-xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm border border-zinc-200 dark:border-zinc-800"
               >
                 <h3 className="font-semibold text-zinc-900 dark:text-white">{cert.name}</h3>
-                <p className="text-sm text-zinc-500 mt-1">{cert.issuer}</p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">{cert.issuer}</p>
               </motion.div>
             ))}
           </div>
@@ -643,7 +643,7 @@ export default function AboutPageEs() {
                 className="px-5 py-3 rounded-xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm border border-zinc-200 dark:border-zinc-800"
               >
                 <span className="font-semibold text-zinc-900 dark:text-white">{lang.name}</span>
-                <span className="text-zinc-500 ml-2">— {lang.level}</span>
+                <span className="text-zinc-600 dark:text-zinc-400 ml-2">— {lang.level}</span>
               </div>
             ))}
           </Reveal>

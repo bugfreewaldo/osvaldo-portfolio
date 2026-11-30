@@ -70,7 +70,7 @@ export default function ProjectsPage() {
                         <h2 className="text-lg font-bold text-zinc-900 dark:text-white group-hover:text-accent dark:group-hover:text-accent-soft transition-colors truncate">
                           {project.title}
                         </h2>
-                        <p className="text-sm text-zinc-500">{project.subtitle}</p>
+                        <p className="text-sm text-zinc-600 dark:text-zinc-400">{project.subtitle}</p>
                       </div>
                     </div>
 

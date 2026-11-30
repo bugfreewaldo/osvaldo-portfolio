@@ -121,7 +121,7 @@ export default function ResumePage() {
               <p className="text-lg text-accent dark:text-accent-soft font-medium mt-1">
                 CTO & AI Engineer
               </p>
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-zinc-500 dark:text-zinc-400">
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-zinc-600 dark:text-zinc-400">
                 <span className="flex items-center gap-1">
                   <MapPin className="w-3.5 h-3.5" />
                   Panama City, Panama
@@ -195,7 +195,7 @@ export default function ResumePage() {
                         {exp.company}
                       </p>
                     </div>
-                    <div className="text-sm text-zinc-500 text-right">
+                    <div className="text-sm text-zinc-600 dark:text-zinc-400 text-right">
                       <div>{exp.period}</div>
                       <div>{exp.location}</div>
                     </div>
@@ -203,7 +203,7 @@ export default function ResumePage() {
                   <ul className="mt-2 space-y-1">
                     {exp.bullets.map((bullet, i) => (
                       <li key={i} className="flex items-start gap-2 text-sm text-zinc-600 dark:text-zinc-400">
-                        <span className="text-zinc-400 mt-0.5">•</span>
+                        <span className="text-zinc-600 dark:text-zinc-400 mt-0.5">•</span>
                         {bullet}
                       </li>
                     ))}
@@ -230,9 +230,9 @@ export default function ResumePage() {
                 <div key={edu.degree + edu.school} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <div>
                     <span className="font-medium text-zinc-900 dark:text-white text-sm">{edu.degree}</span>
-                    <span className="text-zinc-500 text-sm ml-2">— {edu.school}</span>
+                    <span className="text-zinc-600 dark:text-zinc-400 text-sm ml-2">— {edu.school}</span>
                   </div>
-                  <span className="text-sm text-zinc-500">{edu.period}</span>
+                  <span className="text-sm text-zinc-600 dark:text-zinc-400">{edu.period}</span>
                 </div>
               ))}
             </div>

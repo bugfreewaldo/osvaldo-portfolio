@@ -63,7 +63,7 @@ export default function Testimonials({ locale = "en" }: { locale?: "en" | "es" }
             <blockquote className="text-zinc-700 dark:text-zinc-200" lang={es ? "en" : undefined}>
               “{t.quote}”
             </blockquote>
-            <figcaption className="mt-4 text-sm text-zinc-500">
+            <figcaption className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
               <div className="font-medium text-zinc-700 dark:text-zinc-300">
                 {t.link ? (
                   <a href={t.link} target="_blank" rel="noopener noreferrer" className="underline">

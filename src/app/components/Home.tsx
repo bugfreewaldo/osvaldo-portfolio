@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -23,6 +24,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import Reveal from "@/components/motion/Reveal";
+import TypedLine from "@/components/motion/TypedLine";
+import CountUp from "@/components/motion/CountUp";
 import { href as localHref, type Locale } from "@/lib/i18n";
 import { PROJECT_META } from "@/lib/projectMeta";
 
@@ -66,18 +69,23 @@ const CAPABILITY_ICONS: LucideIcon[] = [
   KeyRound,
 ];
 
+// Icon badges that float around the hero photo (same four as the old hero).
+const FLOATING: { icon: LucideIcon; pos: string; delay: string; speed: string }[] = [
+  { icon: Brain, pos: "-right-3 -top-3", delay: "0.9s", speed: "5s" },
+  { icon: Cpu, pos: "-bottom-3 -left-3", delay: "1.05s", speed: "6s" },
+  { icon: Zap, pos: "-right-4 top-1/2", delay: "1.2s", speed: "5.5s" },
+  { icon: MessageSquare, pos: "-left-4 top-1/3", delay: "1.35s", speed: "6.5s" },
+];
+
 const PRESS_URL = "https://usanews.com/newsroom/how-the-mila-ai-platform-began-with-one-family-s-story";
 
 const COPY = {
   en: {
     available: "Available for new work",
-    headline: (
-      <>
-        CTO and hands‑on
-        <br />
-        AI&nbsp;engineer.
-      </>
-    ),
+    headline: [
+      ["CTO", "and", "hands‑on"],
+      ["AI", "engineer."],
+    ],
     phrases: [
       "I build AI that works in the real world.",
       "I turn complex ML into production systems.",
@@ -161,7 +169,7 @@ const COPY = {
   },
   es: {
     available: "Disponible para nuevos proyectos",
-    headline: <>CTO e ingeniero de IA con las manos en el código.</>,
+    headline: [["CTO", "e", "ingeniero", "de", "IA", "con", "las", "manos", "en", "el", "código."]],
     phrases: [
       "Construyo IA que funciona en el mundo real.",
       "Convierto ML complejo en sistemas de producción.",
@@ -247,11 +255,11 @@ const COPY = {
 };
 
 const btn =
-  "inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg text-[15px] font-medium transition-colors";
+  "inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg text-[15px] font-medium transition duration-150 active:scale-[0.97]";
 const btnPrimary = `${btn} bg-accent text-accent-fg hover:bg-accent-soft`;
 const btnOutline = `${btn} border border-line bg-background text-foreground hover:bg-surface-2`;
 const card = "rounded-xl border border-line bg-surface shadow-[0_1px_2px_rgba(9,9,11,0.04)]";
-const cardLink = `${card} transition duration-200 hover:-translate-y-0.5 hover:border-zinc-400 hover:shadow-md dark:hover:border-zinc-600`;
+const cardLink = `${card} transition duration-300 ease-out hover:-translate-y-1 hover:border-zinc-400 hover:shadow-lg dark:hover:border-zinc-600`;
 const h2 = "text-2xl font-semibold tracking-tight text-foreground";
 const more = "group inline-flex items-center gap-1.5 py-2.5 text-sm font-medium text-zinc-600 hover:text-foreground dark:text-zinc-400 transition-colors";
 const arrow = "transition-transform duration-200 group-hover:translate-x-0.5";
@@ -280,22 +288,26 @@ export default function Home({ locale }: { locale: Locale }) {
             </Link>
 
             <h1 className="text-balance text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.035em] text-foreground sm:text-5xl lg:text-6xl">
-              {t.headline}
-            </h1>
-
-            <p className="rot font-mono text-sm leading-normal text-zinc-600 dark:text-zinc-400">
-              {t.phrases.map((phrase, i) => (
-                <span key={phrase} aria-hidden={i === 0 ? undefined : true}>
-                  <span aria-hidden="true" className="text-zinc-400 dark:text-zinc-500">
-                    &gt;{" "}
-                  </span>
-                  {phrase}
-                  <span aria-hidden="true" className="caret text-zinc-400 dark:text-zinc-500">
-                    _
-                  </span>
+              {t.headline.map((line, li) => (
+                <span key={li} className={t.headline.length > 1 ? "block" : undefined}>
+                  {line.map((word, wi) => {
+                    const n = t.headline.slice(0, li).reduce((sum, l) => sum + l.length, 0) + wi;
+                    return (
+                      <span key={wi}>
+                        <span className="word" style={{ animationDelay: `${90 + n * 70}ms` }}>
+                          {word}
+                        </span>{" "}
+                      </span>
+                    );
+                  })}
                 </span>
               ))}
-            </p>
+            </h1>
+
+            <TypedLine
+              phrases={t.phrases}
+              className="min-h-[3em] font-mono text-sm leading-normal text-zinc-600 dark:text-zinc-400 sm:min-h-0"
+            />
 
             <p className="max-w-[560px] text-pretty text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
               {t.introBefore}
@@ -345,33 +357,45 @@ export default function Home({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          <div className="photo-in mx-auto aspect-square w-full max-w-[340px] overflow-hidden rounded-2xl border border-line bg-surface-2">
-            <Image
-              src="/images/waldoprofilepic.png"
-              alt="Osvaldo Restrepo"
-              width={320}
-              height={320}
-              sizes="(min-width: 768px) 340px, 90vw"
-              className="h-full w-full origin-bottom scale-[1.13] object-cover object-bottom"
-              priority
-            />
+          <div className="floaty relative mx-auto w-full max-w-[340px]">
+            <div className="photo-in aspect-square overflow-hidden rounded-2xl border border-line bg-surface-2">
+              <Image
+                src="/images/waldoprofilepic.png"
+                alt="Osvaldo Restrepo"
+                width={320}
+                height={320}
+                sizes="(min-width: 768px) 340px, 90vw"
+                className="h-full w-full origin-bottom scale-[1.13] object-cover object-bottom"
+                priority
+              />
+            </div>
+            {FLOATING.map(({ icon: Icon, pos, delay, speed }) => (
+              <span
+                key={pos}
+                aria-hidden="true"
+                className={`badge absolute grid h-10 w-10 place-items-center rounded-xl border border-line bg-background text-foreground shadow-md ${pos}`}
+                style={{ "--badge-delay": delay, "--badge-speed": speed } as CSSProperties}
+              >
+                <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
+              </span>
+            ))}
           </div>
         </section>
 
         {/* At a glance */}
-        <Reveal>
-          <section
-            aria-label={es ? "En resumen" : "At a glance"}
-            className="grid grid-cols-2 gap-x-8 gap-y-6 border-y border-line py-7 md:grid-cols-4"
-          >
+        <section aria-label={es ? "En resumen" : "At a glance"} className="border-y border-line py-7">
+          <Reveal staggerMs={110} className="grid grid-cols-2 gap-x-8 gap-y-6 md:grid-cols-4">
             {t.stats.map((stat) => (
               <div key={stat.label}>
-                <div className="text-[28px] font-semibold leading-tight tracking-tight tabular-nums text-foreground">{stat.value}</div>
+                <CountUp
+                  value={stat.value}
+                  className="block text-[28px] font-semibold leading-tight tracking-tight tabular-nums text-foreground"
+                />
                 <div className="text-sm text-muted">{stat.label}</div>
               </div>
             ))}
-          </section>
-        </Reveal>
+          </Reveal>
+        </section>
 
         {/* Featured work */}
         <section className="pt-18">
@@ -383,7 +407,7 @@ export default function Home({ locale }: { locale: Locale }) {
             </Link>
           </Reveal>
 
-          <Reveal staggerMs={80} className="grid gap-5 md:grid-cols-3">
+          <Reveal staggerMs={120} className="grid gap-5 md:grid-cols-3">
             {t.projects.map((p) => (
               <Link key={p.slug} href={to(`/projects/${p.slug}`)} className={`flex flex-col gap-2.5 p-6 ${cardLink}`}>
                 <div className="flex items-center justify-between gap-3">
@@ -435,8 +459,7 @@ export default function Home({ locale }: { locale: Locale }) {
               <ArrowRight className={`h-3.5 w-3.5 ${arrow}`} />
             </Link>
           </Reveal>
-          <Reveal>
-            <div className="divide-y divide-line overflow-hidden rounded-xl border border-line">
+          <Reveal staggerMs={90} y={16} className="divide-y divide-line overflow-hidden rounded-xl border border-line">
               {t.roles.map((r) => (
                 <div
                   key={r.role + r.period}
@@ -446,8 +469,7 @@ export default function Home({ locale }: { locale: Locale }) {
                   <span className="text-zinc-600 dark:text-zinc-400">{r.company}</span>
                   <span className="text-sm tabular-nums text-muted">{r.period}</span>
                 </div>
-              ))}
-            </div>
+            ))}
           </Reveal>
         </section>
 
@@ -457,7 +479,7 @@ export default function Home({ locale }: { locale: Locale }) {
             <h2 className={`mb-1.5 ${h2}`}>{t.build}</h2>
             <p className="mb-6 max-w-[640px] text-[15px] text-muted">{t.buildSub}</p>
           </Reveal>
-          <Reveal staggerMs={50} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal staggerMs={90} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {t.capabilities.map(([title, description], i) => {
               const Icon = CAPABILITY_ICONS[i];
               return (
@@ -466,7 +488,7 @@ export default function Home({ locale }: { locale: Locale }) {
                   className="group flex flex-col gap-3.5 rounded-xl border border-line bg-surface p-5 transition-colors hover:border-zinc-400 dark:hover:border-zinc-600"
                 >
                   <span className="grid h-9 w-9 place-items-center rounded-lg border border-line bg-surface-2 text-foreground transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-fg">
-                    <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
+                    <Icon className="h-[18px] w-[18px] transition-transform duration-300 ease-out group-hover:scale-110" strokeWidth={1.75} />
                   </span>
                   <div>
                     <h3 className="mb-1 text-[15px] font-semibold text-foreground">{title}</h3>
@@ -487,10 +509,9 @@ export default function Home({ locale }: { locale: Locale }) {
               <ArrowRight className={`h-3.5 w-3.5 ${arrow}`} />
             </Link>
           </Reveal>
-          <Reveal>
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <Reveal staggerMs={45} y={14} className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
               {STACK.map((tool) => (
-                <li
+                <div
                   key={tool.slug}
                   className="flex items-center gap-2.5 rounded-[10px] border border-line px-3.5 py-3 text-sm font-medium text-zinc-700 dark:text-zinc-300"
                 >
@@ -503,9 +524,8 @@ export default function Home({ locale }: { locale: Locale }) {
                     unoptimized
                   />
                   {tool.name}
-                </li>
+                </div>
               ))}
-            </ul>
           </Reveal>
         </section>
 

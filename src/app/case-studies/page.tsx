@@ -174,7 +174,7 @@ export default function CaseStudiesPage() {
                         <div className="text-2xl font-bold text-zinc-900 dark:text-white">
                           {r.metric}
                         </div>
-                        <div className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+                        <div className="text-xs text-zinc-600 dark:text-zinc-400 mt-1">
                           {r.label}
                         </div>
                       </div>
@@ -184,7 +184,7 @@ export default function CaseStudiesPage() {
 
                 {/* Tech Stack */}
                 <section>
-                  <h3 className="text-sm font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2">
+                  <h3 className="text-sm font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-2">
                     Tech Stack
                   </h3>
                   <div className="flex flex-wrap gap-2">

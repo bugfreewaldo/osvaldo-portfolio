@@ -104,7 +104,7 @@ export default function BlogPostsList({
         animate={{ opacity: 1 }}
         className="text-center py-16"
       >
-        <p className="text-zinc-500 dark:text-zinc-400">
+        <p className="text-zinc-600 dark:text-zinc-400">
           {locale === "es"
             ? "Aún no hay publicaciones. ¡Vuelve pronto!"
             : "No posts yet. Check back soon!"}
@@ -117,7 +117,7 @@ export default function BlogPostsList({
     <div>
       {/* Search Bar */}
       <div className="relative mb-6">
-        <Search className="absolute left-3.5 top-1/2 -tranzinc-y-1/2 w-4 h-4 text-zinc-400" />
+        <Search className="absolute left-3.5 top-1/2 -tranzinc-y-1/2 w-4 h-4 text-zinc-600 dark:text-zinc-400" />
         <input
           type="text"
           value={searchQuery}
@@ -129,7 +129,7 @@ export default function BlogPostsList({
           <button
             onClick={() => setSearchQuery("")}
             aria-label={locale === "es" ? "Borrar búsqueda" : "Clear search"}
-            className="absolute right-3 top-1/2 -tranzinc-y-1/2 p-0.5 rounded-md text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors"
+            className="absolute right-3 top-1/2 -tranzinc-y-1/2 p-0.5 rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -153,7 +153,7 @@ export default function BlogPostsList({
           animate={{ opacity: 1 }}
           className="text-center py-16"
         >
-          <p className="text-zinc-500 dark:text-zinc-400">
+          <p className="text-zinc-600 dark:text-zinc-400">
             {searchQuery
               ? locale === "es"
                 ? `No se encontraron artículos para "${searchQuery}".`
@@ -216,7 +216,7 @@ export default function BlogPostsList({
                     return (
                       <span
                         key={`ellipsis-${page}`}
-                        className="px-2 text-zinc-400 dark:text-zinc-500"
+                        className="px-2 text-zinc-600 dark:text-zinc-400"
                       >
                         ...
                       </span>
@@ -268,7 +268,7 @@ export default function BlogPostsList({
 
           {/* Post Count Info */}
           {totalPages > 1 && (
-            <p className="text-center text-sm text-zinc-500 dark:text-zinc-400 mt-4">
+            <p className="text-center text-sm text-zinc-600 dark:text-zinc-400 mt-4">
               {locale === "es"
                 ? `Mostrando ${(currentPage - 1) * POSTS_PER_PAGE + 1}-${Math.min(
                     currentPage * POSTS_PER_PAGE,

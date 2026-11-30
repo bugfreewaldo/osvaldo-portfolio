@@ -51,7 +51,7 @@ export default function PostCard({ post, index, locale = "en" }: PostCardProps) 
             {post.frontmatter.description}
           </p>
 
-          <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-zinc-500">
+          <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-zinc-600 dark:text-zinc-400">
             <span className="flex items-center gap-1">
               <Calendar className="w-4 h-4" />
               {isEs
