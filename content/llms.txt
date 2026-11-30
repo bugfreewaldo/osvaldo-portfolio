@@ -24,7 +24,7 @@
 - AI Safety: guardrails, evaluation pipelines, hallucination detection
 
 ## Education
-- Ph.D. in AI with Medical Research focus — Technological University of Panama (in progress, 2024-2027)
+- Ph.D. in AI with Medical Research focus — University of the Cumberlands (in progress, 2024-2027)
 - M.S. in Artificial Intelligence — Tecnológico de Monterrey (in progress, 2025-2027)
 - M.S. in Computer Software Engineering — Technological University of Panama (2023-2025)
 - M.S. in Higher Education — Latin University of Panama (2022-2024)

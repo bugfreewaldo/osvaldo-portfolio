@@ -86,7 +86,7 @@ const experience = [
 ];
 
 const education = [
-  { degree: "Ph.D. in AI / Medical Research (in progress)", school: "Technological University of Panama", period: "2024 — 2027" },
+  { degree: "Ph.D. in AI / Medical Research (in progress)", school: "University of the Cumberlands", period: "2024 — 2027" },
   { degree: "M.S. in Artificial Intelligence (in progress)", school: "Tecnológico de Monterrey", period: "2025 — 2027" },
   { degree: "M.S. in Computer Software Engineering", school: "Technological University of Panama", period: "2023 — 2025" },
   { degree: "M.S. in Higher Education", school: "Latin University of Panama", period: "2022 — 2024" },

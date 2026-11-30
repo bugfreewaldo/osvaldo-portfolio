@@ -100,10 +100,10 @@ interface Education {
 
 const education: Education[] = [
   {
-    school: "Technological University of Panama",
+    school: "University of the Cumberlands",
     degree: "Ph.D. in Artificial Intelligence with focus on Medical Research (in progress)",
     period: "2024 - Expected 2027",
-    location: "Panama City, Panama",
+    location: "Williamsburg, Kentucky, USA (online)",
     notes: [
       "Research focus: AI applications in medical diagnostics and healthcare",
       "Developing AI frameworks for clinical decision support systems",

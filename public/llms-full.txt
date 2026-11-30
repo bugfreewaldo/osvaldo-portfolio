@@ -68,7 +68,7 @@ He has shipped 20+ AI products to production, built 20+ production systems, and 
 - Export Formats: PDF (pdfkit), DOCX, PPTX, Excel, CSV
 
 ## Education (Complete)
-1. Ph.D. in Artificial Intelligence with focus on Medical Research — Technological University of Panama (2024-2027, in progress)
+1. Ph.D. in Artificial Intelligence with focus on Medical Research — University of the Cumberlands (2024-2027, in progress)
    - Research: AI applications in clinical decision support systems
 2. M.S. in Artificial Intelligence — Tecnológico de Monterrey, Mexico (2025-2027, in progress)
    - Deep learning, NLP, computer vision, production ML

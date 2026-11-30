@@ -100,10 +100,10 @@ interface Education {
 
 const education: Education[] = [
   {
-    school: "Universidad Tecnológica de Panamá",
+    school: "University of the Cumberlands",
     degree: "Doctorado en Inteligencia Artificial con enfoque en investigación médica (en curso)",
     period: "2024 - previsto 2027",
-    location: "Ciudad de Panamá, Panamá",
+    location: "Williamsburg, Kentucky, EE. UU. (en línea)",
     notes: [
       "Línea de investigación: aplicaciones de IA en diagnóstico médico y salud",
       "Desarrollo de marcos de IA para sistemas de apoyo a la decisión clínica",

@@ -58,7 +58,7 @@ export default function NowPage() {
             </div>
             <div className="space-y-3 text-zinc-600 dark:text-zinc-400 leading-relaxed">
               <p>
-                Pursuing my <strong className="text-zinc-900 dark:text-white">PhD in AI with medical research focus</strong> at the Technological University of Panama. Currently researching AI applications in clinical decision support systems.
+                Pursuing my <strong className="text-zinc-900 dark:text-white">PhD in AI with medical research focus</strong> at the University of the Cumberlands. Currently researching AI applications in clinical decision support systems.
               </p>
               <p>
                 Also working on a <strong className="text-zinc-900 dark:text-white">Master&apos;s in AI</strong> at Tecnológico de Monterrey — deep diving into deep learning architectures, NLP, and computer vision.

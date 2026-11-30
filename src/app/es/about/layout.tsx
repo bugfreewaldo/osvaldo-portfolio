@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Sobre mí",
   description:
-    "Conoce a Osvaldo Restrepo — CTO e ingeniero de IA con más de 10 años de experiencia construyendo sistemas de IA en producción, agentes de voz y plataformas empresariales. Investigación doctoral en IA en la Universidad Tecnológica de Panamá y maestría en IA en el Tecnológico de Monterrey. Disponible para roles senior de ingeniería de IA y consultoría.",
+    "Conoce a Osvaldo Restrepo — CTO e ingeniero de IA con más de 10 años de experiencia construyendo sistemas de IA en producción, agentes de voz y plataformas empresariales. Investigación doctoral en IA en University of the Cumberlands y maestría en IA en el Tecnológico de Monterrey. Disponible para roles senior de ingeniería de IA y consultoría.",
   openGraph: {
     images: ["/og.png"],
     title: "Sobre Osvaldo Restrepo",

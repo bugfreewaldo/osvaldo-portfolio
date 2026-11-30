@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Learn about Osvaldo Restrepo — CTO & AI Engineer with 10+ years of experience building production AI systems, voice agents, and enterprise platforms. PhD research in AI at the Technological University of Panama and a Master's in AI at Tecnológico de Monterrey. Currently available for senior AI engineering roles and consulting.",
+    "Learn about Osvaldo Restrepo — CTO & AI Engineer with 10+ years of experience building production AI systems, voice agents, and enterprise platforms. PhD research in AI at the University of the Cumberlands and a Master's in AI at Tecnológico de Monterrey. Currently available for senior AI engineering roles and consulting.",
   openGraph: {
     images: ["/og.png"],
     title: "About Osvaldo Restrepo",

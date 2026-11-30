@@ -66,7 +66,7 @@ export default function NowPageEs() {
             </div>
             <div className="space-y-3 text-zinc-600 dark:text-zinc-400 leading-relaxed">
               <p>
-                Cursando mi <strong className="text-zinc-900 dark:text-white">doctorado en IA con enfoque en investigación médica</strong> en la Universidad Tecnológica de Panamá. Actualmente investigo aplicaciones de IA en sistemas de apoyo a la decisión clínica.
+                Cursando mi <strong className="text-zinc-900 dark:text-white">doctorado en IA con enfoque en investigación médica</strong> en University of the Cumberlands. Actualmente investigo aplicaciones de IA en sistemas de apoyo a la decisión clínica.
               </p>
               <p>
                 También estoy haciendo una <strong className="text-zinc-900 dark:text-white">maestría en IA</strong> en el Tecnológico de Monterrey — profundizando en arquitecturas de deep learning, NLP y visión por computadora.
