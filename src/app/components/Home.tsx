@@ -361,7 +361,7 @@ export default function Home({ locale }: { locale: Locale }) {
           <div className="floaty relative mx-auto w-full max-w-[340px]">
             <div className="photo-in aspect-square overflow-hidden rounded-2xl border border-line bg-surface-2">
               <Image
-                src="/images/osvaldo-restrepo.jpg"
+                src="/images/osvaldo-restrepo.webp"
                 alt="Osvaldo Restrepo"
                 width={752}
                 height={752}
