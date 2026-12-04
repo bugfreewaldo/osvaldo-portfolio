@@ -26,6 +26,7 @@ import {
 import Reveal from "@/components/motion/Reveal";
 import TypedLine from "@/components/motion/TypedLine";
 import CountUp from "@/components/motion/CountUp";
+import LogoMarquee, { COMPANY_LOGOS } from "./LogoMarquee";
 import { href as localHref, type Locale } from "@/lib/i18n";
 import { PROJECT_META } from "@/lib/projectMeta";
 
@@ -167,6 +168,7 @@ const COPY = {
     ctaBody: "I’m open to CTO, Head of AI, and senior AI engineering roles, plus advisory and consulting.",
     city: "Panama City",
     panamaLink: "AI engineer in Panama",
+    logosTitle: "Companies I’ve worked with",
   },
   es: {
     available: "Disponible para nuevos proyectos",
@@ -253,6 +255,7 @@ const COPY = {
     ctaBody: "Estoy abierto a roles de CTO, Head of AI e ingeniería de IA senior, además de asesoría y consultoría.",
     city: "Ciudad de Panamá",
     panamaLink: "Ingeniero de IA en Panamá",
+    logosTitle: "Empresas con las que he trabajado",
   },
 };
 
@@ -397,6 +400,16 @@ export default function Home({ locale }: { locale: Locale }) {
                 <div className="text-sm text-muted">{stat.label}</div>
               </div>
             ))}
+          </Reveal>
+        </section>
+
+        {/* Companies */}
+        <section className="pt-18">
+          <Reveal>
+            <h2 className={`mb-6 ${h2}`}>{t.logosTitle}</h2>
+          </Reveal>
+          <Reveal>
+            <LogoMarquee logos={COMPANY_LOGOS} label={t.logosTitle} seconds={48} />
           </Reveal>
         </section>
 

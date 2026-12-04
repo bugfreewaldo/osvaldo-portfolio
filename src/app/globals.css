@@ -489,6 +489,24 @@ html {
 /* Typed terminal line: text comes from a data attribute (see TypedLine.tsx). */
 .typed::after { content: attr(data-text); }
 
+/* Logo strip on the home page (LogoMarquee.tsx). Without motion the logos sit
+   in a wrapped, centred row and the second copy of the list is hidden. */
+.marquee {
+  --marquee-gap: 3.5rem;
+  display: flex;
+}
+.marquee-track {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem var(--marquee-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.marquee-track[aria-hidden="true"] { display: none; }
+
 /* ============================================
    Motion
    Opacity, translate and scale only (compositor-friendly). Everything here
@@ -543,6 +561,28 @@ html {
   }
   .caret { animation: blink 1s steps(1) infinite; }
   .banner-in { animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+  /* Logo strip: two copies of the list slide one full list-width, then loop.
+     Hovering pauses it; the edges fade out through a mask. */
+  @keyframes marquee {
+    to { translate: calc(-100% - var(--marquee-gap)) 0; }
+  }
+  .marquee {
+    overflow: hidden;
+    gap: var(--marquee-gap);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee-track,
+  .marquee-track[aria-hidden="true"] {
+    display: flex;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    min-width: 100%;
+    justify-content: space-around;
+    animation: marquee var(--marquee-d, 45s) linear infinite;
+  }
+  .marquee[data-reverse] .marquee-track { animation-direction: reverse; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
 }
 
 /* ============================================
