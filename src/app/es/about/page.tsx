@@ -5,11 +5,13 @@ import { useState } from "react";
 import { Briefcase, GraduationCap, ChevronDown, MapPin, Calendar, Bot, Code, Mic, Wrench, Globe, Star, Award, Zap } from "lucide-react";
 import Testimonials from "@/app/components/Testimonials";
 import Reveal from "@/components/motion/Reveal";
+import OrgLogo from "../../components/OrgLogo";
 
 // ---------- Experiencia ----------
 const experience = [
   {
-    company: "TheGreyMatter.ai",
+    company: "TheGreyMatter.ai",
+    logo: "thegreymatter",
     role: "Chief Technology Officer (CTO)",
     period: "mar 2026 - presente",
     location: "Orlando, FL (remoto)",
@@ -29,7 +31,8 @@ const experience = [
     skills: ["Python", "FastAPI", "TypeScript", "Node.js", "React", "Azure", "Cosmos DB", "Redis", "Docker", "Claude", "MCP", "Swift", "Kotlin"],
   },
   {
-    company: "TheGreyMatter.ai",
+    company: "TheGreyMatter.ai",
+    logo: "thegreymatter",
     role: "Ingeniero de Inteligencia Artificial",
     period: "nov 2025 - mar 2026",
     location: "Orlando, FL (remoto)",
@@ -41,7 +44,8 @@ const experience = [
     skills: ["TypeScript", "React", "Azure Functions", "Cosmos DB", "Claude", "MCP"],
   },
   {
-    company: "Shining Image Of Texas, Inc.",
+    company: "Shining Image Of Texas, Inc.",
+    logo: "shining-image",
     role: "Ingeniero de Inteligencia Artificial",
     period: "nov 2021 - nov 2025",
     location: "Austin, TX (remoto)",
@@ -56,7 +60,8 @@ const experience = [
     skills: ["Python", "Node.js", "React", "LangChain", "Twilio", "Whisper", "GPT-4", "ElevenLabs", "Pinecone", "Weaviate"],
   },
   {
-    company: "Shining Image Of Texas, Inc.",
+    company: "Shining Image Of Texas, Inc.",
+    logo: "shining-image",
     role: "Ingeniero de Software Full Stack",
     period: "ene 2017 - nov 2021",
     location: "Austin, TX (remoto)",
@@ -91,6 +96,7 @@ const experience = [
 // ---------- Educación ----------
 interface Education {
   school: string;
+  logo?: string;
   degree: string;
   period: string;
   location: string;
@@ -100,7 +106,8 @@ interface Education {
 
 const education: Education[] = [
   {
-    school: "University of the Cumberlands",
+    school: "University of the Cumberlands",
+    logo: "university-of-the-cumberlands",
     degree: "Doctorado en Inteligencia Artificial con enfoque en investigación médica (en curso)",
     period: "2024 - previsto 2027",
     location: "Williamsburg, Kentucky, EE. UU. (en línea)",
@@ -110,7 +117,8 @@ const education: Education[] = [
     ],
   },
   {
-    school: "Tecnológico de Monterrey",
+    school: "Tecnológico de Monterrey",
+    logo: "tecnologico-de-monterrey",
     degree: "Maestría en Inteligencia Artificial (en curso)",
     period: "2025 - previsto 2027",
     location: "Monterrey, México (en línea)",
@@ -120,7 +128,8 @@ const education: Education[] = [
     ],
   },
   {
-    school: "Universidad Tecnológica de Panamá",
+    school: "Universidad Tecnológica de Panamá",
+    logo: "universidad-tecnologica-de-panama",
     degree: "Maestría en Ingeniería de Software",
     period: "2023 - 2025",
     location: "Ciudad de Panamá, Panamá",
@@ -130,7 +139,8 @@ const education: Education[] = [
     ],
   },
   {
-    school: "Universidad Latina de Panamá",
+    school: "Universidad Latina de Panamá",
+    logo: "universidad-latina-de-panama",
     degree: "Maestría en Educación Superior",
     period: "2022 - 2024",
     location: "Ciudad de Panamá, Panamá",
@@ -140,7 +150,8 @@ const education: Education[] = [
     ],
   },
   {
-    school: "University of the People",
+    school: "University of the People",
+    logo: "university-of-the-people",
     degree: "Licenciatura en Ciencias de la Computación",
     period: "2019 - 2024",
     location: "Pasadena, CA (en línea)",
@@ -170,7 +181,8 @@ const education: Education[] = [
     ],
   },
   {
-    school: "Universidad Latina de Panamá",
+    school: "Universidad Latina de Panamá",
+    logo: "universidad-latina-de-panama",
     degree: "Licenciatura en Ciencias de la Computación",
     period: "2015 - 2020",
     location: "Ciudad de Panamá, Panamá",
@@ -192,7 +204,8 @@ const skills = [
 const certifications = [
   {
     name: "Professional Certificate in Python for Data Science and Machine Learning",
-    issuer: "Harvard University",
+    issuer: "Harvard University",
+    logo: "harvard-university",
   },
 ];
 
@@ -251,7 +264,8 @@ function EducationCard({ edu, index }: { edu: Education; index: number }) {
         whileTap={{ scale: 0.99 }}
       >
         <div className="flex items-start justify-between gap-4">
-          <div className="flex-1">
+          <OrgLogo logo={edu.logo} kind="school" />
+          <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 flex-wrap">
               <h3 className="font-semibold text-zinc-900 dark:text-white group-hover:text-accent dark:group-hover:text-accent-soft transition-colors">
                 {edu.degree}
@@ -334,7 +348,9 @@ function ExperienceCard({ exp, index }: { exp: typeof experience[0]; index: numb
         whileTap={{ scale: 0.995 }}
       >
         <div className="flex flex-wrap items-start justify-between gap-4 mb-2">
-          <div>
+          <div className="flex min-w-0 items-start gap-4">
+            <OrgLogo logo={exp.logo} kind="company" />
+            <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <h3 className="text-lg font-bold text-zinc-900 dark:text-white">{exp.role}</h3>
               {"type" in exp && exp.type === "current" && (
@@ -345,6 +361,7 @@ function ExperienceCard({ exp, index }: { exp: typeof experience[0]; index: numb
               )}
             </div>
             <p className="text-accent dark:text-accent-soft font-medium">{exp.company}</p>
+            </div>
           </div>
           <div className="flex items-center gap-4">
             <div className="flex flex-col items-end gap-1 text-sm text-zinc-600 dark:text-zinc-400">
@@ -612,8 +629,13 @@ export default function AboutPageEs() {
                 transition={{ duration: 0.4, delay: i * 0.1 }}
                 className="p-4 rounded-xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm border border-zinc-200 dark:border-zinc-800"
               >
-                <h3 className="font-semibold text-zinc-900 dark:text-white">{cert.name}</h3>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">{cert.issuer}</p>
+                <div className="flex items-start gap-4">
+                  <OrgLogo logo={cert.logo} kind="school" />
+                  <div className="min-w-0">
+                    <h3 className="font-semibold text-zinc-900 dark:text-white">{cert.name}</h3>
+                    <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">{cert.issuer}</p>
+                  </div>
+                </div>
               </motion.div>
             ))}
           </div>
