@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     images: ["/og.png"],
-    title: "Ingeniero de IA en Panamá — Osvaldo Restrepo",
+    title: "Ingeniero de IA en Panamá | Osvaldo Restrepo",
     description:
       "Uno de los pocos ingenieros de IA en Panamá. Construye LLMs, sistemas RAG, agentes de IA e IA de voz para empresas de Latinoamérica y EE. UU.",
     url: "/es/ai-engineer-panama",
@@ -60,7 +60,7 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "ProfessionalService",
-      name: "Osvaldo Restrepo — Ingeniería de IA",
+      name: "Osvaldo Restrepo | Ingeniería de IA",
       description:
         "Servicios de ingeniería de inteligencia artificial desde Panamá. LLMs en producción, sistemas RAG, agentes de IA, IA de voz y automatización inteligente para empresas en Latinoamérica y el resto del mundo.",
       url: "https://www.osvaldorestrepo.dev/es/ai-engineer-panama",

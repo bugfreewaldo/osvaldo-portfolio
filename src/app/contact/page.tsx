@@ -69,7 +69,7 @@ export default function ContactPage() {
     const rawName = data.get("name");
     const name =
       typeof rawName === "string" && rawName.trim() ? rawName.trim() : "Website contact";
-    data.set("_subject", `Portfolio Contact — ${name}`);
+    data.set("_subject", `Portfolio Contact: ${name}`);
 
     // Require hCaptcha token before submitting
     const token = data.get("h-captcha-response");

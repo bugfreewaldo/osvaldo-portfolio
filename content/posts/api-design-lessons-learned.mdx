@@ -6,7 +6,7 @@ published: true
 category: "Backend Engineering"
 tags: ["API Design", "REST", "GraphQL", "Backend", "Architecture"]
 author: "Osvaldo Restrepo"
-tldr: "Good API design is really just empathy disguised as engineering. Put the version in the URL (trust me), use cursor-based pagination for anything that moves, treat error responses like a product feature, slap idempotency keys on every mutation, and only reach for GraphQL when you've actually measured the problem it solves. Every shortcut you take in API design will eventually wake someone up at 2 AM — and that someone might be you."
+tldr: "Good API design is really just empathy disguised as engineering. Put the version in the URL (trust me), use cursor-based pagination for anything that moves, treat error responses like a product feature, slap idempotency keys on every mutation, and only reach for GraphQL when you've actually measured the problem it solves. Every shortcut you take in API design will eventually wake someone up at 2 AM, and that someone might be you."
 faqs:
   - question: "Should I use URL-based or header-based API versioning?"
     answer: "URL-based versioning (e.g., /v1/users) is simpler, more visible, and easier to debug. Header-based versioning is more 'pure' but adds friction for consumers. In practice, URL versioning wins for most teams because it reduces support tickets and makes routing straightforward."
@@ -50,7 +50,7 @@ I've tried all three. In production. With real consumers. And I'm here to save y
 
 Here's the thing about header-based versioning: it's technically elegant. Roy Fielding would probably approve. But every time I've used it, developers miss it. They fire up curl, hit the endpoint, get v1 behavior, and immediately file a bug saying v2 is broken. I've had this exact support ticket at least four times. FOUR. With URL versioning, the version is staring you in the face. No ambiguity, no "did you remember to set the header?" conversations. Just `/v2/users` and you know exactly what you're getting.
 
-(And before someone comes at me with "but URL versioning isn't true REST" — I promise you, your users don't care. They care about being able to test your API from a browser address bar. Don't @ me.)
+(And before someone comes at me with "but URL versioning isn't true REST", I promise you, your users don't care. They care about being able to test your API from a browser address bar. Don't @ me.)
 
 <Callout type="tip" title="Versioning Rule of Thumb">
 Use URL path versioning (`/v1/`, `/v2/`) for public APIs and most internal APIs. Reserve header-based versioning for cases where you genuinely need content negotiation, like serving different response formats from the same endpoint.
@@ -114,7 +114,7 @@ Offset pagination (`?page=3&limit=20`) is the first thing every developer reache
 
 Let me tell you about the time I learned this the hard way. We had a customer support dashboard paginating through open tickets. A support agent was on page 3, reading through issues. Meanwhile, a new high-priority ticket came in. The agent clicked "next page" and... saw a ticket from the previous page again. Then missed a different ticket entirely. The offset had shifted because the dataset changed underneath them. They closed a duplicate and missed the actual urgent issue. Fun times (I wish I was kidding).
 
-For static data, offset is fine. For anything else — and I mean anything — cursor-based pagination is the answer.
+For static data, offset is fine. For anything else, and I mean anything, cursor-based pagination is the answer.
 
 ```typescript
 // Offset pagination - simple but fragile
@@ -206,7 +206,7 @@ A good error response saves the consumer from reading your docs. A bad one gener
 }
 ```
 
-See that `received` field? That little detail saves SO much back-and-forth. Instead of "your email is invalid" (which leads to "no it isn't, I checked!"), you show them exactly what you received. Nine times out of ten, they immediately spot the problem — a stray space, a missing domain, whatever. You just saved yourself a support ticket and them thirty minutes of confusion.
+See that `received` field? That little detail saves SO much back-and-forth. Instead of "your email is invalid" (which leads to "no it isn't, I checked!"), you show them exactly what you received. Nine times out of ten, they immediately spot the problem: a stray space, a missing domain, whatever. You just saved yourself a support ticket and them thirty minutes of confusion.
 
 The structure I've settled on after years of iteration (and far too many "why didn't I include X from the start" moments):
 
@@ -237,7 +237,7 @@ The structure I've settled on after years of iteration (and far too many "why di
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-Notice I said "codes I actually use." I've seen APIs that use 15 different status codes, including gems like 418 I'm A Teapot (yes, really). Pick a small set. Use them consistently. Your consumers are going to write switch statements against these — don't make them handle HTTP status codes they've never heard of.
+Notice I said "codes I actually use." I've seen APIs that use 15 different status codes, including gems like 418 I'm A Teapot (yes, really). Pick a small set. Use them consistently. Your consumers are going to write switch statements against these: don't make them handle HTTP status codes they've never heard of.
 
 <Callout type="info" title="Error Code Stability">
 Once you publish an error code like `VALIDATION_FAILED`, it's part of your API contract. Consumers will write `if (error.code === 'VALIDATION_FAILED')` logic against it. Changing or removing codes is a breaking change.
@@ -274,7 +274,7 @@ function setRateLimitHeaders(res: Response, limiter: RateLimitInfo) {
 }
 ```
 
-I'll save you the trouble of learning this yourself: have different rate limits for different endpoints. I once had a single global rate limit across an entire API. Sounded simple. Clean. Elegant. Then a customer's legitimate high-volume reads (they were syncing a product catalog, totally reasonable) were getting throttled because their earlier writes had eaten up the quota. Their reads were cheap — just hitting a cache. Their writes touched three databases and an ML model. Same rate limit for both. I still cringe thinking about it.
+I'll save you the trouble of learning this yourself: have different rate limits for different endpoints. I once had a single global rate limit across an entire API. Sounded simple. Clean. Elegant. Then a customer's legitimate high-volume reads (they were syncing a product catalog, totally reasonable) were getting throttled because their earlier writes had eaten up the quota. Their reads were cheap, just hitting a cache. Their writes touched three databases and an ML model. Same rate limit for both. I still cringe thinking about it.
 
 The expensive search endpoint that fires off Elasticsearch queries across six indices? That gets a tighter limit. The simple GET-by-ID endpoint that hits Redis? That can be generous. Your rate limits should reflect the actual cost of the operation, not just an arbitrary number you picked because it seemed round.
 
@@ -284,7 +284,7 @@ If your API processes payments, creates orders, sends emails, or does literally 
 
 The first time I built a payment endpoint without idempotency keys, a customer's integration hit a timeout on a slow network. Their retry logic fired. We processed the same payment twice. The customer got charged twice. Their customer called them furious. They called us furious. My phone was very noisy that afternoon.
 
-The idempotency key pattern prevents this entirely, and it's not even that hard to implement — which makes it extra painful when you realize you should have done it from the start.
+The idempotency key pattern prevents this entirely, and it's not even that hard to implement, which makes it extra painful when you realize you should have done it from the start.
 
 ```typescript
 // Client sends a unique key with each mutation
@@ -327,7 +327,7 @@ async function handlePayment(req: Request, res: Response) {
 }
 ```
 
-I now put idempotency keys on every mutation endpoint. Every single one. Including — I'm not kidding — endpoints on a free tier that don't even touch money, because I've been burned enough times to trust absolutely nothing when it comes to duplicate requests. Networks are liars. Clients retry. Browsers double-submit forms. Load balancers replay requests. Put the idempotency key on it. Future you will buy present you a coffee.
+I now put idempotency keys on every mutation endpoint. Every single one. Including, I'm not kidding, endpoints on a free tier that don't even touch money, because I've been burned enough times to trust absolutely nothing when it comes to duplicate requests. Networks are liars. Clients retry. Browsers double-submit forms. Load balancers replay requests. Put the idempotency key on it. Future you will buy present you a coffee.
 
 <Callout type="warning" title="Idempotency Key Pitfall">
 Idempotency keys must be scoped per user or API key. Otherwise, two different users could accidentally share a key and one would get the other's response. Always store `(key, user_id)` as the compound lookup.
@@ -337,7 +337,7 @@ Idempotency keys must be scoped per user or API key. Otherwise, two different us
 
 Let me tell you about the time I thought webhooks were simple. "It's just an HTTP POST to a URL," I said. "What could go wrong?" I said. The answer, it turns out, is everything. Everything can go wrong.
 
-Webhooks are the most unreliable part of any integration. Networks fail, consumer servers go down, certificates expire, firewalls get reconfigured, and — my personal favorite — a consumer deploys a bug that returns 200 OK but doesn't actually process the payload. (That last one is basically undetectable from your side, and it will haunt you.)
+Webhooks are the most unreliable part of any integration. Networks fail, consumer servers go down, certificates expire, firewalls get reconfigured, and, my personal favorite, a consumer deploys a bug that returns 200 OK but doesn't actually process the payload. (That last one is basically undetectable from your side, and it will haunt you.)
 
 Design for all of it.
 
@@ -377,7 +377,7 @@ Design for all of it.
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-That pipeline diagram looks clean and orderly. In reality, the first version of my webhook system was "fire and forget" — no queue, no retries, no signatures. If the POST failed, the event was just... gone. Into the void. A consumer asked why they were missing half their order notifications and I had to explain that we'd been silently dropping webhook deliveries for three weeks. That was a fun meeting (it was not a fun meeting).
+That pipeline diagram looks clean and orderly. In reality, the first version of my webhook system was "fire and forget", no queue, no retries, no signatures. If the POST failed, the event was just... gone. Into the void. A consumer asked why they were missing half their order notifications and I had to explain that we'd been silently dropping webhook deliveries for three weeks. That was a fun meeting (it was not a fun meeting).
 
 Key practices that saved me after I rebuilt everything from scratch:
 
@@ -400,7 +400,7 @@ const webhookPayload = {
 };
 ```
 
-That `id` field is doing more heavy lifting than it looks. It lets consumers deduplicate, which they will need to do because your retry logic will inevitably deliver the same event twice sometimes. It's like giving them a receipt number — "yes, you already processed this one, you can skip it." Without it, you're asking them to somehow figure out if they've seen this particular `order.completed` before. Spoiler: they won't figure it out.
+That `id` field is doing more heavy lifting than it looks. It lets consumers deduplicate, which they will need to do because your retry logic will inevitably deliver the same event twice sometimes. It's like giving them a receipt number: "yes, you already processed this one, you can skip it." Without it, you're asking them to somehow figure out if they've seen this particular `order.completed` before. Spoiler: they won't figure it out.
 
 <Callout type="tip" title="Webhook Consumer Advice">
 Always return 200 immediately and process the webhook payload asynchronously. If your processing takes more than a few seconds, the sender will time out and retry, causing duplicate deliveries. Use the event `id` field to deduplicate.
@@ -408,7 +408,7 @@ Always return 200 immediately and process the webhook payload asynchronously. If
 
 ## API Evolution Without Breaking Clients
 
-Here's the goal, and I mean this almost spiritually: never ship a v2. Every breaking change is a migration project for every single consumer. You're not just writing code — you're creating homework for other developers. Developers who have their own deadlines, their own priorities, and their own opinions about whether your "improved" field naming was worth rewriting their integration for.
+Here's the goal, and I mean this almost spiritually: never ship a v2. Every breaking change is a migration project for every single consumer. You're not just writing code, you're creating homework for other developers. Developers who have their own deadlines, their own priorities, and their own opinions about whether your "improved" field naming was worth rewriting their integration for.
 
 Instead, I evolve APIs additively. Think of it like renovating a house while people are living in it. You can add rooms. You can add windows. You absolutely cannot remove the front door and say "the new door will be ready in six months."
 
@@ -439,7 +439,7 @@ res.set('Sunset', 'Sat, 01 Aug 2026 00:00:00 GMT');
 res.set('Link', '<https://api.example.com/v2/docs>; rel="successor-version"');
 ```
 
-When you absolutely must make a breaking change — and sometimes you genuinely must, I'm not naive — run both versions simultaneously and give consumers a long migration window. For public APIs, six months minimum. For partner integrations, I've kept deprecated endpoints alive for over a year, and every time I've been tempted to cut them early, I've remembered the partner who emailed me in a panic because they had a deploy freeze and couldn't migrate yet. Empathy, people. It's not just for therapists.
+When you absolutely must make a breaking change (and sometimes you genuinely must, I'm not naive) run both versions simultaneously and give consumers a long migration window. For public APIs, six months minimum. For partner integrations, I've kept deprecated endpoints alive for over a year, and every time I've been tempted to cut them early, I've remembered the partner who emailed me in a panic because they had a deploy freeze and couldn't migrate yet. Empathy, people. It's not just for therapists.
 
 The deprecation headers are a nice touch, by the way. Most consumers will never notice them (let's be honest), but the ones who have automated dependency-checking tools will, and those are exactly the consumers you want to give a heads-up to.
 
@@ -494,7 +494,7 @@ The spec-first approach feels slow at first. You're writing YAML when you could 
 
 I've built APIs with both REST and GraphQL. I have opinions. Strong ones. And my strongest opinion is this: GraphQL is a powerful tool that a lot of teams adopt for the wrong reasons.
 
-"We should use GraphQL because it's what Airbnb/Shopify/GitHub uses" is not a technical argument. It's peer pressure. And I say that as someone who genuinely likes GraphQL and has used it successfully in production. The key word is "successfully" — as in, we actually needed what it provides, not just what it promises on the landing page.
+"We should use GraphQL because it's what Airbnb/Shopify/GitHub uses" is not a technical argument. It's peer pressure. And I say that as someone who genuinely likes GraphQL and has used it successfully in production. The key word is "successfully", as in, we actually needed what it provides, not just what it promises on the landing page.
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -520,7 +520,7 @@ Notice I wrote "measured, not hypothetical" next to over-fetching. That's delibe
 
 The biggest mistake I see: choosing GraphQL because it's trendy, then spending the next six months wrestling with caching (goodbye, simple HTTP cache headers), authorization complexity (per-field auth is a special kind of pain), N+1 queries (hello, DataLoader, my old friend), and the complete lack of standardized error handling.
 
-GraphQL's real superpower — and it does have one — is the typed schema as a contract between frontend and backend teams. If that contract matters to you and you have multiple consumers with genuinely different data needs, GraphQL is worth the operational complexity. Otherwise, a well-designed REST API with OpenAPI is simpler, more predictable, more cacheable, and honestly more pleasant to debug at 3 AM.
+GraphQL's real superpower, and it does have one, is the typed schema as a contract between frontend and backend teams. If that contract matters to you and you have multiple consumers with genuinely different data needs, GraphQL is worth the operational complexity. Otherwise, a well-designed REST API with OpenAPI is simpler, more predictable, more cacheable, and honestly more pleasant to debug at 3 AM.
 
 ```typescript
 // GraphQL makes sense here: dashboard aggregating multiple services
@@ -561,6 +561,6 @@ The checklist I run through before shipping any API:
 7. **OpenAPI spec** is written first and stays in sync
 8. **Breaking changes** follow a deprecation process with sunset dates
 
-None of these are revolutionary. None of them will get you a conference talk or a viral tweet. But I've never regretted implementing any of them, and I've deeply regretted — in the way that only a 3 AM production incident can make you regret — every single time I skipped one.
+None of these are revolutionary. None of them will get you a conference talk or a viral tweet. But I've never regretted implementing any of them, and I've deeply regretted, in the way that only a 3 AM production incident can make you regret, every single time I skipped one.
 
 Build APIs like you're going to be the one integrating with them at midnight. Because sooner or later, you will be.

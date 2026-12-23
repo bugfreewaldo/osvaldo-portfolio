@@ -15,7 +15,7 @@ const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      "Our team adopted his voice agent with minimal friction—clean handoffs and clear observability from day one.",
+      "Our team adopted his voice agent with minimal friction: clean handoffs and clear observability from day one.",
     name: "Emily Strauss",
     title: "Sales Manager, Shining Image",
     link: "https://www.linkedin.com/in/emily-diaz-817370225/",
@@ -29,14 +29,14 @@ const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      "Osvaldo doesn't just write code — he understands the architecture behind the business problem. He ramped up fast, asked the right questions, and delivered production-grade AI features that our clients actually use.",
+      "Osvaldo doesn't just write code, he understands the architecture behind the business problem. He ramped up fast, asked the right questions, and delivered production-grade AI features that our clients actually use.",
     name: "JP Morgenthal",
     title: "Former Chief Technology Officer, TheGreyMatter.ai",
     link: "https://www.linkedin.com/in/jpmorgenthal/",
   },
   {
     quote:
-      "We needed someone who could bridge the gap between what AI can do and what the business actually needs. Osvaldo did exactly that — shipped fast, communicated clearly, and built systems that scaled without drama.",
+      "We needed someone who could bridge the gap between what AI can do and what the business actually needs. Osvaldo did exactly that: shipped fast, communicated clearly, and built systems that scaled without drama.",
     name: "Edwin Miller",
     title: "Chief Executive Officer, TheGreyMatter.ai",
     link: "https://www.linkedin.com/in/edwinmiller/",

@@ -6,7 +6,7 @@ import Reveal from "@/components/motion/Reveal";
 export const metadata: Metadata = {
   title: "Currículum",
   description:
-    "Currículum de Osvaldo Restrepo — CTO e ingeniero de IA. Más de 10 años construyendo LLMs en producción, sistemas RAG, agentes de IA e IA de voz. Radicado en Panamá, trabajando con clientes de todo el mundo.",
+    "Currículum de Osvaldo Restrepo, CTO e ingeniero de IA. Más de 10 años construyendo LLMs en producción, sistemas RAG, agentes de IA e IA de voz. Radicado en Panamá, trabajando con clientes de todo el mundo.",
   keywords: [
     "Osvaldo Restrepo currículum",
     "currículum ingeniero de IA",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     images: ["/og.png"],
-    title: "Currículum — Osvaldo Restrepo",
+    title: "Currículum | Osvaldo Restrepo",
     description:
       "CTO e ingeniero de IA. Más de 10 años construyendo LLMs, RAG, agentes de IA e IA de voz en producción.",
     url: "/es/resume",
@@ -33,22 +33,22 @@ const jsonLd = {
   "@type": "ProfilePage",
   mainEntity: { "@id": "https://www.osvaldorestrepo.dev/#person" },
   url: "https://www.osvaldorestrepo.dev/es/resume",
-  name: "Currículum — Osvaldo Restrepo",
+  name: "Currículum | Osvaldo Restrepo",
   inLanguage: "es",
 };
 
 const experience = [
   {
     company: "TheGreyMatter.ai",
-    role: "Chief Technology Officer (CTO) · antes Ingeniero de IA (nov 2025 — mar 2026)",
-    period: "mar 2026 — presente",
+    role: "Chief Technology Officer (CTO) · antes Ingeniero de IA (nov 2025 - mar 2026)",
+    period: "mar 2026 - presente",
     location: "Orlando, FL (remoto)",
     bullets: [
-      "Diseño GreyMatter 3.0 — la columna vertebral de la plataforma (federación OAuth 2.0 + JWT, facturación por niveles, cifrado por sobre AES-256-GCM, orquestación de agentes con Claude) para un ecosistema SaaS de más de 17 apps",
+      "Diseño GreyMatter 3.0: la columna vertebral de la plataforma (federación OAuth 2.0 + JWT, facturación por niveles, cifrado por sobre AES-256-GCM, orquestación de agentes con Claude) para un ecosistema SaaS de más de 17 apps",
       "Lidero la entrega de más de 17 apps verticales de IA sobre un stack compartido (React + TypeScript, Azure Functions v4, Cosmos DB, Claude): DueDiligence9, Forecast9, Contracts9, Culture9, OrgDesign9, Pipeline9, SupplyChain9, Board9, SWOTAnalysis9, Operate9, ExitReady9, Integration9, NPS9, DDQ9, Interview9 y más",
       "Construyo servicios compartidos: autenticación OAuth SSO + JWKS (con SDK cliente en TS), servicio centralizado de archivos con cifrado por sobre y webhooks HMAC, servicio de comunicaciones con plantillas y servicio de conectores externos (Salesforce, HubSpot, QuickBooks)",
       "Construyo servidores MCP que exponen las APIs de Snapshot9, 9Vectors y Measurement13 a agentes de Claude, con autenticación, rate limiting, observabilidad y registros de auditoría",
-      "Desarrollo sistemas de IA agéntica — The Fixer (remediación de auditorías de cumplimiento), Vector_10 (agente de la ontología de 9 vectores), TheHacker (escaneo automatizado de seguridad)",
+      "Desarrollo sistemas de IA agéntica: The Fixer (remediación de auditorías de cumplimiento), Vector_10 (agente de la ontología de 9 vectores), TheHacker (escaneo automatizado de seguridad)",
       "Lanzo clientes móviles nativos: iOS (Swift + SwiftUI) y Android (Kotlin) con federación OAuth contra la capa central de identidad",
       "Aplico RBAC, registro completo de auditoría, cifrado de PII a nivel de campo (Azure Key Vault) y pipelines de ingesta orientados a eventos en todo el ecosistema",
     ],
@@ -57,7 +57,7 @@ const experience = [
   {
     company: "Shining Image Of Texas, Inc.",
     role: "Ingeniero de Inteligencia Artificial",
-    period: "nov 2021 — nov 2025",
+    period: "nov 2021 - nov 2025",
     location: "Austin, TX (remoto)",
     bullets: [
       "Construí asistentes de voz con IA para atención de llamadas en tiempo real con Twilio, Whisper, GPT-4 y ElevenLabs",
@@ -70,11 +70,11 @@ const experience = [
   {
     company: "Shining Image Of Texas, Inc.",
     role: "Ingeniero de Software Full Stack",
-    period: "ene 2017 — nov 2021",
+    period: "ene 2017 - nov 2021",
     location: "Austin, TX (remoto)",
     bullets: [
       "Construí y mantuve apps full-stack con Node.js/Express y React/Next.js",
-      "Integré QuickBooks, Stripe y Twilio — automaticé más del 70% del trabajo contable",
+      "Integré QuickBooks, Stripe y Twilio: automaticé más del 70% del trabajo contable",
       "Desplegué en AWS y Vercel con pipelines de CI/CD y monitoreo",
       "Implementé capas de autenticación, validación y seguridad siguiendo las buenas prácticas de OWASP",
     ],
@@ -83,7 +83,7 @@ const experience = [
   {
     company: "Hyperware Solutions",
     role: "Ejecutivo de Soporte Técnico",
-    period: "ene 2015 — dic 2016",
+    period: "ene 2015 - dic 2016",
     location: "Chiriquí, Panamá",
     bullets: [
       "Realicé diagnósticos, eliminación de malware y recuperación de datos en hardware y software",
@@ -95,12 +95,12 @@ const experience = [
 ];
 
 const education = [
-  { degree: "Doctorado en IA / Investigación médica (en curso)", school: "University of the Cumberlands", period: "2024 — 2027" },
-  { degree: "Maestría en Inteligencia Artificial (en curso)", school: "Tecnológico de Monterrey", period: "2025 — 2027" },
-  { degree: "Maestría en Ingeniería de Software", school: "Universidad Tecnológica de Panamá", period: "2023 — 2025" },
-  { degree: "Maestría en Educación Superior", school: "Universidad Latina de Panamá", period: "2022 — 2024" },
-  { degree: "Licenciatura en Ciencias de la Computación", school: "University of the People", period: "2019 — 2024" },
-  { degree: "Licenciatura en Ciencias de la Computación", school: "Universidad Latina de Panamá", period: "2015 — 2020" },
+  { degree: "Doctorado en IA / Investigación médica (en curso)", school: "University of the Cumberlands", period: "2024 - 2027" },
+  { degree: "Maestría en Inteligencia Artificial (en curso)", school: "Tecnológico de Monterrey", period: "2025 - 2027" },
+  { degree: "Maestría en Ingeniería de Software", school: "Universidad Tecnológica de Panamá", period: "2023 - 2025" },
+  { degree: "Maestría en Educación Superior", school: "Universidad Latina de Panamá", period: "2022 - 2024" },
+  { degree: "Licenciatura en Ciencias de la Computación", school: "University of the People", period: "2019 - 2024" },
+  { degree: "Licenciatura en Ciencias de la Computación", school: "Universidad Latina de Panamá", period: "2015 - 2020" },
 ];
 
 const coreSkills = {
@@ -164,7 +164,7 @@ export default function ResumePageEs() {
           {/* Summary */}
           <section className="mb-10">
             <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              CTO e ingeniero de IA hands-on, con más de 10 años construyendo software en producción y más de 4 enfocado en IA aplicada. Actualmente CTO de TheGreyMatter.ai, donde lidero la tecnología detrás de su ecosistema de IA — más de 17 apps verticales de IA, servicios compartidos de identidad, archivos y comunicaciones, servidores MCP, sistemas agénticos y clientes iOS + Android — sobre un stack unificado de Azure + Cosmos DB + Claude. Construyo LLMs, pipelines RAG, agentes de IA y sistemas de voz que funcionan en producción, no demos. Más de 20 productos de IA entregados en salud, fintech, SaaS y empresas. Candidato a doctor en IA con enfoque en investigación médica. Radicado en Panamá, con clientes en EE. UU., Canadá, Europa y Latinoamérica.
+              CTO e ingeniero de IA hands-on, con más de 10 años construyendo software en producción y más de 4 enfocado en IA aplicada. Actualmente CTO de TheGreyMatter.ai, donde lidero la tecnología detrás de su ecosistema de IA (más de 17 apps verticales de IA, servicios compartidos de identidad, archivos y comunicaciones, servidores MCP, sistemas agénticos y clientes iOS + Android) sobre un stack unificado de Azure + Cosmos DB + Claude. Construyo LLMs, pipelines RAG, agentes de IA y sistemas de voz que funcionan en producción, no demos. Más de 20 productos de IA entregados en salud, fintech, SaaS y empresas. Candidato a doctor en IA con enfoque en investigación médica. Radicado en Panamá, con clientes en EE. UU., Canadá, Europa y Latinoamérica.
             </p>
           </section>
 
@@ -239,7 +239,7 @@ export default function ResumePageEs() {
                 <div key={edu.degree + edu.school} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <div>
                     <span className="font-medium text-zinc-900 dark:text-white text-sm">{edu.degree}</span>
-                    <span className="text-zinc-600 dark:text-zinc-400 text-sm ml-2">— {edu.school}</span>
+                    <span className="text-zinc-600 dark:text-zinc-400 text-sm ml-2">· {edu.school}</span>
                   </div>
                   <span className="text-sm text-zinc-600 dark:text-zinc-400">{edu.period}</span>
                 </div>
@@ -253,7 +253,7 @@ export default function ResumePageEs() {
               Certificaciones
             </h2>
             <div className="text-sm text-zinc-600 dark:text-zinc-400">
-              Professional Certificate in Python for Data Science and Machine Learning — <span className="text-zinc-900 dark:text-white font-medium">Harvard University</span>
+              Professional Certificate in Python for Data Science and Machine Learning: <span className="text-zinc-900 dark:text-white font-medium">Harvard University</span>
             </div>
           </section>
 

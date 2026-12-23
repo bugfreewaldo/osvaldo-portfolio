@@ -27,7 +27,7 @@ interface ToolCategory {
 const toolCategories: ToolCategory[] = [
   {
     title: "Lenguajes",
-    description: "Los lenguajes que de verdad escribo — a diario, cada semana o aprendidos estudiando",
+    description: "Los lenguajes que de verdad escribo: a diario, cada semana o aprendidos estudiando",
     tools: [
       {
         name: "TypeScript",
@@ -100,13 +100,13 @@ const toolCategories: ToolCategory[] = [
       },
       {
         name: "DeepSeek",
-        description: "Modelo open-source de razonamiento muy capaz — ideal para benchmarks y self-hosting",
+        description: "Modelo open-source de razonamiento muy capaz: ideal para benchmarks y self-hosting",
         logo: "deepseek",
         url: "https://www.deepseek.com",
       },
       {
         name: "Kimi",
-        description: "El modelo de contexto largo de Moonshot — útil cuando el presupuesto de contexto es el cuello de botella",
+        description: "El modelo de contexto largo de Moonshot: útil cuando el presupuesto de contexto es el cuello de botella",
         logo: "kimi",
         url: "https://kimi.moonshot.cn",
         useFallback: true,
@@ -120,7 +120,7 @@ const toolCategories: ToolCategory[] = [
       },
       {
         name: "OpenClaw",
-        description: "Framework de asistente personal de IA local-first — agente multicanal que corre en mi propio hardware",
+        description: "Framework de asistente personal de IA local-first: agente multicanal que corre en mi propio hardware",
         logo: "openclaw",
         url: "https://github.com/openclaw/openclaw",
         useFallback: true,
@@ -134,7 +134,7 @@ const toolCategories: ToolCategory[] = [
       },
       {
         name: "LangChain",
-        description: "Pipelines y herramientas de LLM componibles — lo uso donde realmente aporta",
+        description: "Pipelines y herramientas de LLM componibles: lo uso donde realmente aporta",
         logo: "langchain",
         url: "https://langchain.com",
       },
@@ -152,7 +152,7 @@ const toolCategories: ToolCategory[] = [
     tools: [
       {
         name: "Twilio Voice",
-        description: "Telefonía en producción — llamadas entrantes/salientes, SIP, media streams",
+        description: "Telefonía en producción: llamadas entrantes/salientes, SIP, media streams",
         logo: "twilio",
         url: "https://www.twilio.com/voice",
       },
@@ -185,7 +185,7 @@ const toolCategories: ToolCategory[] = [
       },
       {
         name: "Giskard",
-        description: "Testing open-source para LLMs y ML — robustez, sesgo y pruebas de alucinaciones",
+        description: "Testing open-source para LLMs y ML: robustez, sesgo y pruebas de alucinaciones",
         logo: "giskard",
         url: "https://www.giskard.ai",
         useFallback: true,
@@ -212,7 +212,7 @@ const toolCategories: ToolCategory[] = [
     tools: [
       {
         name: "Next.js",
-        description: "App Router, RSC, server actions — mi opción por defecto para nuevos productos",
+        description: "App Router, RSC, server actions: mi opción por defecto para nuevos productos",
         logo: "nextdotjs",
         url: "https://nextjs.org",
         invertInDark: true,
@@ -326,7 +326,7 @@ const toolCategories: ToolCategory[] = [
     tools: [
       {
         name: "PostgreSQL",
-        description: "Base relacional por defecto — a veces con Neon serverless encima",
+        description: "Base relacional por defecto: a veces con Neon serverless encima",
         logo: "postgresql",
         url: "https://postgresql.org",
       },
@@ -372,7 +372,7 @@ const toolCategories: ToolCategory[] = [
     ],
   },
   {
-    title: "Cloud — Azure (principal)",
+    title: "Cloud: Azure (principal)",
     description: "Donde vive la mayoría de los servicios en producción",
     tools: [
       {
@@ -402,7 +402,7 @@ const toolCategories: ToolCategory[] = [
     ],
   },
   {
-    title: "Cloud — más allá de Azure",
+    title: "Cloud: más allá de Azure",
     description: "Las otras plataformas donde despliego",
     tools: [
       {
@@ -447,7 +447,7 @@ const toolCategories: ToolCategory[] = [
       },
       {
         name: "JWT / JOSE",
-        description: "Mi formato de token preferido — jsonwebtoken, jose o PyJWT según el lenguaje",
+        description: "Mi formato de token preferido: jsonwebtoken, jose o PyJWT según el lenguaje",
         logo: "jsonwebtokens",
         url: "https://jwt.io",
       },
@@ -479,14 +479,14 @@ const toolCategories: ToolCategory[] = [
     tools: [
       {
         name: "OpenTelemetry",
-        description: "Instrumentación neutral al proveedor — trazas, métricas y logs en todas partes",
+        description: "Instrumentación neutral al proveedor: trazas, métricas y logs en todas partes",
         logo: "opentelemetry",
         url: "https://opentelemetry.io",
         invertInDark: true,
       },
       {
         name: "Grafana",
-        description: "Dashboards sobre el stack LGTM — Loki para logs, Tempo para trazas",
+        description: "Dashboards sobre el stack LGTM: Loki para logs, Tempo para trazas",
         logo: "grafana",
         url: "https://grafana.com",
       },
@@ -523,7 +523,7 @@ const toolCategories: ToolCategory[] = [
       },
       {
         name: "GitHub Actions",
-        description: "CI/CD en cada repo — build, test, despliegue y escaneo",
+        description: "CI/CD en cada repo: build, test, despliegue y escaneo",
         logo: "githubactions",
         url: "https://github.com/features/actions",
       },
@@ -548,7 +548,7 @@ const toolCategories: ToolCategory[] = [
       },
       {
         name: "browserless",
-        description: "Chrome headless como servicio — impulsa pipelines automatizados de escaneo, PDF y capturas",
+        description: "Chrome headless como servicio: impulsa pipelines automatizados de escaneo, PDF y capturas",
         logo: "browserless",
         url: "https://www.browserless.io",
         useFallback: true,
@@ -655,7 +655,7 @@ const toolCategories: ToolCategory[] = [
       },
       {
         name: "Claude Code",
-        description: "El CLI de Anthropic — hace trabajo autónomo serio en la terminal",
+        description: "El CLI de Anthropic: hace trabajo autónomo serio en la terminal",
         logo: "anthropic",
         url: "https://www.anthropic.com/claude-code",
         invertInDark: true,
@@ -770,13 +770,13 @@ export default function UsesPageEs() {
               Lo que uso
             </h1>
             <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl">
-              Los lenguajes, frameworks, plataformas y herramientas que realmente uso —
+              Los lenguajes, frameworks, plataformas y herramientas que realmente uso
               en ingeniería de IA, web full-stack, móvil nativo, datos y streaming de
               eventos, observabilidad y operaciones. La mayoría se gana su lugar en
               producción; algunas viven en mis estudios, proyectos personales y cursos.
             </p>
             <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400 max-w-2xl">
-              Lo actualizo con frecuencia. No es exhaustivo — aquí está lo que uso
+              Lo actualizo con frecuencia. No es exhaustivo, aquí está lo que uso
               activamente o con lo que he lanzado algo que importa.
             </p>
           </motion.div>
@@ -811,7 +811,7 @@ export default function UsesPageEs() {
         <Reveal className="max-w-4xl mx-auto">
           <div className="p-6 rounded-2xl bg-gradient-to-r from-accent/10 to-accent-soft/10 border border-accent/20">
             <p className="text-zinc-600 dark:text-zinc-400 text-center">
-              ¿Te intriga por qué elegí cierta herramienta — o qué usaría en su lugar?{" "}
+              ¿Te intriga por qué elegí cierta herramienta, o qué usaría en su lugar?{" "}
               <a
                 href="/es/contact"
                 className="text-accent dark:text-accent-soft font-medium hover:underline"

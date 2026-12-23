@@ -6,7 +6,7 @@ import Reveal from "@/components/motion/Reveal";
 export const metadata: Metadata = {
   title: "Resume",
   description:
-    "Resume of Osvaldo Restrepo — CTO & AI Engineer. 10+ years of experience building production LLMs, RAG systems, AI agents, and voice AI. Based in Panama, working globally.",
+    "Resume of Osvaldo Restrepo, CTO & AI Engineer. 10+ years of experience building production LLMs, RAG systems, AI agents, and voice AI. Based in Panama, working globally.",
   keywords: [
     "Osvaldo Restrepo resume",
     "AI Engineer resume",
@@ -25,21 +25,21 @@ const jsonLd = {
   "@type": "ProfilePage",
   mainEntity: { "@id": "https://www.osvaldorestrepo.dev/#person" },
   url: "https://www.osvaldorestrepo.dev/resume",
-  name: "Resume — Osvaldo Restrepo",
+  name: "Resume | Osvaldo Restrepo",
 };
 
 const experience = [
   {
     company: "TheGreyMatter.ai",
-    role: "Chief Technology Officer (CTO) · previously AI Engineer (Nov 2025 — Mar 2026)",
-    period: "Mar 2026 — Present",
+    role: "Chief Technology Officer (CTO) · previously AI Engineer (Nov 2025 - Mar 2026)",
+    period: "Mar 2026 - Present",
     location: "Orlando, FL (Remote)",
     bullets: [
-      "Architect GreyMatter 3.0 — the platform backbone (OAuth 2.0 + JWT federation, tiered billing, AES-256-GCM envelope encryption, Claude-powered agent orchestration) for a 17+ app SaaS ecosystem",
+      "Architect GreyMatter 3.0: the platform backbone (OAuth 2.0 + JWT federation, tiered billing, AES-256-GCM envelope encryption, Claude-powered agent orchestration) for a 17+ app SaaS ecosystem",
       "Lead delivery of 17+ vertical AI apps on a shared stack (React + TypeScript, Azure Functions v4, Cosmos DB, Claude): DueDiligence9, Forecast9, Contracts9, Culture9, OrgDesign9, Pipeline9, SupplyChain9, Board9, SWOTAnalysis9, Operate9, ExitReady9, Integration9, NPS9, DDQ9, Interview9, and more",
       "Build shared services: OAuth SSO + JWKS auth service (plus TS client SDK), centralized file service with envelope encryption and HMAC webhooks, templated communications service, and external connector service (Salesforce, HubSpot, QuickBooks)",
       "Build MCP servers exposing Snapshot9, 9Vectors, and Measurement13 APIs to Claude agents with auth, rate limiting, observability, and audit logging",
-      "Develop agentic AI systems — The Fixer (compliance audit remediation), Vector_10 (9-vector ontology agent), TheHacker (automated security scanning)",
+      "Develop agentic AI systems: The Fixer (compliance audit remediation), Vector_10 (9-vector ontology agent), TheHacker (automated security scanning)",
       "Ship native mobile clients: iOS (Swift + SwiftUI) and Android (Kotlin) with OAuth federation against the central identity layer",
       "Enforce RBAC, full audit logging, field-level PII encryption (Azure Key Vault), and event-driven ingestion pipelines across the ecosystem",
     ],
@@ -48,7 +48,7 @@ const experience = [
   {
     company: "Shining Image Of Texas, Inc.",
     role: "Artificial Intelligence Engineer",
-    period: "Nov 2021 — Nov 2025",
+    period: "Nov 2021 - Nov 2025",
     location: "Austin, TX (Remote)",
     bullets: [
       "Built AI-powered voice assistants for real-time call handling using Twilio, Whisper, GPT-4, ElevenLabs",
@@ -61,11 +61,11 @@ const experience = [
   {
     company: "Shining Image Of Texas, Inc.",
     role: "Full Stack Software Engineer",
-    period: "Jan 2017 — Nov 2021",
+    period: "Jan 2017 - Nov 2021",
     location: "Austin, TX (Remote)",
     bullets: [
       "Built and maintained full-stack apps with Node.js/Express and React/Next.js",
-      "Integrated QuickBooks, Stripe, and Twilio — automated accounting work by 70%+",
+      "Integrated QuickBooks, Stripe, and Twilio: automated accounting work by 70%+",
       "Deployed on AWS and Vercel with CI/CD pipelines and monitoring",
       "Implemented auth, validation, and security layers following OWASP best practices",
     ],
@@ -74,7 +74,7 @@ const experience = [
   {
     company: "Hyperware Solutions",
     role: "Technical Support Executive",
-    period: "Jan 2015 — Dec 2016",
+    period: "Jan 2015 - Dec 2016",
     location: "Chiriquí, Panama",
     bullets: [
       "Performed diagnostics, malware removal, and data recovery across hardware and software",
@@ -86,12 +86,12 @@ const experience = [
 ];
 
 const education = [
-  { degree: "Ph.D. in AI / Medical Research (in progress)", school: "University of the Cumberlands", period: "2024 — 2027" },
-  { degree: "M.S. in Artificial Intelligence (in progress)", school: "Tecnológico de Monterrey", period: "2025 — 2027" },
-  { degree: "M.S. in Computer Software Engineering", school: "Technological University of Panama", period: "2023 — 2025" },
-  { degree: "M.S. in Higher Education", school: "Latin University of Panama", period: "2022 — 2024" },
-  { degree: "B.S. in Computer Science", school: "University of the People", period: "2019 — 2024" },
-  { degree: "B.S. in Computer Science", school: "Latin University of Panama", period: "2015 — 2020" },
+  { degree: "Ph.D. in AI / Medical Research (in progress)", school: "University of the Cumberlands", period: "2024 - 2027" },
+  { degree: "M.S. in Artificial Intelligence (in progress)", school: "Tecnológico de Monterrey", period: "2025 - 2027" },
+  { degree: "M.S. in Computer Software Engineering", school: "Technological University of Panama", period: "2023 - 2025" },
+  { degree: "M.S. in Higher Education", school: "Latin University of Panama", period: "2022 - 2024" },
+  { degree: "B.S. in Computer Science", school: "University of the People", period: "2019 - 2024" },
+  { degree: "B.S. in Computer Science", school: "Latin University of Panama", period: "2015 - 2020" },
 ];
 
 const coreSkills = {
@@ -155,7 +155,7 @@ export default function ResumePage() {
           {/* Summary */}
           <section className="mb-10">
             <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              CTO and hands-on AI engineer with 10+ years building production software and 4+ years focused on applied AI. Currently CTO of TheGreyMatter.ai, leading the technology behind its AI ecosystem — 17+ vertical AI apps, shared identity/file/comms services, MCP servers, agentic systems, and iOS + Android clients — on a unified Azure + Cosmos DB + Claude stack. I build LLMs, RAG pipelines, AI agents, and voice systems that run in production, not demos. 20+ AI products shipped across healthcare, fintech, SaaS, and enterprise. PhD candidate in AI with medical research focus. Based in Panama, serving clients in the US, Canada, Europe, and Latin America.
+              CTO and hands-on AI engineer with 10+ years building production software and 4+ years focused on applied AI. Currently CTO of TheGreyMatter.ai, leading the technology behind its AI ecosystem (17+ vertical AI apps, shared identity/file/comms services, MCP servers, agentic systems, and iOS + Android clients) on a unified Azure + Cosmos DB + Claude stack. I build LLMs, RAG pipelines, AI agents, and voice systems that run in production, not demos. 20+ AI products shipped across healthcare, fintech, SaaS, and enterprise. PhD candidate in AI with medical research focus. Based in Panama, serving clients in the US, Canada, Europe, and Latin America.
             </p>
           </section>
 
@@ -230,7 +230,7 @@ export default function ResumePage() {
                 <div key={edu.degree + edu.school} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <div>
                     <span className="font-medium text-zinc-900 dark:text-white text-sm">{edu.degree}</span>
-                    <span className="text-zinc-600 dark:text-zinc-400 text-sm ml-2">— {edu.school}</span>
+                    <span className="text-zinc-600 dark:text-zinc-400 text-sm ml-2">· {edu.school}</span>
                   </div>
                   <span className="text-sm text-zinc-600 dark:text-zinc-400">{edu.period}</span>
                 </div>
@@ -244,7 +244,7 @@ export default function ResumePage() {
               Certifications
             </h2>
             <div className="text-sm text-zinc-600 dark:text-zinc-400">
-              Professional Certificate in Python for Data Science and Machine Learning — <span className="text-zinc-900 dark:text-white font-medium">Harvard University</span>
+              Professional Certificate in Python for Data Science and Machine Learning: <span className="text-zinc-900 dark:text-white font-medium">Harvard University</span>
             </div>
           </section>
 

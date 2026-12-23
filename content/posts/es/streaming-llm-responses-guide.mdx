@@ -7,7 +7,7 @@ category: "Tutorial"
 tags: ["LLM", "Streaming", "SSE", "WebSockets", "React", "Next.js", "IA"]
 author: "Osvaldo Restrepo"
 translationOf: "streaming-llm-responses-guide"
-tldr: "La primera vez que lancé una funcionalidad de LLM sin streaming, un usuario levantó un reporte de bug que decía 'tu IA carga para siempre y luego vomita texto.' No estaba equivocado. Usa Server-Sent Events — son más simples que WebSockets y están hechos para esto. Canaliza el stream del SDK hacia un ReadableStream, consúmelo con un hook personalizado de React, maneja errores a mitad del stream con eventos estructurados, y por lo que más quieras, dale a los usuarios un botón de cancelar."
+tldr: "La primera vez que lancé una funcionalidad de LLM sin streaming, un usuario levantó un reporte de bug que decía 'tu IA carga para siempre y luego vomita texto.' No estaba equivocado. Usa Server-Sent Events: son más simples que WebSockets y están hechos para esto. Canaliza el stream del SDK hacia un ReadableStream, consúmelo con un hook personalizado de React, maneja errores a mitad del stream con eventos estructurados, y por lo que más quieras, dale a los usuarios un botón de cancelar."
 faqs:
   - question: "¿Debería usar SSE o WebSockets para streaming de LLM?"
     answer: "Usa Server-Sent Events (SSE) para la mayoría de los casos de streaming de LLM. Las respuestas de LLM son inherentemente unidireccionales (servidor a cliente), que es exactamente para lo que SSE fue diseñado. Los WebSockets agregan complejidad innecesaria a menos que necesites comunicación bidireccional como colaboración en tiempo real o streaming multi-turno con interrupciones."
@@ -20,11 +20,11 @@ faqs:
 relatedPosts: ["building-realtime-websocket-apps", "prompt-engineering-production-llms"]
 ---
 
-La primera vez que lancé una funcionalidad de LLM sin streaming, los usuarios pensaron que la app estaba rota. Y honestamente, no los culpo. Hacían clic en un botón, se quedaban mirando una pantalla en blanco durante ocho segundos — ocho *agónicos* segundos de absolutamente nada pasando — y luego PUM, aparece una novela. Todo de golpe. Como si la IA hubiera estado aguantando la respiración y luego vomitó palabras por todas partes.
+La primera vez que lancé una funcionalidad de LLM sin streaming, los usuarios pensaron que la app estaba rota. Y honestamente, no los culpo. Hacían clic en un botón, se quedaban mirando una pantalla en blanco durante ocho segundos, ocho *agónicos* segundos de absolutamente nada pasando, y luego PUM, aparece una novela. Todo de golpe. Como si la IA hubiera estado aguantando la respiración y luego vomitó palabras por todas partes.
 
 Un usuario literalmente levantó un reporte de bug que decía "tu IA carga para siempre y luego vomita texto." No estaba equivocado. Eso era exactamente lo que estaba pasando desde la perspectiva de UX. Imprimí ese reporte de bug y lo pegué en mi monitor. Todavía está ahí.
 
-El streaming lo cambia todo. Los usuarios ven el primer token en menos de 200ms. Pueden leer mientras el modelo "piensa." Pueden cancelar si la respuesta va por mal camino. Transforma la experiencia de "¿está roto esto?" a "ah qué bien, está trabajando en eso." Esta guía cubre todo lo que necesitas para implementar streaming correctamente — incluyendo todo lo que los tutoriales del camino feliz convenientemente se saltan.
+El streaming lo cambia todo. Los usuarios ven el primer token en menos de 200ms. Pueden leer mientras el modelo "piensa." Pueden cancelar si la respuesta va por mal camino. Transforma la experiencia de "¿está roto esto?" a "ah qué bien, está trabajando en eso." Esta guía cubre todo lo que necesitas para implementar streaming correctamente, incluyendo todo lo que los tutoriales del camino feliz convenientemente se saltan.
 
 ## SSE vs WebSockets: La Decisión Que Es Más Simple de Lo Que Piensas
 
@@ -53,9 +53,9 @@ Bueno ya, déjame explicar *por qué*, porque sé que algunos de ustedes ya est�
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-Las respuestas de LLM fluyen en una dirección: del servidor al cliente. El cliente envía un prompt, y luego el servidor transmite tokens de vuelta. Eso es todo. Es una calle de un solo sentido. Esto es *exactamente* para lo que SSE fue diseñado. Está literalmente en el nombre — **Server-Sent** Events. El servidor envía. El cliente recibe. Una unión hecha en el cielo.
+Las respuestas de LLM fluyen en una dirección: del servidor al cliente. El cliente envía un prompt, y luego el servidor transmite tokens de vuelta. Eso es todo. Es una calle de un solo sentido. Esto es *exactamente* para lo que SSE fue diseñado. Está literalmente en el nombre: **Server-Sent** Events. El servidor envía. El cliente recibe. Una unión hecha en el cielo.
 
-Los WebSockets son para cuando necesitas comunicación bidireccional — como una app de chat donde múltiples usuarios interactúan en tiempo real, o un editor colaborativo, o un juego multijugador. Para "el servidor envía texto al cliente un pedazo a la vez," esa es la razón de existir de SSE.
+Los WebSockets son para cuando necesitas comunicación bidireccional, como una app de chat donde múltiples usuarios interactúan en tiempo real, o un editor colaborativo, o un juego multijugador. Para "el servidor envía texto al cliente un pedazo a la vez," esa es la razón de existir de SSE.
 
 Una vez construí una funcionalidad de streaming de LLM con WebSockets porque pensé que "podría necesitar la capacidad bidireccional después." (Narrador: no la necesité después.) Pasé dos días extra manejando lógica de reconexión, heartbeats, y estado de conexión que SSE te da gratis. No seas mi yo del pasado.
 
@@ -120,7 +120,7 @@ export async function POST(req: Request) {
 }
 ```
 
-Mira eso. Ese es todo el lado del servidor para streaming de OpenAI. El bucle `for await...of` está haciendo el trabajo pesado — lee fragmentos del SDK de OpenAI a medida que llegan e inmediatamente los mete en nuestro `ReadableStream`. El cliente recibe cada token tan pronto como el modelo lo produce. Sin buffering. Sin esperas. Solo buena vibra. (Y datos. Mayormente datos.)
+Mira eso. Ese es todo el lado del servidor para streaming de OpenAI. El bucle `for await...of` está haciendo el trabajo pesado: lee fragmentos del SDK de OpenAI a medida que llegan e inmediatamente los mete en nuestro `ReadableStream`. El cliente recibe cada token tan pronto como el modelo lo produce. Sin buffering. Sin esperas. Solo buena vibra. (Y datos. Mayormente datos.)
 
 ### Streaming de Respuestas de Anthropic
 
@@ -192,13 +192,13 @@ export async function POST(req: Request) {
 }
 ```
 
-<Callout type="info" title="Interfaz Unificada — Esto Es Intencional">
-Observa que ambas implementaciones producen el mismo formato SSE: `data: {"content": "..."}\n\n`. Esto significa que tu código del lado del cliente funciona de forma idéntica sin importar qué proveedor de LLM estés usando. Esto es muy intencional — desacopla tu frontend de tu proveedor. Yo he cambiado de proveedor a mitad de proyecto tres veces ya. Si tu código del cliente tiene verificaciones de `if (provider === "openai")`, lo estás haciendo mal. Pregúntame cómo lo sé. (Lo estaba haciendo mal.)
+<Callout type="info" title="Interfaz Unificada: Esto Es Intencional">
+Observa que ambas implementaciones producen el mismo formato SSE: `data: {"content": "..."}\n\n`. Esto significa que tu código del lado del cliente funciona de forma idéntica sin importar qué proveedor de LLM estés usando. Esto es muy intencional: desacopla tu frontend de tu proveedor. Yo he cambiado de proveedor a mitad de proyecto tres veces ya. Si tu código del cliente tiene verificaciones de `if (provider === "openai")`, lo estás haciendo mal. Pregúntame cómo lo sé. (Lo estaba haciendo mal.)
 </Callout>
 
 ## Lado del Cliente: Consumiendo el Stream en React
 
-Ahora viene la parte divertida. El cliente necesita leer el stream fragmento por fragmento y actualizar la UI a medida que llegan los tokens. Aquí es donde la mayoría de los tutoriales te muestran un `fetch` básico con un bucle de lectura y dicen que ya está. Yo te voy a dar un hook personalizado que maneja las cosas del mundo real — cancelación, estados de error, todo el paquete — porque he lanzado la versión "básica" a producción y me arrepentí cada una de las veces.
+Ahora viene la parte divertida. El cliente necesita leer el stream fragmento por fragmento y actualizar la UI a medida que llegan los tokens. Aquí es donde la mayoría de los tutoriales te muestran un `fetch` básico con un bucle de lectura y dicen que ya está. Yo te voy a dar un hook personalizado que maneja las cosas del mundo real (cancelación, estados de error, todo el paquete) porque he lanzado la versión "básica" a producción y me arrepentí cada una de las veces.
 
 ```typescript
 // hooks/useStreamingChat.ts
@@ -294,7 +294,7 @@ export function useStreamingChat({ apiUrl, onError, onComplete }: UseStreamingCh
         onComplete?.(fullResponse);
       } catch (err) {
         if (err instanceof DOMException && err.name === "AbortError") {
-          // User cancelled — not an error
+          // User cancelled - not an error
           return;
         }
         onError?.(err instanceof Error ? err.message : "Stream failed");
@@ -315,7 +315,7 @@ export function useStreamingChat({ apiUrl, onError, onComplete }: UseStreamingCh
 }
 ```
 
-Ese `AbortController` está haciendo más trabajo del que podrías pensar. Cuando un usuario hace clic en "Detener," no solo oculta el spinner de carga — realmente cancela la solicitud fetch, lo que dispara que el servidor cierre la conexión upstream del LLM, lo que deja de generar tokens, lo que deja de costarte dinero. Cada token que no generas es dinero que no gastas. Una vez olvidé el botón de cancelar en una herramienta interna y alguien dejó correr una respuesta alucinante por 8,000 tokens antes de simplemente... cerrar la pestaña. Fue divertido explicar esa factura.
+Ese `AbortController` está haciendo más trabajo del que podrías pensar. Cuando un usuario hace clic en "Detener," no solo oculta el spinner de carga: realmente cancela la solicitud fetch, lo que dispara que el servidor cierre la conexión upstream del LLM, lo que deja de generar tokens, lo que deja de costarte dinero. Cada token que no generas es dinero que no gastas. Una vez olvidé el botón de cancelar en una herramienta interna y alguien dejó correr una respuesta alucinante por 8,000 tokens antes de simplemente... cerrar la pestaña. Fue divertido explicar esa factura.
 
 Y el componente que lo usa:
 
@@ -405,15 +405,15 @@ const streamErrors = {
 };
 ```
 
-He encontrado personalmente cada uno de estos errores en producción. El de `CONTEXT_LENGTH` es especialmente divertido porque usualmente ocurre a mitad de respuesta — el modelo está felizmente generando texto y de repente simplemente... se detiene. Porque se quedó sin ventana de contexto. Si no manejas esto, el usuario ve una respuesta que termina a media frase y piensa que la IA tuvo un derrame cerebral. (Más o menos eso es lo que le pasó, honestamente.)
+He encontrado personalmente cada uno de estos errores en producción. El de `CONTEXT_LENGTH` es especialmente divertido porque usualmente ocurre a mitad de respuesta: el modelo está felizmente generando texto y de repente simplemente... se detiene. Porque se quedó sin ventana de contexto. Si no manejas esto, el usuario ve una respuesta que termina a media frase y piensa que la IA tuvo un derrame cerebral. (Más o menos eso es lo que le pasó, honestamente.)
 
 <Callout type="warning" title="No Silencies Errores a Mitad del Stream (Yo Lo Hice. Fue Malo.)">
-Un error común — y yo lo cometí, así que tengo derecho a llamarlo común — es capturar errores en el servidor y cerrar el stream silenciosamente. El cliente ve que el stream termina y asume que la respuesta está completa. El usuario lee una respuesta a medias y no sabe que algo salió mal. Siempre envía un evento de error explícito antes de cerrar para que la UI pueda mostrar un mensaje apropiado. "Algo salió mal" es infinitamente mejor que una respuesta que simplemente se detiene.
+Un error común (y yo lo cometí, así que tengo derecho a llamarlo común) es capturar errores en el servidor y cerrar el stream silenciosamente. El cliente ve que el stream termina y asume que la respuesta está completa. El usuario lee una respuesta a medias y no sabe que algo salió mal. Siempre envía un evento de error explícito antes de cerrar para que la UI pueda mostrar un mensaje apropiado. "Algo salió mal" es infinitamente mejor que una respuesta que simplemente se detiene.
 </Callout>
 
 ## Backpressure: Cuando el Cliente No Puede Seguir el Ritmo
 
-La backpressure ocurre cuando el servidor produce datos más rápido de lo que el cliente puede consumirlos. Para streaming de LLM, esto es raro — los modelos generan tokens más lento de lo que las redes los transmiten. Pero *sí* pasa cuando estás haciendo post-procesamiento pesado en cada fragmento. Como, digamos, ejecutar un parser de Markdown en cada token individual. (Sí, intenté esto. No, no fue performante. Ya hablaremos de eso.)
+La backpressure ocurre cuando el servidor produce datos más rápido de lo que el cliente puede consumirlos. Para streaming de LLM, esto es raro: los modelos generan tokens más lento de lo que las redes los transmiten. Pero *sí* pasa cuando estás haciendo post-procesamiento pesado en cada fragmento. Como, digamos, ejecutar un parser de Markdown en cada token individual. (Sí, intenté esto. No, no fue performante. Ya hablaremos de eso.)
 
 ```typescript
 // Server-side: respect backpressure with WritableStream
@@ -427,7 +427,7 @@ const readableStream = new ReadableStream({
         try {
           controller.enqueue(encoder.encode(`data: ${JSON.stringify({ content })}\n\n`));
         } catch (err) {
-          // Client disconnected or queue full — stop streaming
+          // Client disconnected or queue full - stop streaming
           console.log("Client disconnected, stopping stream");
           break;
         }
@@ -436,18 +436,18 @@ const readableStream = new ReadableStream({
     controller.close();
   },
   cancel() {
-    // Client closed the connection — clean up upstream resources
+    // Client closed the connection - clean up upstream resources
     // This is crucial to avoid wasting LLM tokens
     console.log("Stream cancelled by client");
   },
 });
 ```
 
-Ese callback `cancel()` es crucial y veo que la gente se lo olvida constantemente. Cuando un cliente se desconecta — pestaña cerrada, WiFi se cayó, el usuario se aburrió — necesitas detener la generación upstream del LLM. Cada token que generas después de que el cliente se desconecta es dinero tirado directamente al vacío. Una vez descubrí que estábamos quemando $40/día en streams huérfanos donde los usuarios habían cerrado la pestaña. Cuarenta dólares al día. En texto que nadie estaba leyendo. El callback `cancel()` se pagó solo en unas seis horas.
+Ese callback `cancel()` es crucial y veo que la gente se lo olvida constantemente. Cuando un cliente se desconecta (pestaña cerrada, WiFi se cayó, el usuario se aburrió) necesitas detener la generación upstream del LLM. Cada token que generas después de que el cliente se desconecta es dinero tirado directamente al vacío. Una vez descubrí que estábamos quemando $40/día en streams huérfanos donde los usuarios habían cerrado la pestaña. Cuarenta dólares al día. En texto que nadie estaba leyendo. El callback `cancel()` se pagó solo en unas seis horas.
 
 ## Abort Controllers: Permitiendo que los Usuarios Cancelen (Por Favor Haz Esto, Te Lo Suplico)
 
-Los usuarios *deben* poder cancelar una respuesta en streaming. Esto es tanto un requisito de UX como una medida de ahorro de costos — y voy a seguir martillando este punto porque he visto tantas funcionalidades de LLM en producción sin botón de cancelar que me duele físicamente.
+Los usuarios *deben* poder cancelar una respuesta en streaming. Esto es tanto un requisito de UX como una medida de ahorro de costos, y voy a seguir martillando este punto porque he visto tantas funcionalidades de LLM en producción sin botón de cancelar que me duele físicamente.
 
 Piénsalo desde la perspectiva del usuario: hacen una pregunta, el modelo empieza a responder, y en dos segundos se dan cuenta de que la respuesta va en una dirección completamente equivocada. Sin botón de cancelar, solo tienen que... quedarse ahí sentados. Viendo tokens que no quieren. Pagando por tokens que no quieren. Es como estar atrapado en una conversación de la que no puedes escapar en una fiesta, excepto que la conversación te está costando fracciones de centavo por palabra.
 
@@ -624,7 +624,7 @@ export async function POST(req: Request) {
           }
 
           toolCalls = new Map();
-          // Loop continues — model will generate a response using tool results
+          // Loop continues - model will generate a response using tool results
         } else {
           continueLoop = false;
         }
@@ -649,7 +649,7 @@ export async function POST(req: Request) {
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│            Streaming with Tool Calls — Flow Diagram             │
+│            Streaming with Tool Calls - Flow Diagram             │
 ├─────────────────────────────────────────────────────────────────┤
 │                                                                  │
 │  Client         Server              LLM                         │
@@ -673,9 +673,9 @@ export async function POST(req: Request) {
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-¿Ese evento "thinking" que le envío al cliente cuando las herramientas se están ejecutando? Fue una sugerencia de UX de un amigo, y fue brillante. Sin él, hay una pausa rara en el stream mientras la herramienta se ejecuta — el usuario ve que el texto se detiene y no sabe por qué. Un pequeño mensaje de "Consultando el clima..." cierra la brecha y mantiene la experiencia sintiéndose responsiva. Detalle pequeño, impacto grande. Este es un patrón que vas a notar en el trabajo de streaming: es 50% ingeniería y 50% manejar cuidadosamente lo que el usuario *percibe* que está pasando.
+¿Ese evento "thinking" que le envío al cliente cuando las herramientas se están ejecutando? Fue una sugerencia de UX de un amigo, y fue brillante. Sin él, hay una pausa rara en el stream mientras la herramienta se ejecuta, el usuario ve que el texto se detiene y no sabe por qué. Un pequeño mensaje de "Consultando el clima..." cierra la brecha y mantiene la experiencia sintiéndose responsiva. Detalle pequeño, impacto grande. Este es un patrón que vas a notar en el trabajo de streaming: es 50% ingeniería y 50% manejar cuidadosamente lo que el usuario *percibe* que está pasando.
 
-<Callout type="info" title="Costos de Tool Calls — Hablemos en Serio">
+<Callout type="info" title="Costos de Tool Calls: Hablemos en Serio">
 Cada ida y vuelta de tool call agrega latencia y costo de tokens. El modelo envía su razonamiento, tú ejecutas la herramienta, y luego el modelo genera una respuesta final usando el resultado. Para aplicaciones sensibles al tiempo, considera pre-cargar datos que el modelo probablemente necesitará e incluirlos en el system prompt. He visto que las tool calls agregan 2-4 segundos de latencia cada una. Si estás haciendo tres tool calls por solicitud, son 6-12 segundos de espera, lo cual más o menos anula el propósito del streaming en primer lugar.
 </Callout>
 
@@ -718,10 +718,10 @@ function useThrottledUpdate(delay: number = 16) {
 }
 ```
 
-Dieciséis milisegundos. Eso son 60fps. Tus usuarios no necesitan ver cada token individual en el milisegundo que llega — solo necesitan que se *sienta* fluido. Agrupar a 60fps te da eso sin derretir su teléfono. La diferencia en rendimiento percibido es realmente cero (los humanos no pueden leer tan rápido de todos modos), pero la diferencia en rendimiento real es dramática. El uso de CPU bajó de "mi ventilador está gritando" a "apenas se nota."
+Dieciséis milisegundos. Eso son 60fps. Tus usuarios no necesitan ver cada token individual en el milisegundo que llega, solo necesitan que se *sienta* fluido. Agrupar a 60fps te da eso sin derretir su teléfono. La diferencia en rendimiento percibido es realmente cero (los humanos no pueden leer tan rápido de todos modos), pero la diferencia en rendimiento real es dramática. El uso de CPU bajó de "mi ventilador está gritando" a "apenas se nota."
 
-<Callout type="warning" title="Renderizado de Markdown Durante el Streaming — Una Historia de Terror">
-Si estás renderizando Markdown transmitido (lo cual probablemente estés haciendo, porque todo LLM ama responder en Markdown), ten mucho cuidado con la sintaxis parcial. Un bloque de código a medio formar como ` ```type ` sin la cerca de cierre va a romper la mayoría de los renderizadores de Markdown. Una vez lancé esto y toda la UI del chat parpadeaba y saltaba cada vez que el modelo empezaba un bloque de código. Almacena el contenido en buffer y solo renderiza bloques de Markdown completos, o usa un renderizador compatible con streaming como `react-markdown` con un parser personalizado que maneje bloques incompletos de forma elegante. Confía en mí en esta — perdí una tarde entera con esto.
+<Callout type="warning" title="Renderizado de Markdown Durante el Streaming: Una Historia de Terror">
+Si estás renderizando Markdown transmitido (lo cual probablemente estés haciendo, porque todo LLM ama responder en Markdown), ten mucho cuidado con la sintaxis parcial. Un bloque de código a medio formar como ` ```type ` sin la cerca de cierre va a romper la mayoría de los renderizadores de Markdown. Una vez lancé esto y toda la UI del chat parpadeaba y saltaba cada vez que el modelo empezaba un bloque de código. Almacena el contenido en buffer y solo renderiza bloques de Markdown completos, o usa un renderizador compatible con streaming como `react-markdown` con un parser personalizado que maneje bloques incompletos de forma elegante. Confía en mí en esta: perdí una tarde entera con esto.
 </Callout>
 
 ## Checklist de Producción (Lo Que Vas a Olvidar Hasta Que Te Muerda)
@@ -766,7 +766,7 @@ Antes de llevar el streaming a producción, pasa por esta lista. La construí de
 
 ¿El de "mobile: handle app backgrounding"? Fue un día divertido. Resulta que cuando un usuario cambia de app en su teléfono, el navegador puede suspender la pestaña y matar la conexión de streaming. Cuando vuelven, el stream está muerto, la respuesta está a medias, y no hay mensaje de error porque el cliente nunca recibió uno. La solución es lógica de reconexión con la capacidad de retomar donde quedaste, o como mínimo, un mensaje de "conexión perdida" para que el usuario sepa que debe reintentar. Encontré este bug porque mi propia mamá estaba usando la app y me escribió "¿por qué siempre se detiene a la mitad cuando reviso mis mensajes?" Gracias, mamá. La mejor tester de QA que he tenido.
 
-Y aquí está el que atrapa a *todo el mundo* desprevenido, incluso a gente que debería saberlo mejor (yo — yo debería haberlo sabido): muchos proxies reversos y CDNs almacenan las respuestas en buffer por defecto. Si estás detrás de Nginx, Cloudflare, o similares, necesitas desactivar el buffering de respuestas para tus endpoints de streaming. De lo contrario, el cliente recibe toda la respuesta de una vez — anulando *todo* el propósito del streaming. Hiciste todo este trabajo para transmitir tokens uno por uno, y Nginx está sentado en el medio diciendo "nah, voy a guardar estos un rato y mandarlos todos juntos." Genial. Excelente. Muy útil.
+Y aquí está el que atrapa a *todo el mundo* desprevenido, incluso a gente que debería saberlo mejor (yo, yo debería haberlo sabido): muchos proxies reversos y CDNs almacenan las respuestas en buffer por defecto. Si estás detrás de Nginx, Cloudflare, o similares, necesitas desactivar el buffering de respuestas para tus endpoints de streaming. De lo contrario, el cliente recibe toda la respuesta de una vez, anulando *todo* el propósito del streaming. Hiciste todo este trabajo para transmitir tokens uno por uno, y Nginx está sentado en el medio diciendo "nah, voy a guardar estos un rato y mandarlos todos juntos." Genial. Excelente. Muy útil.
 
 ```nginx
 # Nginx: disable buffering for SSE endpoints
@@ -786,7 +786,7 @@ Una vez pasé un día entero depurando por qué el streaming "funcionaba en dev 
 
 Hacer bien el streaming de respuestas de LLM es una de esas cosas que parece simple hasta que realmente la construyes. ¿El camino feliz? Una tarde. ¿Manejo de errores, cancelación, tool calls, backpressure, configuración de proxies, casos extremos en móvil, y todo lo que lo hace *listo para producción*? Una semana. Tal vez más.
 
-Pero la diferencia en experiencia de usuario es enorme — verdadera, genuinamente enorme. Transforma una funcionalidad de IA de sentirse lenta y opaca a sentirse rápida y responsiva. Convierte "¿está roto esto?" en "wow, ya está respondiendo." Esa latencia del primer token de 200ms versus 8 segundos de nada es la diferencia entre un usuario que confía en tu producto y un usuario que cierra la pestaña.
+Pero la diferencia en experiencia de usuario es enorme: verdadera, genuinamente enorme. Transforma una funcionalidad de IA de sentirse lenta y opaca a sentirse rápida y responsiva. Convierte "¿está roto esto?" en "wow, ya está respondiendo." Esa latencia del primer token de 200ms versus 8 segundos de nada es la diferencia entre un usuario que confía en tu producto y un usuario que cierra la pestaña.
 
 Vale la pena hacerlo bien. Tus usuarios te lo van a agradecer. Tu factura de API te lo va a agradecer. Y no vas a recibir más reportes de bugs sobre tu IA "vomitando texto."
 

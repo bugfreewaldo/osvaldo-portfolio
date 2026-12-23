@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     "En qué está trabajando Osvaldo Restrepo ahora mismo: proyectos actuales, aprendizaje, escritura y áreas de enfoque. Se actualiza con frecuencia.",
   openGraph: {
     images: ["/og.png"],
-    title: "Ahora — Osvaldo Restrepo",
+    title: "Ahora | Osvaldo Restrepo",
     description:
       "En qué está trabajando Osvaldo Restrepo ahora mismo: proyectos actuales, aprendizaje y áreas de enfoque.",
     url: "/es/now",
@@ -48,7 +48,7 @@ export default function NowPageEs() {
             </div>
             <div className="space-y-3 text-zinc-600 dark:text-zinc-400 leading-relaxed">
               <p>
-                CTO de <strong className="text-zinc-900 dark:text-white">TheGreyMatter.ai</strong> (desde marzo de 2026) — lidero <strong className="text-zinc-900 dark:text-white">GreyMatter 3.0</strong>, la columna vertebral de la plataforma detrás de más de 17 apps verticales de IA (DueDiligence9, Forecast9, Contracts9, Culture9, OrgDesign9, Pipeline9, SupplyChain9, Board9 y más). Estoy construyendo los servicios compartidos de identidad, archivos y comunicaciones; servidores MCP que exponen Snapshot9 / 9Vectors / Measurement13 a Claude; sistemas agénticos (The Fixer, Vector_10, TheHacker); y clientes nativos para iOS + Android.
+                CTO de <strong className="text-zinc-900 dark:text-white">TheGreyMatter.ai</strong> (desde marzo de 2026): lidero <strong className="text-zinc-900 dark:text-white">GreyMatter 3.0</strong>, la columna vertebral de la plataforma detrás de más de 17 apps verticales de IA (DueDiligence9, Forecast9, Contracts9, Culture9, OrgDesign9, Pipeline9, SupplyChain9, Board9 y más). Estoy construyendo los servicios compartidos de identidad, archivos y comunicaciones; servidores MCP que exponen Snapshot9 / 9Vectors / Measurement13 a Claude; sistemas agénticos (The Fixer, Vector_10, TheHacker); y clientes nativos para iOS + Android.
               </p>
               <p>
                 En paralelo, sigo manteniendo y evolucionando <strong className="text-zinc-900 dark:text-white">MILA</strong>, un asistente de IA para familias en la UCIN, y <strong className="text-zinc-900 dark:text-white">BudgetCopilot</strong>, un agente de IA para finanzas personales.
@@ -69,7 +69,7 @@ export default function NowPageEs() {
                 Cursando mi <strong className="text-zinc-900 dark:text-white">doctorado en IA con enfoque en investigación médica</strong> en University of the Cumberlands. Actualmente investigo aplicaciones de IA en sistemas de apoyo a la decisión clínica.
               </p>
               <p>
-                También estoy haciendo una <strong className="text-zinc-900 dark:text-white">maestría en IA</strong> en el Tecnológico de Monterrey — profundizando en arquitecturas de deep learning, NLP y visión por computadora.
+                También estoy haciendo una <strong className="text-zinc-900 dark:text-white">maestría en IA</strong> en el Tecnológico de Monterrey, profundizando en arquitecturas de deep learning, NLP y visión por computadora.
               </p>
             </div>
           </section>
@@ -85,7 +85,7 @@ export default function NowPageEs() {
             <ul className="space-y-2 text-zinc-600 dark:text-zinc-400">
               <li className="flex items-start gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-zinc-500 mt-2 flex-shrink-0" />
-                Servidores MCP (Model Context Protocol) que exponen APIs reales de producto a agentes de Claude — con autenticación, rate limiting y registros de auditoría
+                Servidores MCP (Model Context Protocol) que exponen APIs reales de producto a agentes de Claude, con autenticación, rate limiting y registros de auditoría
               </li>
               <li className="flex items-start gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-zinc-500 mt-2 flex-shrink-0" />
@@ -101,7 +101,7 @@ export default function NowPageEs() {
               </li>
               <li className="flex items-start gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-zinc-500 mt-2 flex-shrink-0" />
-                Este portafolio — siempre sumando funciones, artículos y experimentos
+                Este portafolio: siempre sumando funciones, artículos y experimentos
               </li>
             </ul>
           </section>
@@ -143,7 +143,7 @@ export default function NowPageEs() {
               <h2 className="text-xl font-bold text-zinc-900 dark:text-white">Enseñando</h2>
             </div>
             <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Dirijo <strong className="text-zinc-900 dark:text-white">Waldo&apos;s Code Lab</strong> — una escuela de programación gratuita que ayuda a niños y adolescentes a aprender a programar paso a paso. Si conoces a algún chico o chica con curiosidad por el código, envíalo a{" "}
+              Dirijo <strong className="text-zinc-900 dark:text-white">Waldo&apos;s Code Lab</strong>: una escuela de programación gratuita que ayuda a niños y adolescentes a aprender a programar paso a paso. Si conoces a algún chico o chica con curiosidad por el código, envíalo a{" "}
               <a href="https://waldoscodelab.com" target="_blank" rel="noopener noreferrer" className="text-accent dark:text-accent-soft underline hover:no-underline">
                 waldoscodelab.com
               </a>.

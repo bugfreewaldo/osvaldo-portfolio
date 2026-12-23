@@ -175,7 +175,7 @@ const projects = [
     title: "Measurement13.ai",
     subtitle: "Leadership Assessment Platform",
     description:
-      "Leadership assessment built around 13 core attributes — 360° feedback across rater groups, 9-Box positioning grounded in structured scoring, and team dynamics analytics for talent reviews and succession planning.",
+      "Leadership assessment built around 13 core attributes: 360° feedback across rater groups, 9-Box positioning grounded in structured scoring, and team dynamics analytics for talent reviews and succession planning.",
     icon: BarChart3,
     gradient: "from-accent to-accent-soft",
     stack: ["React 18", "TypeScript", "Vite", "Node.js", "Azure Functions", "PostgreSQL", "Claude AI"],
@@ -256,7 +256,7 @@ const projects = [
     title: "Board9.ai",
     subtitle: "AI Board Operating System",
     description:
-      "Part of TheGreyMatter.ai ecosystem. Full board operating system — board pack preparation, governance reporting, financial/KPI ingestion, and AI-assisted drafting with multi-format export.",
+      "Part of TheGreyMatter.ai ecosystem. Full board operating system: board pack preparation, governance reporting, financial/KPI ingestion, and AI-assisted drafting with multi-format export.",
     icon: LayoutGrid,
     gradient: "from-accent to-accent-soft",
     stack: ["React", "TypeScript", "Node.js", "Cosmos DB", "Claude AI"],
@@ -266,7 +266,7 @@ const projects = [
     title: "Contracts9.ai",
     subtitle: "Contract Lifecycle Intelligence",
     description:
-      "Part of TheGreyMatter.ai ecosystem. AI-powered contract lifecycle management — clause extraction, risk scoring across 6 dimensions, obligation tracking, and compliance monitoring.",
+      "Part of TheGreyMatter.ai ecosystem. AI-powered contract lifecycle management: clause extraction, risk scoring across 6 dimensions, obligation tracking, and compliance monitoring.",
     icon: FileText,
     gradient: "from-accent to-accent-soft",
     stack: ["React", "TypeScript", "Node.js", "Cosmos DB", "Claude AI"],
@@ -276,7 +276,7 @@ const projects = [
     title: "DDQ9.ai",
     subtitle: "Due Diligence Questionnaire",
     description:
-      "Part of TheGreyMatter.ai ecosystem. Comprehensive due diligence questionnaire platform for LP investors and fund managers — multi-phase workflows, document management, and AI-powered analysis.",
+      "Part of TheGreyMatter.ai ecosystem. Comprehensive due diligence questionnaire platform for LP investors and fund managers: multi-phase workflows, document management, and AI-powered analysis.",
     icon: ClipboardList,
     gradient: "from-accent to-accent-soft",
     stack: ["React", "TypeScript", "Node.js", "Azure SQL", "Cosmos DB", "Claude AI"],
@@ -286,7 +286,7 @@ const projects = [
     title: "OrgDesign9.ai",
     subtitle: "Organizational Design Platform",
     description:
-      "Part of TheGreyMatter.ai ecosystem. AI-powered org design — workforce structure analysis, structural health benchmarking, scenario modeling with costing, RACI generation, and transition planning.",
+      "Part of TheGreyMatter.ai ecosystem. AI-powered org design: workforce structure analysis, structural health benchmarking, scenario modeling with costing, RACI generation, and transition planning.",
     icon: Users,
     gradient: "from-accent to-accent-soft",
     stack: ["React", "TypeScript", "Node.js", "Cosmos DB", "Claude AI"],
@@ -306,7 +306,7 @@ const projects = [
     title: "SWOTAnalysis9.ai",
     subtitle: "Strategic Analysis Platform",
     description:
-      "Part of TheGreyMatter.ai ecosystem. AI-powered SWOT analysis — strengths, weaknesses, opportunities, threats with competitive positioning, initiative tracking, and board-ready exports.",
+      "Part of TheGreyMatter.ai ecosystem. AI-powered SWOT analysis: strengths, weaknesses, opportunities, threats with competitive positioning, initiative tracking, and board-ready exports.",
     icon: Shield,
     gradient: "from-accent to-accent-soft",
     stack: ["React", "TypeScript", "Node.js", "Cosmos DB", "Claude AI"],
@@ -316,7 +316,7 @@ const projects = [
     title: "Operate9.ai",
     subtitle: "Operational Value Creation",
     description:
-      "Part of TheGreyMatter.ai ecosystem. Operational diagnostic for PE portfolio companies — EBITDA waterfall, margin leakage identification, value creation lever prioritization, and First 100 Days tracking.",
+      "Part of TheGreyMatter.ai ecosystem. Operational diagnostic for PE portfolio companies: EBITDA waterfall, margin leakage identification, value creation lever prioritization, and First 100 Days tracking.",
     icon: Factory,
     gradient: "from-accent to-accent-soft",
     stack: ["React", "TypeScript", "Node.js", "Cosmos DB", "Claude AI"],
@@ -326,7 +326,7 @@ const projects = [
     title: "Culture9.ai",
     subtitle: "Culture Assessment & Transformation",
     description:
-      "Part of TheGreyMatter.ai ecosystem. AI-driven culture assessment — Competing Values Framework mapping, values alignment analysis, change readiness scoring, and M&A culture compatibility.",
+      "Part of TheGreyMatter.ai ecosystem. AI-driven culture assessment, Competing Values Framework mapping, values alignment analysis, change readiness scoring, and M&A culture compatibility.",
     icon: Heart,
     gradient: "from-accent to-accent-soft",
     stack: ["React", "TypeScript", "Node.js", "Cosmos DB", "Claude AI"],
@@ -336,7 +336,7 @@ const projects = [
     title: "Interview9.ai",
     subtitle: "Structured Interview Assessment",
     description:
-      "Part of TheGreyMatter.ai ecosystem. Structured interview platform — rubric-driven evaluation, bias-aware scoring, and AI-assisted synthesis of candidate feedback across panels.",
+      "Part of TheGreyMatter.ai ecosystem. Structured interview platform: rubric-driven evaluation, bias-aware scoring, and AI-assisted synthesis of candidate feedback across panels.",
     icon: MessageSquare,
     gradient: "from-accent to-accent-soft",
     stack: ["React", "TypeScript", "Node.js", "Cosmos DB", "Claude AI"],
@@ -346,7 +346,7 @@ const projects = [
     title: "SupplyChain9.ai",
     subtitle: "Supply Chain Assessment",
     description:
-      "Part of TheGreyMatter.ai ecosystem. End-to-end supply chain assessment — network mapping, KPI tracking, bottleneck detection, risk vulnerability mapping, and optimization scenario modeling.",
+      "Part of TheGreyMatter.ai ecosystem. End-to-end supply chain assessment: network mapping, KPI tracking, bottleneck detection, risk vulnerability mapping, and optimization scenario modeling.",
     icon: Truck,
     gradient: "from-accent to-accent-soft",
     stack: ["React", "TypeScript", "Node.js", "Socket.io", "Cosmos DB", "Claude AI"],
@@ -356,7 +356,7 @@ const projects = [
     title: "NPS9.ai",
     subtitle: "NPS & Customer Sentiment",
     description:
-      "Part of TheGreyMatter.ai ecosystem. Net Promoter Score and customer sentiment analysis — survey orchestration, cohort segmentation, AI theme extraction from free-text feedback, and trend tracking.",
+      "Part of TheGreyMatter.ai ecosystem. Net Promoter Score and customer sentiment analysis: survey orchestration, cohort segmentation, AI theme extraction from free-text feedback, and trend tracking.",
     icon: Gauge,
     gradient: "from-accent to-accent-soft",
     stack: ["React", "TypeScript", "Node.js", "Cosmos DB", "Claude AI"],
@@ -366,7 +366,7 @@ const projects = [
     title: "Fundraise9",
     subtitle: "LP/GP DDQ Portal for PE Fundraising",
     description:
-      "Part of TheGreyMatter.ai ecosystem. ILPA DDQ 2.0 management for PE fundraising — GPs complete structured due diligence questionnaires backed by Claude, LPs review and annotate in real time, all anchored to the firm's source documents via 9Vectors tagging.",
+      "Part of TheGreyMatter.ai ecosystem. ILPA DDQ 2.0 management for PE fundraising: GPs complete structured due diligence questionnaires backed by Claude, LPs review and annotate in real time, all anchored to the firm's source documents via 9Vectors tagging.",
     icon: ClipboardList,
     gradient: "from-accent to-accent-soft",
     stack: ["React", "TypeScript", "Vite", "Node.js", "Express", "Socket.io", "Azure Cosmos DB", "Claude AI", "JWT", "Stripe"],
@@ -387,7 +387,7 @@ const projects = [
     title: "Waldo's Code Lab",
     subtitle: "Free Coding School",
     description:
-      "A hands-on, free coding school helping teens and kids learn programming step by step. Built live with no fluff—focused on practical skills that prepare young developers for real-world opportunities.",
+      "A hands-on, free coding school helping teens and kids learn programming step by step. Built live with no fluff, focused on practical skills that prepare young developers for real-world opportunities.",
     icon: GraduationCap,
     gradient: "from-accent to-accent-soft",
     stack: ["Next.js", "TypeScript", "Tailwind", "Vercel"],
@@ -420,7 +420,7 @@ const projects = [
     title: "AutoSpa BQT",
     subtitle: "Mobile Car Detailing Platform",
     description:
-      "Full booking, invoicing, and scheduling system for AutoSpa—a mobile business that brings luxury car cleaning directly to your home.",
+      "Full booking, invoicing, and scheduling system for AutoSpa: a mobile business that brings luxury car cleaning directly to your home.",
     icon: Car,
     gradient: "from-accent to-accent-soft",
     stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Stripe", "Vercel"],

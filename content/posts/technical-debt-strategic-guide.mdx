@@ -1,27 +1,27 @@
 ---
 title: "Technical Debt Is Not a Bug: A Strategic Guide to Managing It"
-description: "Technical debt isn't something to eliminate — it's something to manage strategically. When to take on debt intentionally, how to track it, when to pay it down, and how to stop your codebase from becoming a haunted house."
+description: "Technical debt isn't something to eliminate, it's something to manage strategically. When to take on debt intentionally, how to track it, when to pay it down, and how to stop your codebase from becoming a haunted house."
 date: 2026-03-31
 published: true
 category: "Engineering Leadership"
 tags: ["Technical Debt", "Engineering Leadership", "Architecture", "Code Quality", "Strategy"]
 author: "Osvaldo Restrepo"
-tldr: "Technical debt is a tool, not a disease. Take it on intentionally when speed matters (launches, experiments, time-sensitive features) and pay it down before it compounds. Track it like financial debt — know what you owe, the interest rate (velocity cost), and the payment schedule. The 20% rule works: dedicate 20% of sprint capacity to debt reduction, every sprint, non-negotiable. Refactor the code you change most (git log tells you where). And stop calling everything you don't like 'tech debt' — some code is just old, and that's fine."
+tldr: "Technical debt is a tool, not a disease. Take it on intentionally when speed matters (launches, experiments, time-sensitive features) and pay it down before it compounds. Track it like financial debt: know what you owe, the interest rate (velocity cost), and the payment schedule. The 20% rule works: dedicate 20% of sprint capacity to debt reduction, every sprint, non-negotiable. Refactor the code you change most (git log tells you where). And stop calling everything you don't like 'tech debt', some code is just old, and that's fine."
 faqs:
   - question: "How do I convince my manager to prioritize technical debt?"
-    answer: "Frame it in business terms, not engineering terms. Don't say 'we need to refactor the auth module.' Say 'the auth module is causing 2 bugs per sprint and slowing feature delivery by 30%. A 2-week investment will eliminate those bugs and restore velocity.' Managers respond to velocity, reliability, and risk — not code aesthetics."
+    answer: "Frame it in business terms, not engineering terms. Don't say 'we need to refactor the auth module.' Say 'the auth module is causing 2 bugs per sprint and slowing feature delivery by 30%. A 2-week investment will eliminate those bugs and restore velocity.' Managers respond to velocity, reliability, and risk, not code aesthetics."
   - question: "How much time should a team spend on technical debt?"
     answer: "The 20% rule is a good baseline: dedicate 20% of each sprint to debt reduction. This prevents the codebase from degrading without requiring dedicated 'tech debt sprints' that never get approved. Some teams do 1 day per week, others do a full 'maintenance sprint' every 5th sprint. The key is consistency."
   - question: "What's the difference between technical debt and bad code?"
-    answer: "Technical debt is a conscious tradeoff — you chose speed over quality with a plan to fix it later. Bad code is accidental — it happened because of lack of skill, review, or time pressure with no plan. Both need fixing, but they require different approaches. Debt needs a payment plan. Bad code needs mentoring and better processes."
+    answer: "Technical debt is a conscious tradeoff: you chose speed over quality with a plan to fix it later. Bad code is accidental: it happened because of lack of skill, review, or time pressure with no plan. Both need fixing, but they require different approaches. Debt needs a payment plan. Bad code needs mentoring and better processes."
   - question: "Should I rewrite or refactor?"
-    answer: "Almost always refactor. Rewrites are the most dangerous project in software — they take 3x longer than estimated, introduce new bugs, and the old system keeps accumulating features that the rewrite has to catch up with. Refactor incrementally: strangler fig pattern, extract modules one at a time, improve test coverage first. Only rewrite if the current system literally cannot be modified."
+    answer: "Almost always refactor. Rewrites are the most dangerous project in software: they take 3x longer than estimated, introduce new bugs, and the old system keeps accumulating features that the rewrite has to catch up with. Refactor incrementally: strangler fig pattern, extract modules one at a time, improve test coverage first. Only rewrite if the current system literally cannot be modified."
 relatedPosts: ["clean-code-principles-practice", "ci-cd-pipeline-design"]
 ---
 
-I once joined a project where deploying a one-line CSS change took three days. Not because of process or approvals — because the build was so fragile that any change had a 40% chance of breaking something unrelated. The team had been "moving fast" for two years without paying down any debt, and now they couldn't move at all.
+I once joined a project where deploying a one-line CSS change took three days. Not because of process or approvals, because the build was so fragile that any change had a 40% chance of breaking something unrelated. The team had been "moving fast" for two years without paying down any debt, and now they couldn't move at all.
 
-That's the thing about technical debt: the interest payments are invisible until they're not. One day you're shipping features weekly, and then gradually — so gradually nobody notices — it becomes biweekly, then monthly, then "we're doing a Big Refactor™" which is really just admitting you've been ignoring the credit card bill for too long.
+That's the thing about technical debt: the interest payments are invisible until they're not. One day you're shipping features weekly, and then gradually, so gradually nobody notices, it becomes biweekly, then monthly, then "we're doing a Big Refactor™" which is really just admitting you've been ignoring the credit card bill for too long.
 
 I've been on both sides of this. I've taken on debt strategically and shipped products that wouldn't have existed otherwise. I've also inherited codebases where the debt was so crushing that the team spent 80% of their time fighting the code and 20% actually building features. Here's what I've learned about walking that line.
 
@@ -47,10 +47,10 @@ Let me be clear: technical debt is not inherently bad. It's a tool. Like financi
 └─────────────────────────┴──────────────────────┴────────────────┘
 ```
 
-The top-left quadrant is what kills projects. The bottom-left is what makes great engineers great — knowing when to take a shortcut and having the discipline to circle back.
+The top-left quadrant is what kills projects. The bottom-left is what makes great engineers great, knowing when to take a shortcut and having the discipline to circle back.
 
 <Callout type="info" title="Debt vs. Rust">
-Not everything old is debt. Code that works, is tested, and doesn't slow you down isn't debt — it's just mature. Don't refactor working code because it uses an older pattern. Refactor code that's actively costing you time, bugs, or velocity. There's a big difference between "this code is ugly" and "this code is expensive."
+Not everything old is debt. Code that works, is tested, and doesn't slow you down isn't debt, it's just mature. Don't refactor working code because it uses an older pattern. Refactor code that's actively costing you time, bugs, or velocity. There's a big difference between "this code is ugly" and "this code is expensive."
 </Callout>
 
 ## When to Take On Debt (Intentionally)
@@ -149,7 +149,7 @@ Here's why it works:
 ```
 
 <Callout type="tip" title="The Boy Scout Rule + Git Log">
-"Leave the code cleaner than you found it" is good advice, but unfocused. Combine it with git log analysis: leave the *most-changed* code cleaner than you found it. Your git history tells you exactly where the pain is — files with high churn and high bug rates are where debt repayment has the biggest ROI.
+"Leave the code cleaner than you found it" is good advice, but unfocused. Combine it with git log analysis: leave the *most-changed* code cleaner than you found it. Your git history tells you exactly where the pain is: files with high churn and high bug rates are where debt repayment has the biggest ROI.
 </Callout>
 
 ## Refactor, Don't Rewrite
@@ -196,7 +196,7 @@ Frame every debt conversation around three things stakeholders care about:
 2. **Reliability:** "This debt causes Y bugs per month"
 3. **Risk:** "This debt exposes us to Z"
 
-If you can't articulate the business impact, maybe the debt isn't actually that important. And that's fine — not all debt needs to be paid immediately. Some debt is cheap to carry. The expensive debt is what you focus on.
+If you can't articulate the business impact, maybe the debt isn't actually that important. And that's fine, not all debt needs to be paid immediately. Some debt is cheap to carry. The expensive debt is what you focus on.
 
 ## The Debt Audit
 
@@ -212,7 +212,7 @@ The audit is also a great time to celebrate what you've paid down. The team need
 
 ## The Bottom Line
 
-Technical debt is inevitable. The question isn't whether you'll have it — it's whether you'll manage it or let it manage you. The teams that thrive are the ones that treat debt like a financial tool: take it on strategically, track it rigorously, pay it down consistently, and never let it compound past the point of no return.
+Technical debt is inevitable. The question isn't whether you'll have it, it's whether you'll manage it or let it manage you. The teams that thrive are the ones that treat debt like a financial tool: take it on strategically, track it rigorously, pay it down consistently, and never let it compound past the point of no return.
 
 And if you're reading this while staring at a codebase that's already past that point: it's not too late. Start with the 20% rule. Start with the hottest file in your git log. Start with one thing that makes your daily work painful. The compound effect of consistent, small improvements is more powerful than any Big Rewrite will ever be.
 

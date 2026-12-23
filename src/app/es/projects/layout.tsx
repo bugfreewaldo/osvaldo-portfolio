@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     "Explora el portafolio de proyectos de IA y software de Osvaldo Restrepo: el asistente neonatal MILA, agentes de voz, sistemas RAG, automatización de negocios y más. Soluciones reales con impacto medible.",
   openGraph: {
     images: ["/og.png"],
-    title: "Proyectos — Osvaldo Restrepo",
+    title: "Proyectos | Osvaldo Restrepo",
     description:
       "Proyectos de IA y software: agentes de voz, sistemas RAG, aplicaciones con LLM y automatización de negocios con impacto real.",
     url: "/es/projects",

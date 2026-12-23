@@ -6,12 +6,12 @@ published: true
 category: "AI Engineering"
 tags: ["LLM", "Cost Optimization", "Observability", "Prompt Engineering", "Operations"]
 author: "Osvaldo Restrepo"
-tldr: "Treat your LLM spend like a small, noisy system that needs a daily pulse check. Every morning I spend five minutes on four dashboards: tokens per request, cache hit rate, retry rate, and cost per successful outcome. When any of those drift more than 15% from yesterday, I open an issue before lunch. This habit has saved me from three six-figure surprises in the last year — all caused by small changes that looked harmless in the diff."
+tldr: "Treat your LLM spend like a small, noisy system that needs a daily pulse check. Every morning I spend five minutes on four dashboards: tokens per request, cache hit rate, retry rate, and cost per successful outcome. When any of those drift more than 15% from yesterday, I open an issue before lunch. This habit has saved me from three six-figure surprises in the last year, all caused by small changes that looked harmless in the diff."
 faqs:
   - question: "Why five minutes? Why not a weekly review?"
     answer: "LLM cost problems compound daily. A prompt that adds 2,000 extra tokens per request looks fine on a sparkline for a week and then becomes a line-item in the finance meeting. Daily pulse checks catch the drift before it compounds."
   - question: "What's the single most valuable metric to track?"
-    answer: "Cost per successful outcome, not cost per request. A 'successful outcome' is whatever your product cares about — a resolved ticket, an approved draft, a completed workflow. Token-level metrics tell you what changed; outcome metrics tell you if it matters."
+    answer: "Cost per successful outcome, not cost per request. A 'successful outcome' is whatever your product cares about: a resolved ticket, an approved draft, a completed workflow. Token-level metrics tell you what changed; outcome metrics tell you if it matters."
   - question: "Do I need a fancy observability tool for this?"
     answer: "No. A spreadsheet fed by a nightly cron job works. The tool matters much less than the ritual of looking at the numbers every day. I started with four SQL queries and a Slack message before I ever touched a dedicated platform."
 relatedPosts: ["prompt-engineering-production-llms", "claude-md-token-management", "llm-evaluation-pipelines"]
@@ -26,25 +26,25 @@ I fixed this with a five-minute ritual I do before my first coffee.
 Four numbers. Compared against yesterday. That's it.
 
 1. **Tokens per request (input and output, separated)**
-2. **Cache hit rate** — for prompt caching or semantic cache
-3. **Retry rate** — how often the first call failed validation or parsing
-4. **Cost per successful outcome** — in whatever unit your product defines
+2. **Cache hit rate**: for prompt caching or semantic cache
+3. **Retry rate**: how often the first call failed validation or parsing
+4. **Cost per successful outcome**: in whatever unit your product defines
 
 If any of these drifts by more than about 15% from yesterday, I open an issue before lunch. Below 15% is noise; above 15% is a signal.
 
 <Callout type="tip" title="The 15% Rule">
-Fifteen percent is not a scientific threshold — it's a behavioral one. It's the smallest drift I can reliably notice without false positives from normal traffic variance. Pick your own number after watching the metrics for two weeks.
+Fifteen percent is not a scientific threshold, it's a behavioral one. It's the smallest drift I can reliably notice without false positives from normal traffic variance. Pick your own number after watching the metrics for two weeks.
 </Callout>
 
 ## What Each Number Tells You
 
 ### Tokens per request
 
-This is the canary. A prompt edit, a new few-shot example, a bigger context window — they all show up here first. Input tokens rising usually means someone added context. Output tokens rising usually means the model is being chattier, which often means the prompt stopped constraining it well.
+This is the canary. A prompt edit, a new few-shot example, a bigger context window: they all show up here first. Input tokens rising usually means someone added context. Output tokens rising usually means the model is being chattier, which often means the prompt stopped constraining it well.
 
 ```
 ┌─────────────────────────────────────────────────────┐
-│  Tokens per request — what drift means              │
+│  Tokens per request - what drift means              │
 ├─────────────────────────────────────────────────────┤
 │                                                      │
 │  Input up, output flat    → bigger prompts/context  │
@@ -59,7 +59,7 @@ This is the canary. A prompt edit, a new few-shot example, a bigger context wind
 
 ### Cache hit rate
 
-If you're using prompt caching (and you should be, for anything with a stable system prompt), your hit rate tells you whether your cache boundary is healthy. A drop usually means something dynamic snuck into what should be a static prefix — a timestamp, a user ID, a `Date.now()` in a template.
+If you're using prompt caching (and you should be, for anything with a stable system prompt), your hit rate tells you whether your cache boundary is healthy. A drop usually means something dynamic snuck into what should be a static prefix: a timestamp, a user ID, a `Date.now()` in a template.
 
 I've seen cache hit rates drop from 94% to 11% because someone interpolated the current time into a system prompt "for debugging." That one cost about $4,000 before anyone noticed.
 
@@ -106,6 +106,6 @@ Ship the output to Slack at 7am. Read it with your coffee. If something's off, o
 
 Most LLM cost disasters I've seen were not caused by bad decisions. They were caused by small, reasonable decisions made without a feedback loop. Someone adds a helpful example to a prompt. Someone interpolates a debug value into a system message. Someone turns off caching while testing and forgets to turn it back on.
 
-A five-minute daily ritual is cheaper than any observability platform and catches 90% of these. The remaining 10% is what the platform is for — and by then you'll know exactly what you need from it.
+A five-minute daily ritual is cheaper than any observability platform and catches 90% of these. The remaining 10% is what the platform is for, and by then you'll know exactly what you need from it.
 
 The discipline is the tool. The dashboard is just where you write it down.

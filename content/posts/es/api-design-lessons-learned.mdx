@@ -7,7 +7,7 @@ category: "Ingeniería Backend"
 tags: ["Diseño de API", "REST", "GraphQL", "Backend", "Arquitectura"]
 author: "Osvaldo Restrepo"
 translationOf: "api-design-lessons-learned"
-tldr: "Un buen diseño de API es en realidad empatía disfrazada de ingeniería. Pon la versión en la URL (confía en mí), usa paginación basada en cursores para cualquier cosa que se mueva, trata las respuestas de error como una funcionalidad del producto, ponle claves de idempotencia a cada mutación, y solo recurre a GraphQL cuando hayas medido de verdad el problema que resuelve. Cada atajo que tomas en el diseño de API eventualmente va a despertar a alguien a las 2 AM — y ese alguien podrías ser tú."
+tldr: "Un buen diseño de API es en realidad empatía disfrazada de ingeniería. Pon la versión en la URL (confía en mí), usa paginación basada en cursores para cualquier cosa que se mueva, trata las respuestas de error como una funcionalidad del producto, ponle claves de idempotencia a cada mutación, y solo recurre a GraphQL cuando hayas medido de verdad el problema que resuelve. Cada atajo que tomas en el diseño de API eventualmente va a despertar a alguien a las 2 AM, y ese alguien podrías ser tú."
 faqs:
   - question: "¿Debería usar versionado de API basado en URL o en headers?"
     answer: "El versionado basado en URL (por ejemplo, /v1/users) es más simple, más visible y más fácil de depurar. El versionado basado en headers es más 'puro' pero añade fricción para los consumidores. En la práctica, el versionado por URL gana para la mayoría de los equipos porque reduce los tickets de soporte y hace que el enrutamiento sea directo."
@@ -51,7 +51,7 @@ He probado los tres. En producción. Con consumidores reales. Y estoy aquí para
 
 El tema con el versionado basado en headers es este: es técnicamente elegante. Roy Fielding probablemente lo aprobaría. Pero cada vez que lo he usado, los desarrolladores se lo pierden. Abren curl, le pegan al endpoint, obtienen el comportamiento de v1, e inmediatamente abren un bug diciendo que v2 está rota. He recibido este exacto ticket de soporte al menos cuatro veces. CUATRO. Con el versionado por URL, la versión te está mirando a la cara. Sin ambigüedad, sin conversaciones de "¿te acordaste de poner el header?" Simplemente `/v2/users` y sabes exactamente lo que vas a recibir.
 
-(Y antes de que alguien venga con "pero el versionado por URL no es REST verdadero" — te prometo que a tus usuarios no les importa. Les importa poder probar tu API desde la barra de direcciones del navegador. No me arroben.)
+(Y antes de que alguien venga con "pero el versionado por URL no es REST verdadero", te prometo que a tus usuarios no les importa. Les importa poder probar tu API desde la barra de direcciones del navegador. No me arroben.)
 
 <Callout type="tip" title="Regla General de Versionado">
 Usa versionado por ruta URL (`/v1/`, `/v2/`) para APIs públicas y la mayoría de APIs internas. Reserva el versionado basado en headers para casos donde genuinamente necesitas negociación de contenido, como servir diferentes formatos de respuesta desde el mismo endpoint.
@@ -115,7 +115,7 @@ La paginación por offset (`?page=3&limit=20`) es lo primero que todo desarrolla
 
 Déjame contarte cómo aprendí esto por las malas. Teníamos un dashboard de soporte al cliente paginando a través de tickets abiertos. Un agente de soporte estaba en la página 3, leyendo los issues. Mientras tanto, llegó un ticket nuevo de alta prioridad. El agente hizo clic en "siguiente página" y... vio un ticket de la página anterior de nuevo. Luego se saltó un ticket completamente diferente. El offset se había corrido porque el dataset cambió debajo de sus pies. Cerró un duplicado y se perdió el issue urgente de verdad. Tiempos divertidos (ojalá estuviera bromeando).
 
-Para datos estáticos, offset está bien. Para cualquier otra cosa — y me refiero a cualquier otra cosa — la paginación basada en cursores es la respuesta.
+Para datos estáticos, offset está bien. Para cualquier otra cosa, y me refiero a cualquier otra cosa, la paginación basada en cursores es la respuesta.
 
 ```typescript
 // Offset pagination - simple but fragile
@@ -207,7 +207,7 @@ Una buena respuesta de error le ahorra al consumidor tener que leer tu documenta
 }
 ```
 
-¿Ves ese campo `received`? Ese pequeño detalle ahorra TANTÍSIMO ida y vuelta. En vez de "tu email es inválido" (que lleva a "¡no lo es, ya lo revisé!"), les muestras exactamente lo que recibiste. Nueve de cada diez veces, detectan el problema inmediatamente — un espacio de más, un dominio faltante, lo que sea. Acabas de ahorrarte un ticket de soporte y a ellos treinta minutos de confusión.
+¿Ves ese campo `received`? Ese pequeño detalle ahorra TANTÍSIMO ida y vuelta. En vez de "tu email es inválido" (que lleva a "¡no lo es, ya lo revisé!"), les muestras exactamente lo que recibiste. Nueve de cada diez veces, detectan el problema inmediatamente: un espacio de más, un dominio faltante, lo que sea. Acabas de ahorrarte un ticket de soporte y a ellos treinta minutos de confusión.
 
 La estructura a la que llegué después de años de iteración (y demasiados momentos de "¿por qué no incluí X desde el principio?"):
 
@@ -238,7 +238,7 @@ La estructura a la que llegué después de años de iteración (y demasiados mom
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-Fíjate que dije "códigos que realmente uso." He visto APIs que usan 15 códigos de estado diferentes, incluyendo joyas como 418 I'm A Teapot (sí, de verdad). Elige un conjunto pequeño. Úsalos consistentemente. Tus consumidores van a escribir switch statements contra estos — no los obligues a manejar códigos de estado HTTP de los que nunca han oído hablar.
+Fíjate que dije "códigos que realmente uso." He visto APIs que usan 15 códigos de estado diferentes, incluyendo joyas como 418 I'm A Teapot (sí, de verdad). Elige un conjunto pequeño. Úsalos consistentemente. Tus consumidores van a escribir switch statements contra estos, no los obligues a manejar códigos de estado HTTP de los que nunca han oído hablar.
 
 <Callout type="info" title="Estabilidad de Códigos de Error">
 Una vez que publicas un código de error como `VALIDATION_FAILED`, es parte del contrato de tu API. Los consumidores escribirán lógica `if (error.code === 'VALIDATION_FAILED')` contra él. Cambiar o eliminar códigos es un cambio incompatible.
@@ -275,7 +275,7 @@ function setRateLimitHeaders(res: Response, limiter: RateLimitInfo) {
 }
 ```
 
-Te ahorro el trabajo de aprenderlo por ti mismo: ten diferentes límites de tasa para diferentes endpoints. Una vez tuve un único límite de tasa global para toda una API. Sonaba simple. Limpio. Elegante. Luego un cliente cuyas lecturas legítimas de alto volumen (estaban sincronizando un catálogo de productos, totalmente razonable) se estaban limitando porque sus escrituras anteriores habían consumido la cuota. Sus lecturas eran baratas — solo pegándole a un caché. Sus escrituras tocaban tres bases de datos y un modelo de ML. Mismo límite de tasa para ambos. Todavía me da vergüenza pensarlo.
+Te ahorro el trabajo de aprenderlo por ti mismo: ten diferentes límites de tasa para diferentes endpoints. Una vez tuve un único límite de tasa global para toda una API. Sonaba simple. Limpio. Elegante. Luego un cliente cuyas lecturas legítimas de alto volumen (estaban sincronizando un catálogo de productos, totalmente razonable) se estaban limitando porque sus escrituras anteriores habían consumido la cuota. Sus lecturas eran baratas, solo pegándole a un caché. Sus escrituras tocaban tres bases de datos y un modelo de ML. Mismo límite de tasa para ambos. Todavía me da vergüenza pensarlo.
 
 ¿El endpoint de búsqueda costoso que dispara consultas de Elasticsearch en seis índices? Ese lleva un límite más estricto. ¿El simple GET-by-ID que le pega a Redis? Ese puede ser generoso. Tus límites de tasa deberían reflejar el costo real de la operación, no un número arbitrario que elegiste porque se veía redondo.
 
@@ -285,7 +285,7 @@ Si tu API procesa pagos, crea órdenes, envía emails, o hace literalmente cualq
 
 La primera vez que construí un endpoint de pagos sin claves de idempotencia, la integración de un cliente se topó con un timeout en una red lenta. Su lógica de reintentos se disparó. Procesamos el mismo pago dos veces. Al cliente le cobraron doble. Su cliente los llamó furioso. Ellos nos llamaron furiosos. Mi teléfono estuvo muy ruidoso esa tarde.
 
-El patrón de clave de idempotencia previene esto por completo, y ni siquiera es tan difícil de implementar — lo cual lo hace extra doloroso cuando te das cuenta de que debiste haberlo hecho desde el principio.
+El patrón de clave de idempotencia previene esto por completo, y ni siquiera es tan difícil de implementar, lo cual lo hace extra doloroso cuando te das cuenta de que debiste haberlo hecho desde el principio.
 
 ```typescript
 // Client sends a unique key with each mutation
@@ -328,7 +328,7 @@ async function handlePayment(req: Request, res: Response) {
 }
 ```
 
-Ahora le pongo claves de idempotencia a cada endpoint de mutación. A todos. Incluyendo — no estoy bromeando — endpoints en un tier gratuito que ni siquiera tocan dinero, porque me han quemado suficientes veces como para no confiar absolutamente en nada cuando se trata de solicitudes duplicadas. Las redes mienten. Los clientes reintentan. Los navegadores hacen doble submit de formularios. Los load balancers repiten solicitudes. Ponle la clave de idempotencia. Tu yo del futuro le comprará un café a tu yo del presente.
+Ahora le pongo claves de idempotencia a cada endpoint de mutación. A todos. Incluyendo, no estoy bromeando, endpoints en un tier gratuito que ni siquiera tocan dinero, porque me han quemado suficientes veces como para no confiar absolutamente en nada cuando se trata de solicitudes duplicadas. Las redes mienten. Los clientes reintentan. Los navegadores hacen doble submit de formularios. Los load balancers repiten solicitudes. Ponle la clave de idempotencia. Tu yo del futuro le comprará un café a tu yo del presente.
 
 <Callout type="warning" title="Trampa de las Claves de Idempotencia">
 Las claves de idempotencia deben estar delimitadas por usuario o clave de API. De lo contrario, dos usuarios diferentes podrían compartir accidentalmente una clave y uno obtendría la respuesta del otro. Siempre almacena `(key, user_id)` como la búsqueda compuesta.
@@ -338,7 +338,7 @@ Las claves de idempotencia deben estar delimitadas por usuario o clave de API. D
 
 Déjame contarte de la vez que pensé que los webhooks eran simples. "Es solo un POST HTTP a una URL," dije. "¿Qué podría salir mal?" dije. La respuesta, resulta, es todo. Todo puede salir mal.
 
-Los webhooks son la parte más poco confiable de cualquier integración. Las redes fallan, los servidores de los consumidores se caen, los certificados expiran, los firewalls se reconfiguran, y — mi favorito personal — un consumidor despliega un bug que retorna 200 OK pero en realidad no procesa el payload. (Este último es básicamente indetectable desde tu lado, y te va a perseguir.)
+Los webhooks son la parte más poco confiable de cualquier integración. Las redes fallan, los servidores de los consumidores se caen, los certificados expiran, los firewalls se reconfiguran, y, mi favorito personal, un consumidor despliega un bug que retorna 200 OK pero en realidad no procesa el payload. (Este último es básicamente indetectable desde tu lado, y te va a perseguir.)
 
 Diseña para todo esto.
 
@@ -378,7 +378,7 @@ Diseña para todo esto.
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-Ese diagrama del pipeline se ve limpio y ordenado. En la realidad, la primera versión de mi sistema de webhooks era "dispara y olvídate" — sin cola, sin reintentos, sin firmas. Si el POST fallaba, el evento simplemente... desaparecía. Al vacío. Un consumidor preguntó por qué le faltaba la mitad de sus notificaciones de órdenes y tuve que explicarle que habíamos estado silenciosamente tirando entregas de webhooks por tres semanas. Esa fue una reunión divertida (no fue una reunión divertida).
+Ese diagrama del pipeline se ve limpio y ordenado. En la realidad, la primera versión de mi sistema de webhooks era "dispara y olvídate", sin cola, sin reintentos, sin firmas. Si el POST fallaba, el evento simplemente... desaparecía. Al vacío. Un consumidor preguntó por qué le faltaba la mitad de sus notificaciones de órdenes y tuve que explicarle que habíamos estado silenciosamente tirando entregas de webhooks por tres semanas. Esa fue una reunión divertida (no fue una reunión divertida).
 
 Prácticas clave que me salvaron después de reconstruir todo desde cero:
 
@@ -401,7 +401,7 @@ const webhookPayload = {
 };
 ```
 
-Ese campo `id` está haciendo mucho más trabajo pesado de lo que parece. Les permite a los consumidores deduplicar, lo cual van a necesitar hacer porque tu lógica de reintentos inevitablemente va a entregar el mismo evento dos veces a veces. Es como darles un número de recibo — "sí, ya procesaste este, puedes saltártelo." Sin él, les estás pidiendo que de alguna manera adivinen si ya vieron este `order.completed` en particular. Spoiler: no lo van a adivinar.
+Ese campo `id` está haciendo mucho más trabajo pesado de lo que parece. Les permite a los consumidores deduplicar, lo cual van a necesitar hacer porque tu lógica de reintentos inevitablemente va a entregar el mismo evento dos veces a veces. Es como darles un número de recibo: "sí, ya procesaste este, puedes saltártelo." Sin él, les estás pidiendo que de alguna manera adivinen si ya vieron este `order.completed` en particular. Spoiler: no lo van a adivinar.
 
 <Callout type="tip" title="Consejo para Consumidores de Webhooks">
 Siempre retorna 200 inmediatamente y procesa el payload del webhook de forma asíncrona. Si tu procesamiento tarda más de unos segundos, el emisor va a expirar y reintentar, causando entregas duplicadas. Usa el campo `id` del evento para deduplicar.
@@ -409,7 +409,7 @@ Siempre retorna 200 inmediatamente y procesa el payload del webhook de forma as�
 
 ## Evolución de API Sin Romper Clientes
 
-Este es el objetivo, y lo digo casi espiritualmente: nunca lances un v2. Cada cambio incompatible es un proyecto de migración para cada consumidor. No solo estás escribiendo código — estás creando tarea para otros desarrolladores. Desarrolladores que tienen sus propios deadlines, sus propias prioridades, y sus propias opiniones sobre si tu "mejorado" naming de campos valía la pena reescribir su integración.
+Este es el objetivo, y lo digo casi espiritualmente: nunca lances un v2. Cada cambio incompatible es un proyecto de migración para cada consumidor. No solo estás escribiendo código, estás creando tarea para otros desarrolladores. Desarrolladores que tienen sus propios deadlines, sus propias prioridades, y sus propias opiniones sobre si tu "mejorado" naming de campos valía la pena reescribir su integración.
 
 En cambio, evoluciono las APIs de forma aditiva. Piénsalo como renovar una casa mientras la gente vive en ella. Puedes agregar cuartos. Puedes agregar ventanas. Lo que definitivamente no puedes hacer es quitar la puerta principal y decir "la nueva puerta estará lista en seis meses."
 
@@ -440,7 +440,7 @@ res.set('Sunset', 'Sat, 01 Aug 2026 00:00:00 GMT');
 res.set('Link', '<https://api.example.com/v2/docs>; rel="successor-version"');
 ```
 
-Cuando absolutamente debes hacer un cambio incompatible — y a veces genuinamente debes, no soy ingenuo — ejecuta ambas versiones simultáneamente y dale a los consumidores una ventana de migración larga. Para APIs públicas, seis meses como mínimo. Para integraciones de socios, he mantenido endpoints deprecados vivos por más de un año, y cada vez que me he tentado a cortarlos antes, me he acordado del socio que me escribió en pánico porque tenía un deploy freeze y no podía migrar todavía. Empatía, gente. No es solo para terapeutas.
+Cuando absolutamente debes hacer un cambio incompatible (y a veces genuinamente debes, no soy ingenuo) ejecuta ambas versiones simultáneamente y dale a los consumidores una ventana de migración larga. Para APIs públicas, seis meses como mínimo. Para integraciones de socios, he mantenido endpoints deprecados vivos por más de un año, y cada vez que me he tentado a cortarlos antes, me he acordado del socio que me escribió en pánico porque tenía un deploy freeze y no podía migrar todavía. Empatía, gente. No es solo para terapeutas.
 
 Los headers de deprecación son un buen detalle, por cierto. La mayoría de los consumidores nunca los van a notar (seamos honestos), pero los que tienen herramientas automatizadas de verificación de dependencias sí, y esos son exactamente los consumidores a quienes quieres avisar.
 
@@ -495,7 +495,7 @@ El enfoque spec-first se siente lento al principio. ¡Estás escribiendo YAML cu
 
 He construido APIs tanto con REST como con GraphQL. Tengo opiniones. Fuertes. Y mi opinión más fuerte es esta: GraphQL es una herramienta poderosa que muchos equipos adoptan por las razones equivocadas.
 
-"Deberíamos usar GraphQL porque es lo que usa Airbnb/Shopify/GitHub" no es un argumento técnico. Es presión de grupo. Y lo digo como alguien que genuinamente le gusta GraphQL y lo ha usado exitosamente en producción. La palabra clave es "exitosamente" — es decir, realmente necesitábamos lo que provee, no solo lo que promete en la landing page.
+"Deberíamos usar GraphQL porque es lo que usa Airbnb/Shopify/GitHub" no es un argumento técnico. Es presión de grupo. Y lo digo como alguien que genuinamente le gusta GraphQL y lo ha usado exitosamente en producción. La palabra clave es "exitosamente": es decir, realmente necesitábamos lo que provee, no solo lo que promete en la landing page.
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -521,7 +521,7 @@ Fíjate que escribí "medido, no hipotético" junto al over-fetching. Eso es del
 
 El error más grande que veo: elegir GraphQL porque está de moda, y luego pasar los siguientes seis meses peleando con el caché (adiós, simples headers de caché HTTP), complejidad de autorización (auth por campo es un dolor especial), consultas N+1 (hola, DataLoader, mi viejo amigo), y la completa falta de manejo de errores estandarizado.
 
-El verdadero superpoder de GraphQL — y sí tiene uno — es el esquema tipado como contrato entre los equipos de frontend y backend. Si ese contrato te importa y tienes múltiples consumidores con necesidades de datos genuinamente diferentes, GraphQL vale la complejidad operacional. Si no, una API REST bien diseñada con OpenAPI es más simple, más predecible, más cacheable, y honestamente más agradable de depurar a las 3 AM.
+El verdadero superpoder de GraphQL, y sí tiene uno, es el esquema tipado como contrato entre los equipos de frontend y backend. Si ese contrato te importa y tienes múltiples consumidores con necesidades de datos genuinamente diferentes, GraphQL vale la complejidad operacional. Si no, una API REST bien diseñada con OpenAPI es más simple, más predecible, más cacheable, y honestamente más agradable de depurar a las 3 AM.
 
 ```typescript
 // GraphQL makes sense here: dashboard aggregating multiple services
@@ -562,6 +562,6 @@ La lista de verificación que repaso antes de lanzar cualquier API:
 7. **La especificación OpenAPI** se escribe primero y se mantiene sincronizada
 8. **Los cambios incompatibles** siguen un proceso de deprecación con fechas de sunset
 
-Nada de esto es revolucionario. Nada de esto te va a conseguir una charla en una conferencia ni un tweet viral. Pero nunca me he arrepentido de implementar ninguno de ellos, y me he arrepentido profundamente — de la manera en que solo un incidente de producción a las 3 AM te puede hacer arrepentir — cada vez que me salté uno.
+Nada de esto es revolucionario. Nada de esto te va a conseguir una charla en una conferencia ni un tweet viral. Pero nunca me he arrepentido de implementar ninguno de ellos, y me he arrepentido profundamente, de la manera en que solo un incidente de producción a las 3 AM te puede hacer arrepentir, cada vez que me salté uno.
 
 Diseña APIs como si fueras a ser tú el que las integra a medianoche. Porque tarde o temprano, lo serás.

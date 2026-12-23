@@ -143,7 +143,7 @@ Seis rondas de entrevista separadas para seis habilidades es demasiado. La buena
 Este es el formato que me gusta. Dale al candidato un repositorio pequeño con una función de LLM que funciona a veces. Por ejemplo, una función que extrae campos estructurados de correos de clientes: el número de pedido, el tipo de solicitud y si es urgente. Incluye un conjunto de evaluación diminuto, quizás diez o quince casos, con algunos que fallan actualmente.
 
 ```python
-# feature.py — punto de partida con fallas a propósito
+# feature.py - punto de partida con fallas a propósito
 def classify_email(email: str) -> dict:
     prompt = f"Read this email and tell me the order number, request type, and urgency.\n\n{email}"
     response = call_model(prompt)          # texto libre, sin esquema
@@ -151,7 +151,7 @@ def classify_email(email: str) -> dict:
 ```
 
 ```python
-# evals/cases.py — un conjunto de evaluación diminuto, algunos casos fallan hoy
+# evals/cases.py - un conjunto de evaluación diminuto, algunos casos fallan hoy
 CASES = [
     {"id": "basic-refund", "email": "Order 48213, I want a refund.",
      "expect": {"order_id": "48213", "type": "refund", "urgent": False}},

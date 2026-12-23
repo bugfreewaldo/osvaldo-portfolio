@@ -146,7 +146,7 @@ So we deliver **at least once**, and the receiver is responsible for making "at 
 export async function handleFileEvent(event: FileEvent, store: EventStore) {
   // Atomically record the event ID. If it already exists, we've seen it.
   const firstTime = await store.claim(event.id, { ttlDays: 7 });
-  if (!firstTime) return; // duplicate delivery, already handled — still return 200
+  if (!firstTime) return; // duplicate delivery, already handled - still return 200
 
   switch (event.type) {
     case "file.extraction.completed":
@@ -157,7 +157,7 @@ export async function handleFileEvent(event: FileEvent, store: EventStore) {
 }
 ```
 
-The `claim` must be atomic — an insert with a unique constraint, or a conditional write — not a "check, then insert" pair, which lets two concurrent deliveries both think they are first. And the handler should return a 2xx for duplicates. A duplicate is not an error; it is the system working as designed. If you return an error, the sender retries again, and you have built a tiny loop.
+The `claim` must be atomic (an insert with a unique constraint, or a conditional write) not a "check, then insert" pair, which lets two concurrent deliveries both think they are first. And the handler should return a 2xx for duplicates. A duplicate is not an error; it is the system working as designed. If you return an error, the sender retries again, and you have built a tiny loop.
 
 <Callout type="tip" title="Make the handler idempotent too, not just the gate">
 The event-ID check is your first line of defense. Your second is writing handlers whose effects are naturally idempotent: "set status to ready" instead of "increment counter," upserts instead of inserts. When the gate fails for some unforeseen reason, idempotent effects mean a duplicate still does no harm.
@@ -224,7 +224,7 @@ All of this is useless if it lives only in my head, so the file service publishe
 ```
 DELIVERY      at least once. Duplicates will happen.
 ORDER         not guaranteed. Use data.version; fetch current state.
-SIGNATURE     X-Signature: t=..,v1=.. — HMAC-SHA256 over "t.rawBody".
+SIGNATURE     X-Signature: t=..,v1=.. - HMAC-SHA256 over "t.rawBody".
               Reject if |now - t| over 300s. Constant-time compare.
 RETRIES       exponential backoff + jitter, 8 attempts over ~1.5 days.
 TIMEOUT       respond 2xx within 10s or the attempt counts as failed.

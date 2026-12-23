@@ -1,13 +1,13 @@
 ---
 title: "Modelado de Datos para el Mundo Real: Más Allá de los Ejemplos de Tutorial"
-description: "Los patrones de modelado de datos que los tutoriales convenientemente omiten — datos temporales, eliminación lógica, asociaciones polimórficas, registros de auditoría, máquinas de estado, manejo de múltiples monedas, y los momentos en que te das cuenta de que tu hermoso esquema normalizado necesita ensuciarse las manos. Aprendido por las malas para que tú no tengas que hacerlo."
+description: "Los patrones de modelado de datos que los tutoriales convenientemente omiten: datos temporales, eliminación lógica, asociaciones polimórficas, registros de auditoría, máquinas de estado, manejo de múltiples monedas, y los momentos en que te das cuenta de que tu hermoso esquema normalizado necesita ensuciarse las manos. Aprendido por las malas para que tú no tengas que hacerlo."
 date: 2026-03-02
 published: true
 category: "Diseño de Sistemas"
 tags: ["Modelado de Datos", "Base de Datos", "PostgreSQL", "Diseño de Esquemas", "Arquitectura"]
 author: "Osvaldo Restrepo"
 translationOf: "data-modeling-real-world"
-tldr: "Los esquemas de tutorial se desmoronan en produccion mas rapido que un castillo de arena en marea alta. Los datos reales tienen dimensiones temporales que tu PM preguntara en el dia 30, requisitos de auditoria que compliance exigira en el dia 60, y polimorfismo desordenado que hace llorar a tu bonito ERD. Usa columnas de valid-time para datos historicos, implementa eliminacion logica solo cuando realmente la necesites (no 'por si acaso'), evita EAV como la peste que es, modela maquinas de estado explicitamente en tu esquema, y desnormaliza deliberadamente — no accidentalmente. Tu base de datos es tu ultima linea de defensa contra datos malos, asi que hazla ganarse el sueldo."
+tldr: "Los esquemas de tutorial se desmoronan en produccion mas rapido que un castillo de arena en marea alta. Los datos reales tienen dimensiones temporales que tu PM preguntara en el dia 30, requisitos de auditoria que compliance exigira en el dia 60, y polimorfismo desordenado que hace llorar a tu bonito ERD. Usa columnas de valid-time para datos historicos, implementa eliminacion logica solo cuando realmente la necesites (no 'por si acaso'), evita EAV como la peste que es, modela maquinas de estado explicitamente en tu esquema, y desnormaliza deliberadamente, no accidentalmente. Tu base de datos es tu ultima linea de defensa contra datos malos, asi que hazla ganarse el sueldo."
 faqs:
   - question: "¿Debería usar eliminación lógica o eliminación física?"
     answer: "Usa eliminación lógica solo cuando tengas un requisito de negocio concreto para recuperación de datos o pistas de auditoría. De lo contrario, la eliminación física con una tabla de archivo es más simple y evita la sobrecarga de rendimiento y complejidad de consultas al filtrar registros eliminados en todas partes."
@@ -26,11 +26,11 @@ Luego tu PM pregunta "¿podemos ver cuál era el precio cuando hicieron el pedid
 
 He modelado bases de datos para sistemas de salud donde un tipo de dato equivocado podía literalmente afectar los resultados de pacientes, plataformas financieras donde un error de redondeo de punto flotante a través de millones de transacciones se convirtió en *dinero real que faltaba*, y productos SaaS multi-tenant donde los datos de un cliente filtrándose en los resultados de consulta de otro es un evento que termina con la empresa. Los patrones que importan en producción rara vez son los que se enseñan en los tutoriales, y la distancia entre un ERD de libro de texto de ciencias de la computación y un esquema que sobrevive el contacto con usuarios reales es aproximadamente la distancia entre un avión de papel y un 747.
 
-Este post cubre los patrones a los que sigo recurriendo — los que desearía que alguien me hubiera enseñado antes de aprenderlos a las 2 AM mirando fijamente una base de datos en producción que estaba perdiendo datos silenciosamente.
+Este post cubre los patrones a los que sigo recurriendo: los que desearía que alguien me hubiera enseñado antes de aprenderlos a las 2 AM mirando fijamente una base de datos en producción que estaba perdiendo datos silenciosamente.
 
 ## Datos Temporales: Tus Datos Tienen una Dimensión de Tiempo (Y Ya Te Está Mordiendo)
 
-Una historia. Al principio de mi carrera, construí un sistema de e-commerce. Los productos tenían precios. Columna simple: `price NUMERIC(10,2)`. Hermoso. Luego un cliente llamó a soporte y dijo "me cobraron $49.99 pero la página del producto dice $39.99." Ambos tenían razón — habíamos actualizado el precio después de su pedido, y no había registro de cuál era el precio cuando realmente lo compraron. El `UPDATE` había destruido alegremente esa información para siempre.
+Una historia. Al principio de mi carrera, construí un sistema de e-commerce. Los productos tenían precios. Columna simple: `price NUMERIC(10,2)`. Hermoso. Luego un cliente llamó a soporte y dijo "me cobraron $49.99 pero la página del producto dice $39.99." Ambos tenían razón: habíamos actualizado el precio después de su pedido, y no había registro de cuál era el precio cuando realmente lo compraron. El `UPDATE` había destruido alegremente esa información para siempre.
 
 La mayoría de los tutoriales tratan los datos como si existieran en un presente eterno. Una fila tiene un valor, actualizas el valor, el valor anterior deja de existir. En realidad, casi todo dominio de negocio necesita responder: "¿Cuál era el valor en un punto específico del tiempo?" Y si no planificaste para esa pregunta, la respuesta es: "No tenemos idea, y no podemos averiguarlo."
 
@@ -97,7 +97,7 @@ WHERE employee_id = 1
 ```
 
 <Callout type="tip" title="Tipos Range de PostgreSQL">
-La restricción EXCLUDE con tstzrange previene períodos de salario superpuestos para el mismo empleado a nivel de base de datos. No se necesita código de aplicación — la base de datos hace la validación por ti. Esta es una de las características más subutilizadas de PostgreSQL, y genuinamente me emociono un poco cada vez que la uso. Es hermosa. Otras bases de datos desearían tener esto. Tu código de aplicación *va* a tener bugs que dejen colarse períodos superpuestos. La restricción EXCLUDE no.
+La restricción EXCLUDE con tstzrange previene períodos de salario superpuestos para el mismo empleado a nivel de base de datos. No se necesita código de aplicación, la base de datos hace la validación por ti. Esta es una de las características más subutilizadas de PostgreSQL, y genuinamente me emociono un poco cada vez que la uso. Es hermosa. Otras bases de datos desearían tener esto. Tu código de aplicación *va* a tener bugs que dejen colarse períodos superpuestos. La restricción EXCLUDE no.
 </Callout>
 
 Esa restricción `EXCLUDE USING gist` está haciendo más trabajo del que parece. Sin ella, estás dependiendo de tu código de aplicación para asegurar que un empleado nunca tenga dos registros de salario concurrentes. Tu código de aplicación va a tener casos extremos alrededor de race conditions, importaciones masivas, y ese desarrollador que escribe un script de migración que no verifica superposiciones. La restricción de base de datos no tiene casos extremos. Simplemente dice no.
@@ -207,7 +207,7 @@ BEFORE DELETE ON orders
 FOR EACH ROW EXECUTE FUNCTION archive_order();
 ```
 
-La belleza de este patrón: tu tabla principal se mantiene limpia. Sin registros fantasma. Sin cláusulas `WHERE` olvidadas. Sin degradación de rendimiento de una tabla que solo crece y nunca se reduce. Las restricciones unique funcionan normalmente. El cumplimiento GDPR es directo — controlas exactamente qué va al archivo y puedes purgarlo independientemente. Y si alguna vez necesitas "des-eliminar" algo, tienes el registro completo ahí en la tabla de archivo.
+La belleza de este patrón: tu tabla principal se mantiene limpia. Sin registros fantasma. Sin cláusulas `WHERE` olvidadas. Sin degradación de rendimiento de una tabla que solo crece y nunca se reduce. Las restricciones unique funcionan normalmente. El cumplimiento GDPR es directo: controlas exactamente qué va al archivo y puedes purgarlo independientemente. Y si alguna vez necesitas "des-eliminar" algo, tienes el registro completo ahí en la tabla de archivo.
 
 <Callout type="warning" title="Cuándo la Eliminación Lógica Realmente Es lo Correcto">
 Usa eliminación lógica cuando la entidad eliminada todavía es referenciada por registros activos y necesitas mostrar sus datos (por ejemplo, un usuario eliminado cuyos comentarios siguen siendo visibles), o cuando tu dominio requiere una funcionalidad de "deshacer" con una ventana de tiempo corta. Estos son casos de uso reales. "Quizás lo necesitemos algún día" no es un caso de uso real. He eliminado más columnas `deleted_at` de esquemas de las que he agregado.
@@ -215,7 +215,7 @@ Usa eliminación lógica cuando la entidad eliminada todavía es referenciada po
 
 ## Asociaciones Polimórficas: La Forma Correcta (Después de Hacerlo Mal Tres Veces)
 
-Las asociaciones polimórficas — donde una tabla referencia múltiples otras tablas — son uno de esos patrones donde la solución fácil está mal y la solución correcta se siente como exceso. Comentarios en posts, fotos y eventos. Notificaciones sobre pedidos, mensajes y eventos del sistema. Feeds de actividad que abarcan cada tipo de entidad en tu sistema.
+Las asociaciones polimórficas, donde una tabla referencia múltiples otras tablas, son uno de esos patrones donde la solución fácil está mal y la solución correcta se siente como exceso. Comentarios en posts, fotos y eventos. Notificaciones sobre pedidos, mensajes y eventos del sistema. Feeds de actividad que abarcan cada tipo de entidad en tu sistema.
 
 La primera vez que necesité esto, hice lo que todo desarrollador de Rails hace. Dos columnas: `commentable_type` (¡un string!) y `commentable_id` (un entero que podía referirse a cualquier tabla). Funcionó. Se desplegó. Y luego seis meses después, alguien renombró el modelo `Photo` a `Image`, y de repente cada referencia polimórfica a fotos estaba rota porque la columna de tipo todavía decía "Photo." Ninguna restricción de clave foránea atrapó esto. Ninguna migración advirtió sobre ello. Nos enteramos por reportes de bugs de usuarios. (Sí, he hecho esto.)
 
@@ -260,7 +260,7 @@ CREATE TABLE photo_comments (
 
 El enfoque de tablas intermedias preserva la integridad referencial, permite claves foráneas adecuadas y escala a cualquier número de tipos padre sin modificar la tabla de comentarios. Sí, son más tablas. Sí, son más joins. Pero tu base de datos realmente *prevendrá* datos inválidos en lugar de almacenar alegremente referencias a filas que no existen en tablas que quizás fueron renombradas. Me quedo con el `JOIN` extra sobre la incertidumbre de "me pregunto si este comentario todavía tiene un padre válido" absolutamente siempre.
 
-El enfoque de FK nullable (la opción "MEJOR") funciona bien cuando tienes 2-4 tipos padre y no esperas más. Una vez que llegas a 5+, la restricción CHECK se vuelve difícil de manejar y agregar un nuevo tipo padre requiere un ALTER TABLE. El enfoque de tablas intermedias escala indefinidamente — simplemente creas una nueva tabla de unión.
+El enfoque de FK nullable (la opción "MEJOR") funciona bien cuando tienes 2-4 tipos padre y no esperas más. Una vez que llegas a 5+, la restricción CHECK se vuelve difícil de manejar y agregar un nuevo tipo padre requiere un ALTER TABLE. El enfoque de tablas intermedias escala indefinidamente: simplemente creas una nueva tabla de unión.
 
 ## El Anti-Patrón EAV (También Conocido Como El Camino al Infierno Está Pavimentado con Esquemas Flexibles)
 
@@ -269,7 +269,7 @@ Entity-Attribute-Value. Tres palabras inocentes que han causado más sufrimiento
 He heredado dos sistemas EAV en mi carrera. El primero tenía 47 millones de filas en la tabla de atributos para 200,000 productos. Una consulta para encontrar todos los productos con peso mayor a 5kg tardaba 45 segundos. El segundo había estado en producción por cuatro años, y para ese punto, el mismo nombre de atributo estaba escrito de tres formas diferentes a través de distintos registros ("color", "Color", "colour"), había precios almacenados como strings con símbolos de moneda incrustados ("$49.99"), y alguien había almacenado un blob JSON como un solo valor de atributo. Flexibilidad total, sin duda.
 
 ```sql
--- The EAV anti-pattern — DO NOT DO THIS
+-- The EAV anti-pattern - DO NOT DO THIS
 CREATE TABLE product_attributes (
   product_id  BIGINT REFERENCES products(id),
   attr_name   VARCHAR(100),
@@ -286,7 +286,7 @@ WHERE pa.attr_name = 'weight'
 -- No index can help. No type safety. No constraints.
 ```
 
-El problema fundamental de EAV es que toma todo en lo que la base de datos relacional es buena — seguridad de tipos, restricciones, indexación, optimización de consultas — y lo tira a la basura. Tu base de datos se convierte en un key-value store glorificado, excepto más lento que un key-value store real porque todavía tiene la sobrecarga de un motor relacional.
+El problema fundamental de EAV es que toma todo en lo que la base de datos relacional es buena (seguridad de tipos, restricciones, indexación, optimización de consultas) y lo tira a la basura. Tu base de datos se convierte en un key-value store glorificado, excepto más lento que un key-value store real porque todavía tiene la sobrecarga de un motor relacional.
 
 ### Qué Usar en Su Lugar
 
@@ -340,7 +340,7 @@ Usar JSONB para atributos dinámicos no es lo mismo que el anti-patrón EAV, y v
 
 ## Máquinas de Estado en la Base de Datos (Porque el Código de Aplicación Tiene Bugs)
 
-Estados de pedidos, flujos de aprobación, ciclos de vida de tickets, estados de suscripciones — todos son máquinas de estado. Y esto es lo que los tutoriales no enfatizan lo suficiente: si solo aplicas transiciones de estado válidas en tu código de aplicación, alguien *va* a encontrar la forma de poner un pedido en un estado inválido. Un script de actualización masiva que no verifica transiciones. Una race condition entre dos solicitudes concurrentes. Un desarrollador bien intencionado que agrega un "arreglo rápido" que se salta la validación. He visto pedidos ir de "borrador" directamente a "entregado" (saltándose, ya sabes, toda la parte del "envío"), y suscripciones que estaban simultáneamente "activas" y "canceladas."
+Estados de pedidos, flujos de aprobación, ciclos de vida de tickets, estados de suscripciones, todos son máquinas de estado. Y esto es lo que los tutoriales no enfatizan lo suficiente: si solo aplicas transiciones de estado válidas en tu código de aplicación, alguien *va* a encontrar la forma de poner un pedido en un estado inválido. Un script de actualización masiva que no verifica transiciones. Una race condition entre dos solicitudes concurrentes. Un desarrollador bien intencionado que agrega un "arreglo rápido" que se salta la validación. He visto pedidos ir de "borrador" directamente a "entregado" (saltándose, ya sabes, toda la parte del "envío"), y suscripciones que estaban simultáneamente "activas" y "canceladas."
 
 Modela tus máquinas de estado explícitamente en la base de datos. Deja que la base de datos sea el portero que revisa las identificaciones en la puerta.
 
@@ -426,7 +426,7 @@ Agregué este patrón a un sistema que había estado funcionando por dos años s
 
 Si tu aplicación maneja dinero en múltiples monedas, necesitas almacenar la moneda con cada monto monetario. Siempre. Sin excepciones. "Solo soportamos USD" es una condición temporal que tu PM cambiará de opinión la semana antes de un lanzamiento importante (pregúntame cómo lo sé).
 
-Pero la trampa real no es la multi-moneda — es el punto flotante. Una vez pasé tres días rastreando un bug donde un reporte de conciliación financiera estaba desfasado $0.03. Tres centavos. A través de un millón de transacciones. ¿El culpable? Alguien había usado `FLOAT` en lugar de `NUMERIC` para un cálculo intermedio. Los errores de redondeo se acumularon silenciosamente, transacción tras transacción, hasta que la discrepancia fue lo suficientemente grande para que contabilidad la notara. Tres centavos no suena a mucho hasta que tu auditor te dice que significa que tus libros no cuadran.
+Pero la trampa real no es la multi-moneda, es el punto flotante. Una vez pasé tres días rastreando un bug donde un reporte de conciliación financiera estaba desfasado $0.03. Tres centavos. A través de un millón de transacciones. ¿El culpable? Alguien había usado `FLOAT` en lugar de `NUMERIC` para un cálculo intermedio. Los errores de redondeo se acumularon silenciosamente, transacción tras transacción, hasta que la discrepancia fue lo suficientemente grande para que contabilidad la notara. Tres centavos no suena a mucho hasta que tu auditor te dice que significa que tus libros no cuadran.
 
 ```sql
 CREATE TABLE transactions (
@@ -466,12 +466,12 @@ CREATE TABLE exchange_rates (
 ¿Notas la restricción `EXCLUDE USING gist` en las tasas de cambio? Mismo patrón que la tabla temporal de salarios. Previene períodos de tasa superpuestos para el mismo par de monedas. Porque si tienes dos tasas conflictivas de USD a EUR para el mismo período de tiempo, cada conversión durante esa superposición es ambigua, y "ambiguo" en sistemas financieros se traduce directamente a "hallazgo costoso de auditoría."
 
 <Callout type="warning" title="El Dinero No Es un Float">
-Nunca uses FLOAT o DOUBLE para valores monetarios. Nunca. No me importa si "funciona en testing." Usa NUMERIC (PostgreSQL) o DECIMAL con precisión explícita. La aritmética de punto flotante introduce errores de redondeo que se acumulan silenciosamente. ¿Esa discrepancia de $0.03 que mencioné? Tomó tres días encontrarla porque los montos de transacciones individuales todos *se veían* correctos — el error solo aparecía en las agregaciones. Un error de fracción de centavo multiplicado a través de millones de transacciones se convierte en dinero real, hallazgos reales de auditoría y conversaciones reales con tu equipo de compliance que no quieres tener.
+Nunca uses FLOAT o DOUBLE para valores monetarios. Nunca. No me importa si "funciona en testing." Usa NUMERIC (PostgreSQL) o DECIMAL con precisión explícita. La aritmética de punto flotante introduce errores de redondeo que se acumulan silenciosamente. ¿Esa discrepancia de $0.03 que mencioné? Tomó tres días encontrarla porque los montos de transacciones individuales todos *se veían* correctos: el error solo aparecía en las agregaciones. Un error de fracción de centavo multiplicado a través de millones de transacciones se convierte en dinero real, hallazgos reales de auditoría y conversaciones reales con tu equipo de compliance que no quieres tener.
 </Callout>
 
 ## Event Sourcing Lite (Para Gente Que Quiere Historial Sin el Doctorado)
 
-El event sourcing completo — almacenar cada cambio de estado como un evento inmutable y reconstruir el estado actual reproduciendo el log de eventos — es poderoso, fascinante, y aproximadamente 10 veces más complejo de lo que la mayoría de los equipos se dan cuenta cuando deciden adoptarlo. He visto implementaciones de event sourcing que empezaron con entusiasmo y terminaron con equipos pasando más tiempo manteniendo la infraestructura de eventos que construyendo features.
+El event sourcing completo, almacenar cada cambio de estado como un evento inmutable y reconstruir el estado actual reproduciendo el log de eventos, es poderoso, fascinante, y aproximadamente 10 veces más complejo de lo que la mayoría de los equipos se dan cuenta cuando deciden adoptarlo. He visto implementaciones de event sourcing que empezaron con entusiasmo y terminaron con equipos pasando más tiempo manteniendo la infraestructura de eventos que construyendo features.
 
 Para la mayoría de las aplicaciones, lo que yo llamo "event sourcing lite" te da el 80% de los beneficios con el 20% de la complejidad. Y honestamente, ese 80% es la parte que realmente necesitabas.
 
@@ -500,7 +500,7 @@ CREATE INDEX idx_order_events_order ON order_events(order_id, created_at);
 CREATE INDEX idx_order_events_type ON order_events(event_type);
 ```
 
-El patrón: tu tabla principal mantiene el estado actual para lecturas rápidas — sin reproducir eventos para averiguar cómo luce un pedido ahora mismo. La tabla de eventos captura cada cambio para auditoría, depuración, analítica, y esos momentos maravillosos cuando un cliente dice "definitivamente yo no cancelé ese pedido" y puedes sacar el log de eventos mostrando el timestamp exacto, su user ID y la dirección IP desde la que vino la cancelación. (No es que esté resentido por algún incidente específico.)
+El patrón: tu tabla principal mantiene el estado actual para lecturas rápidas, sin reproducir eventos para averiguar cómo luce un pedido ahora mismo. La tabla de eventos captura cada cambio para auditoría, depuración, analítica, y esos momentos maravillosos cuando un cliente dice "definitivamente yo no cancelé ese pedido" y puedes sacar el log de eventos mostrando el timestamp exacto, su user ID y la dirección IP desde la que vino la cancelación. (No es que esté resentido por algún incidente específico.)
 
 Obtienes lo mejor de ambos mundos sin la complejidad de reconstruir estado a partir de eventos, manejar versionado de eventos, gestionar snapshots, o explicarle a tu equipo por qué las lecturas ahora requieren procesar 400 eventos para averiguar el precio actual de un producto.
 
@@ -567,7 +567,7 @@ La normalización es el valor predeterminado. La desnormalización es la optimiz
 
 He visto equipos desnormalizar desde el día uno "porque lo vamos a necesitar para rendimiento" y luego pasar meses manteniendo lógica de sincronización entre fuentes de datos redundantes. También he visto equipos negarse a desnormalizar incluso cuando su dashboard tarda 12 segundos en cargar porque "la normalización es la forma correcta." Ambos extremos están mal.
 
-Mi regla: si puedes señalar una consulta específica que es lenta, mostrarme el output de `EXPLAIN ANALYZE` probando que los joins son el cuello de botella (no índices faltantes, no consultas N+1, no un full table scan que podrías arreglar con una cláusula `WHERE`), y ya probaste vistas materializadas y caching — *entonces* podemos hablar de desnormalización.
+Mi regla: si puedes señalar una consulta específica que es lenta, mostrarme el output de `EXPLAIN ANALYZE` probando que los joins son el cuello de botella (no índices faltantes, no consultas N+1, no un full table scan que podrías arreglar con una cláusula `WHERE`), y ya probaste vistas materializadas y caching, *entonces* podemos hablar de desnormalización.
 
 ```sql
 -- Normalized: correct but slow for dashboards
@@ -604,15 +604,15 @@ CREATE UNIQUE INDEX idx_order_summaries_id ON order_summaries(order_id);
 REFRESH MATERIALIZED VIEW CONCURRENTLY order_summaries;
 ```
 
-Las vistas materializadas son a menudo el punto dulce entre "normalización pura con consultas lentas" y "desnormalización completa con pesadillas de sincronización." La base de datos mantiene los datos desnormalizados por ti. Solo los refrescas cuando necesitas. Es como tener un caché que habla SQL. La palabra clave `CONCURRENTLY` significa que el refresco no bloquea lecturas — los usuarios pueden seguir consultando los datos anteriores mientras los nuevos datos se están computando.
+Las vistas materializadas son a menudo el punto dulce entre "normalización pura con consultas lentas" y "desnormalización completa con pesadillas de sincronización." La base de datos mantiene los datos desnormalizados por ti. Solo los refrescas cuando necesitas. Es como tener un caché que habla SQL. La palabra clave `CONCURRENTLY` significa que el refresco no bloquea lecturas, los usuarios pueden seguir consultando los datos anteriores mientras los nuevos datos se están computando.
 
 La regla: mantén las tablas normalizadas como tu fuente de verdad. Siempre. Las vistas desnormalizadas, cachés e índices de búsqueda son datos derivados que siempre pueden reconstruirse desde la fuente. Si tus datos desnormalizados alguna vez entran en conflicto con tus datos normalizados, los datos normalizados ganan. Sin excepciones.
 
 ## Lecciones Aprendidas (Por las Malas, Obviamente)
 
-Después de modelar bases de datos en dominios de salud, finanzas y SaaS — y después de cada error descrito en este post (sí, todos ellos, algunos más de una vez) — estos son los principios a los que sigo volviendo:
+Después de modelar bases de datos en dominios de salud, finanzas y SaaS (y después de cada error descrito en este post (sí, todos ellos, algunos más de una vez)) estos son los principios a los que sigo volviendo:
 
-1. **Modela el tiempo explícitamente.** Casi todo dominio tiene requisitos temporales que el PM todavía no ha pensado pero va a preguntar en el mes dos. Agrega valid_from y valid_to temprano — retrofitear datos temporales en un esquema existente es una de las migraciones más dolorosas que he hecho. Esencialmente tienes que reescribir cada consulta que toca la tabla.
+1. **Modela el tiempo explícitamente.** Casi todo dominio tiene requisitos temporales que el PM todavía no ha pensado pero va a preguntar en el mes dos. Agrega valid_from y valid_to temprano: retrofitear datos temporales en un esquema existente es una de las migraciones más dolorosas que he hecho. Esencialmente tienes que reescribir cada consulta que toca la tabla.
 2. **Aplica invariantes en la base de datos.** Restricciones CHECK, restricciones EXCLUDE, triggers. Tu código de aplicación tiene bugs. Tu ORM tiene peculiaridades. Ese script de importación masiva que alguien escribió a las 6 PM de un viernes definitivamente tiene bugs. La base de datos es tu última línea de defensa, y nunca se cansa, nunca toma atajos y nunca dice "bah, probablemente está bien."
 3. **Separa el estado actual del historial.** Mantén tus tablas principales ligeras para lecturas rápidas. Usa tablas de eventos o tablas de auditoría para el registro histórico. No hagas que tu hot path de consultas nade a través de diez años de registros históricos para encontrar el valor actual.
 4. **Prefiere JSONB sobre EAV.** Si necesitas atributos flexibles, JSONB te da indexación, validación y sintaxis de consulta que no te hacen querer dejar la ingeniería. EAV te da una tabla con 50 millones de filas y consultas que tardan un minuto. La elección no es difícil.
@@ -631,7 +631,7 @@ Snodgrass, R. T. (2000). *Developing Time-Oriented Database Applications in SQL*
 
 Kleppmann, M. (2017). *Designing Data-Intensive Applications*. O'Reilly Media.
 
-Winand, M. (2024). *Use The Index, Luke — SQL Indexing and Tuning*. https://use-the-index-luke.com
+Winand, M. (2024). *Use The Index, Luke: SQL Indexing and Tuning*. https://use-the-index-luke.com
 
 ---
 

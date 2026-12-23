@@ -40,7 +40,7 @@ export default function NowPage() {
             </div>
             <div className="space-y-3 text-zinc-600 dark:text-zinc-400 leading-relaxed">
               <p>
-                CTO of <strong className="text-zinc-900 dark:text-white">TheGreyMatter.ai</strong> (since March 2026) — leading <strong className="text-zinc-900 dark:text-white">GreyMatter 3.0</strong>, the platform backbone behind 17+ vertical AI apps (DueDiligence9, Forecast9, Contracts9, Culture9, OrgDesign9, Pipeline9, SupplyChain9, Board9, and more). Building the shared identity, file, and communications services; MCP servers that expose Snapshot9 / 9Vectors / Measurement13 to Claude; agentic systems (The Fixer, Vector_10, TheHacker); and native iOS + Android clients.
+                CTO of <strong className="text-zinc-900 dark:text-white">TheGreyMatter.ai</strong> (since March 2026), leading <strong className="text-zinc-900 dark:text-white">GreyMatter 3.0</strong>, the platform backbone behind 17+ vertical AI apps (DueDiligence9, Forecast9, Contracts9, Culture9, OrgDesign9, Pipeline9, SupplyChain9, Board9, and more). Building the shared identity, file, and communications services; MCP servers that expose Snapshot9 / 9Vectors / Measurement13 to Claude; agentic systems (The Fixer, Vector_10, TheHacker); and native iOS + Android clients.
               </p>
               <p>
                 On the side, I continue maintaining and evolving <strong className="text-zinc-900 dark:text-white">MILA</strong>, an AI assistant for NICU families, and <strong className="text-zinc-900 dark:text-white">BudgetCopilot</strong>, a personal AI finance agent.
@@ -61,7 +61,7 @@ export default function NowPage() {
                 Pursuing my <strong className="text-zinc-900 dark:text-white">PhD in AI with medical research focus</strong> at the University of the Cumberlands. Currently researching AI applications in clinical decision support systems.
               </p>
               <p>
-                Also working on a <strong className="text-zinc-900 dark:text-white">Master&apos;s in AI</strong> at Tecnológico de Monterrey — deep diving into deep learning architectures, NLP, and computer vision.
+                Also working on a <strong className="text-zinc-900 dark:text-white">Master&apos;s in AI</strong> at Tecnológico de Monterrey: deep diving into deep learning architectures, NLP, and computer vision.
               </p>
             </div>
           </section>
@@ -77,7 +77,7 @@ export default function NowPage() {
             <ul className="space-y-2 text-zinc-600 dark:text-zinc-400">
               <li className="flex items-start gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-zinc-500 mt-2 flex-shrink-0" />
-                MCP (Model Context Protocol) servers that expose real product APIs to Claude agents — with auth, rate limiting, and audit logging
+                MCP (Model Context Protocol) servers that expose real product APIs to Claude agents, with auth, rate limiting, and audit logging
               </li>
               <li className="flex items-start gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-zinc-500 mt-2 flex-shrink-0" />
@@ -93,7 +93,7 @@ export default function NowPage() {
               </li>
               <li className="flex items-start gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-zinc-500 mt-2 flex-shrink-0" />
-                This portfolio site — always adding features, articles, and experiments
+                This portfolio site: always adding features, articles, and experiments
               </li>
             </ul>
           </section>
@@ -135,7 +135,7 @@ export default function NowPage() {
               <h2 className="text-xl font-bold text-zinc-900 dark:text-white">Teaching</h2>
             </div>
             <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Running <strong className="text-zinc-900 dark:text-white">Waldo&apos;s Code Lab</strong> — a free coding school helping teens and kids learn programming step by step. If you know a kid who&apos;s curious about code, send them to{" "}
+              Running <strong className="text-zinc-900 dark:text-white">Waldo&apos;s Code Lab</strong>: a free coding school helping teens and kids learn programming step by step. If you know a kid who&apos;s curious about code, send them to{" "}
               <a href="https://waldoscodelab.com" target="_blank" rel="noopener noreferrer" className="text-accent dark:text-accent-soft underline hover:no-underline">
                 waldoscodelab.com
               </a>.

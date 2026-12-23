@@ -147,7 +147,7 @@ Si la reparación también falla, la salida se rechaza. No se coacciona. No se r
 
 Esta es la regla con el mayor retorno por línea de código.
 
-Cualquier campo sobre el que un sistema downstream vaya a ramificar — un filtro, una regla de enrutamiento, un umbral de notificación, un color en un dashboard — debería ser un enum. No un string al que se le "pide" al modelo que se limite a unos pocos valores. Un enum real que el validador hace cumplir.
+Cualquier campo sobre el que un sistema downstream vaya a ramificar (un filtro, una regla de enrutamiento, un umbral de notificación, un color en un dashboard) debería ser un enum. No un string al que se le "pide" al modelo que se limite a unos pocos valores. Un enum real que el validador hace cumplir.
 
 ```
 texto libre:  "riskLevel": "Moderado a alto, pendiente de revisión legal"
@@ -206,7 +206,7 @@ leídos por las apps    referencia a la entrada (no una copia de datos
                        revisados por humanos, alimentan el set de evals
 ```
 
-La cuarentena no es un bote de basura. Es el dataset más valioso que tienes, porque es una lista curada exactamente de los casos donde tu contrato y tu modelo no estuvieron de acuerdo. Algunos resultan ser errores del modelo, y se convierten en casos de eval. Otros resultan ser errores del esquema — una regla demasiado estricta para documentos reales — y se convierten en cambios de esquema. De cualquier forma, alguien los mira. Nada que esté a medias se cuela en el lugar donde se asume que todo está bien.
+La cuarentena no es un bote de basura. Es el dataset más valioso que tienes, porque es una lista curada exactamente de los casos donde tu contrato y tu modelo no estuvieron de acuerdo. Algunos resultan ser errores del modelo, y se convierten en casos de eval. Otros resultan ser errores del esquema, una regla demasiado estricta para documentos reales, y se convierten en cambios de esquema. De cualquier forma, alguien los mira. Nada que esté a medias se cuela en el lugar donde se asume que todo está bien.
 
 Cuando un usuario sí necesita ver algo de una extracción rechazada, la UI lo muestra como lo que es: un borrador que no se pudo verificar, claramente marcado, con un camino para arreglarlo a mano. No aparece en la misma tabla que los datos verificados, con la misma tipografía.
 
@@ -233,7 +233,7 @@ Lo interesante es lo que pasa con la relación del equipo con el modelo una vez 
 
 Si comprimo todo esto en una oración: **el modelo tiene permitido equivocarse; la frontera no.**
 
-Los modelos de lenguaje son probabilísticos, y alguna fracción de su salida estructurada siempre estará malformada, inventada o sutilmente mal. Eso no es un defecto que puedas quitar con prompts. Es la naturaleza del componente. Lo que tú controlas es si esas salidas se verifican, se reparan una vez con retroalimentación real y se rechazan limpiamente — o si se deslizan a tu base de datos viéndose exactamente como la verdad.
+Los modelos de lenguaje son probabilísticos, y alguna fracción de su salida estructurada siempre estará malformada, inventada o sutilmente mal. Eso no es un defecto que puedas quitar con prompts. Es la naturaleza del componente. Lo que tú controlas es si esas salidas se verifican, se reparan una vez con retroalimentación real y se rechazan limpiamente, o si se deslizan a tu base de datos viéndose exactamente como la verdad.
 
 Un esquema es una promesa que tu sistema le hace a cada consumidor downstream. Cúmplela, aun cuando el modelo no lo haga.
 

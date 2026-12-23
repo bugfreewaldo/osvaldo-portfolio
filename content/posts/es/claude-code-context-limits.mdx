@@ -1,16 +1,16 @@
 ---
-title: "Claude Code Se Queda Sin Contexto — Así Arreglé Mi Flujo de Trabajo"
-description: "Una guía práctica y probada en batalla para manejar la ventana de contexto de Claude Code. Estrategias reales para dividir tareas, evitar el desperdicio de tokens y lograr 3x más por sesión — de alguien que lo aprendió por las malas."
+title: "Claude Code Se Queda Sin Contexto, Así Arreglé Mi Flujo de Trabajo"
+description: "Una guía práctica y probada en batalla para manejar la ventana de contexto de Claude Code. Estrategias reales para dividir tareas, evitar el desperdicio de tokens y lograr 3x más por sesión, de alguien que lo aprendió por las malas."
 date: 2026-03-04
 published: true
 category: "Ingeniería de IA"
 tags: ["Claude Code", "Herramientas de IA", "Experiencia de Desarrollador", "Productividad", "Ventana de Contexto"]
 author: "Osvaldo Restrepo"
 translationOf: "claude-code-context-limits"
-tldr: "La ventana de contexto de Claude Code es finita, y la mayoría de los desarrolladores la queman demasiado rápido leyendo archivos enteros, chateando casualmente y abordando tareas monolíticas. Divide el trabajo en sesiones enfocadas, usa /compact agresivamente, escribe un buen CLAUDE.md, deja de decir 'gracias' a mitad de sesión, y usa subagentes para descargar la exploración pesada. Tu contexto es un presupuesto — gástalo sabiamente."
+tldr: "La ventana de contexto de Claude Code es finita, y la mayoría de los desarrolladores la queman demasiado rápido leyendo archivos enteros, chateando casualmente y abordando tareas monolíticas. Divide el trabajo en sesiones enfocadas, usa /compact agresivamente, escribe un buen CLAUDE.md, deja de decir 'gracias' a mitad de sesión, y usa subagentes para descargar la exploración pesada. Tu contexto es un presupuesto: gástalo sabiamente."
 faqs:
   - question: "¿Por qué Claude Code se queda sin contexto tan rápido?"
-    answer: "Cada interacción en Claude Code — tus prompts, sus respuestas, lecturas de archivos, resultados de búsqueda, salidas de herramientas — todo consume tokens de una ventana de contexto finita. Las tareas grandes que involucran leer muchos archivos, salidas largas o conversación de ida y vuelta pueden agotarla en minutos. La ventana de contexto se comparte entre entrada y salida, así que las interacciones verbosas la queman por ambos lados."
+    answer: "Cada interacción en Claude Code (tus prompts, sus respuestas, lecturas de archivos, resultados de búsqueda, salidas de herramientas) todo consume tokens de una ventana de contexto finita. Las tareas grandes que involucran leer muchos archivos, salidas largas o conversación de ida y vuelta pueden agotarla en minutos. La ventana de contexto se comparte entre entrada y salida, así que las interacciones verbosas la queman por ambos lados."
   - question: "¿Decir 'gracias' o chatear realmente desperdicia contexto?"
     answer: "Sí. Cada token cuenta. Un 'gracias, se ve genial' cuesta tokens en tu mensaje y en la respuesta de Claude. A lo largo de una sesión larga, la conversación casual, las cortesías y re-explicar cosas que ya dijiste pueden consumir miles de tokens que podrían haberse dedicado al trabajo real. Sé educado en la vida, sé eficiente en tu ventana de contexto."
   - question: "¿Qué es /compact y cuándo debería usarlo?"
@@ -20,11 +20,11 @@ faqs:
 relatedPosts: ["building-ai-agents-production", "streaming-llm-responses-guide"]
 ---
 
-Llevaba tres horas metido en un refactor — Claude Code y yo estábamos en racha, destrozando componentes, actualizando tipos, conectando nuevas rutas de API — cuando vi el mensaje que le revuelve el estómago a cualquier desarrollador:
+Llevaba tres horas metido en un refactor (Claude Code y yo estábamos en racha, destrozando componentes, actualizando tipos, conectando nuevas rutas de API) cuando vi el mensaje que le revuelve el estómago a cualquier desarrollador:
 
 **"Límite de ventana de contexto alcanzado."**
 
-Tres horas de entendimiento compartido, a la basura. Claude se olvidó de todo. Las decisiones de arquitectura, la estructura de archivos que habíamos mapeado, la migración a medio terminar — todo se evaporó como mis muestras de espectrometría de masas se evaporaban cuando las dejaba afuera en el laboratorio durante mi doctorado. (Excepto que esas eran accidentes. Esto era prevenible.)
+Tres horas de entendimiento compartido, a la basura. Claude se olvidó de todo. Las decisiones de arquitectura, la estructura de archivos que habíamos mapeado, la migración a medio terminar, todo se evaporó como mis muestras de espectrometría de masas se evaporaban cuando las dejaba afuera en el laboratorio durante mi doctorado. (Excepto que esas eran accidentes. Esto era prevenible.)
 
 Me quedé mirando mi terminal, contemplando si empezar de cero o simplemente salir a caminar. No elegí ninguna y en su lugar pasé las siguientes dos semanas descubriendo cómo nunca volver a terminar en esa situación.
 
@@ -32,7 +32,7 @@ Este post es todo lo que aprendí.
 
 ## ¿Qué Es la Ventana de Contexto, Realmente?
 
-Piensa en la ventana de contexto de Claude Code como un pizarrón. Todo — tus mensajes, las respuestas de Claude, contenido de archivos que lee, resultados de búsqueda, salidas de herramientas, logs de errores — se escribe en este pizarrón. Una vez que se llena, no cabe nada más. Se acabó el juego.
+Piensa en la ventana de contexto de Claude Code como un pizarrón. Todo (tus mensajes, las respuestas de Claude, contenido de archivos que lee, resultados de búsqueda, salidas de herramientas, logs de errores) se escribe en este pizarrón. Una vez que se llena, no cabe nada más. Se acabó el juego.
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -57,17 +57,17 @@ Piensa en la ventana de contexto de Claude Code como un pizarrón. Todo — tus 
 └─────────────────────────────────────────────────────────┘
 ```
 
-Los números aproximados varían, pero se entiende la idea. Ese pizarrón se llena rápido. Y acá viene la parte que me sorprendió: **las propias respuestas de Claude suelen ser las que más contexto devoran.** Cuando escribe un archivo de 200 líneas, explica su razonamiento y luego escribe tests — eso es mucho espacio del pizarrón consumido solo por la salida.
+Los números aproximados varían, pero se entiende la idea. Ese pizarrón se llena rápido. Y acá viene la parte que me sorprendió: **las propias respuestas de Claude suelen ser las que más contexto devoran.** Cuando escribe un archivo de 200 líneas, explica su razonamiento y luego escribe tests: eso es mucho espacio del pizarrón consumido solo por la salida.
 
 ## El Día Que Perdí Tres Horas de Trabajo
 
 Déjame contarte la historia completa porque creo que es instructiva (y porque la miseria ama la compañía).
 
-Estaba construyendo una nueva funcionalidad para una app Next.js — un wizard de formulario multi-paso con validación, integración de API y manejo de estado. Tarea full-stack clásica. Empecé pidiéndole a Claude que leyera la estructura del codebase existente. Leyó como 15 archivos. Luego le pedí que entendiera los patrones actuales de formularios. Más archivos. Luego las rutas de API. Más archivos.
+Estaba construyendo una nueva funcionalidad para una app Next.js: un wizard de formulario multi-paso con validación, integración de API y manejo de estado. Tarea full-stack clásica. Empecé pidiéndole a Claude que leyera la estructura del codebase existente. Leyó como 15 archivos. Luego le pedí que entendiera los patrones actuales de formularios. Más archivos. Luego las rutas de API. Más archivos.
 
 No habíamos escrito una sola línea de código nuevo y yo ya había quemado probablemente el 30% de mi ventana de contexto solo en reconocimiento.
 
-Luego empezamos a construir. Claude generaba componentes, yo revisaba, pedía cambios, él leía archivos de tests para entender patrones... y antes de darme cuenta — boom. Límite de contexto.
+Luego empezamos a construir. Claude generaba componentes, yo revisaba, pedía cambios, él leía archivos de tests para entender patrones... y antes de darme cuenta: boom. Límite de contexto.
 
 <Callout type="warning" title="La Lección Costosa">
 La exploración es el asesino silencioso del contexto. Cada lectura de archivo, cada búsqueda grep, cada "¿puedes también revisar..." se come tu presupuesto. Si no tienes un plan antes de empezar, vas a gastar la mitad de tu contexto solo descubriendo qué hacer.
@@ -94,10 +94,10 @@ Este es el cambio más impactante que hice. En lugar de "constrúyeme toda esta 
     → Cada sesión se completa dentro del contexto
 ```
 
-Cada sesión tiene un objetivo claro. Cuando termina, empiezo de cero. La idea clave es que **empezar una conversación nueva es gratis** — no hay penalización. ¿Pero quedarte sin contexto a mitad de tarea? Eso sí es caro.
+Cada sesión tiene un objetivo claro. Cuando termina, empiezo de cero. La idea clave es que **empezar una conversación nueva es gratis**, no hay penalización. ¿Pero quedarte sin contexto a mitad de tarea? Eso sí es caro.
 
 <Callout type="tip" title="La Regla de los 15 Minutos">
-Si creo que una tarea le va a tomar a Claude más de 15 minutos de ida y vuelta, la divido. Esto no es ciencia exacta — es un feeling. Pero me ha salvado de incontables sesiones arruinadas.
+Si creo que una tarea le va a tomar a Claude más de 15 minutos de ida y vuelta, la divido. Esto no es ciencia exacta, es un feeling. Pero me ha salvado de incontables sesiones arruinadas.
 </Callout>
 
 ## Estrategia 2: Usa /compact Como Si Tu Vida Dependiera de Ello
@@ -118,7 +118,7 @@ Claude: *comprime la conversación*
 Tú: "Ahora construye la ruta API del dashboard"
 ```
 
-El resumen preserva lo que importa — decisiones tomadas, archivos cambiados, estado actual — mientras descarta el ida y vuelta verboso que estaba devorando tu contexto.
+El resumen preserva lo que importa (decisiones tomadas, archivos cambiados, estado actual) mientras descarta el ida y vuelta verboso que estaba devorando tu contexto.
 
 ## Estrategia 3: Deja de Ser Educado (En Serio)
 
@@ -130,7 +130,7 @@ Esta duele porque mi mamá me crió bien. Pero la verdad es esta: **cada "gracia
     Claude: *lo actualiza*
     Tú:    "¡Muchas gracias! Se ve muy bien.
              Me encanta cómo manejaste la parte responsive.
-             Pero una cosita — ¿podrías también
+             Pero una cosita - ¿podrías también
              agregar el toggle de modo oscuro?"
     Claude: "¡Gracias por tus amables palabras! Me alegra que
              te haya gustado el enfoque responsive. Con gusto
@@ -168,10 +168,10 @@ Esto es lo que incluyo en el mío:
 - Estado: Zustand para cliente, React Query para servidor
 
 ## Directorios Clave
-- src/app/ — Páginas del App Router y rutas API
-- src/components/ — Componentes UI compartidos
-- src/lib/ — Utilidades, base de datos, config de auth
-- src/types/ — Definiciones de tipos TypeScript
+- src/app/ - Páginas del App Router y rutas API
+- src/components/ - Componentes UI compartidos
+- src/lib/ - Utilidades, base de datos, config de auth
+- src/types/ - Definiciones de tipos TypeScript
 
 ## Convenciones
 - Usar server components por defecto, 'use client' solo cuando sea necesario
@@ -189,7 +189,7 @@ Esto es lo que incluyo en el mío:
 Este solo archivo me ahorra **miles de tokens por sesión** porque Claude no necesita leer la mitad de mi codebase para entender la estructura y las convenciones del proyecto. Simplemente lo sabe.
 
 <Callout type="tip" title="Truco Pro de CLAUDE.md">
-Incluye una sección "Trabajo Actual" al principio de tu CLAUDE.md que actualices con lo que estás trabajando activamente. Cuando empiezas una nueva sesión, Claude inmediatamente tiene contexto sobre lo que estabas haciendo antes — sin necesidad de re-explicar.
+Incluye una sección "Trabajo Actual" al principio de tu CLAUDE.md que actualices con lo que estás trabajando activamente. Cuando empiezas una nueva sesión, Claude inmediatamente tiene contexto sobre lo que estabas haciendo antes, sin necesidad de re-explicar.
 </Callout>
 
 ## Estrategia 5: Estructura Tus Prompts para Eficiencia
@@ -218,11 +218,11 @@ Mi plantilla de prompt para la mayoría de las tareas:
 4. Restricciones o patrones a seguir
 ```
 
-Puede parecer demasiado especificado, pero confía en mí — el esfuerzo previo de escribir un prompt claro ahorra 10x el contexto que se desperdiciaría en exploración y clarificación.
+Puede parecer demasiado especificado, pero confía en mí: el esfuerzo previo de escribir un prompt claro ahorra 10x el contexto que se desperdiciaría en exploración y clarificación.
 
 ## Estrategia 6: Usa Subagentes para el Trabajo Pesado
 
-Claude Code puede crear subagentes — esencialmente procesos hijos que hacen trabajo en su propia ventana de contexto y devuelven solo los resultados. Esto es un game-changer para el manejo de contexto.
+Claude Code puede crear subagentes: esencialmente procesos hijos que hacen trabajo en su propia ventana de contexto y devuelven solo los resultados. Esto es un game-changer para el manejo de contexto.
 
 Cuando necesito explorar un codebase grande o hacer tareas pesadas de investigación, le pido explícitamente a Claude que use un subagente:
 
@@ -260,11 +260,11 @@ Esta es la lección más difícil por la falacia del costo hundido. Cuando tu co
 
 Mis reglas para empezar una conversación nueva:
 
-1. **La tarea está terminada** — aunque haya trabajo relacionado, empezá de nuevo
-2. **Estás cambiando de dominio** — ¿pasando de frontend a backend? Nueva sesión
-3. **Claude empieza a repetirse** — le está quedando poco, salí de ahí
-4. **Llevas 20+ minutos** — considera un `/compact` o empezar de cero
-5. **La calidad baja** — si las respuestas se sienten raras, no lo fuerces
+1. **La tarea está terminada**: aunque haya trabajo relacionado, empezá de nuevo
+2. **Estás cambiando de dominio**: ¿pasando de frontend a backend? Nueva sesión
+3. **Claude empieza a repetirse**: le está quedando poco, salí de ahí
+4. **Llevas 20+ minutos**: considera un `/compact` o empezar de cero
+5. **La calidad baja**: si las respuestas se sienten raras, no lo fuerces
 
 ```
 Señales de que deberías haber empezado una nueva conversación hace 5 minutos:
@@ -335,7 +335,7 @@ Ahora pienso en el contexto como un presupuesto. En cada sesión, tengo una cant
 | Re-explicar lo que quieres | ~200+ tokens | Evitar con mejores prompts |
 | Pedir que Claude explique su código | ~500+ tokens | Solo si estás confundido |
 
-Los desarrolladores que más sacan de Claude Code son los que tratan cada token como si costara plata. Porque en cierto sentido, sí cuesta — te cuesta tiempo y productividad cuando el contexto se acaba.
+Los desarrolladores que más sacan de Claude Code son los que tratan cada token como si costara plata. Porque en cierto sentido, sí cuesta: te cuesta tiempo y productividad cuando el contexto se acaba.
 
 <Callout type="warning" title="El Mayor Desperdicio Que Veo">
 Desarrolladores que pegan logs de error completos, stack traces enteros o contenidos de archivos completos cuando solo unas pocas líneas relevantes bastarían. Si tienes un log de error de 200 líneas, encuentra el error relevante y pega esas 5 líneas. Tu ventana de contexto te lo va a agradecer.
@@ -355,11 +355,11 @@ Desarrolladores que pegan logs de error completos, stack traces enteros o conten
 │    ✓ Escribir tu primer prompt antes de empezar          │
 │                                                          │
 │  DURANTE la sesión:                                      │
-│    ✓ Sé directo — sáltate las cortesías                  │
+│    ✓ Sé directo - sáltate las cortesías                  │
 │    ✓ Da rutas exactas de archivos en los prompts         │
 │    ✓ Usa /compact cada 10-15 minutos                     │
 │    ✓ Una tarea por sesión                                │
-│    ✓ No pegues archivos/logs completos — extrae lo clave │
+│    ✓ No pegues archivos/logs completos - extrae lo clave │
 │                                                          │
 │  CUÁNDO SALIR:                                           │
 │    ✓ La tarea está completa (incluso parcialmente)       │
@@ -380,7 +380,7 @@ Desarrolladores que pegan logs de error completos, stack traces enteros o conten
 
 Cuando empecé a manejar el contexto deliberadamente, se sentía molesto. O sea, ya estoy aprendiendo una herramienta nueva y ¿ahora tengo que pensar en presupuestos de tokens? Pero después de una o dos semanas se volvió algo natural. Igual que ya no piensas en guardar un archivo (Cmd+S es memoria muscular), el manejo de contexto se vuelve instintivo.
 
-Y el resultado es real. Pasé de perder trabajo por límites de contexto varias veces al día a quizás chocar con el límite una vez a la semana — y cuando pasa, es al final natural de una tarea, no a mitad de frase en un refactor crítico.
+Y el resultado es real. Pasé de perder trabajo por límites de contexto varias veces al día a quizás chocar con el límite una vez a la semana, y cuando pasa, es al final natural de una tarea, no a mitad de frase en un refactor crítico.
 
 La ironía no se me escapa: soy un PhD en Ingeniería Biomédica escribiendo sobre cómo comunicarse eficientemente con un modelo de lenguaje. Pero honestamente, las habilidades se transfieren más de lo que pensarías. La investigación me enseñó a ser metódico, a planificar antes de ejecutar, y a nunca confiar en que vas a tener recursos ilimitados. Resulta que esos mismos principios aplican a las ventanas de contexto.
 
@@ -388,4 +388,4 @@ Ahora si me disculpan, tengo un CLAUDE.md que actualizar.
 
 ---
 
-*¿Luchando con los límites de contexto de Claude Code o flujos de trabajo de desarrollo asistido por IA? [Hablemos](/contact) — probablemente ya choqué con todas las paredes posibles y con gusto comparto los golpes.*
+*¿Luchando con los límites de contexto de Claude Code o flujos de trabajo de desarrollo asistido por IA? [Hablemos](/contact): probablemente ya choqué con todas las paredes posibles y con gusto comparto los golpes.*

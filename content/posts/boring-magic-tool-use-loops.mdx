@@ -1,12 +1,12 @@
 ---
 title: "The Boring Magic of Tool-Use Loops"
-description: "The flashy agent demos are also the easiest to misbuild in production. The loop — model calls a tool, gets a result, calls another, repeats — needs strict termination criteria: max iterations, no-progress detection, token and time budgets, an explicit escape hatch. Why letting the agent decide when it's done is the bug that ate your invoice, and the boring patterns that make loops survive contact with real traffic."
+description: "The flashy agent demos are also the easiest to misbuild in production. The loop (model calls a tool, gets a result, calls another, repeats) needs strict termination criteria: max iterations, no-progress detection, token and time budgets, an explicit escape hatch. Why letting the agent decide when it's done is the bug that ate your invoice, and the boring patterns that make loops survive contact with real traffic."
 date: 2026-05-27
 published: true
 category: "AI Engineering"
 tags: ["AI Engineering", "Agents", "Tool Use", "Reliability", "LLM"]
 author: "Osvaldo Restrepo"
-tldr: "The tool-use loop — model calls a tool, observes the result, decides what to do next — is the part of an agent that looks magical in a demo and most often goes wrong in production. The magic is not in giving the model autonomy. The magic is in the loop control: a hard cap on iterations, no-progress detection so the agent cannot grind forever on the same call, a token budget and a wall-clock budget, an explicit escape hatch that returns a partial answer instead of nothing, and a clear human handoff. The boring patterns are the production patterns. Let the agent decide when it is done and it will eat your invoice, your latency budget, and your weekend, in that order."
+tldr: "The tool-use loop (model calls a tool, observes the result, decides what to do next) is the part of an agent that looks magical in a demo and most often goes wrong in production. The magic is not in giving the model autonomy. The magic is in the loop control: a hard cap on iterations, no-progress detection so the agent cannot grind forever on the same call, a token budget and a wall-clock budget, an explicit escape hatch that returns a partial answer instead of nothing, and a clear human handoff. The boring patterns are the production patterns. Let the agent decide when it is done and it will eat your invoice, your latency budget, and your weekend, in that order."
 faqs:
   - question: "Why is a tool-use loop different from a normal LLM call?"
     answer: "A normal call has one input and one output; you can bound it with timeouts and token limits like any HTTP request. A tool-use loop has the model deciding, at each step, whether to call another tool and what to ask. Without explicit termination criteria, it can spin on itself, call the same tool with slightly different arguments, or chase information it does not need. The loop is the part of an agent that turns a five-cent request into a fifty-dollar one if you let it."
@@ -17,7 +17,7 @@ faqs:
 relatedPosts: ["building-ai-agents-production", "designing-llm-retry-fallbacks", "first-ai-feature-should-be-read-only"]
 ---
 
-The first production tool-use loop I ever shipped ran for forty-three minutes on a single user request before I killed it by hand. Forty-three minutes. On a request that, in the demo, took six seconds. The agent had decided, with all the confidence of a probabilistic text generator, that it needed "just one more lookup" — over and over — to be sure of its answer. The lookups were not free. I learned that part the next morning, from a bill.
+The first production tool-use loop I ever shipped ran for forty-three minutes on a single user request before I killed it by hand. Forty-three minutes. On a request that, in the demo, took six seconds. The agent had decided, with all the confidence of a probabilistic text generator, that it needed "just one more lookup", over and over, to be sure of its answer. The lookups were not free. I learned that part the next morning, from a bill.
 
 I have built a lot of agentic systems since then, mostly voice agents for small US businesses through Shining Image, and more recently the orchestration layer that ties together the seventeen-plus apps in TheGreyMatter.ai. And every single time I sit down to design a new tool-use loop, I think about that forty-three-minute run. Because the most impressive agent demos and the most expensive production incidents come out of the same architecture. The difference is entirely in how the loop is bounded.
 
@@ -188,7 +188,7 @@ Your system prompt should describe the loop the model is operating in, not just 
 
 ## When the Loop Is Wrong, Read-Only First
 
-One last piece. If you are designing the first loop for a new domain, and especially one where mistakes are expensive — finance, scheduling, anything that writes to a real system — start with a read-only loop. No tool the agent calls should have side effects. The agent can gather, plan, and propose. A human, or a separate deterministic step, executes.
+One last piece. If you are designing the first loop for a new domain, and especially one where mistakes are expensive (finance, scheduling, anything that writes to a real system) start with a read-only loop. No tool the agent calls should have side effects. The agent can gather, plan, and propose. A human, or a separate deterministic step, executes.
 
 This is the pattern from [first AI feature should be read-only](/blog/first-ai-feature-should-be-read-only), and it applies double inside a loop. A read-only loop that grinds for a while costs you tokens. A write-enabled loop that grinds can book the wrong appointment, charge the wrong card, or fire off the wrong batch of emails fifteen times. The blast radius of a bug in an unbounded write loop is, in my experience, the single largest source of "I cannot believe that just happened" stories in agentic systems.
 

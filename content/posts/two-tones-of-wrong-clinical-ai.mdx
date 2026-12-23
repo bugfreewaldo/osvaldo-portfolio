@@ -1,6 +1,6 @@
 ---
 title: "Two Tones of Wrong: Confident vs. Uncertain Mistakes in Clinical AI"
-description: "In clinical settings, a wrong answer does not have one cost — it has a tone. A confidently wrong answer slips into the chart. An uncertain wrong answer gets double-checked. Why a 95% accurate, always-confident model is more dangerous than an 88% accurate, properly calibrated one — and how I build calibration into the surface of MILA."
+description: "In clinical settings, a wrong answer does not have one cost, it has a tone. A confidently wrong answer slips into the chart. An uncertain wrong answer gets double-checked. Why a 95% accurate, always-confident model is more dangerous than an 88% accurate, properly calibrated one, and how I build calibration into the surface of MILA."
 date: 2026-05-26
 published: true
 category: "Healthcare AI"
@@ -11,7 +11,7 @@ faqs:
   - question: "Isn't a more accurate model always safer than a less accurate one?"
     answer: "Not in clinical settings. What matters is not just how often the model is wrong but how its wrong answers feel to the clinician reading them. A confidently wrong answer is dangerous because it is acted on; an honestly hedged wrong answer is double-checked. A higher-accuracy model that is always confident can cause more harm than a lower-accuracy model that calibrates its tone to its actual certainty, because the rare confident error blends in with the many confident truths."
   - question: "How do you build calibration into an AI product surface?"
-    answer: "Make uncertainty a first-class output of the model, not metadata. Change the language of the response to match the confidence level — declarative for high confidence, hedged with named reasons for medium, and an explicit defer-to-human for low. Treat refusal as a normal, expected output rather than a failure. And in any workflow that touches a patient, require human review with confidence visible at a glance."
+    answer: "Make uncertainty a first-class output of the model, not metadata. Change the language of the response to match the confidence level: declarative for high confidence, hedged with named reasons for medium, and an explicit defer-to-human for low. Treat refusal as a normal, expected output rather than a failure. And in any workflow that touches a patient, require human review with confidence visible at a glance."
   - question: "Doesn't constant hedging make the AI annoying or useless to clinicians?"
     answer: "It would, if you hedge uniformly. The point of calibration is that the system speaks plainly when it should and hedges when it should, so the hedging carries signal. Clinicians learn quickly: when MILA hedges, look closer. When it speaks plainly, it has good reason to. Uniform hedging is noise. Calibrated hedging is information."
 relatedPosts: ["when-models-should-say-i-dont-know", "empathy-layer-ai-scared-parents", "why-healthcare-ai-should-be-boring"]
@@ -41,7 +41,7 @@ A 95% accurate model that is always confident will produce, over a thousand draf
 
 I want to be honest about why this took me so long to internalize. Like most engineers, my first instinct was to push the accuracy number up. More data, better prompts, retrieval over the unit's own notes, evals on top of evals. Those are all good things. I still do them. But somewhere around the third or fourth round of "we just need to get this number higher," I noticed that the *kind* of error we shipped at 92% looked exactly like the kind we shipped at 88%. The number moved. The danger profile did not.
 
-The danger profile only changed when I stopped optimizing the model in isolation and started designing the *surface* — the language, the formatting, the workflow around the output — to carry confidence as a visible signal.
+The danger profile only changed when I stopped optimizing the model in isolation and started designing the *surface* (the language, the formatting, the workflow around the output) to carry confidence as a visible signal.
 
 This is the part most clinical AI demos skip. They show a clean answer in a clean box and they leave it to the clinician to remember "this is AI, double-check it." That works for one hour. It does not work for the seven-hundredth chart of a long week. The surface has to do the remembering, not the human.
 
@@ -80,7 +80,7 @@ Here is the shape I have landed on after a lot of false starts. It is not novel 
    shown at a glance, not buried
 ```
 
-The key move is that the confidence is not a number tucked into a tooltip. It changes how the sentence reads. A clinician scanning ten summaries can feel, at the level of language, which ones are leaning on solid data and which ones are stretching. That is the *whole point*. The calibration has to land in the part of the system the clinician actually reads — which is, almost always, just the words.
+The key move is that the confidence is not a number tucked into a tooltip. It changes how the sentence reads. A clinician scanning ten summaries can feel, at the level of language, which ones are leaning on solid data and which ones are stretching. That is the *whole point*. The calibration has to land in the part of the system the clinician actually reads, which is, almost always, just the words.
 
 <Callout type="info" title="Uncertainty is an output, not metadata">
 If your model emits a confidence score that lives next to the answer but does not change the answer, you have not built calibration. You have built a sticker. The confidence has to shape the words, the formatting, and the surrounding workflow, because that is the part the human actually processes. Anything else gets ignored by hour three of a shift.
@@ -90,9 +90,9 @@ If your model emits a confidence score that lives next to the answer but does no
 
 This is the piece I had to fight hardest for. Early on, every time MILA returned something like "there are not enough notes from overnight to characterize this trend; please review directly," someone would file it as a failure. Coverage gap. Missed answer. The dashboards punished it.
 
-I changed the dashboards. A refusal where refusal was correct is not a failure. It is the system doing exactly what a careful clinician would do: saying "I do not know enough to say." Treating that as a failure mode pressures the model — and the people prompting it — to push past genuine uncertainty into a confidently wrong answer, which is the worst outcome on the entire surface.
+I changed the dashboards. A refusal where refusal was correct is not a failure. It is the system doing exactly what a careful clinician would do: saying "I do not know enough to say." Treating that as a failure mode pressures the model, and the people prompting it, to push past genuine uncertainty into a confidently wrong answer, which is the worst outcome on the entire surface.
 
-So in MILA, abstention is logged as a normal output type. We track it. We even watch its rate as a *health* signal: if abstention drops to zero, something is wrong with calibration, the model has started confidently answering things it should not. (I have written about this more directly in [when models should say "I don't know"](/blog/when-models-should-say-i-dont-know) — abstention design and tone calibration are siblings, but this post is about how the wrongness *feels* once it is on the page.)
+So in MILA, abstention is logged as a normal output type. We track it. We even watch its rate as a *health* signal: if abstention drops to zero, something is wrong with calibration, the model has started confidently answering things it should not. (I have written about this more directly in [when models should say "I don't know"](/blog/when-models-should-say-i-dont-know), abstention design and tone calibration are siblings, but this post is about how the wrongness *feels* once it is on the page.)
 
 ## The Approval Workflow Carries the Calibration
 

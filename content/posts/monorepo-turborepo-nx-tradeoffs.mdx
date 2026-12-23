@@ -6,20 +6,20 @@ published: true
 category: "DevOps"
 tags: ["Monorepo", "Turborepo", "Nx", "Developer Experience", "CI/CD"]
 author: "Osvaldo Restrepo"
-tldr: "Monorepos are great when you have shared code between packages, need atomic cross-project changes, or want consistent tooling. They're painful when your CI isn't set up for them, your team is small enough that coordination isn't a problem, or you're forcing unrelated projects together. Turborepo is simpler and faster to adopt. Nx is more powerful but heavier. Pick Turborepo if you want to get started fast, Nx if you need advanced dependency graphs and code generation. Either way, invest in your CI pipeline — a monorepo with bad CI is worse than separate repos."
+tldr: "Monorepos are great when you have shared code between packages, need atomic cross-project changes, or want consistent tooling. They're painful when your CI isn't set up for them, your team is small enough that coordination isn't a problem, or you're forcing unrelated projects together. Turborepo is simpler and faster to adopt. Nx is more powerful but heavier. Pick Turborepo if you want to get started fast, Nx if you need advanced dependency graphs and code generation. Either way, invest in your CI pipeline: a monorepo with bad CI is worse than separate repos."
 faqs:
   - question: "What's the difference between Turborepo and Nx?"
-    answer: "Turborepo focuses on task running and caching — it's lightweight and fast to adopt. Nx is a full build system with dependency graph analysis, code generators, affected commands, and plugins for specific frameworks. Think of Turborepo as a turbocharger for your existing setup, and Nx as a complete engine replacement. Turborepo is better for getting started quickly; Nx is better for large teams that need advanced orchestration."
+    answer: "Turborepo focuses on task running and caching: it's lightweight and fast to adopt. Nx is a full build system with dependency graph analysis, code generators, affected commands, and plugins for specific frameworks. Think of Turborepo as a turbocharger for your existing setup, and Nx as a complete engine replacement. Turborepo is better for getting started quickly; Nx is better for large teams that need advanced orchestration."
   - question: "When should I NOT use a monorepo?"
     answer: "Don't use a monorepo if your projects are truly independent (no shared code, different teams, different deploy cycles), if your CI provider can't handle it (build times will kill you), if your team is small enough that cross-repo coordination isn't a real problem, or if you're mixing very different technology stacks (a Go backend and a React frontend rarely benefit from sharing a repo)."
   - question: "How do I migrate from multiple repos to a monorepo?"
-    answer: "Migrate incrementally, not all at once. Start with the two most tightly coupled repos. Move shared code into a packages/ directory. Get CI working for the monorepo structure. Then migrate additional repos one at a time. Use git subtree or a tool like Turborepo's codemods. Never do a big-bang migration — I've seen it go wrong every time."
+    answer: "Migrate incrementally, not all at once. Start with the two most tightly coupled repos. Move shared code into a packages/ directory. Get CI working for the monorepo structure. Then migrate additional repos one at a time. Use git subtree or a tool like Turborepo's codemods. Never do a big-bang migration, I've seen it go wrong every time."
   - question: "Do monorepos make CI slower?"
-    answer: "Without optimization, yes — dramatically. But with proper caching (Turborepo Remote Cache or Nx Cloud) and affected-only builds (only build/test what changed), monorepo CI can actually be faster than multi-repo because you avoid redundant work. The key is investing in CI configuration upfront. A monorepo with naive CI that builds everything on every commit is a nightmare."
+    answer: "Without optimization, yes, dramatically. But with proper caching (Turborepo Remote Cache or Nx Cloud) and affected-only builds (only build/test what changed), monorepo CI can actually be faster than multi-repo because you avoid redundant work. The key is investing in CI configuration upfront. A monorepo with naive CI that builds everything on every commit is a nightmare."
 relatedPosts: ["ci-cd-pipeline-design", "typescript-patterns-large-codebases"]
 ---
 
-I've run monorepos that made my team 3x more productive. I've also run monorepos that made every developer on the team fantasize about going back to separate repos. The difference wasn't the monorepo itself — it was whether we'd invested in the tooling to make it work.
+I've run monorepos that made my team 3x more productive. I've also run monorepos that made every developer on the team fantasize about going back to separate repos. The difference wasn't the monorepo itself, it was whether we'd invested in the tooling to make it work.
 
 Let me tell you about both experiences, because the monorepo discourse online tends to be either "monorepos are the future, Google does it" or "monorepos are a nightmare, never again." The truth, as usual, is annoyingly nuanced.
 
@@ -36,7 +36,7 @@ The first time a monorepo saved my life was on a project with a Next.js frontend
 
 This process took anywhere from 30 minutes to half a day, depending on how many conflicts we hit. A type change. Half a day. I wanted to scream.
 
-We moved everything into a monorepo and that same change became: edit the file, run the tests, push. Done. The frontend and API both referenced the types package directly. No publishing, no version bumping, no coordination dance. The type change was atomic — both consumers updated in the same commit.
+We moved everything into a monorepo and that same change became: edit the file, run the tests, push. Done. The frontend and API both referenced the types package directly. No publishing, no version bumping, no coordination dance. The type change was atomic, both consumers updated in the same commit.
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -67,9 +67,9 @@ We moved everything into a monorepo and that same change became: edit the file, 
 
 The second time I tried a monorepo, it was a disaster. Different story: we had a Python ML pipeline, a Go microservice, a React dashboard, and a mobile app. Someone (okay, it was me) said "let's put it all in a monorepo for consistency."
 
-Bad idea. The Python team needed different CI, different linting, different everything. The Go team's build was fast and simple — they didn't need Turborepo. The React and mobile teams could have shared some code, but that was a small benefit compared to the overhead of everyone stepping on each other's toes in the same repo.
+Bad idea. The Python team needed different CI, different linting, different everything. The Go team's build was fast and simple: they didn't need Turborepo. The React and mobile teams could have shared some code, but that was a small benefit compared to the overhead of everyone stepping on each other's toes in the same repo.
 
-We reverted after three months. The lesson: monorepos work when projects are genuinely coupled. When they share code, share types, share deployment concerns. If your projects are independent — different languages, different teams, different deploy cycles — separate repos with good API contracts are simpler.
+We reverted after three months. The lesson: monorepos work when projects are genuinely coupled. When they share code, share types, share deployment concerns. If your projects are independent (different languages, different teams, different deploy cycles) separate repos with good API contracts are simpler.
 
 ## Turborepo vs Nx: The Honest Comparison
 
@@ -151,12 +151,12 @@ turbo build --filter=web
 The cache key is based on the content hash of all inputs (source files, dependencies, environment variables). If nothing changed, you get the cached output. This alone saved our team about 40 minutes per developer per day in build times.
 
 <Callout type="tip" title="Filtering Is Your Friend">
-Use Turborepo's `--filter` flag to run tasks for specific packages. `turbo build --filter=web` builds only the web app and its dependencies. `turbo test --filter=./packages/*` tests all packages but not apps. `turbo build --filter=web...` builds web and everything it depends on. Learn the filter syntax — it'll save you tons of CI time.
+Use Turborepo's `--filter` flag to run tasks for specific packages. `turbo build --filter=web` builds only the web app and its dependencies. `turbo test --filter=./packages/*` tests all packages but not apps. `turbo build --filter=web...` builds web and everything it depends on. Learn the filter syntax: it'll save you tons of CI time.
 </Callout>
 
 ## Task Orchestration: The Hard Part
 
-The real challenge in monorepos isn't the tooling — it's defining the dependency graph between your tasks. Which things can run in parallel? Which things need to wait for others? Get this wrong and your builds are either slow (too serial) or broken (missing dependencies).
+The real challenge in monorepos isn't the tooling, it's defining the dependency graph between your tasks. Which things can run in parallel? Which things need to wait for others? Get this wrong and your builds are either slow (too serial) or broken (missing dependencies).
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -191,7 +191,7 @@ The real challenge in monorepos isn't the tooling — it's defining the dependen
 Here's the thing nobody tells you in the "monorepos are amazing" blog posts: if your CI isn't optimized for monorepos, you'll spend more time waiting for builds than you saved by sharing code. A naive CI config that builds and tests everything on every commit is a recipe for 45-minute PR checks and a very angry team.
 
 ```yaml
-# .github/workflows/ci.yml — optimized for monorepo
+# .github/workflows/ci.yml - optimized for monorepo
 name: CI
 on:
   pull_request:
@@ -228,7 +228,7 @@ In PR workflows, you want to compare against the base branch, not just the last 
 
 ## Shared Packages: The Real Value
 
-The killer feature of a monorepo isn't the build system — it's shared packages with zero publishing overhead. Here are the patterns that have saved me the most time:
+The killer feature of a monorepo isn't the build system, it's shared packages with zero publishing overhead. Here are the patterns that have saved me the most time:
 
 ```typescript
 // packages/types/src/index.ts
@@ -295,6 +295,6 @@ Here's my decision framework:
 - You have fewer than 2-3 things to share
 - Your CI provider doesn't support advanced caching
 
-The monorepo is a tool, not a religion. Use it when the benefits outweigh the costs. For my typical stack — Next.js frontend, Node.js API, shared packages — a Turborepo monorepo is almost always the right call. For a polyglot microservices architecture with independent teams? Separate repos with good contracts are usually better.
+The monorepo is a tool, not a religion. Use it when the benefits outweigh the costs. For my typical stack (Next.js frontend, Node.js API, shared packages) a Turborepo monorepo is almost always the right call. For a polyglot microservices architecture with independent teams? Separate repos with good contracts are usually better.
 
 Start small. Move two tightly coupled repos into a monorepo. Get the CI right. Then decide if it's worth migrating more. The incremental approach has never failed me. The big-bang "let's merge everything into one repo over the weekend" approach has failed me every single time.

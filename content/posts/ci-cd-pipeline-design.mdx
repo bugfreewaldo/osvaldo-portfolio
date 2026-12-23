@@ -1,15 +1,15 @@
 ---
 title: "Designing CI/CD Pipelines That Don't Make You Want to Quit"
-description: "Battle-tested CI/CD pipeline design with GitHub Actions — fast feedback loops, parallel testing, caching strategies, preview deployments, flaky test quarantine, and the 'green main' philosophy. Written by someone who's been paged at 3 AM because the pipeline was lying."
+description: "Battle-tested CI/CD pipeline design with GitHub Actions: fast feedback loops, parallel testing, caching strategies, preview deployments, flaky test quarantine, and the 'green main' philosophy. Written by someone who's been paged at 3 AM because the pipeline was lying."
 date: 2026-02-14
 published: true
 category: "DevOps"
 tags: ["CI/CD", "GitHub Actions", "DevOps", "Testing", "Automation", "DX"]
 author: "Osvaldo Restrepo"
-tldr: "Great CI/CD pipelines optimize for fast feedback, not completeness. Parallelize tests, cache aggressively, deploy previews on every PR, quarantine flaky tests, and protect main at all costs. A pipeline that takes 20 minutes is a pipeline developers will route around — and they'll be right to."
+tldr: "Great CI/CD pipelines optimize for fast feedback, not completeness. Parallelize tests, cache aggressively, deploy previews on every PR, quarantine flaky tests, and protect main at all costs. A pipeline that takes 20 minutes is a pipeline developers will route around, and they'll be right to."
 faqs:
   - question: "How fast should a CI/CD pipeline be?"
-    answer: "Your PR feedback loop should complete in under 10 minutes — ideally under 5. Anything longer and developers context-switch away, stack PRs, or start pushing without waiting for checks. Optimize ruthlessly for this number."
+    answer: "Your PR feedback loop should complete in under 10 minutes, ideally under 5. Anything longer and developers context-switch away, stack PRs, or start pushing without waiting for checks. Optimize ruthlessly for this number."
   - question: "How do you handle flaky tests in CI?"
     answer: "Quarantine them. Move flaky tests to a separate job that runs but doesn't block merges. Track flaky test frequency with a dashboard. Assign owners and set SLAs for fixing them. Never let flaky tests erode trust in the pipeline."
   - question: "Should every branch get a preview deployment?"
@@ -21,7 +21,7 @@ relatedPosts: ["kubernetes-production-best-practices", "clean-code-principles-pr
 
 Let me tell you about the worst CI/CD pipeline I ever worked with. It started as a clean 5-minute workflow. Beautiful, even. Then someone added E2E tests. Then someone else added a matrix build for three Node versions ("just in case"). Then security scanning. Then license checking. Then a Slack notification step that, for reasons nobody could explain, took 90 seconds.
 
-Within six months, that 5-minute pipeline was a 45-minute monstrosity. Developers started pushing to main without waiting for checks. PRs stacked up like dirty dishes. Flaky tests got a collective shrug. The pipeline — the thing that was supposed to keep us safe — became the thing everyone worked around.
+Within six months, that 5-minute pipeline was a 45-minute monstrosity. Developers started pushing to main without waiting for checks. PRs stacked up like dirty dishes. Flaky tests got a collective shrug. The pipeline, the thing that was supposed to keep us safe, became the thing everyone worked around.
 
 I've watched this movie play out at four different companies now. The plot is always the same. But here's the thing: it doesn't have to end this way.
 
@@ -29,7 +29,7 @@ I've watched this movie play out at four different companies now. The plot is al
 
 Every single pipeline design decision should be filtered through one question: **does this make the feedback loop faster or slower?** That's it. That's the whole framework.
 
-Here's what nobody warns you about slow pipelines: developers are incredibly resourceful at routing around obstacles. A 20-minute pipeline isn't just slow — it's actively training your team to ignore CI results. They push, they context-switch, and by the time the pipeline fails, they've forgotten what they were working on. Ask me how I know.
+Here's what nobody warns you about slow pipelines: developers are incredibly resourceful at routing around obstacles. A 20-minute pipeline isn't just slow, it's actively training your team to ignore CI results. They push, they context-switch, and by the time the pipeline fails, they've forgotten what they were working on. Ask me how I know.
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -54,12 +54,12 @@ Here's what nobody warns you about slow pipelines: developers are incredibly res
 That "> 20 min / Broken" column? That's not hyperbole. I've literally watched a senior engineer set up a personal Git hook that auto-merged when HE decided the code was ready, completely bypassing CI. His reasoning? "The pipeline takes 35 minutes and it's flaky. I have deadlines." He wasn't wrong about the problem. His solution was terrifying, but he wasn't wrong about the problem.
 
 <Callout type="tip" title="The 10-Minute Rule">
-If your PR pipeline takes more than 10 minutes, developers will start gaming it. They'll push smaller changes more frequently (good), batch unrelated changes (bad), or skip the pipeline entirely (VERY bad). Treat 10 minutes as a hard ceiling and optimize backward from there. This isn't aspirational — this is survival.
+If your PR pipeline takes more than 10 minutes, developers will start gaming it. They'll push smaller changes more frequently (good), batch unrelated changes (bad), or skip the pipeline entirely (VERY bad). Treat 10 minutes as a hard ceiling and optimize backward from there. This isn't aspirational, this is survival.
 </Callout>
 
 ## Pipeline Architecture
 
-I structure every pipeline into tiers. Not because I read it in a book — because I learned the hard way that running everything sequentially is how you get 45-minute pipelines, and running everything in parallel is how you waste money on builds that were doomed from the first lint error.
+I structure every pipeline into tiers. Not because I read it in a book, because I learned the hard way that running everything sequentially is how you get 45-minute pipelines, and running everything in parallel is how you waste money on builds that were doomed from the first lint error.
 
 Tiers. Fast stuff first. Expensive stuff last. Fail fast, fail cheap.
 
@@ -142,7 +142,7 @@ jobs:
           retention-days: 1
 ```
 
-The key insight here — and this took me embarrassingly long to figure out — is that linting and type checking act as a fast gate. If your code doesn't even pass `tsc --noEmit`, why on earth would you spin up four parallel test shards and a build? Kill it early. Kill it cheap.
+The key insight here, and this took me embarrassingly long to figure out, is that linting and type checking act as a fast gate. If your code doesn't even pass `tsc --noEmit`, why on earth would you spin up four parallel test shards and a build? Kill it early. Kill it cheap.
 
 That `concurrency` block at the top? Absolute lifesaver. Without it, if you push three quick commits to a PR, you get three parallel pipeline runs fighting over resources. With `cancel-in-progress: true`, only the latest push runs. I've seen this single setting cut our monthly GitHub Actions bill by 30%.
 
@@ -154,7 +154,7 @@ Every minute spent downloading dependencies or rebuilding unchanged code is a mi
 
 ### Dependency Caching
 
-This one's easy — `actions/setup-node` handles it for you:
+This one's easy, `actions/setup-node` handles it for you:
 
 ```yaml
   - uses: actions/setup-node@v4
@@ -187,7 +187,7 @@ See those `restore-keys`? They're a cascade. If the exact key doesn't match (bec
 
 ### Docker Layer Caching
 
-If you build Docker images in CI, layer caching isn't optional — it's essential. Without it, every build starts from `FROM node:20` and re-downloads everything. Every. Single. Time.
+If you build Docker images in CI, layer caching isn't optional, it's essential. Without it, every build starts from `FROM node:20` and re-downloads everything. Every. Single. Time.
 
 ```yaml
   build-image:
@@ -241,7 +241,7 @@ Vitest has built-in sharding support, and setting it up is almost criminally sim
 
 Four shards means your test suite runs in roughly 1/4 of the time. Yes, you pay for four parallel runners, but runners are cheap and developer time is expensive. I'll take that trade every day.
 
-The `fail-fast: false` bit is important and counterintuitive. Your instinct is "if one shard fails, cancel the rest — save money!" But in practice, developers want to see ALL the failures at once, not fix one, re-push, wait, discover another, fix, re-push, wait... That cycle is soul-crushing. Show all the failures upfront. Let them fix everything in one shot.
+The `fail-fast: false` bit is important and counterintuitive. Your instinct is "if one shard fails, cancel the rest: save money!" But in practice, developers want to see ALL the failures at once, not fix one, re-push, wait, discover another, fix, re-push, wait... That cycle is soul-crushing. Show all the failures upfront. Let them fix everything in one shot.
 
 ### Splitting E2E Tests by Feature
 
@@ -323,7 +323,7 @@ I once wrote a 12-page document about improving code review quality. Nobody read
 
 Let me tell you what happens when you don't deal with flaky tests: they metastasize. One flaky test becomes two. Two becomes five. Developers start seeing failures and immediately clicking "re-run" without even reading the error. "Oh, that's just the auth test being flaky again." Until one day it's NOT the flaky test, it's a real bug, and everyone ignores it because the pipeline has been crying wolf for months.
 
-Flaky tests are a cancer. I don't use that word lightly. Left unchecked, they erode trust in your entire pipeline until CI becomes theater — something you technically have but nobody actually trusts. You need a system.
+Flaky tests are a cancer. I don't use that word lightly. Left unchecked, they erode trust in your entire pipeline until CI becomes theater: something you technically have but nobody actually trusts. You need a system.
 
 ```yaml
   # Quarantined tests run but don't block merges
@@ -391,14 +391,14 @@ Here's the system I've refined over several teams. It's not glamorous, but it wo
 Step 5 is the one teams always skip. "I fixed it, it passes, let me move it back." No. Make it prove itself. Twenty consecutive passes. Why 20? Because I've been burned by tests that were "fixed" and then failed again two weeks later. (Narrator: the fix did not fix the root cause.)
 
 <Callout type="warning" title="The Quarantine SLA">
-Every quarantined test needs an owner and a fix-by date. EVERY. SINGLE. ONE. Without accountability, the quarantine becomes a graveyard where tests go to die. I set a 2-week SLA: fix it or delete it. Tests that provide value get fixed. Tests that don't get removed. If you can't figure out what a test was even supposed to verify, that's your answer — delete it. No test is better than a test that occasionally lies.
+Every quarantined test needs an owner and a fix-by date. EVERY. SINGLE. ONE. Without accountability, the quarantine becomes a graveyard where tests go to die. I set a 2-week SLA: fix it or delete it. Tests that provide value get fixed. Tests that don't get removed. If you can't figure out what a test was even supposed to verify, that's your answer, delete it. No test is better than a test that occasionally lies.
 </Callout>
 
 ## Environment Promotion
 
 Here's a rule I now enforce with religious conviction: code flows through environments in one direction. Development to staging to production. Never sideways. NEVER patch production directly.
 
-"But it's just a small config change!" No. "But it's urgent!" No. "But —" No. Every "just a quick production fix" I've ever seen has ended in one of two ways: it worked and nobody documented it (so staging drifts from production), or it didn't work and now you've got a production incident AND no CI checks to catch it. Ask me how I know.
+"But it's just a small config change!" No. "But it's urgent!" No. "But..." No. Every "just a quick production fix" I've ever seen has ended in one of two ways: it worked and nobody documented it (so staging drifts from production), or it didn't work and now you've got a production incident AND no CI checks to catch it. Ask me how I know.
 
 ```yaml
   # .github/workflows/deploy.yml
@@ -472,12 +472,12 @@ Use GitHub's environments feature with required reviewers for production secrets
         run: ./deploy.sh
 ```
 
-Key rules for secrets — and yes, I've seen every single one of these violated:
+Key rules for secrets, and yes, I've seen every single one of these violated:
 
-1. **Scope secrets to environments** — Staging secrets should never be accessible in production jobs. I once watched a team deploy to production using the staging database URL because secrets weren't scoped. Fun times. (Narrator: it was not fun times.)
-2. **Rotate regularly** — Automate rotation where possible. If you're manually rotating secrets, you're not rotating secrets. You're planning to rotate secrets someday.
-3. **Audit access** — Review who can trigger production deployments quarterly. People leave teams. People change roles. Access accumulates.
-4. **Never log secrets** — Add `::add-mask::` for any dynamically generated secrets. GitHub Actions will scrub them from logs.
+1. **Scope secrets to environments**: Staging secrets should never be accessible in production jobs. I once watched a team deploy to production using the staging database URL because secrets weren't scoped. Fun times. (Narrator: it was not fun times.)
+2. **Rotate regularly**: Automate rotation where possible. If you're manually rotating secrets, you're not rotating secrets. You're planning to rotate secrets someday.
+3. **Audit access**: Review who can trigger production deployments quarterly. People leave teams. People change roles. Access accumulates.
+4. **Never log secrets**: Add `::add-mask::` for any dynamically generated secrets. GitHub Actions will scrub them from logs.
 
 ```yaml
       - name: Generate token
@@ -492,7 +492,7 @@ That `::add-mask::` command tells GitHub Actions to redact the value from all su
 
 ## Monorepo Considerations
 
-If you're running a monorepo — and honestly, even if you're just running a Next.js app with a few shared packages — the naive approach of running ALL tests for EVERY change will absolutely destroy your pipeline speed. Someone changes a typo in the README and the entire E2E suite runs. That's not just slow, it's disrespectful of everyone's time.
+If you're running a monorepo (and honestly, even if you're just running a Next.js app with a few shared packages) the naive approach of running ALL tests for EVERY change will absolutely destroy your pipeline speed. Someone changes a typo in the README and the entire E2E suite runs. That's not just slow, it's disrespectful of everyone's time.
 
 Path filtering. Use it.
 
@@ -527,15 +527,15 @@ Path filtering. Use it.
         run: pnpm --filter api test
 ```
 
-Notice how `packages/shared/**` triggers BOTH frontend and backend tests? That's intentional. Shared code is shared — changes there could break either side. But if you only touched `apps/web/`, why run backend tests? You shouldn't. Your pipeline should be smart enough to know the difference.
+Notice how `packages/shared/**` triggers BOTH frontend and backend tests? That's intentional. Shared code is shared: changes there could break either side. But if you only touched `apps/web/`, why run backend tests? You shouldn't. Your pipeline should be smart enough to know the difference.
 
-The `run-all` label escape hatch is important too. Sometimes you NEED to run everything — infrastructure changes, dependency updates, "something is weird and I want to verify." Slap the label on and the full suite runs. Without it, path filtering is a guardrail. With it, you have an override for the cases that genuinely need it.
+The `run-all` label escape hatch is important too. Sometimes you NEED to run everything: infrastructure changes, dependency updates, "something is weird and I want to verify." Slap the label on and the full suite runs. Without it, path filtering is a guardrail. With it, you have an override for the cases that genuinely need it.
 
 ## The Green Main Philosophy
 
 I'll die on this hill: **main must always be deployable**.
 
-Not "usually deployable." Not "deployable after you check the last few commits." ALWAYS. Every commit on main should pass all checks and be safe to ship to production at a moment's notice. This isn't some theoretical ideal — it's a hard requirement enforced by tooling, and it's the foundation that everything else in this post builds on.
+Not "usually deployable." Not "deployable after you check the last few commits." ALWAYS. Every commit on main should pass all checks and be safe to ship to production at a moment's notice. This isn't some theoretical ideal, it's a hard requirement enforced by tooling, and it's the foundation that everything else in this post builds on.
 
 ```yaml
 # Branch protection rules (configured in GitHub settings, shown as code)
@@ -550,11 +550,11 @@ Not "usually deployable." Not "deployable after you check the last few commits."
 
 Here's what "green main" means in practice, and why each piece matters:
 
-1. **Branch protection** — Nobody pushes directly to main. No exceptions. Not the CTO. Not during an incident. Not "just this once." Especially not "just this once." (That's how it always starts.)
-2. **Required checks** — PRs can't merge until lint, tests, and build pass. If CI is red, the merge button is grayed out. Period.
-3. **Strict status checks** — The branch must be up to date with main before merging. Without this, two PRs can each pass individually but conflict when merged together. I've seen this cause production outages that neither PR would've caused alone. Strict mode catches these.
-4. **Squash merges** — One commit per PR on main. Clean, readable history. When something breaks, `git bisect` actually works because each commit is a coherent unit.
-5. **If main breaks, stop everything** — A broken main is the team's P0 until it's fixed. Not P1. Not "we'll get to it." P0. Drop what you're doing. Fix main. Everything else can wait. (Yes, even that feature the PM is asking about.)
+1. **Branch protection**: Nobody pushes directly to main. No exceptions. Not the CTO. Not during an incident. Not "just this once." Especially not "just this once." (That's how it always starts.)
+2. **Required checks**: PRs can't merge until lint, tests, and build pass. If CI is red, the merge button is grayed out. Period.
+3. **Strict status checks**: The branch must be up to date with main before merging. Without this, two PRs can each pass individually but conflict when merged together. I've seen this cause production outages that neither PR would've caused alone. Strict mode catches these.
+4. **Squash merges**: One commit per PR on main. Clean, readable history. When something breaks, `git bisect` actually works because each commit is a coherent unit.
+5. **If main breaks, stop everything**: A broken main is the team's P0 until it's fixed. Not P1. Not "we'll get to it." P0. Drop what you're doing. Fix main. Everything else can wait. (Yes, even that feature the PM is asking about.)
 
 <Callout type="info" title="Strict Status Checks Matter">
 Without strict status checks, here's what happens: Developer A merges a PR that modifies the login API. Developer B, whose branch was based on yesterday's main, merges a PR that depends on the old login API. Both PRs passed CI individually. Together on main? Broken. Strict mode prevents this by requiring B's branch to be rebased on the latest main (which includes A's changes) before merging.
@@ -605,16 +605,16 @@ Alright, let's put it all together. Here's what a mature, battle-tested pipeline
 
 ## What I'd Tell My Past Self
 
-After building dozens of CI/CD pipelines across startups and larger organizations — and making every mistake on this list at least once — these are the lessons I wish I could send back in time:
+After building dozens of CI/CD pipelines across startups and larger organizations, and making every mistake on this list at least once, these are the lessons I wish I could send back in time:
 
-1. **Speed is a feature** — A 5-minute pipeline gets 10x more respect than a 30-minute one with 20% more coverage. Optimize for developer trust, not theoretical completeness. Nobody cares about your 98% coverage if the pipeline takes half an hour.
-2. **Flaky tests are a management problem** — This one took me years to learn. If leadership doesn't prioritize fixing them, they won't get fixed. Engineering teams can't fix what management won't schedule. Track flaky test rates and escalate them the same way you'd escalate any reliability issue. Because that's what they are.
-3. **Preview deployments are non-negotiable** — The cost is near zero and the improvement to code review quality is immense. If your team doesn't have preview deploys set up, stop reading this post and go set them up. Right now. I'll still be here when you get back.
-4. **Cache everything** — Dependencies, builds, Docker layers, test results. Your CI provider charges by the minute. Caching isn't optimization — it's basic fiscal responsibility. And it makes your developers happier. Win-win.
-5. **Protect main like production** — Because it IS production. Or at least, it should be one button press away from production at all times. Every commit on main should be shippable. The moment you relax this, you're one bad merge from a production incident.
-6. **Automate the boring stuff** — Dependency updates (Renovate/Dependabot), changelog generation, version bumping. If a human does it, a human will forget. If a human forgets, it becomes tech debt. If it becomes tech debt, it joins the graveyard of things you'll "get to eventually." Automate it now.
+1. **Speed is a feature**: A 5-minute pipeline gets 10x more respect than a 30-minute one with 20% more coverage. Optimize for developer trust, not theoretical completeness. Nobody cares about your 98% coverage if the pipeline takes half an hour.
+2. **Flaky tests are a management problem**: This one took me years to learn. If leadership doesn't prioritize fixing them, they won't get fixed. Engineering teams can't fix what management won't schedule. Track flaky test rates and escalate them the same way you'd escalate any reliability issue. Because that's what they are.
+3. **Preview deployments are non-negotiable**: The cost is near zero and the improvement to code review quality is immense. If your team doesn't have preview deploys set up, stop reading this post and go set them up. Right now. I'll still be here when you get back.
+4. **Cache everything**: Dependencies, builds, Docker layers, test results. Your CI provider charges by the minute. Caching isn't optimization, it's basic fiscal responsibility. And it makes your developers happier. Win-win.
+5. **Protect main like production**: Because it IS production. Or at least, it should be one button press away from production at all times. Every commit on main should be shippable. The moment you relax this, you're one bad merge from a production incident.
+6. **Automate the boring stuff**: Dependency updates (Renovate/Dependabot), changelog generation, version bumping. If a human does it, a human will forget. If a human forgets, it becomes tech debt. If it becomes tech debt, it joins the graveyard of things you'll "get to eventually." Automate it now.
 
-The best pipeline is one nobody complains about. That's actually a really high bar when you think about it — developers love complaining. But it's achievable if you treat your CI/CD as a product with developers as your users. Listen to their complaints. Measure what's slow. Fix the bottlenecks ruthlessly. And never, ever let main stay red overnight.
+The best pipeline is one nobody complains about. That's actually a really high bar when you think about it: developers love complaining. But it's achievable if you treat your CI/CD as a product with developers as your users. Listen to their complaints. Measure what's slow. Fix the bottlenecks ruthlessly. And never, ever let main stay red overnight.
 
 ---
 
@@ -630,4 +630,4 @@ Fowler, M. (2024). *Continuous Integration*. https://martinfowler.com/articles/c
 
 ---
 
-*Struggling with slow pipelines or flaky tests? [Reach out](/contact) — I've helped teams cut their CI times by 70%, and I've got the war stories to prove it.*
+*Struggling with slow pipelines or flaky tests? [Reach out](/contact): I've helped teams cut their CI times by 70%, and I've got the war stories to prove it.*

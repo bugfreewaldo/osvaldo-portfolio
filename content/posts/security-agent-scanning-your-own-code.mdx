@@ -23,7 +23,7 @@ Fair. The name was a joke that stuck. The actual job is boring in the best way: 
 
 The first full run produced a long list of findings. I was proud of that list for about fifteen minutes, which is how long it took to realize most of it was noise. A handful of real issues were buried in a pile of "this endpoint returns a header that could theoretically be a problem in a configuration we do not use." If I had shipped that list to the engineering team as-is, they would have muted the tool by Friday, and they would have been right to.
 
-That gap — between "found a lot" and "found what matters" — is what this post is about. Building a security agent is mostly not a model problem. It is a scope problem, a permissions problem, and a triage problem. Here are the rules I ended up with.
+That gap, between "found a lot" and "found what matters", is what this post is about. Building a security agent is mostly not a model problem. It is a scope problem, a permissions problem, and a triage problem. Here are the rules I ended up with.
 
 <Callout type="info" title="What this post is not">
 This is about defensive scanning of systems you own and are authorized to test. There are no exploit techniques here, and there will not be. If your agent can point at something you do not own, you have built a liability, not a security tool.
@@ -68,7 +68,7 @@ TheHacker runs with the least privileged identity on the platform that can still
 
 This is the same principle I keep returning to in [your first AI feature should be read-only](/blog/first-ai-feature-should-be-read-only), and it applies doubly here. A security tool with write access is itself one of the most attractive targets in your system.
 
-There is a small set of checks that need more than reading — for example, confirming that an endpoint really does reject a request without a valid token, which means sending that request. Those checks run only against assets marked as active-nondestructive in the manifest, only in non-production environments unless someone explicitly approved otherwise, and only with rate limits that make it impossible for the agent to become its own incident.
+There is a small set of checks that need more than reading, for example, confirming that an endpoint really does reject a request without a valid token, which means sending that request. Those checks run only against assets marked as active-nondestructive in the manifest, only in non-production environments unless someone explicitly approved otherwise, and only with rate limits that make it impossible for the agent to become its own incident.
 
 ```
                  ┌──────────────────────────────────────┐
@@ -182,7 +182,7 @@ It also does something the deterministic tools do not: it reads their output. A 
 
 ## What I Would Do Differently
 
-If I started over, I would build the triage stage before the scanning stage. I built them in the obvious order — find things first, filter later — and spent weeks drowning in output I could not yet evaluate. Starting from "what does a ticket an engineer will actually act on look like?" and working backward would have saved me most of that.
+If I started over, I would build the triage stage before the scanning stage. I built them in the obvious order (find things first, filter later) and spent weeks drowning in output I could not yet evaluate. Starting from "what does a ticket an engineer will actually act on look like?" and working backward would have saved me most of that.
 
 I would also involve the engineers who receive the tickets from day one. The best improvements to TheHacker came from people closing tickets with reasons like "this is behind the gateway, which already handles it." That one sentence, fed back as context, eliminated an entire category of noise. The people on the receiving end know where the noise is. Ask them early.
 

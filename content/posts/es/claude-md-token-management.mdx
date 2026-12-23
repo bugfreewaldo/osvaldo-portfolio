@@ -7,7 +7,7 @@ category: "Ingeniería de IA"
 tags: ["Claude Code", "CLAUDE.md", "Herramientas de IA", "Gestión de Tokens", "Experiencia de Desarrollador"]
 author: "Osvaldo Restrepo"
 translationOf: "claude-md-token-management"
-tldr: "Tu archivo CLAUDE.md se carga en cada conversación con Claude Code, lo que significa que cada token que contiene se consume en cada mensaje — incluso un simple 'sí' o 'gracias.' Quemé mi ventana de contexto vergonzosamente rápido antes de aprender a mantener CLAUDE.md por debajo de 500 tokens, descargar detalles a archivos de memoria separados y escribir prompts concisos. Pequeños cambios en cómo estructuras tus instrucciones pueden ahorrarte miles de tokens por sesión."
+tldr: "Tu archivo CLAUDE.md se carga en cada conversación con Claude Code, lo que significa que cada token que contiene se consume en cada mensaje, incluso un simple 'sí' o 'gracias.' Quemé mi ventana de contexto vergonzosamente rápido antes de aprender a mantener CLAUDE.md por debajo de 500 tokens, descargar detalles a archivos de memoria separados y escribir prompts concisos. Pequeños cambios en cómo estructuras tus instrucciones pueden ahorrarte miles de tokens por sesión."
 faqs:
   - question: "¿Qué es un archivo CLAUDE.md y por qué importa para el uso de tokens?"
     answer: "CLAUDE.md es un archivo de configuración que Claude Code carga en el contexto al inicio de cada conversación. Contiene instrucciones del proyecto, estándares de código y preferencias. Como se inyecta en cada interacción, cada token que contiene cuenta contra tu ventana de contexto y presupuesto de tokens en cada mensaje que envías."
@@ -16,7 +16,7 @@ faqs:
   - question: "¿Qué debería poner en CLAUDE.md versus archivos separados?"
     answer: "CLAUDE.md debería contener solo instrucciones de alta prioridad que sean siempre relevantes: esenciales de estilo de código, convenciones críticas del proyecto y decisiones arquitectónicas clave. Guías de estilo detalladas, documentación de API, contexto de onboarding y material de referencia deberían ir en archivos separados que Claude Code puede leer bajo demanda."
   - question: "¿Los mensajes cortos como 'sí' o 'gracias' realmente desperdician tokens?"
-    answer: "Sí. Cada mensaje que envías — incluso una respuesta de una sola palabra — dispara una recarga completa del contexto que incluye tu CLAUDE.md, historial de conversación y prompts del sistema. Un 'gracias' que se siente gratis en realidad cuesta cientos o miles de tokens dependiendo de tu contexto acumulado. Agrupa tus confirmaciones con tu siguiente instrucción real."
+    answer: "Sí. Cada mensaje que envías, incluso una respuesta de una sola palabra, dispara una recarga completa del contexto que incluye tu CLAUDE.md, historial de conversación y prompts del sistema. Un 'gracias' que se siente gratis en realidad cuesta cientos o miles de tokens dependiendo de tu contexto acumulado. Agrupa tus confirmaciones con tu siguiente instrucción real."
 relatedPosts: ["claude-code-context-limits", "building-ai-agents-production"]
 ---
 
@@ -28,7 +28,7 @@ Me sentí como el tipo que descubre que ha estado pagando tres suscripciones de 
 
 ## ¿Qué Es CLAUDE.md y Por Qué Debería Importarte?
 
-Si estás usando Claude Code (la herramienta CLI de Anthropic), probablemente has visto o creado un archivo `CLAUDE.md`. Vive en la raíz de tu proyecto y actúa como instrucciones persistentes — piensa en él como un system prompt que le dice a Claude sobre tu proyecto, tus preferencias, tus estándares de código y cómo te gusta que se hagan las cosas.
+Si estás usando Claude Code (la herramienta CLI de Anthropic), probablemente has visto o creado un archivo `CLAUDE.md`. Vive en la raíz de tu proyecto y actúa como instrucciones persistentes: piensa en él como un system prompt que le dice a Claude sobre tu proyecto, tus preferencias, tus estándares de código y cómo te gusta que se hagan las cosas.
 
 Aquí viene la parte importante que la documentación menciona pero tu cerebro ignora: **CLAUDE.md se carga en el contexto al inicio de cada conversación.** Cada. Una. De. Ellas.
 
@@ -136,7 +136,7 @@ Total de mensajes: 40
 Mensajes de relleno: 28 (¡70%!)
 ```
 
-El setenta por ciento de mis mensajes eran esencialmente confirmaciones de una palabra. Cada uno disparaba una carga completa de contexto. Estaba siendo *conversacional* con una herramienta que cobra por token. Estaba tratando a Claude Code como un compañero de trabajo en el escritorio de al lado cuando debería haberlo tratado como un operador de telégrafo en 1880 — cada palabra cuesta plata, así que hazlas contar.
+El setenta por ciento de mis mensajes eran esencialmente confirmaciones de una palabra. Cada uno disparaba una carga completa de contexto. Estaba siendo *conversacional* con una herramienta que cobra por token. Estaba tratando a Claude Code como un compañero de trabajo en el escritorio de al lado cuando debería haberlo tratado como un operador de telégrafo en 1880, cada palabra cuesta plata, así que hazlas contar.
 
 <Callout type="info" title="El Impuesto de la Cortesía">
 No estoy diciendo que no seas amable con tus herramientas de IA. (Bueno, quizás lo estoy diciendo un poquito.) Pero hay un costo real en las interacciones charlatanas. En vez de "¡Sí, eso se ve genial! ¿Puedes también agregar manejo de errores?" intenta: "Agrega manejo de errores a la función anterior." Te saltas las cortesías, ahorras tokens, y Claude no tiene sentimientos que herir. Probablemente. Espero.
@@ -242,7 +242,7 @@ Este es el framework que ahora uso para decidir si algo pertenece a CLAUDE.md:
 - Instrucciones temporales
 
 <Callout type="tip" title="La Estrategia de Archivos Separados">
-Claude Code puede leer archivos cuando se le pide. En vez de poner tu plantilla completa de componentes en CLAUDE.md, solo agrega una nota de una línea: "Para patrones de componentes, ver `.claude/templates.md`." Claude lo leerá cuando lo necesite — y solo cuando lo necesite. Esta es la diferencia entre cargar una enciclopedia en la mochila y saber dónde queda la biblioteca.
+Claude Code puede leer archivos cuando se le pide. En vez de poner tu plantilla completa de componentes en CLAUDE.md, solo agrega una nota de una línea: "Para patrones de componentes, ver `.claude/templates.md`." Claude lo leerá cuando lo necesite, y solo cuando lo necesite. Esta es la diferencia entre cargar una enciclopedia en la mochila y saber dónde queda la biblioteca.
 </Callout>
 
 ## Estructurando CLAUDE.md para Mínimos Tokens, Máximo Valor
@@ -280,7 +280,7 @@ Presupuesto de Ventana de Contexto (ejemplo de 200K):
 ──────────────────────────────────────────
 Overhead del sistema:   ~2,000 tokens     (fijo, no lo controlas)
 CLAUDE.md:              ~350 tokens       (mantén esto PEQUEÑO)
-Historial de chat:      ~150,000 tokens   (esto crece — es tu pista)
+Historial de chat:      ~150,000 tokens   (esto crece - es tu pista)
 Memoria de trabajo:     ~47,650 tokens    (archivos, código, output)
 ──────────────────────────────────────────
 
@@ -334,7 +334,7 @@ Mismo resultado. Sesenta y cuatro por ciento menos tokens. Y honestamente, la ve
    (1 mensaje × una carga de contexto)
 ```
 
-Seis mensajes se convirtieron en uno. Eso no es solo menos tokens en tus prompts — son cinco cargas completas de contexto menos incluyendo tu CLAUDE.md, historial de conversación y prompts del sistema.
+Seis mensajes se convirtieron en uno. Eso no es solo menos tokens en tus prompts, son cinco cargas completas de contexto menos incluyendo tu CLAUDE.md, historial de conversación y prompts del sistema.
 
 <Callout type="tip" title="El Hábito del 'Un Solo Disparo'">
 Antes de enviar un mensaje, ahora me pregunto: "¿Puedo combinar esto con mi siguiente mensaje?" Si sé que voy a aprobar el output y luego pedir tests, simplemente pido ambas cosas de entrada. Me tomó un tiempo romper el hábito conversacional, pero mi consumo de tokens me lo agradeció inmediatamente.
@@ -344,7 +344,7 @@ Antes de enviar un mensaje, ahora me pregunto: "¿Puedo combinar esto con mi sig
 
 Sé que esto suena frío. Soy una persona educada. Digo por favor y gracias en la vida real. Pero Claude Code no es la vida real. Es una llamada a una API. Cada "¡gracias!" y "¡buen trabajo!" y "¡eso se ve increíble!" son tokens que estás pagando y que producen cero valor.
 
-Si absolutamente debes ser cortés con la máquina (lo entiendo, yo también lucho con esto), al menos combínalo con tu siguiente instrucción: "Gracias — ahora agrega validación de input al formulario." No envíes "gracias" como su propio mensaje. Ese "gracias" solitario con un CLAUDE.md de 4,000 tokens es la expresión de gratitud más cara en la historia de la humanidad.
+Si absolutamente debes ser cortés con la máquina (lo entiendo, yo también lucho con esto), al menos combínalo con tu siguiente instrucción: "Gracias, ahora agrega validación de input al formulario." No envíes "gracias" como su propio mensaje. Ese "gracias" solitario con un CLAUDE.md de 4,000 tokens es la expresión de gratitud más cara en la historia de la humanidad.
 
 ## Avanzado: El Flujo de Trabajo Consciente de Tokens
 
@@ -384,12 +384,12 @@ El primer flujo de trabajo hace en 3 mensajes lo que el segundo hace en 10. Son 
 
 ## El ROI de Ser Consciente de los Tokens
 
-Mira, lo entiendo. Rastrear tokens se siente tedioso. Solo quieres programar. Yo me sentía igual. Pero aquí está la cosa: una vez que construyes estos hábitos, son automáticos. Escribir prompts concisos no es más difícil que escribir verbosos — de hecho es más fácil. Mantener CLAUDE.md delgado no es un sacrificio — te obliga a clarificar qué realmente importa. Iniciar sesiones nuevas cuando el contexto se pone pesado no es una molestia — de hecho te da mejores resultados porque Claude no está nadando entre 150K tokens de conversación vieja para encontrar lo que es relevante.
+Mira, lo entiendo. Rastrear tokens se siente tedioso. Solo quieres programar. Yo me sentía igual. Pero aquí está la cosa: una vez que construyes estos hábitos, son automáticos. Escribir prompts concisos no es más difícil que escribir verbosos, de hecho es más fácil. Mantener CLAUDE.md delgado no es un sacrificio, te obliga a clarificar qué realmente importa. Iniciar sesiones nuevas cuando el contexto se pone pesado no es una molestia, de hecho te da mejores resultados porque Claude no está nadando entre 150K tokens de conversación vieja para encontrar lo que es relevante.
 
 Ser consciente de los tokens me hizo un mejor comunicador con herramientas de IA. Y aquí viene lo bueno: me hizo más rápido. Menos mensajes significa menos espera. Prompts más claros significan menos ciclos de revisión. Un CLAUDE.md delgado significa más espacio para código real en la ventana de contexto.
 
 <Callout type="info" title="El Cambio de Mentalidad">
-Deja de pensar en Claude Code como una conversación y empieza a pensarlo como una interfaz de comandos. No le harías small talk a `bash`. No le dirías "por favor" a `git`. Dale a Claude Code el mismo respeto: instrucciones claras, directas y eficientes. Tu presupuesto de tokens — y tu productividad — te lo van a agradecer.
+Deja de pensar en Claude Code como una conversación y empieza a pensarlo como una interfaz de comandos. No le harías small talk a `bash`. No le dirías "por favor" a `git`. Dale a Claude Code el mismo respeto: instrucciones claras, directas y eficientes. Tu presupuesto de tokens, y tu productividad, te lo van a agradecer.
 </Callout>
 
 ## Referencia Rápida: La Lista de Verificación Token-Inteligente
@@ -404,10 +404,10 @@ Para los que se saltaron hasta el final (no los juzgo, yo también lo hago), aqu
 - **Carga tus solicitudes al inicio.** Da todo el contexto de entrada, reduce el ida y vuelta.
 - **Mide tu uso.** No puedes optimizar lo que no mides.
 
-La diferencia entre un desarrollador consciente de los tokens y uno charlatán no es inteligencia ni habilidad — es conciencia. Ahora eres consciente. Ve a revisar tu CLAUDE.md. Apuesto a que es más grande de lo que necesita ser.
+La diferencia entre un desarrollador consciente de los tokens y uno charlatán no es inteligencia ni habilidad, es conciencia. Ahora eres consciente. Ve a revisar tu CLAUDE.md. Apuesto a que es más grande de lo que necesita ser.
 
 El mío lo era. Y admitirlo es el primer paso.
 
 ---
 
-*¿Quieres hablar sobre flujos de trabajo con Claude Code, optimización de tokens o desarrollo asistido por IA? [Escríbeme](/contact) — prometo mantener mi respuesta por debajo de 500 tokens. Viejas costumbres.*
+*¿Quieres hablar sobre flujos de trabajo con Claude Code, optimización de tokens o desarrollo asistido por IA? [Escríbeme](/contact): prometo mantener mi respuesta por debajo de 500 tokens. Viejas costumbres.*

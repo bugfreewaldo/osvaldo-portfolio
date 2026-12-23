@@ -1,20 +1,20 @@
 ---
 title: "Lo Que Construir Software para Pequeñas Empresas Me Enseñó Sobre Ingeniería"
-description: "Historias de guerra construyendo software real para pequeñas empresas — sistemas de reservas, flujos de pago, y la humillante lección que un tipo de detallado automotriz me enseñó más sobre producto que toda mi carrera en CS."
+description: "Historias de guerra construyendo software real para pequeñas empresas: sistemas de reservas, flujos de pago, y la humillante lección que un tipo de detallado automotriz me enseñó más sobre producto que toda mi carrera en CS."
 date: 2026-02-25
 published: true
 category: "Liderazgo de Ingeniería"
 tags: ["Pequeñas Empresas", "Freelance", "Producto", "Full Stack", "Lecciones"]
 author: "Osvaldo Restrepo"
 translationOf: "building-for-small-business"
-tldr: "Llegué a un taller de detallado automotriz con un documento de arquitectura de microservicios de 12 páginas y me dejaron por el piso. Construir para pequeñas empresas te obliga a entregar rápido, elegir tecnología aburrida, y aprender que la mejor ingeniería no se trata de complejidad — se trata de resolver problemas reales para personas reales que te van a escribir a las 2 AM si algo se rompe. Estas lecciones me hicieron mejor ingeniero a cualquier escala."
+tldr: "Llegué a un taller de detallado automotriz con un documento de arquitectura de microservicios de 12 páginas y me dejaron por el piso. Construir para pequeñas empresas te obliga a entregar rápido, elegir tecnología aburrida, y aprender que la mejor ingeniería no se trata de complejidad, se trata de resolver problemas reales para personas reales que te van a escribir a las 2 AM si algo se rompe. Estas lecciones me hicieron mejor ingeniero a cualquier escala."
 faqs:
   - question: "¿Vale la pena construir software para pequeñas empresas como ingeniero?"
     answer: "Absolutamente. Eres dueño de todo el stack, tomas decisiones reales de producto, ves impacto directo en el negocio, y aprendes a entregar bajo restricciones. Estas habilidades se transfieren directamente a roles senior en empresas más grandes donde el impacto y el pragmatismo importan más que la novedad técnica."
   - question: "¿Qué stack tecnológico funciona mejor para proyectos de pequeñas empresas?"
     answer: "Tecnología aburrida y bien soportada. Next.js o una aplicación React simple, PostgreSQL, Stripe para pagos, Vercel o Railway para hosting. Evita microservicios, Kubernetes, o cualquier cosa que requiera experiencia operativa continua que el cliente no puede costear."
   - question: "¿Cómo manejas los pagos en apps para pequeñas empresas?"
-    answer: "Usa Stripe. Maneja el cumplimiento PCI, soporta suscripciones y pagos únicos, tiene excelente documentación, y el sistema de webhooks es confiable. Nunca implementes tu propio procesamiento de pagos — la responsabilidad y la carga de cumplimiento no valen la pena."
+    answer: "Usa Stripe. Maneja el cumplimiento PCI, soporta suscripciones y pagos únicos, tiene excelente documentación, y el sistema de webhooks es confiable. Nunca implementes tu propio procesamiento de pagos, la responsabilidad y la carga de cumplimiento no valen la pena."
   - question: "¿Cómo defines el alcance del trabajo para clientes de pequeñas empresas?"
     answer: "Comienza con lo que realmente necesitan, no con lo que piden. Los dueños de pequeñas empresas a menudo describen soluciones, no problemas. Investiga el flujo de trabajo, encuentra los puntos de dolor, y construye lo más pequeño que elimine la mayor fricción. Luego itera."
 relatedPosts: ["technical-decision-making", "junior-to-senior-engineer-growth"]
@@ -24,13 +24,13 @@ Llegué a mi primera reunión con un cliente de pequeña empresa con un document
 
 Esa fue la lección de producto más importante de mi carrera.
 
-Desde entonces, he dedicado una parte significativa de mi carrera a construir software para pequeñas empresas. No startups respaldadas por capital de riesgo con equipos de ingeniería y mesas de ping pong. Pequeñas empresas reales — un taller de detallado automotriz, un servicio de restauración de imágenes, una empresa de limpieza. El tipo de negocios donde el dueño contesta el teléfono, hace el trabajo, factura al cliente, y de alguna manera también necesita gestionar un sitio web y un sistema de reservas en medio de todo eso.
+Desde entonces, he dedicado una parte significativa de mi carrera a construir software para pequeñas empresas. No startups respaldadas por capital de riesgo con equipos de ingeniería y mesas de ping pong. Pequeñas empresas reales: un taller de detallado automotriz, un servicio de restauración de imágenes, una empresa de limpieza. El tipo de negocios donde el dueño contesta el teléfono, hace el trabajo, factura al cliente, y de alguna manera también necesita gestionar un sitio web y un sistema de reservas en medio de todo eso.
 
 Y voy a ser honesto: este trabajo me enseñó más sobre ingeniería que cualquier proyecto empresarial. Y no fue ni siquiera reñido.
 
 ## La Brecha Entre Enterprise y "¿Mis 50 Clientes Pueden Reservar?"
 
-En la ingeniería enterprise, nos obsesionamos con cosas de las que los dueños de pequeñas empresas literalmente nunca han escuchado. Y lo digo en serio — una vez intenté explicarle "escalabilidad horizontal" a la dueña de un servicio de limpieza y me dijo: "Mijo, tengo 40 clientes. No necesito nada horizontal. Necesito vertical — como en, necesito pararme derecha después de fregar pisos todo el día."
+En la ingeniería enterprise, nos obsesionamos con cosas de las que los dueños de pequeñas empresas literalmente nunca han escuchado. Y lo digo en serio, una vez intenté explicarle "escalabilidad horizontal" a la dueña de un servicio de limpieza y me dijo: "Mijo, tengo 40 clientes. No necesito nada horizontal. Necesito vertical, como en, necesito pararme derecha después de fregar pisos todo el día."
 
 Buen punto.
 
@@ -56,13 +56,13 @@ Cuando empecé a construir para pequeñas empresas, traje toda mi mentalidad ent
 
 Quería tres cosas: un sitio web que apareciera en Google, una forma para que los clientes reservaran citas, y una forma de recibir pagos.
 
-Eso es todo. Tres cosas. Y honestamente, servir bien esas tres necesidades es más difícil de lo que suena. Mucho más difícil. Porque no hay donde esconderse cuando el alcance es tan pequeño — cada borde áspero es visible, cada página lenta le cuesta a una persona real un cliente real.
+Eso es todo. Tres cosas. Y honestamente, servir bien esas tres necesidades es más difícil de lo que suena. Mucho más difícil. Porque no hay donde esconderse cuando el alcance es tan pequeño, cada borde áspero es visible, cada página lenta le cuesta a una persona real un cliente real.
 
 ## Entregar Rápido vs Entregar Bien (No Son Opuestos, Lo Prometo)
 
 Esta es la tensión que todo ingeniero freelance siente en los huesos: quieres construir las cosas correctamente, pero el cliente lo necesitaba para ayer, y el presupuesto es... digamos "optimista." Una vez le pasé mi tarifa a un dueño de negocio y se rió tan fuerte que pensé que iba a necesitar atención médica.
 
-Solía pensar que "entregar rápido" y "entregar bien" eran opuestos. Como que tenías que elegir uno. Resulta que son ejes completamente diferentes, y el punto dulce es totalmente alcanzable — solo tienes que tragarte el orgullo en un par de cosas.
+Solía pensar que "entregar rápido" y "entregar bien" eran opuestos. Como que tenías que elegir uno. Resulta que son ejes completamente diferentes, y el punto dulce es totalmente alcanzable, solo tienes que tragarte el orgullo en un par de cosas.
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -85,9 +85,9 @@ Solía pensar que "entregar rápido" y "entregar bien" eran opuestos. Como que t
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-El punto dulce — rápido Y bien — viene de elegir tecnología aburrida, reutilizar patrones probados, y recortar alcance sin piedad. Énfasis en *sin piedad*. Estoy hablando de niveles de "esta funcionalidad parece importante pero la vamos a cortar de todas formas."
+El punto dulce, rápido Y bien, viene de elegir tecnología aburrida, reutilizar patrones probados, y recortar alcance sin piedad. Énfasis en *sin piedad*. Estoy hablando de niveles de "esta funcionalidad parece importante pero la vamos a cortar de todas formas."
 
-Para Shining Image, un servicio de restauración y digitalización de fotos, necesitaba un sitio con un catálogo de servicios, una galería de antes/después, y un formulario de contacto. ¿Mi primer instinto? Construir un CMS personalizado. Porque claro que sí. Soy ingeniero — vemos un clavo y buscamos una fábrica de clavos. En su lugar, me forcé a usar Next.js con páginas estáticas, Tailwind para los estilos, y un formulario de contacto simple que enviaba correos vía Resend. Desplegado en Vercel. Listo en menos de una semana.
+Para Shining Image, un servicio de restauración y digitalización de fotos, necesitaba un sitio con un catálogo de servicios, una galería de antes/después, y un formulario de contacto. ¿Mi primer instinto? Construir un CMS personalizado. Porque claro que sí. Soy ingeniero: vemos un clavo y buscamos una fábrica de clavos. En su lugar, me forcé a usar Next.js con páginas estáticas, Tailwind para los estilos, y un formulario de contacto simple que enviaba correos vía Resend. Desplegado en Vercel. Listo en menos de una semana.
 
 ¿Era la arquitectura más elegante? No. ¿Me hizo sentir ingenioso? Tampoco. ¿Funcionó perfectamente para el negocio y *sigue funcionando hoy* con cero mantenimiento? Sí. Y ese es el punto.
 
@@ -97,9 +97,9 @@ El 80% de las necesidades de software para pequeñas empresas se resuelven con: 
 
 ## Eligiendo Tecnología Aburrida (Una Carta de Amor)
 
-Soy un firme defensor de la tecnología aburrida en general, pero para proyectos de pequeñas empresas no es solo una preferencia — es una *responsabilidad*. Y lo aprendí por las malas.
+Soy un firme defensor de la tecnología aburrida en general, pero para proyectos de pequeñas empresas no es solo una preferencia, es una *responsabilidad*. Y lo aprendí por las malas.
 
-Cuando entregas un proyecto a un dueño de pequeña empresa, no hay un equipo de ingeniería para mantenerlo. No hay rotación de guardia. No hay un canal de Slack donde alguien va a hacer triage del problema. Si algo se rompe a las 2 AM, el dueño del negocio te va a escribir *a ti* personalmente. (Pregúntame cómo lo sé. Pregúntame por los mensajes que me han llegado a las 2 AM. Mejor no — mi terapeuta dice que tengo que dejar de revivir esas experiencias.)
+Cuando entregas un proyecto a un dueño de pequeña empresa, no hay un equipo de ingeniería para mantenerlo. No hay rotación de guardia. No hay un canal de Slack donde alguien va a hacer triage del problema. Si algo se rompe a las 2 AM, el dueño del negocio te va a escribir *a ti* personalmente. (Pregúntame cómo lo sé. Pregúntame por los mensajes que me han llegado a las 2 AM. Mejor no, mi terapeuta dice que tengo que dejar de revivir esas experiencias.)
 
 Este es mi stack tecnológico para pequeñas empresas y por qué cada elección existe:
 
@@ -113,7 +113,7 @@ const boringStack = {
   payments: "Stripe",             // Industry standard, handles PCI compliance
   email: "Resend",                // Simple API, reliable delivery
   hosting: "Vercel",              // Zero-config deploys, generous free tier
-  auth: "NextAuth.js",            // When needed — many small biz apps don't need auth
+  auth: "NextAuth.js",            // When needed - many small biz apps don't need auth
   monitoring: "Vercel Analytics",  // Built-in, no extra setup
 };
 
@@ -135,7 +135,7 @@ const notBoring = {
 Cada uno de los ítems en la lista de "avoid" es una tecnología que yo personalmente he propuesto para un proyecto de pequeña empresa en algún momento. Cada una fue un error, o lo habría sido si alguien no me hubiera disuadido. Una vez casi monté un Redis cache para una app que tenía 12 usuarios concurrentes. Doce. Mi instancia de PostgreSQL no estaba haciendo literalmente nada. Estaba aburrida. Estaba rogando por queries.
 
 <Callout type="warning" title="La Tecnología Es una Responsabilidad, No un Activo">
-Cada elección tecnológica es una carga de mantenimiento. Para empresas grandes, la carga se distribuye entre un equipo. Para pequeñas empresas, la carga recae en una sola persona — tú — potencialmente por años. Elige en consecuencia. Tu yo del futuro te va a agradecer o te va a maldecir. No hay punto medio.
+Cada elección tecnológica es una carga de mantenimiento. Para empresas grandes, la carga se distribuye entre un equipo. Para pequeñas empresas, la carga recae en una sola persona, tú, potencialmente por años. Elige en consecuencia. Tu yo del futuro te va a agradecer o te va a maldecir. No hay punto medio.
 </Callout>
 
 ## Construyendo un Sistema de Reservas Real (También Conocido Como "Suena Simple, No Lo Es")
@@ -147,7 +147,7 @@ Ja. Jaja. No.
 Pensé que me tomaría una semana. Me tomó tres. ¡Y eso que ya había construido sistemas de reservas antes! (De hecho, no era una funcionalidad simple.) Esto es lo que un sistema de reservas *realmente* implica cuando te sientas a pensarlo:
 
 ```typescript
-// The booking data model — deceptively complex
+// The booking data model - deceptively complex
 interface BookingSystem {
   // Service catalog
   services: {
@@ -165,7 +165,7 @@ interface BookingSystem {
     bufferTime: number;              // 30 min between appointments
     maxBookingsPerDay: number;       // Capacity limit
     blockedDates: Date[];            // Holidays, vacation
-    travelTime: number;              // Mobile service — need transit time
+    travelTime: number;              // Mobile service - need transit time
   };
 
   // The booking itself
@@ -185,7 +185,7 @@ interface BookingSystem {
 
 ¿Ves ese campo `travelTime` en la configuración de disponibilidad? Esa sola línea representa aproximadamente cuatro horas de mí mirando una pizarra pensando, "A ver, si él está en Miami Beach a las 2 PM y la siguiente cita es en Coral Gables a las 3 PM, y es viernes..." Los negocios móviles agregan una capa de complejidad de programación que te hace explotar la cabeza.
 
-La parte difícil no es el modelo de datos. Son los casos extremos — esas cosas que nadie menciona en el tutorial:
+La parte difícil no es el modelo de datos. Son los casos extremos, esas cosas que nadie menciona en el tutorial:
 
 - ¿Qué pasa cuando dos personas intentan reservar el mismo horario? (Esto pasó. El primer día. Por supuesto que pasó.)
 - ¿Cómo manejas las cancelaciones y reembolsos? (La política cambió tres veces en el primer mes.)
@@ -194,7 +194,7 @@ La parte difícil no es el modelo de datos. Son los casos extremos — esas cosa
 - ¿Qué pasa si el cliente no se presenta? (Spoiler: lo va a hacer.)
 
 ```typescript
-// Slot availability — must account for existing bookings + buffer + travel
+// Slot availability - must account for existing bookings + buffer + travel
 async function getAvailableSlots(date: Date, serviceId: string): Promise<TimeSlot[]> {
   const service = await getService(serviceId);
   const daySchedule = getDaySchedule(date);
@@ -227,10 +227,10 @@ async function getAvailableSlots(date: Date, serviceId: string): Promise<TimeSlo
 }
 ```
 
-Aprendí que las race conditions en los sistemas de reservas son *muy* reales. No de forma teórica de ciencias de la computación — de la forma "dos humanos reales quieren el horario de las 10 AM del sábado y los dos están haciendo clic en Reservar Ahora ahorita mismo." La solución es honestamente más simple de lo que pensarías: bloqueo a nivel de base de datos. No intentes ser ingenioso. Deja que PostgreSQL haga lo que PostgreSQL hace mejor.
+Aprendí que las race conditions en los sistemas de reservas son *muy* reales. No de forma teórica de ciencias de la computación, de la forma "dos humanos reales quieren el horario de las 10 AM del sábado y los dos están haciendo clic en Reservar Ahora ahorita mismo." La solución es honestamente más simple de lo que pensarías: bloqueo a nivel de base de datos. No intentes ser ingenioso. Deja que PostgreSQL haga lo que PostgreSQL hace mejor.
 
 ```typescript
-// Optimistic locking with Prisma — prevent double bookings
+// Optimistic locking with Prisma - prevent double bookings
 async function createBooking(data: BookingInput) {
   return await prisma.$transaction(async (tx) => {
     // Check if slot is still available inside the transaction
@@ -263,7 +263,7 @@ Transacciones. Siempre transacciones. Lección aprendida. (De hecho, no estuvo t
 
 Cada app de pequeña empresa que he construido involucra pagos. Stripe es la respuesta, siempre. Moriré en esta colina.
 
-No porque sea la más barata (no lo es — ese 2.9% + 30 centavos se acumula y tu cliente TE VA a preguntar al respecto). No porque la API sea perfecta (aunque está bastante cerca — quien diseñó su documentación de API merece un aumento y unas vacaciones). Porque Stripe maneja el cumplimiento PCI, la detección de fraude, las disputas, y los reportes fiscales — problemas que absoluta y definitivamente no quieres resolver tú mismo. Tengo un amigo que intentó construir un sistema de pagos personalizado una vez. No hablamos de eso. Él tampoco habla de eso. Solo se queda mirando al vacío a veces.
+No porque sea la más barata (no lo es, ese 2.9% + 30 centavos se acumula y tu cliente TE VA a preguntar al respecto). No porque la API sea perfecta (aunque está bastante cerca, quien diseñó su documentación de API merece un aumento y unas vacaciones). Porque Stripe maneja el cumplimiento PCI, la detección de fraude, las disputas, y los reportes fiscales: problemas que absoluta y definitivamente no quieres resolver tú mismo. Tengo un amigo que intentó construir un sistema de pagos personalizado una vez. No hablamos de eso. Él tampoco habla de eso. Solo se queda mirando al vacío a veces.
 
 ```typescript
 // Creating a Stripe Checkout Session for a booking
@@ -303,7 +303,7 @@ export async function createCheckoutSession(booking: Booking) {
 El handler de webhooks es donde las cosas se ponen picantes. Stripe envía eventos de forma asíncrona, y necesitas manejarlos de forma idempotente. "Idempotente" es una palabra que uso para sonar inteligente, pero básicamente significa "si Stripe te manda el mismo evento dos veces porque internet hizo hipo, no le cobres al cliente dos veces." Te sorprendería cuánta gente se equivoca en esto. (Yo me equivoqué en esto.)
 
 ```typescript
-// Stripe webhook handler — must be idempotent
+// Stripe webhook handler - must be idempotent
 export async function POST(req: Request) {
   const body = await req.text();
   const signature = req.headers.get("stripe-signature")!;
@@ -340,7 +340,7 @@ export async function POST(req: Request) {
     }
 
     case "charge.refunded": {
-      // Handle refund — update booking status
+      // Handle refund - update booking status
       const charge = event.data.object as Stripe.Charge;
       await handleRefund(charge);
       break;
@@ -351,9 +351,9 @@ export async function POST(req: Request) {
 }
 ```
 
-¿Ves esa verificación de idempotencia — `if (booking?.status === "confirmed") break`? Ese pequeño `if` me salvó de un bug que habría enviado correos de confirmación duplicados. Lo descubrí durante las pruebas cuando recibí siete correos de confirmación por una sola reserva. Siete. La función de replay de webhooks del CLI de Stripe es una bendición y una maldición al mismo tiempo.
+¿Ves esa verificación de idempotencia: `if (booking?.status === "confirmed") break`? Ese pequeño `if` me salvó de un bug que habría enviado correos de confirmación duplicados. Lo descubrí durante las pruebas cuando recibí siete correos de confirmación por una sola reserva. Siete. La función de replay de webhooks del CLI de Stripe es una bendición y una maldición al mismo tiempo.
 
-<Callout type="info" title="Pruebas de Webhooks de Stripe — Ahórrate Horas">
+<Callout type="info" title="Pruebas de Webhooks de Stripe: Ahórrate Horas">
 Usa el CLI de Stripe para reenviar webhooks a tu servidor de desarrollo local: `stripe listen --forward-to localhost:3000/api/webhooks/stripe`. Esto ahorra horas de depuración comparado con desplegar para probar los flujos de webhooks. Una vez pasé un día entero desplegando a staging para depurar un problema de webhook. Un día entero. El CLI de Stripe lo habría encontrado en cinco minutos. Aprende de mi dolor.
 </Callout>
 
@@ -363,17 +363,17 @@ La lección más importante del trabajo con pequeñas empresas, y no puedo enfat
 
 A un dueño de pequeña empresa no le importa tu animación ingeniosa. No le importa tu patrón de UI innovador. No le importa que implementaste una máquina de estados realmente elegante. (Lo sé. A mí también me da tristeza.) Lo que le importa es:
 
-1. **¿El sitio web carga rápido?** — Los sitios lentos pierden clientes. Dinero real. No "métricas de engagement" — dólares reales saliendo por la puerta.
-2. **¿Los clientes realmente pueden reservar/comprar?** — Si el flujo de pago se rompe, pierden dinero. Y te van a llamar. A la hora de la cena. Un sábado.
-3. **¿Me notifican?** — Necesitan saber cuándo llegan las reservas. Una notificación perdida es un cliente perdido.
-4. **¿Funciona en teléfonos?** — La mayoría de sus clientes están en móvil. Si solo pruebas en tu monitor de 27 pulgadas, te va a ir mal.
+1. **¿El sitio web carga rápido?** Los sitios lentos pierden clientes. Dinero real. No "métricas de engagement", dólares reales saliendo por la puerta.
+2. **¿Los clientes realmente pueden reservar/comprar?** Si el flujo de pago se rompe, pierden dinero. Y te van a llamar. A la hora de la cena. Un sábado.
+3. **¿Me notifican?** Necesitan saber cuándo llegan las reservas. Una notificación perdida es un cliente perdido.
+4. **¿Funciona en teléfonos?** La mayoría de sus clientes están en móvil. Si solo pruebas en tu monitor de 27 pulgadas, te va a ir mal.
 
 Para Clear Choice, una empresa de servicios de limpieza, construí una calculadora de cotizaciones simple. La dueña quería una docena de campos para capturar cada detalle sobre el hogar del cliente. Tipo de mascota. Color de la alfombra. Número de ventanas. Si tenían una "cocina complicada" (sus palabras). Me opuse *fuertemente*. Lanzamos con cuatro campos: metros cuadrados, número de habitaciones, número de baños, y frecuencia. Eso fue suficiente para generar una cotización precisa el 90% del tiempo. El otro 10% recibía una llamada telefónica.
 
 La dueña me odió durante como una semana. "¡¿Y la pregunta de las mascotas?!" me preguntaba constantemente.
 
 ```typescript
-// Simple quote calculator — covers 90% of cases
+// Simple quote calculator - covers 90% of cases
 function calculateQuote(input: QuoteInput): Quote {
   const baseRates: Record<string, number> = {
     studio: 90,
@@ -410,11 +410,11 @@ Tres meses después, me dijo que el formulario simple de cotización fue la mejo
 
 ## El Lado del Negocio Te Hace Mejor Ingeniero (Te Guste o No)
 
-Trabajar con clientes de pequeñas empresas te obliga a pensar en cosas que los ingenieros enterprise a menudo ignoran — o peor, activamente desestiman como "no es mi trabajo":
+Trabajar con clientes de pequeñas empresas te obliga a pensar en cosas que los ingenieros enterprise a menudo ignoran, o peor, activamente desestiman como "no es mi trabajo":
 
 **El costo importa. De verdad, importa.** Cuando el presupuesto entero del cliente para software es $200/mes en hosting y herramientas, aprendes a ser recursivo rapidísimo. Descubres que el plan gratuito de Vercel maneja el 90% del tráfico de pequeñas empresas. Aprendes que la instancia gratuita de PostgreSQL de Supabase es más que suficiente para un negocio local. Dejas de levantar infraestructura "por si acaso" porque "por si acaso" cuesta $47/mes y el margen de ganancia del cliente es más delgado de lo que piensas.
 
-**La simplicidad es una funcionalidad.** El panel de administración de AutoSpa tiene seis botones. No porque no pudiera construir más — créeme, tenía *diseños*. Diseños hermosos. Un dashboard con gráficas y analíticas y una herramienta de segmentación de clientes. Pero el dueño gestiona su negocio desde su teléfono entre citas mientras todavía tiene las manos mojadas de lavar carros. Cada botón extra es carga cognitiva que literalmente no puede permitirse. Seis botones. Es perfecto. Nunca he estado más orgulloso de algo tan simple.
+**La simplicidad es una funcionalidad.** El panel de administración de AutoSpa tiene seis botones. No porque no pudiera construir más, créeme, tenía *diseños*. Diseños hermosos. Un dashboard con gráficas y analíticas y una herramienta de segmentación de clientes. Pero el dueño gestiona su negocio desde su teléfono entre citas mientras todavía tiene las manos mojadas de lavar carros. Cada botón extra es carga cognitiva que literalmente no puede permitirse. Seis botones. Es perfecto. Nunca he estado más orgulloso de algo tan simple.
 
 **Tú eres todo el equipo.** No hay equipo de frontend, equipo de backend, equipo de DevOps, y equipo de diseño. Tú eres todos ellos. También eres QA, gestión de proyectos, y soporte al cliente. Suena terrible (y algunos días lo es), pero te obliga a ser pragmático con cada decisión porque eres tú quien tiene que vivir con todas ellas. Dejas de sobreingenierizar muy rápido cuando te das cuenta de que vas a ser tú depurando tus propias abstracciones "ingeniosas" a medianoche.
 
@@ -457,12 +457,12 @@ Si pudiera volver a cuando empecé a construir para pequeñas empresas, esto es 
 
 ## La Paradoja (O: Por Qué El Software "Simple" Es El Más Difícil)
 
-Esta es la ironía, y me tomó años internalizarla completamente: construir software "simple" para pequeñas empresas es parte de la ingeniería más difícil que he hecho. De verdad. No porque los problemas técnicos sean complejos — un sistema de reservas no es investigación en sistemas distribuidos. Sino porque las restricciones son *implacables*.
+Esta es la ironía, y me tomó años internalizarla completamente: construir software "simple" para pequeñas empresas es parte de la ingeniería más difícil que he hecho. De verdad. No porque los problemas técnicos sean complejos, un sistema de reservas no es investigación en sistemas distribuidos. Sino porque las restricciones son *implacables*.
 
 No puedes esconderte detrás de la infraestructura. No puedes culpar a otro equipo. No puedes pedir más tiempo o presupuesto. No puedes decir "bueno, funciona en staging." Tienes que entregar algo que funcione, que una persona no técnica pueda usar sin llamarte, que corra de manera confiable con supervisión mínima, y que impacte directamente el sustento de alguien. El pago de su hipoteca está conectado a que tu código funcione. Esa es una presión diferente a "la velocidad del sprint bajó."
 
-Esa presión produce mejores ingenieros. De verdad lo creo. He llevado cada lección de este trabajo a proyectos más grandes — el sesgo hacia la simplicidad, la obsesión con la confiabilidad, la disposición a recortar alcance sin piedad, y la comprensión de que el software existe para servir a las personas, no al revés.
+Esa presión produce mejores ingenieros. De verdad lo creo. He llevado cada lección de este trabajo a proyectos más grandes: el sesgo hacia la simplicidad, la obsesión con la confiabilidad, la disposición a recortar alcance sin piedad, y la comprensión de que el software existe para servir a las personas, no al revés.
 
 La mejor ingeniería no se trata de construir el sistema más sofisticado. Se trata de construir el sistema correcto para las personas que lo van a usar. A veces ese sistema tiene seis botones y una base de datos PostgreSQL y está desplegado en un plan gratuito. Y a veces eso es exactamente perfecto.
 
-El sistema de reservas de Carlos sigue funcionando, por cierto. Dos años y contando. Cero downtime. Me escribe a veces — no porque algo esté roto, sino para contarme que el negocio va bien. Esos son los mejores mensajes que he recibido a las 2 AM.
+El sistema de reservas de Carlos sigue funcionando, por cierto. Dos años y contando. Cero downtime. Me escribe a veces, no porque algo esté roto, sino para contarme que el negocio va bien. Esos son los mejores mensajes que he recibido a las 2 AM.

@@ -26,7 +26,7 @@ Era un martes por la tarde. Día de deploy. Teníamos una migración que agregab
 
 Por 45 minutos, cada endpoint de la API que tocaba la tabla `orders` devolvía errores 500. La cola se atascó. Los webhooks dieron timeout. Soporte al cliente se iluminó como un árbol de Navidad. Nuestro canal de Slack era un muro de alertas rojas. El jefe del jefe de mi jefe aprendió mi nombre ese día, y no por una buena razón.
 
-La solución era vergonzosamente simple — algo que debería haber sabido, algo que te voy a enseñar ahora mismo para que nunca tengas que experimentar a tu CEO preguntando "¿qué es un bloqueo de base de datos?" en medio de una llamada de incidente.
+La solución era vergonzosamente simple: algo que debería haber sabido, algo que te voy a enseñar ahora mismo para que nunca tengas que experimentar a tu CEO preguntando "¿qué es un bloqueo de base de datos?" en medio de una llamada de incidente.
 
 Este post es todo lo que he aprendido sobre migraciones de base de datos desde ese día. Los patrones, las herramientas, los trucos específicos de PostgreSQL, y el checklist que ahora reviso religiosamente antes de que cada migración toque producción.
 
@@ -55,7 +55,7 @@ Antes de sumergirnos en los patrones, aclaremos el vocabulario. He visto equipos
 
 ### Migraciones Solo de Schema
 
-Estas son tu pan de cada día. Agregar una columna nullable, crear una tabla nueva, agregar un índice. Generalmente son rápidas, de bajo riesgo y fáciles de revertir. En PostgreSQL, agregar una columna nullable sin valor por defecto es prácticamente instantáneo — solo actualiza el catálogo, no se necesita reescribir la tabla.
+Estas son tu pan de cada día. Agregar una columna nullable, crear una tabla nueva, agregar un índice. Generalmente son rápidas, de bajo riesgo y fáciles de revertir. En PostgreSQL, agregar una columna nullable sin valor por defecto es prácticamente instantáneo, solo actualiza el catálogo, no se necesita reescribir la tabla.
 
 ```sql
 -- Rápido: solo una actualización del catálogo, sin reescritura
@@ -70,7 +70,7 @@ ALTER TABLE orders ADD COLUMN priority INTEGER NOT NULL DEFAULT 0;
 
 ### Migraciones de Datos
 
-Aquí es donde las cosas se ponen interesantes. Necesitas transformar datos existentes — rellenar una columna, fusionar registros duplicados, convertir un string separado por comas en una tabla de juntura apropiada (todos hemos heredado ese schema, no finjan que no). Las migraciones de datos son más lentas, más riesgosas y más difíciles de revertir porque estás cambiando valores reales, no solo estructura.
+Aquí es donde las cosas se ponen interesantes. Necesitas transformar datos existentes: rellenar una columna, fusionar registros duplicados, convertir un string separado por comas en una tabla de juntura apropiada (todos hemos heredado ese schema, no finjan que no). Las migraciones de datos son más lentas, más riesgosas y más difíciles de revertir porque estás cambiando valores reales, no solo estructura.
 
 ```typescript
 // Una migración de datos para rellenar una columna 'slug' desde 'title'
@@ -494,7 +494,7 @@ export async function down(knex: Knex): Promise<void> {
 
 ### SQL Puro (Flyway / Manual)
 
-Para migraciones complejas, nada supera al SQL puro. Tienes todo el poder de PostgreSQL, control total sobre bloqueos, y ninguna capa de abstracción adivinando lo que quisiste decir. La desventaja es que eres responsable de todo — scripts de rollback, idempotencia, testing.
+Para migraciones complejas, nada supera al SQL puro. Tienes todo el poder de PostgreSQL, control total sobre bloqueos, y ninguna capa de abstracción adivinando lo que quisiste decir. La desventaja es que eres responsable de todo: scripts de rollback, idempotencia, testing.
 
 ```sql
 -- V20260320_001__add_order_currency.sql (convención de nombres de Flyway)
@@ -535,7 +535,7 @@ Usa la herramienta de migración de tu ORM para cambios de schema (la convenienc
 
 ### Shadow Databases (Bases de Datos Sombra)
 
-Un shadow database es una copia del schema de producción (no datos — eso sería una pesadilla de compliance) contra el que corres migraciones en CI.
+Un shadow database es una copia del schema de producción (no datos, eso sería una pesadilla de compliance) contra el que corres migraciones en CI.
 
 ```typescript
 // shadow-migration-test.ts
@@ -657,7 +657,7 @@ Déjame guiarte por estrategias de rollback que realmente funcionan en el mundo 
 
 ### Estrategia 1: Arreglar Hacia Adelante en Vez de Rollback
 
-El mejor rollback es no necesitar uno. Si usas expand-contract, cada paso es aditivo. Si algo sale mal, simplemente detienes el proceso de migración — no necesitas revertirlo. El código viejo sigue funcionando contra el schema actual porque no has eliminado nada todavía.
+El mejor rollback es no necesitar uno. Si usas expand-contract, cada paso es aditivo. Si algo sale mal, simplemente detienes el proceso de migración, no necesitas revertirlo. El código viejo sigue funcionando contra el schema actual porque no has eliminado nada todavía.
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -877,9 +877,9 @@ FROM pg_stat_replication;
 
 ## Cerrando
 
-Las migraciones de base de datos no tienen que ser aterradoras. Son aterradoras cuando no estás preparado — cuando no sabes qué tan grande es la tabla, cuando no has probado contra datos realistas, cuando tu plan de rollback es "supongo que restauramos desde backup."
+Las migraciones de base de datos no tienen que ser aterradoras. Son aterradoras cuando no estás preparado, cuando no sabes qué tan grande es la tabla, cuando no has probado contra datos realistas, cuando tu plan de rollback es "supongo que restauramos desde backup."
 
-Los patrones en este post — expand-contract, ghost tables, índices concurrentes, advisory locks, testing con shadow databases — no son ciencia espacial. Son solo disciplina. La disciplina de dividir un "simple renombrado" en tres migraciones. La disciplina de cronometrar tus migraciones contra datos a escala de producción. La disciplina de escribir una migración down incluso cuando estás seguro de que no la vas a necesitar.
+Los patrones en este post (expand-contract, ghost tables, índices concurrentes, advisory locks, testing con shadow databases) no son ciencia espacial. Son solo disciplina. La disciplina de dividir un "simple renombrado" en tres migraciones. La disciplina de cronometrar tus migraciones contra datos a escala de producción. La disciplina de escribir una migración down incluso cuando estás seguro de que no la vas a necesitar.
 
 Esa caída de 45 minutos que mencioné al inicio fue una adición de columna de $0 que nos costó aproximadamente $30,000 en créditos de SLA y unas 200 horas de tiempo de ingeniería perdidas entre la respuesta al incidente, el postmortem y la remediación. El enfoque expand-contract que lo habría prevenido toma quizás 30 minutos extra de tiempo de ingeniería por migración.
 

@@ -6,20 +6,20 @@ published: true
 category: "AI Engineering"
 tags: ["AI Engineering", "Knowledge Graphs", "GraphRAG", "Embeddings", "Vector_10"]
 author: "Osvaldo Restrepo"
-tldr: "Embeddings are excellent at answering 'what text looks like this?' and bad at answering 'why does this belong here?' When I built Vector_10, an agent that reasons over a 9-vector ontology for evaluating businesses, my first version was pure vector search over the framework's documents. It retrieved plausible paragraphs from the wrong part of the framework and could not explain its own classifications. The fix was to encode the ontology as structure first — a small graph of vectors, dimensions, indicators, and explicit relationships — and use embeddings only for the fuzzy step of mapping messy real-world evidence onto that structure. Retrieval then walks the graph, so every answer comes with a path that explains it. If experts have already agreed on how a domain is organized, do not ask a vector index to rediscover it."
+tldr: "Embeddings are excellent at answering 'what text looks like this?' and bad at answering 'why does this belong here?' When I built Vector_10, an agent that reasons over a 9-vector ontology for evaluating businesses, my first version was pure vector search over the framework's documents. It retrieved plausible paragraphs from the wrong part of the framework and could not explain its own classifications. The fix was to encode the ontology as structure first (a small graph of vectors, dimensions, indicators, and explicit relationships) and use embeddings only for the fuzzy step of mapping messy real-world evidence onto that structure. Retrieval then walks the graph, so every answer comes with a path that explains it. If experts have already agreed on how a domain is organized, do not ask a vector index to rediscover it."
 faqs:
   - question: "When should I use a knowledge graph or ontology instead of plain vector search?"
-    answer: "When your domain already has a stable, expert-agreed structure — a framework, a taxonomy, a regulatory hierarchy, a clinical classification — and the answers you need depend on relationships, not just similarity. If users ask 'why' or 'what does this affect' as often as 'what is this,' you need structure. If your corpus is a loose pile of documents with no agreed organization, plain vector search is a reasonable starting point."
+    answer: "When your domain already has a stable, expert-agreed structure (a framework, a taxonomy, a regulatory hierarchy, a clinical classification) and the answers you need depend on relationships, not just similarity. If users ask 'why' or 'what does this affect' as often as 'what is this,' you need structure. If your corpus is a loose pile of documents with no agreed organization, plain vector search is a reasonable starting point."
   - question: "Do I need a dedicated graph database to do GraphRAG?"
     answer: "Not necessarily. A dedicated graph database is great when the graph is large or the traversals are complex. For a compact ontology with a few hundred nodes and well-defined relationship types, adjacency stored in documents or relational tables and traversed in application code works fine. What matters is that the structure is explicit and versioned, not which engine stores it."
   - question: "If I have an ontology, do I still need embeddings at all?"
-    answer: "Yes, for the fuzzy step. Real evidence never arrives labeled with your ontology's terms. A board memo, a customer complaint, or a financial note has to be mapped onto the structure, and that mapping is a similarity problem where embeddings shine. The design is structure for reasoning, embeddings for matching — each doing the job it is actually good at."
+    answer: "Yes, for the fuzzy step. Real evidence never arrives labeled with your ontology's terms. A board memo, a customer complaint, or a financial note has to be mapped onto the structure, and that mapping is a similarity problem where embeddings shine. The design is structure for reasoning, embeddings for matching, each doing the job it is actually good at."
 relatedPosts: ["graph-databases-neo4j-guide", "vector-databases-ai-apps", "building-production-rag-systems"]
 ---
 
 The first demo of Vector_10 went fine right up until someone asked it a follow-up question.
 
-Vector_10 is an agent I built at TheGreyMatter.ai that reasons over our 9-vector ontology: a framework for evaluating a business along nine dimensions, each broken into more specific areas and indicators. The idea is simple to say. You feed the agent evidence about a company — documents, notes, metrics — and it tells you where that evidence lands in the framework, what it suggests, and what to look at next.
+Vector_10 is an agent I built at TheGreyMatter.ai that reasons over our 9-vector ontology: a framework for evaluating a business along nine dimensions, each broken into more specific areas and indicators. The idea is simple to say. You feed the agent evidence about a company (documents, notes, metrics) and it tells you where that evidence lands in the framework, what it suggests, and what to look at next.
 
 In the demo, I gave it a short note about a business that depended heavily on a couple of large customers. It answered confidently, placing the issue in the framework and summarizing the relevant guidance. Nice. Then someone asked: "Why that vector and not the other one? And what else does this affect?"
 
@@ -36,7 +36,7 @@ An embedding turns a piece of text into a point in space where similar meanings 
 Here is what that looks like in practice with a framework:
 
 ```
-query: "revenue depends on two large customers — why is this a risk?"
+query: "revenue depends on two large customers - why is this a risk?"
 
 pure vector search returns (top 3 by cosine similarity):
   1. paragraph about customer concentration   (correct area)
@@ -51,17 +51,17 @@ what the user actually needed:
         └──evidenced_by──▶ top-customer share of revenue (indicator)
 ```
 
-The top three results are all reasonable text. Two of them are in the wrong place. And none of them carry the relationships the user asked about, because those relationships are not *in* any single paragraph. They live in the structure of the framework — in how the parts connect — and chunking a document destroys exactly that.
+The top three results are all reasonable text. Two of them are in the wrong place. And none of them carry the relationships the user asked about, because those relationships are not *in* any single paragraph. They live in the structure of the framework, in how the parts connect, and chunking a document destroys exactly that.
 
 <Callout type="warning" title="Chunking deletes structure">
-When you split a framework document into chunks and embed them, you keep the words and throw away the outline. The headings, the nesting, the "this rolls up into that" — the part experts spent years agreeing on — is precisely what does not survive. Similarity search cannot give back what chunking removed.
+When you split a framework document into chunks and embed them, you keep the words and throw away the outline. The headings, the nesting, the "this rolls up into that", the part experts spent years agreeing on, is precisely what does not survive. Similarity search cannot give back what chunking removed.
 </Callout>
 
 ## 2. If Experts Already Built the Map, Encode the Map
 
 The insight that unlocked Vector_10 was embarrassingly obvious in hindsight. The 9-vector framework is not unstructured knowledge waiting to be discovered. It is a taxonomy with explicit levels and explicit relationships, designed by people who think about businesses for a living. My job was not to have a model infer that structure from prose. My job was to write it down.
 
-So the ontology became data. Not a giant graph — a small, deliberate one. Nodes for vectors, the areas under them, and the indicators that provide evidence. Edges with a short list of named relationship types. Each node carries a definition written by a human, and that definition is what gets embedded.
+So the ontology became data. Not a giant graph, a small, deliberate one. Nodes for vectors, the areas under them, and the indicators that provide evidence. Edges with a short list of named relationship types. Each node carries a definition written by a human, and that definition is what gets embedded.
 
 ```typescript
 type NodeKind = "vector" | "area" | "indicator";
@@ -127,7 +127,7 @@ The pipeline ended up looking like this:
 
 Step 1 is pure vector search, but against a small, curated set of node definitions rather than against chunks of a long document. That alone made matching dramatically more stable, because each target is a crisp, human-written description of one concept instead of a paragraph that happens to mention three.
 
-Step 2 is where the model earns its place. It sees the top few candidate nodes and the evidence, and it has to choose — or choose none — and cite the exact span of evidence that justifies the choice. "None of these fit" is an allowed answer, and I treat it as a healthy one.
+Step 2 is where the model earns its place. It sees the top few candidate nodes and the evidence, and it has to choose, or choose none, and cite the exact span of evidence that justifies the choice. "None of these fit" is an allowed answer, and I treat it as a healthy one.
 
 Step 3 is deterministic. Once the evidence is anchored to a node, the agent does not search for related ideas. It follows edges. What does this area affect? What indicators would confirm it? What does it conflict with? Those answers come from the structure, not from similarity.
 
@@ -186,7 +186,7 @@ In an embedding-only system, updating the knowledge means re-embedding and watch
 
 I do not want to oversell this. Building an ontology is real work, and if your domain does not already have one, inventing it is a research project, not a sprint.
 
-Structure first makes sense when the domain already has an agreed framework — a methodology, a taxonomy, a regulatory hierarchy, a clinical classification — and the questions you care about involve relationships: why, what else, what follows. In my PhD work on clinical decision support, this pattern shows up everywhere, because medicine is full of carefully built classifications that a vector index would happily flatten.
+Structure first makes sense when the domain already has an agreed framework (a methodology, a taxonomy, a regulatory hierarchy, a clinical classification) and the questions you care about involve relationships: why, what else, what follows. In my PhD work on clinical decision support, this pattern shows up everywhere, because medicine is full of carefully built classifications that a vector index would happily flatten.
 
 If your corpus is a loose pile of support tickets or meeting notes with no agreed organization, start with vector search and see how far it gets you. You may discover a structure along the way. At that point, write it down.
 

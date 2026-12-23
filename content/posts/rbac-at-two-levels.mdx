@@ -6,7 +6,7 @@ published: true
 category: "Backend Engineering"
 tags: ["Backend Engineering", "RBAC", "Authorization", "Multi-Tenancy", "AI Security"]
 author: "Osvaldo Restrepo"
-tldr: "In a multi-tenant AI platform, access control has two jobs that most RBAC designs only half do. The first is the familiar one: decide what a user can see and change. The second is new: make sure the AI, acting on that user's behalf, can never see more than the user can. At TheGreyMatter.ai, permissions live at two levels — company and deal — and they compose by intersection: your company role says what kind of actions you can take, your deal membership says where. Retrieval for the model is filtered by the same authorize() function as the UI, at query time, never after. Summaries, embeddings, and other derived artifacts inherit the access of their sources. And every mutation, whether a person or an agent made it, writes an audit entry naming both. The rule underneath: the model is a guest in the user's permissions, never a superuser."
+tldr: "In a multi-tenant AI platform, access control has two jobs that most RBAC designs only half do. The first is the familiar one: decide what a user can see and change. The second is new: make sure the AI, acting on that user's behalf, can never see more than the user can. At TheGreyMatter.ai, permissions live at two levels, company and deal, and they compose by intersection: your company role says what kind of actions you can take, your deal membership says where. Retrieval for the model is filtered by the same authorize() function as the UI, at query time, never after. Summaries, embeddings, and other derived artifacts inherit the access of their sources. And every mutation, whether a person or an agent made it, writes an audit entry naming both. The rule underneath: the model is a guest in the user's permissions, never a superuser."
 faqs:
   - question: "Why not just use company-level roles for everything?"
     answer: "Because in deal-oriented work, the most sensitive boundary is usually inside a company, not between companies. Two colleagues at the same firm can have very different rights to a specific deal, a specific data room, or a specific board package. Company-level roles alone force you to either over-share inside the firm or create a combinatorial explosion of roles. A second level, scoped to the deal, keeps the role list short and the boundaries accurate."
@@ -17,7 +17,7 @@ faqs:
 relatedPosts: ["multi-tenant-saas-architecture", "authentication-patterns-modern-apps", "mcp-servers-that-dont-leak"]
 ---
 
-The bug report that changed how I think about authorization was polite, short, and slightly terrifying. During internal testing, a user asked the assistant for "a summary of everything we know about this company's financials." The answer was good. Too good. It included a detail from a document attached to a different deal — a deal that tester was not a member of.
+The bug report that changed how I think about authorization was polite, short, and slightly terrifying. During internal testing, a user asked the assistant for "a summary of everything we know about this company's financials." The answer was good. Too good. It included a detail from a document attached to a different deal: a deal that tester was not a member of.
 
 Nobody had clicked on anything they should not have. The UI had done its job perfectly. Every screen checked permissions. Every download link was scoped. But the retrieval step that fed the model was asking a slightly different question: "which documents are about this company?" instead of "which documents about this company is *this user* allowed to read?" One missing clause in a query, and the model had walked straight past a wall the UI respected.
 
@@ -55,13 +55,13 @@ The company role is a ceiling on capability. The deal role is a grant of place. 
 
 The question every two-level design has to answer is: when the levels disagree, who wins?
 
-I have seen systems answer that with union — your rights are everything your company role gives you plus everything your deal role gives you. That is how you end up with a company admin who can silently read every deal's data room, including the ones under a strict need-to-know arrangement. Union is convenient. It is also how a single over-privileged account becomes a single point of catastrophe.
+I have seen systems answer that with union: your rights are everything your company role gives you plus everything your deal role gives you. That is how you end up with a company admin who can silently read every deal's data room, including the ones under a strict need-to-know arrangement. Union is convenient. It is also how a single over-privileged account becomes a single point of catastrophe.
 
 My rule is intersection, with a short list of deliberate exceptions:
 
 - **Content access requires both levels.** To read a deal's documents, you need a company role that permits reading *and* membership on the deal. Being a company admin does not, by itself, make you a reader of every deal.
 - **Administrative actions are company-level.** Managing users, billing, and integrations is about the organization, not any single deal, so those actions check the company role alone.
-- **Explicit deny wins.** If someone is excluded from a deal — a conflict of interest, a wall that has to hold — that exclusion beats any other grant. No role, at any level, overrides it.
+- **Explicit deny wins.** If someone is excluded from a deal (a conflict of interest, a wall that has to hold) that exclusion beats any other grant. No role, at any level, overrides it.
 - **No implicit inheritance downward for content.** Admins can *manage* deal membership, including adding themselves, but that action is an explicit, audited mutation. They do not get to read silently.
 
 That last one is the one people push back on. "Our admins should be able to see everything." Maybe. But "can grant themselves access, visibly, with a log entry" and "can see everything without anyone knowing" are very different properties, and only the first one survives a serious customer security review.
@@ -163,7 +163,7 @@ There are two ways to filter retrieval, and only one of them is safe:
     the retriever is physically unable to return a forbidden doc
 ```
 
-In practice that means every document and every chunk carries its access scope as metadata — company, deal, and any narrower restriction — and the retriever builds its filter from the same rules `authorize()` uses before it ever ranks anything.
+In practice that means every document and every chunk carries its access scope as metadata (company, deal, and any narrower restriction) and the retriever builds its filter from the same rules `authorize()` uses before it ever ranks anything.
 
 ```typescript
 async function retrieveForUser(p: Principal, query: string, companyId: string) {
@@ -181,7 +181,7 @@ async function retrieveForUser(p: Principal, query: string, companyId: string) {
 }
 ```
 
-The same principle applies to tools. When the model calls a tool — fetch a document, list a deal's files, search contracts — the tool receives the user's principal and calls `authorize()` itself. The model never holds a service credential that can see more than the person typing. I went deeper on this for MCP specifically in [MCP servers that don't leak](/blog/mcp-servers-that-dont-leak): the server enforces, the model requests.
+The same principle applies to tools. When the model calls a tool (fetch a document, list a deal's files, search contracts) the tool receives the user's principal and calls `authorize()` itself. The model never holds a service credential that can see more than the person typing. I went deeper on this for MCP specifically in [MCP servers that don't leak](/blog/mcp-servers-that-dont-leak): the server enforces, the model requests.
 
 <Callout type="danger" title="Filter inside the query, never after">
 Post-filtering retrieval results is a leak waiting for one forgotten line of code. If the retriever can return a document the user cannot read, eventually it will, and the model will summarize it beautifully. Constrain the search space with the user's permissions before ranking, so a forbidden document is not merely hidden but unreachable.
@@ -213,7 +213,7 @@ interface AuditEntry {
 }
 ```
 
-Two fields matter most. `actingAgent` means that when an agent does something on a user's behalf — files a document, updates a field, drafts a change — the record shows both the human whose authority was used and the agent that acted. "Who did this?" has an honest answer even when the answer is "the assistant did, on Maria's behalf." And `decision.reason` comes straight from `authorize()`, so the log explains not just what happened but why it was allowed.
+Two fields matter most. `actingAgent` means that when an agent does something on a user's behalf (files a document, updates a field, drafts a change) the record shows both the human whose authority was used and the agent that acted. "Who did this?" has an honest answer even when the answer is "the assistant did, on Maria's behalf." And `decision.reason` comes straight from `authorize()`, so the log explains not just what happened but why it was allowed.
 
 Fields we encrypt at the field level for PII are masked in the audit trail too. An audit log that copies sensitive values in plaintext is just another place to leak them.
 
@@ -225,7 +225,7 @@ An audit entry that says "allowed" is half an answer. An entry that says "allowe
 
 If I had to compress this whole post into one sentence: **the model is a guest in the user's permissions, never a superuser.**
 
-Two levels of roles let you draw boundaries where they actually are — inside the company, around the deal. Composing them by intersection keeps privilege from quietly accumulating. A single `authorize()` called by the UI, the API, the tools, and the retriever means there is only one place to get it right. Derived artifacts inheriting their sources' access closes the gaps AI creates. And an audit entry on every mutation, naming both the person and the agent, means you can always answer the question that matters most when something goes wrong: who did this, and why were they allowed to?
+Two levels of roles let you draw boundaries where they actually are: inside the company, around the deal. Composing them by intersection keeps privilege from quietly accumulating. A single `authorize()` called by the UI, the API, the tools, and the retriever means there is only one place to get it right. Derived artifacts inheriting their sources' access closes the gaps AI creates. And an audit entry on every mutation, naming both the person and the agent, means you can always answer the question that matters most when something goes wrong: who did this, and why were they allowed to?
 
 The UI in that opening bug was perfect. It did not matter. In an AI platform, the screen is no longer the only door.
 

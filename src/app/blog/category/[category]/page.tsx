@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `${decoded} Articles`,
-    description: `Blog articles about ${decoded} by Osvaldo Restrepo — AI Engineer based in Panama.`,
+    description: `Blog articles about ${decoded} by Osvaldo Restrepo, AI Engineer based in Panama.`,
     alternates: { canonical: `/blog/category/${category}` },
   };
 }

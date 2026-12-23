@@ -10,11 +10,11 @@ translationOf: "docs-for-humans-and-agents"
 tldr: "La documentación ahora tiene dos lectores: el ingeniero nuevo y el agente de código. Fallan de maneras distintas. Un humano confundido hace una pregunta en el chat; un agente confundido elige la interpretación más plausible y escribe código basado en ella. Eso cambia cómo escribo documentación. Declaro invariantes explícitas en vez de describir comportamiento, empiezo con ejemplos en vez de párrafos, mantengo una lista corta de 'no hagas' para cada servicio, mantengo la documentación en la misma carpeta y el mismo pull request que el código que describe, y trato la documentación desactualizada como un bug, porque un agente confía completamente en un README viejo. Las descripciones de herramientas expuestas vía MCP también son documentación, y merecen el mismo cuidado. La buena noticia es que la documentación escrita para agentes resulta ser mejor documentación para humanos."
 faqs:
   - question: "¿Necesito documentación separada para agentes de código y para humanos?"
-    answer: "Mayormente no. Las mismas cualidades que hacen que la documentación funcione para un agente — reglas explícitas, ejemplos concretos, límites claros y precisión — hacen que funcione mejor para un ingeniero nuevo también. La única excepción es un archivo corto orientado al agente como CLAUDE.md que se carga en cada sesión; mantenlo ligero y haz que apunte a la documentación más larga en vez de duplicarla."
+    answer: "Mayormente no. Las mismas cualidades que hacen que la documentación funcione para un agente (reglas explícitas, ejemplos concretos, límites claros y precisión) hacen que funcione mejor para un ingeniero nuevo también. La única excepción es un archivo corto orientado al agente como CLAUDE.md que se carga en cada sesión; mantenlo ligero y haz que apunte a la documentación más larga en vez de duplicarla."
   - question: "¿Por qué la documentación desactualizada es peor para los agentes que para los humanos?"
     answer: "Un humano leyendo un README desactualizado normalmente nota que algo no cuadra, revisa el código o le pregunta a un compañero. Un agente tiende a tratar el documento como la verdad y actuar sobre él de inmediato, a menudo con confianza y a escala. Una oración equivocada que a un humano le cuesta diez minutos de confusión puede costarte un pull request de apariencia plausible construido sobre una regla que ya no existe."
   - question: "¿Cuál es el cambio de mayor valor para hacer la documentación amigable para agentes?"
-    answer: "Escribe tus invariantes como reglas explícitas y verificables — lo que siempre debe ser cierto, lo que nunca debe pasar — junto al código que gobiernan. Las descripciones de cómo funcionan las cosas hoy se desvían en silencio; las invariantes son cortas, difíciles de malinterpretar y fáciles de revisar. Si solo haces una cosa, haz esa."
+    answer: "Escribe tus invariantes como reglas explícitas y verificables (lo que siempre debe ser cierto, lo que nunca debe pasar) junto al código que gobiernan. Las descripciones de cómo funcionan las cosas hoy se desvían en silencio; las invariantes son cortas, difíciles de malinterpretar y fáciles de revisar. Si solo haces una cosa, haz esa."
 relatedPosts: ["claude-md-token-management", "reading-code-you-wont-write", "mcp-model-context-protocol-guide"]
 ---
 
@@ -53,12 +53,12 @@ La mayoría de la documentación describe cómo se comporta un sistema. "El endp
 Lo que los agentes y los ingenieros nuevos realmente necesitan son las reglas que deben cumplirse sin importar cómo cambie la implementación. Invariantes. Cortas, explícitas, verificables.
 
 ```markdown
-## Invariantes — servicio de archivos
+## Invariantes - servicio de archivos
 
 - Cada blob guardado se cifra con una llave de datos por archivo (cifrado de sobre).
   El texto plano nunca toca blob storage. Tampoco en archivos temporales.
 - Un archivo lo puede leer: su app dueña, O una app con un permiso activo.
-  Nunca solo por ID de app — siempre pasa por `canRead(file, caller)`.
+  Nunca solo por ID de app - siempre pasa por `canRead(file, caller)`.
 - Cada mutación escribe una entrada de auditoría en la misma operación. Sin auditoría, no hay escritura.
 - Los payloads de webhooks nunca contienen contenido de archivos ni PII. Solo IDs y tipos de evento.
 ```
@@ -150,7 +150,7 @@ file-service/
     └── README.md          ← cómo correrlos, qué es inestable y por qué
 ```
 
-El `CLAUDE.md` en la raíz es deliberadamente pequeño. Se carga en cada sesión del agente, así que cada línea cuesta tokens en cada mensaje — lo aprendí por las malas y escribí sobre ello en [el artículo sobre tokens y CLAUDE.md](/es/blog/claude-md-token-management). No duplica las invariantes. Apunta a ellas: "Antes de editar cualquier cosa en `src/grants`, lee `docs/invariants.md` y `src/grants/README.md`." Los agentes siguen bien los punteros. No necesitan todo precargado. Necesitan saber dónde buscar.
+El `CLAUDE.md` en la raíz es deliberadamente pequeño. Se carga en cada sesión del agente, así que cada línea cuesta tokens en cada mensaje: lo aprendí por las malas y escribí sobre ello en [el artículo sobre tokens y CLAUDE.md](/es/blog/claude-md-token-management). No duplica las invariantes. Apunta a ellas: "Antes de editar cualquier cosa en `src/grants`, lee `docs/invariants.md` y `src/grants/README.md`." Los agentes siguen bien los punteros. No necesitan todo precargado. Necesitan saber dónde buscar.
 
 Los READMEs por carpeta son el otro ganador silencioso. Un agente editando un archivo en `src/grants/` tiende a mirar alrededor de la carpeta en la que está. Un README de tres líneas ahí, con las reglas locales, se lee exactamente en el momento en que importa.
 
@@ -160,7 +160,7 @@ Esta es la lección de la historia del inicio, y es la que quiero subrayar.
 
 Para un humano, una documentación desactualizada es una molestia. Cuesta tiempo y algo de confianza, y el humano compensa. Para un agente, una documentación desactualizada es una instrucción. El agente la va a seguir, fielmente, y va a producir trabajo que se ve correcto, pasa una revisión casual y codifica una regla que ya no existe.
 
-Lo que significa que el viejo encogimiento de hombros cultural — "la documentación está un poco desactualizada, pregunta por ahí" — ya no es aceptable. Si los agentes están leyendo tu documentación, un documento incorrecto es un bug latente con un mecanismo de entrega.
+Lo que significa que el viejo encogimiento de hombros cultural ("la documentación está un poco desactualizada, pregunta por ahí") ya no es aceptable. Si los agentes están leyendo tu documentación, un documento incorrecto es un bug latente con un mecanismo de entrega.
 
 Tres cosas que hago al respecto:
 
@@ -186,7 +186,7 @@ server.tool(
   "Return the latest diagnostic snapshot for one company the caller can access. " +
     "Use for 'how is this company doing' questions. " +
     "Returns scores and the evidence they are based on; does not return raw documents. " +
-    "If the caller lacks access, returns an access error — do not retry with another ID.",
+    "If the caller lacks access, returns an access error - do not retry with another ID.",
   { companyId: z.string().describe("Company ID from list_companies, not a name.") },
   async ({ companyId }) => {
     // ...
@@ -214,7 +214,7 @@ Nada de eso es exótico. Es la disciplina de documentación que la gente ha reco
 
 ## El Hilo
 
-Si tuviera que comprimir esto en una oración: **escribe tu documentación como si el lector fuera a creer cada palabra y nunca hacer una pregunta — porque uno de tus lectores ahora hace exactamente eso.**
+Si tuviera que comprimir esto en una oración: **escribe tu documentación como si el lector fuera a creer cada palabra y nunca hacer una pregunta, porque uno de tus lectores ahora hace exactamente eso.**
 
 Lo curioso es lo que pasó con la ingeniera nueva de la historia del inicio. Unas semanas después de que reestructuré la documentación del servicio de archivos alrededor de invariantes, ejemplos y una lista de "no hagas," me dijo que la incorporación al segundo servicio que tocó fue muchísimo más fácil que la del primero, porque la documentación "de verdad dice qué no hacer." Yo la había escrito para el agente. La humana fue quien más se benefició.
 

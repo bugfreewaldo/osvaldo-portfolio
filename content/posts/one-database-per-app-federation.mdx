@@ -1,19 +1,19 @@
 ---
 title: "One Database per App: The Federation Rule in a 17-App Ecosystem"
-description: "GreyMatter runs more than seventeen vertical AI apps on one platform, and every one of them owns its own Cosmos DB. Apps share through APIs and the shared identity and file layer — never by reading each other's containers. Why that rule felt painfully slow at first, how tempting 'just read their container' is, what it bought us in independent deploys, blast radius, and ownership, and the real costs I would not hide from anyone: duplication and eventual consistency."
+description: "GreyMatter runs more than seventeen vertical AI apps on one platform, and every one of them owns its own Cosmos DB. Apps share through APIs and the shared identity and file layer, never by reading each other's containers. Why that rule felt painfully slow at first, how tempting 'just read their container' is, what it bought us in independent deploys, blast radius, and ownership, and the real costs I would not hide from anyone: duplication and eventual consistency."
 date: 2026-06-09
 published: true
 category: "System Design"
 tags: ["System Design", "Architecture", "Cosmos DB", "Microservices", "GreyMatter"]
 author: "Osvaldo Restrepo"
-tldr: "In the GreyMatter platform, every vertical app — DueDiligence9, Forecast9, Contracts9, Board9 and the rest — owns its own Cosmos DB. The federation rule says apps share data only through APIs and the shared identity and file services, never by reading another app's containers directly. At first it felt like bureaucracy: a one-line query became an endpoint, a client, and a contract. The temptation to just read the other container never goes away. But the rule bought three things that matter more as the ecosystem grows: apps deploy independently, a bad migration or a runaway query stays inside one app, and every piece of data has exactly one owner who can change it. The costs are real — some data gets duplicated, and copies are eventually consistent rather than instantly correct — and you have to design for them on purpose. I would make the same call again."
+tldr: "In the GreyMatter platform, every vertical app (DueDiligence9, Forecast9, Contracts9, Board9 and the rest) owns its own Cosmos DB. The federation rule says apps share data only through APIs and the shared identity and file services, never by reading another app's containers directly. At first it felt like bureaucracy: a one-line query became an endpoint, a client, and a contract. The temptation to just read the other container never goes away. But the rule bought three things that matter more as the ecosystem grows: apps deploy independently, a bad migration or a runaway query stays inside one app, and every piece of data has exactly one owner who can change it. The costs are real (some data gets duplicated, and copies are eventually consistent rather than instantly correct) and you have to design for them on purpose. I would make the same call again."
 faqs:
   - question: "Isn't one database per app just microservices dogma?"
     answer: "It can be, if you apply it to a small system with one team. The rule earns its cost when you have many apps evolving at different speeds on a shared platform. At that point a shared database becomes a shared schema, and a shared schema becomes a coordination tax on every change. Separate databases turn that implicit coupling into explicit APIs, which are slower to create but much cheaper to live with."
   - question: "What about reports or AI features that need data from several apps?"
     answer: "They compose through APIs, or they read from a projection built for that purpose. A cross-app view is its own consumer with its own data, fed by the owning apps' APIs or events. What it never does is query the source containers directly, because the moment it does, those containers' schemas are frozen by a consumer their owners do not know about."
   - question: "How do you deal with eventual consistency between apps?"
-    answer: "You decide, per piece of data, how stale it is allowed to be, and you design the UI to be honest about it. For most cross-app data, seconds or minutes of staleness is fine. Where it is not — permissions, for example — you do not copy the data at all; you ask the owner at request time. The mistake is pretending copies are always current."
+    answer: "You decide, per piece of data, how stale it is allowed to be, and you design the UI to be honest about it. For most cross-app data, seconds or minutes of staleness is fine. Where it is not (permissions, for example) you do not copy the data at all; you ask the owner at request time. The mistake is pretending copies are always current."
 relatedPosts: ["scalable-microservices-architecture", "multi-tenant-saas-architecture", "api-design-lessons-learned"]
 ---
 
@@ -23,11 +23,11 @@ The query would have been five lines. I knew exactly which container. I knew the
 
 Instead I wrote an endpoint in the owning app, added a method to its client, wrote a test for the contract, and had the consuming app call it. It took the afternoon. I remember being mildly annoyed at a rule I had helped write.
 
-A few months later, the owning app changed how it stored that status — split one field into two, for good reasons. Nothing broke in the other app. Nobody had to coordinate anything. The owning team updated their endpoint to keep returning the same shape, and that was it. That is the moment the rule stopped feeling like bureaucracy to me.
+A few months later, the owning app changed how it stored that status: split one field into two, for good reasons. Nothing broke in the other app. Nobody had to coordinate anything. The owning team updated their endpoint to keep returning the same shape, and that was it. That is the moment the rule stopped feeling like bureaucracy to me.
 
 ## The Rule
 
-GreyMatter 3.0 is the platform backbone behind more than seventeen vertical AI apps at TheGreyMatter.ai — DueDiligence9, Forecast9, Contracts9, Culture9, OrgDesign9, Pipeline9, SupplyChain9, Board9, and others. They share a lot: an OAuth SSO and JWKS auth service, a central file service, a communications service, a connector service for CRMs and accounting systems.
+GreyMatter 3.0 is the platform backbone behind more than seventeen vertical AI apps at TheGreyMatter.ai: DueDiligence9, Forecast9, Contracts9, Culture9, OrgDesign9, Pipeline9, SupplyChain9, Board9, and others. They share a lot: an OAuth SSO and JWKS auth service, a central file service, a communications service, a connector service for CRMs and accounting systems.
 
 What they do not share is a database. The federation rule is short:
 
@@ -76,7 +76,7 @@ None of that is imaginary. If you are one team building one product, I would pro
 
 The rule does not get easier to follow. It gets easier to justify, which is different.
 
-The temptation shows up in a very consistent shape. Someone — often me — has a deadline and a perfectly reasonable need. The data is right there. The SDK can connect to any Cosmos account the identity has access to. And the argument is always the same: "It's read-only. I'm not changing anything. What's the harm?"
+The temptation shows up in a very consistent shape. Someone, often me, has a deadline and a perfectly reasonable need. The data is right there. The SDK can connect to any Cosmos account the identity has access to. And the argument is always the same: "It's read-only. I'm not changing anything. What's the harm?"
 
 The harm is that a read is still a dependency. The moment one app reads another's container, that container's schema is no longer owned by its team. They cannot rename a field, change a partition key, split a container, or migrate a document shape without breaking a consumer they may not even know exists. A read-only query is a write-only promise you made on someone else's behalf.
 
@@ -115,7 +115,7 @@ Each app ships on its own schedule. A migration in Contracts9 does not need a co
 
 ### 2. Contained blast radius
 
-When something goes wrong in one app's data layer — a bad migration, a runaway query that eats the throughput budget, a partition hot spot — it stays in that app. Other apps' requests to it might fail or slow down, but they fail at an API boundary where they can time out, retry, or degrade gracefully. They do not discover that their own queries are being throttled because a neighbor exhausted a shared database. I wrote more about designing for partial failure in [scalable microservices architecture](/blog/scalable-microservices-architecture); federation is what makes partial failure possible in the first place.
+When something goes wrong in one app's data layer (a bad migration, a runaway query that eats the throughput budget, a partition hot spot) it stays in that app. Other apps' requests to it might fail or slow down, but they fail at an API boundary where they can time out, retry, or degrade gracefully. They do not discover that their own queries are being throttled because a neighbor exhausted a shared database. I wrote more about designing for partial failure in [scalable microservices architecture](/blog/scalable-microservices-architecture); federation is what makes partial failure possible in the first place.
 
 ### 3. Clear ownership
 
@@ -123,7 +123,7 @@ Every piece of data has one owner. If a deal status is wrong, there is exactly o
 
 ### 4. Security that follows the data
 
-This one I did not expect. Because every read goes through the owning app's API, every read also goes through the owning app's authorization — deal-level and company-level RBAC, audit logging on every mutation. A shared database would have needed every consumer to reimplement those checks correctly. Federation means the checks live in one place, next to the data.
+This one I did not expect. Because every read goes through the owning app's API, every read also goes through the owning app's authorization: deal-level and company-level RBAC, audit logging on every mutation. A shared database would have needed every consumer to reimplement those checks correctly. Federation means the checks live in one place, next to the data.
 
 <Callout type="tip" title="The API is where authorization lives">
 In a multi-app platform, the strongest argument for federation is not architecture purity. It is that the owning app's API is the only place that fully understands who is allowed to see what. Every bypass of that API is a bypass of those rules.
@@ -135,7 +135,7 @@ I promised the real costs, so here they are without varnish.
 
 ### Duplication
 
-Sometimes an app needs data from another app often enough that calling an API every time is wasteful or too slow. In those cases it keeps a local copy — a projection — of the parts it needs.
+Sometimes an app needs data from another app often enough that calling an API every time is wasteful or too slow. In those cases it keeps a local copy, a projection, of the parts it needs.
 
 That copy is duplication, and duplication has to be managed. The rules we use:
 
@@ -187,7 +187,7 @@ If I were starting a multi-app platform tomorrow, I would do a few things earlie
 
 If I had to compress the whole thing into one sentence: **a shared database is a shared schema, and a shared schema is a meeting you will have to attend forever.**
 
-Federation trades the speed of the five-line query for the freedom to change your own data without asking anyone. In a small system, that trade is often not worth it. In an ecosystem of seventeen-plus apps moving at different speeds, built on a shared identity and file layer, it is the thing that keeps each app shippable, each failure contained, and each piece of data owned by someone who can actually fix it. The costs — duplication and staleness — are real, but they are visible costs you can design for. The costs of a shared database are invisible until they arrive all at once.
+Federation trades the speed of the five-line query for the freedom to change your own data without asking anyone. In a small system, that trade is often not worth it. In an ecosystem of seventeen-plus apps moving at different speeds, built on a shared identity and file layer, it is the thing that keeps each app shippable, each failure contained, and each piece of data owned by someone who can actually fix it. The costs, duplication and staleness, are real, but they are visible costs you can design for. The costs of a shared database are invisible until they arrive all at once.
 
 ---
 

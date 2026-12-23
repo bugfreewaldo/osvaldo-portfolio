@@ -6,7 +6,7 @@ published: true
 category: "AI Engineering"
 tags: ["Claude Code", "CLAUDE.md", "AI Tools", "Token Management", "Developer Experience"]
 author: "Osvaldo Restrepo"
-tldr: "Your CLAUDE.md file gets loaded into every single conversation with Claude Code, meaning every token in it is consumed on every message — even a simple 'yes' or 'thanks.' I burned through my context window embarrassingly fast before learning to keep CLAUDE.md under 500 tokens, offload details to separate memory files, and write concise prompts. Small changes in how you structure your instructions can save thousands of tokens per session."
+tldr: "Your CLAUDE.md file gets loaded into every single conversation with Claude Code, meaning every token in it is consumed on every message, even a simple 'yes' or 'thanks.' I burned through my context window embarrassingly fast before learning to keep CLAUDE.md under 500 tokens, offload details to separate memory files, and write concise prompts. Small changes in how you structure your instructions can save thousands of tokens per session."
 faqs:
   - question: "What is a CLAUDE.md file and why does it matter for token usage?"
     answer: "CLAUDE.md is a configuration file that Claude Code loads into context at the start of every conversation. It contains project instructions, coding standards, and preferences. Because it's injected into every interaction, every token in it counts against your context window and token budget on every single message you send."
@@ -15,7 +15,7 @@ faqs:
   - question: "What should I put in CLAUDE.md versus separate files?"
     answer: "CLAUDE.md should contain only high-priority, always-relevant instructions: coding style essentials, critical project conventions, and key architectural decisions. Detailed style guides, API documentation, onboarding context, and reference material should go in separate files that Claude Code can read on demand."
   - question: "Do short messages like 'yes' or 'thanks' really waste tokens?"
-    answer: "Yes. Every message you send — even a one-word reply — triggers a full context reload that includes your CLAUDE.md, conversation history, and system prompts. A 'thanks' that feels free actually costs hundreds or thousands of tokens depending on your accumulated context. Batch your confirmations with your next real instruction instead."
+    answer: "Yes. Every message you send, even a one-word reply, triggers a full context reload that includes your CLAUDE.md, conversation history, and system prompts. A 'thanks' that feels free actually costs hundreds or thousands of tokens depending on your accumulated context. Batch your confirmations with your next real instruction instead."
 relatedPosts: ["claude-code-context-limits", "building-ai-agents-production"]
 ---
 
@@ -27,7 +27,7 @@ I felt like the guy who discovers he's been paying for three Netflix subscriptio
 
 ## What Is CLAUDE.md and Why Should You Care?
 
-If you're using Claude Code (Anthropic's CLI tool), you've probably seen or created a `CLAUDE.md` file. It sits in your project root and acts as persistent instructions — think of it as a system prompt that tells Claude about your project, your preferences, your coding standards, and how you like things done.
+If you're using Claude Code (Anthropic's CLI tool), you've probably seen or created a `CLAUDE.md` file. It sits in your project root and acts as persistent instructions: think of it as a system prompt that tells Claude about your project, your preferences, your coding standards, and how you like things done.
 
 Here's the important bit that the docs mention but your brain glosses over: **CLAUDE.md gets loaded into context at the start of every single conversation.** Every. Single. One.
 
@@ -135,7 +135,7 @@ Total messages: 40
 Filler messages: 28 (70%!)
 ```
 
-Seventy percent of my messages were essentially one-word acknowledgments. Each one triggered a full context load. I was being *conversational* with a tool that charges by the token. I was treating Claude Code like a coworker at the next desk when I should have been treating it like a telegraph operator in 1880 — every word costs money, so make them count.
+Seventy percent of my messages were essentially one-word acknowledgments. Each one triggered a full context load. I was being *conversational* with a tool that charges by the token. I was treating Claude Code like a coworker at the next desk when I should have been treating it like a telegraph operator in 1880, every word costs money, so make them count.
 
 <Callout type="info" title="The Politeness Tax">
 I'm not saying don't be nice to your AI tools. (Okay, maybe I am saying that a little.) But there's a real cost to chatty interactions. Instead of "Yes, that looks great! Can you also add error handling?" try: "Add error handling to the above function." You skip the pleasantries, save tokens, and Claude doesn't have feelings to hurt. Probably. I hope.
@@ -241,7 +241,7 @@ Here's the framework I now use to decide if something belongs in CLAUDE.md:
 - Temporary instructions
 
 <Callout type="tip" title="The Separate File Strategy">
-Claude Code can read files when asked. Instead of putting your full component template in CLAUDE.md, just add a one-line note: "For component patterns, see `.claude/templates.md`." Claude will read it when it needs it — and only when it needs it. This is the difference between carrying an encyclopedia in your backpack and knowing where the library is.
+Claude Code can read files when asked. Instead of putting your full component template in CLAUDE.md, just add a one-line note: "For component patterns, see `.claude/templates.md`." Claude will read it when it needs it, and only when it needs it. This is the difference between carrying an encyclopedia in your backpack and knowing where the library is.
 </Callout>
 
 ## Structuring CLAUDE.md for Minimum Tokens, Maximum Value
@@ -279,7 +279,7 @@ Context Window Budget (200K example):
 ──────────────────────────────────────────
 System overhead:        ~2,000 tokens     (fixed, not yours to control)
 CLAUDE.md:              ~350 tokens       (keep this TINY)
-Conversation history:   ~150,000 tokens   (this grows — it's your runway)
+Conversation history:   ~150,000 tokens   (this grows - it's your runway)
 Working memory:         ~47,650 tokens    (files, code, output)
 ──────────────────────────────────────────
 
@@ -333,7 +333,7 @@ Same result. Sixty-four percent fewer tokens. And honestly, the concise version 
    (1 message × one context load)
 ```
 
-Six messages became one. That's not just fewer tokens in your prompts — it's five fewer full context loads including your CLAUDE.md, conversation history, and system prompts.
+Six messages became one. That's not just fewer tokens in your prompts: it's five fewer full context loads including your CLAUDE.md, conversation history, and system prompts.
 
 <Callout type="tip" title="The 'One Shot' Habit">
 Before I send a message, I now ask myself: "Can I combine this with my next message?" If I know I'm going to approve the output and then ask for tests, I just ask for both upfront. It took me a while to break the conversational habit, but my token usage thanked me immediately.
@@ -343,7 +343,7 @@ Before I send a message, I now ask myself: "Can I combine this with my next mess
 
 I know this sounds cold. I'm a polite person. I say please and thank you in real life. But Claude Code is not real life. It's an API call. Every "thanks!" and "great job!" and "that looks awesome!" is tokens you're paying for that produce zero value.
 
-If you absolutely must be polite to the machine (I get it, I struggle with this too), at least combine it with your next instruction: "Thanks — now add input validation to the form." Don't send "thanks" as its own message. That standalone "thanks" with a 4,000-token CLAUDE.md is the most expensive expression of gratitude in human history.
+If you absolutely must be polite to the machine (I get it, I struggle with this too), at least combine it with your next instruction: "Thanks, now add input validation to the form." Don't send "thanks" as its own message. That standalone "thanks" with a 4,000-token CLAUDE.md is the most expensive expression of gratitude in human history.
 
 ## Advanced: The Token-Aware Workflow
 
@@ -383,12 +383,12 @@ The first workflow does in 3 messages what the second does in 10. That's 7 fewer
 
 ## The ROI of Being Token-Conscious
 
-Look, I get it. Tracking tokens feels tedious. You just want to code. I felt the same way. But here's the thing: once you build these habits, they're automatic. Writing concise prompts isn't harder than writing verbose ones — it's actually easier. Keeping CLAUDE.md lean isn't a sacrifice — it forces you to clarify what actually matters. Starting new sessions when context gets heavy isn't a hassle — it actually gives you better results because Claude isn't swimming through 150K tokens of old conversation to find what's relevant.
+Look, I get it. Tracking tokens feels tedious. You just want to code. I felt the same way. But here's the thing: once you build these habits, they're automatic. Writing concise prompts isn't harder than writing verbose ones, it's actually easier. Keeping CLAUDE.md lean isn't a sacrifice, it forces you to clarify what actually matters. Starting new sessions when context gets heavy isn't a hassle, it actually gives you better results because Claude isn't swimming through 150K tokens of old conversation to find what's relevant.
 
 Being token-conscious made me a better communicator with AI tools. And here's the kicker: it made me faster. Fewer messages means less waiting. Clearer prompts mean fewer revision cycles. A lean CLAUDE.md means more room for actual code in the context window.
 
 <Callout type="info" title="The Mindset Shift">
-Stop thinking of Claude Code as a conversation and start thinking of it as a command interface. You wouldn't small-talk with `bash`. You wouldn't say "please" to `git`. Give Claude Code the same respect: clear, direct, efficient instructions. Your token budget — and your productivity — will thank you.
+Stop thinking of Claude Code as a conversation and start thinking of it as a command interface. You wouldn't small-talk with `bash`. You wouldn't say "please" to `git`. Give Claude Code the same respect: clear, direct, efficient instructions. Your token budget, and your productivity, will thank you.
 </Callout>
 
 ## Quick Reference: The Token-Smart Checklist
@@ -403,10 +403,10 @@ For those of you who skimmed to the end (no judgment, I do it too), here's the c
 - **Front-load your requests.** Give all context upfront, reduce back-and-forth.
 - **Measure your usage.** You can't optimize what you don't track.
 
-The difference between a token-conscious developer and a chatty one isn't intelligence or skill — it's awareness. Now you're aware. Go check your CLAUDE.md. I bet it's bigger than it needs to be.
+The difference between a token-conscious developer and a chatty one isn't intelligence or skill, it's awareness. Now you're aware. Go check your CLAUDE.md. I bet it's bigger than it needs to be.
 
 Mine was. And admitting that is the first step.
 
 ---
 
-*Want to talk about Claude Code workflows, token optimization, or AI-assisted development? [Get in touch](/contact) — I promise I'll keep my response under 500 tokens. Old habits.*
+*Want to talk about Claude Code workflows, token optimization, or AI-assisted development? [Get in touch](/contact): I promise I'll keep my response under 500 tokens. Old habits.*

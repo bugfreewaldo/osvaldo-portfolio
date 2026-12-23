@@ -1,21 +1,21 @@
 ---
 title: "Model Context Protocol (MCP): Giving AI Tools It Can Actually Use"
-description: "A practical guide to the Model Context Protocol — what it is, why it matters, how to build MCP servers, and how I use it in production to give LLMs safe, real-time access to databases, APIs, and business tools."
+description: "A practical guide to the Model Context Protocol: what it is, why it matters, how to build MCP servers, and how I use it in production to give LLMs safe, real-time access to databases, APIs, and business tools."
 date: 2026-04-01
 published: true
 category: "AI Engineering"
 tags: ["MCP", "AI Agents", "Claude", "Tool Use", "LLM"]
 author: "Osvaldo Restrepo"
-tldr: "MCP is a protocol that lets LLMs use tools safely — think of it as USB-C for AI. Instead of hardcoding API calls into prompts, you expose capabilities as MCP servers that any MCP-compatible client can discover and use. I build them in TypeScript with proper auth, rate limiting, and audit logging. The killer pattern is giving Claude access to your database, CRM, or internal APIs through MCP so it can answer real questions with real data instead of hallucinating. Start with read-only tools, add write operations carefully, and always log everything."
+tldr: "MCP is a protocol that lets LLMs use tools safely: think of it as USB-C for AI. Instead of hardcoding API calls into prompts, you expose capabilities as MCP servers that any MCP-compatible client can discover and use. I build them in TypeScript with proper auth, rate limiting, and audit logging. The killer pattern is giving Claude access to your database, CRM, or internal APIs through MCP so it can answer real questions with real data instead of hallucinating. Start with read-only tools, add write operations carefully, and always log everything."
 faqs:
   - question: "What is the Model Context Protocol (MCP)?"
-    answer: "MCP is an open protocol that standardizes how AI models connect to external tools and data sources. Instead of each AI app building custom integrations, MCP provides a universal interface — AI clients discover available tools, understand their parameters, and call them safely. Think of it as a standard plugin system for LLMs."
+    answer: "MCP is an open protocol that standardizes how AI models connect to external tools and data sources. Instead of each AI app building custom integrations, MCP provides a universal interface: AI clients discover available tools, understand their parameters, and call them safely. Think of it as a standard plugin system for LLMs."
   - question: "How is MCP different from regular function calling?"
-    answer: "Function calling is model-specific (OpenAI's format differs from Claude's) and requires you to define tools inline with every request. MCP is a protocol — tools are defined once on a server, and any MCP-compatible client can discover and use them. It's the difference between hardcoding an API call and connecting to a standardized service."
+    answer: "Function calling is model-specific (OpenAI's format differs from Claude's) and requires you to define tools inline with every request. MCP is a protocol: tools are defined once on a server, and any MCP-compatible client can discover and use them. It's the difference between hardcoding an API call and connecting to a standardized service."
   - question: "Is MCP safe for production use?"
-    answer: "Yes, with proper guardrails. MCP servers should implement authentication, rate limiting, input validation, and audit logging. Start with read-only tools before adding write operations. The protocol itself is designed for safety — tools declare their capabilities, and the client (or human) decides whether to approve each call."
+    answer: "Yes, with proper guardrails. MCP servers should implement authentication, rate limiting, input validation, and audit logging. Start with read-only tools before adding write operations. The protocol itself is designed for safety: tools declare their capabilities, and the client (or human) decides whether to approve each call."
   - question: "Can I use MCP with models other than Claude?"
-    answer: "MCP is an open protocol. While Anthropic created it and Claude has native MCP support, any model or client that implements the protocol can use MCP servers. The ecosystem is growing — VS Code, JetBrains, and other tools are adding MCP support."
+    answer: "MCP is an open protocol. While Anthropic created it and Claude has native MCP support, any model or client that implements the protocol can use MCP servers. The ecosystem is growing: VS Code, JetBrains, and other tools are adding MCP support."
 relatedPosts: ["building-ai-agents-production", "claude-code-context-limits"]
 ---
 
@@ -89,7 +89,7 @@ Think of it as USB-C for AI. Before USB-C, every device had its own cable. MCP i
 
 ## Building Your First MCP Server
 
-Let me walk through a real MCP server I built — one that gives Claude access to a customer database. This is simplified from a production system, but the patterns are real.
+Let me walk through a real MCP server I built: one that gives Claude access to a customer database. This is simplified from a production system, but the patterns are real.
 
 ```typescript
 // mcp-server/src/index.ts
@@ -190,7 +190,7 @@ That's it. Three tools, about 80 lines of code, and now Claude can answer questi
 
 - "How many enterprise customers do we have?"
 - "What's our MRR growth over the last 90 days?"
-- "Look up the account for jane@acme.com — are they still on the free plan?"
+- "Look up the account for jane@acme.com: are they still on the free plan?"
 
 No hallucination. Real data. Every time.
 
@@ -341,7 +341,7 @@ server.tool(
 ```
 
 <Callout type="warning" title="Always Validate on the Server">
-Never trust that the LLM will send valid inputs. It usually does, but "usually" isn't good enough for production. Validate everything in your MCP server — the LLM might hallucinate a customer ID that looks valid but isn't, or try to set a value outside allowed ranges.
+Never trust that the LLM will send valid inputs. It usually does, but "usually" isn't good enough for production. Validate everything in your MCP server: the LLM might hallucinate a customer ID that looks valid but isn't, or try to set a value outside allowed ranges.
 </Callout>
 
 ## Architecture: Where MCP Fits
@@ -382,11 +382,11 @@ Never trust that the LLM will send valid inputs. It usually does, but "usually" 
 
 ## What I'm Building With MCP Right Now
 
-At TheGreyMatter.ai, I'm building MCP servers that let our AI brain access the entire product ecosystem safely. Claude can pull data from Snapshot9, Measurement13, and 9Vectors through MCP — answering questions about organizational assessments, strategic metrics, and leadership evaluations with real data.
+At TheGreyMatter.ai, I'm building MCP servers that let our AI brain access the entire product ecosystem safely. Claude can pull data from Snapshot9, Measurement13, and 9Vectors through MCP, answering questions about organizational assessments, strategic metrics, and leadership evaluations with real data.
 
 The pattern: each product gets its own MCP server. The MCP servers share a common auth layer (our TGM Auth Service validates JWT tokens). Claude discovers what tools are available and uses them based on what the user asks.
 
-The key insight: MCP isn't just about making AI smarter. It's about making AI *trustworthy*. When Claude answers "Your organization scored 7.2 on leadership alignment," it's not generating that number — it queried the real score through a validated, logged, rate-limited MCP server. That's the difference between a demo and a production system.
+The key insight: MCP isn't just about making AI smarter. It's about making AI *trustworthy*. When Claude answers "Your organization scored 7.2 on leadership alignment," it's not generating that number: it queried the real score through a validated, logged, rate-limited MCP server. That's the difference between a demo and a production system.
 
 ## Getting Started
 
@@ -394,8 +394,8 @@ If you want to start building with MCP:
 
 1. **Install the SDK**: `npm install @modelcontextprotocol/sdk`
 2. **Start with one read-only tool** that queries your most common data need
-3. **Test with Claude Desktop** — it has native MCP support, just add your server to the config
+3. **Test with Claude Desktop**: it has native MCP support, just add your server to the config
 4. **Add auth and logging** before exposing to your team
-5. **Gradually expand** — one tool at a time, each reviewed and tested
+5. **Gradually expand**: one tool at a time, each reviewed and tested
 
 MCP is still early, but it's the most promising pattern I've seen for bridging the gap between "AI that sounds smart" and "AI that is actually useful." And in production, useful is the only thing that matters.

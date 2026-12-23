@@ -1,6 +1,6 @@
 ---
 title: "Patrones de TypeScript Que Escalan: Lecciones de Grandes Bases de Código"
-description: "Patrones de TypeScript ganados a base de dolor, debuggeando meltdowns en producción — uniones discriminadas, tipos branded, aserciones const, el operador satisfies, validación con Zod y límites de módulos. Escrito por alguien que aprendió todo esto de la peor manera posible."
+description: "Patrones de TypeScript ganados a base de dolor, debuggeando meltdowns en producción: uniones discriminadas, tipos branded, aserciones const, el operador satisfies, validación con Zod y límites de módulos. Escrito por alguien que aprendió todo esto de la peor manera posible."
 date: 2026-02-10
 published: true
 category: "Desarrollo Web"
@@ -52,7 +52,7 @@ Todos los equipos pasan por estas fases. Es como las etapas del duelo, excepto q
 La Fase 3 es donde la arrogancia llega a su punto máximo. Yo estuve ahí. Una vez escribí un conditional mapped type tan anidado que el compilador de TypeScript literalmente se rindió y mostró `any`. Estaba ORGULLOSO de eso. "¡Mira este tipo tan hermoso!" le dije a mi compañero. Él lo miró entrecerrando los ojos durante 30 segundos y dijo: "¿Qué hace?" No pude explicarlo. Ese fue el momento en que empecé mi camino hacia la Fase 4.
 
 <Callout type="tip" title="Donde Quieres Estar">
-La Fase 4 es donde aterrizan los equipos con experiencia. Dejas de intentar codificar cada invariante en el sistema de tipos y enfocas los tipos donde previenen errores reales — en los límites, transiciones de estado y manejo de IDs. El objetivo no es "tipos impresionantes." El objetivo es "que nadie reciba una alerta a las 2 AM."
+La Fase 4 es donde aterrizan los equipos con experiencia. Dejas de intentar codificar cada invariante en el sistema de tipos y enfocas los tipos donde previenen errores reales, en los límites, transiciones de estado y manejo de IDs. El objetivo no es "tipos impresionantes." El objetivo es "que nadie reciba una alerta a las 2 AM."
 </Callout>
 
 ## Uniones Discriminadas para Máquinas de Estado
@@ -113,7 +113,7 @@ function UserList({ state }: { state: RequestState }) {
 
 ¿Ves lo que pasó ahí? Es literalmente imposible tener `data` y `error` al mismo tiempo. El sistema de tipos no te deja. No puedes construir un valor que sea `loading` y `error` simultáneamente. El estado imposible es *irrepresentable*.
 
-Uso este patrón en todas partes — respuestas de API, estados de formularios, flujos de autenticación, wizards multi-paso. Cada. Una. De. Las. Máquinas. De. Estado. El switch exhaustivo te da garantías en tiempo de compilación de que manejaste cada caso, lo que significa que cuando algún desarrollador futuro (probablemente tú mismo) agregue un nuevo estado, el compilador le dice exactamente dónde manejarlo.
+Uso este patrón en todas partes: respuestas de API, estados de formularios, flujos de autenticación, wizards multi-paso. Cada. Una. De. Las. Máquinas. De. Estado. El switch exhaustivo te da garantías en tiempo de compilación de que manejaste cada caso, lo que significa que cuando algún desarrollador futuro (probablemente tú mismo) agregue un nuevo estado, el compilador le dice exactamente dónde manejarlo.
 
 ### Verificación de Exhaustividad
 
@@ -137,7 +137,7 @@ function getStatusMessage(state: RequestState): string {
 }
 ```
 
-No puedo exagerar cuántos bugs previene este patrón. ¿Tu yo del futuro agrega un status `'retrying'` a la unión? Boom — cada switch statement que no lo maneje se ilumina en rojo. No más "ay, se nos olvidó manejar ese caso" en producción. (Pregúntame cómo lo sé.)
+No puedo exagerar cuántos bugs previene este patrón. ¿Tu yo del futuro agrega un status `'retrying'` a la unión? Boom, cada switch statement que no lo maneje se ilumina en rojo. No más "ay, se nos olvidó manejar ese caso" en producción. (Pregúntame cómo lo sé.)
 
 <Callout type="warning" title="Cuidado">
 Si usas una cláusula default sin `assertNever`, pierdes la verificación de exhaustividad. Los nuevos miembros de la unión caerán silenciosamente al default en lugar de causar un error de compilación. Esta es una de esas situaciones de "parece que está bien hasta que son las 2 AM y estás debuggeando por qué el estado de retry muestra una pantalla en blanco."
@@ -145,7 +145,7 @@ Si usas una cláusula default sin `assertNever`, pierdes la verificación de exh
 
 ## Tipos Branded para Seguridad de IDs
 
-OK, hora de contar historias. Una vez pasé tres días — TRES DÍAS — debuggeando un problema de corrupción de datos en producción. Las órdenes aparecían con la información del cliente equivocado. La facturación estaba mal. Fue una pesadilla.
+OK, hora de contar historias. Una vez pasé tres días, TRES DÍAS, debuggeando un problema de corrupción de datos en producción. Las órdenes aparecían con la información del cliente equivocado. La facturación estaba mal. Fue una pesadilla.
 
 ¿La causa raíz? En algún lugar profundo de la base de código, alguien estaba pasando un `userId` donde se esperaba un `orderId`. Ambos son strings. Ambos se ven como UUIDs. TypeScript dijo "sip, string es igual a string, ¡a producción!" Y a producción lo mandamos. Directo a la corrupción de datos en producción.
 
@@ -184,14 +184,14 @@ getOrder(userId);   // ¡Error de compilación! El tipo 'UserId' no es asignable
 
 Y aquí viene la parte hermosa: esto cuesta CERO en tiempo de ejecución. Nada. Nada de nada. Los brands se borran completamente durante la compilación. Es puramente una red de seguridad en tiempo de compilación. Obtienes la prevención de bugs gratis. GRATIS.
 
-En una app de Next.js, los defino en un archivo compartido `types/ids.ts` y los uso en todo el stack. Server components, rutas de API, client components — en todos lados donde se pasa un ID, lleva su brand. La sesión de debugging de tres días se convirtió en un error de compilación de dos segundos. Ese es el tipo de intercambio por el que vivo.
+En una app de Next.js, los defino en un archivo compartido `types/ids.ts` y los uso en todo el stack. Server components, rutas de API, client components, en todos lados donde se pasa un ID, lleva su brand. La sesión de debugging de tres días se convirtió en un error de compilación de dos segundos. Ese es el tipo de intercambio por el que vivo.
 
 ## Aserciones Const y Objetos de Configuración
 
 Opinión controversial: `as const` es la feature más subestimada de TypeScript. La mayoría de la gente la aprende, piensa "ah, qué interesante," y nunca la usa. Esas personas se están perdiendo de una inferencia de tipos genuinamente hermosa.
 
 ```typescript
-// Sin as const — los tipos son amplios
+// Sin as const - los tipos son amplios
 const ROUTES = {
   home: '/',
   dashboard: '/dashboard',
@@ -199,7 +199,7 @@ const ROUTES = {
 };
 // tipo: { home: string; dashboard: string; settings: string }
 
-// Con as const — los tipos son estrechos y exactos
+// Con as const - los tipos son estrechos y exactos
 const ROUTES = {
   home: '/',
   dashboard: '/dashboard',
@@ -212,7 +212,7 @@ type Route = typeof ROUTES[keyof typeof ROUTES];
 // type Route = "/" | "/dashboard" | "/settings/profile"
 ```
 
-¿Ves la diferencia? Sin `as const`, TypeScript ve `string`. Con él, TypeScript ve `"/"` — el valor literal real. Esto suena como algo menor hasta que te das cuenta de que puedes derivar tipos de unión completos de tus objetos de configuración. Define la verdad una vez, deriva todo lo demás. No más mantener un `type Route = ...` sincronizado manualmente con tu objeto `ROUTES`. Literalmente no pueden desincronizarse.
+¿Ves la diferencia? Sin `as const`, TypeScript ve `string`. Con él, TypeScript ve `"/"`: el valor literal real. Esto suena como algo menor hasta que te das cuenta de que puedes derivar tipos de unión completos de tus objetos de configuración. Define la verdad una vez, deriva todo lo demás. No más mantener un `type Route = ...` sincronizado manualmente con tu objeto `ROUTES`. Literalmente no pueden desincronizarse.
 
 Uso esto constantemente para objetos de configuración, nombres de eventos y mapas de endpoints de API. Es uno de esos patrones donde una vez que empiezas a ver las aplicaciones, no puedes parar.
 
@@ -245,10 +245,10 @@ const BAD_ROUTES = {
 } as const satisfies RouteConfig;
 ```
 
-Antes de `satisfies`, tenías que elegir: o anotas el tipo (y pierdes la inferencia literal) o no lo anotas (y pierdes la validación). Era genuinamente frustrante. `satisfies` te da ambos. Me acuerdo del día que salió — me fui a tres proyectos y refactoricé cada objeto de configuración. Mis compañeros pensaron que estaba loco. Al final me dieron la razón.
+Antes de `satisfies`, tenías que elegir: o anotas el tipo (y pierdes la inferencia literal) o no lo anotas (y pierdes la validación). Era genuinamente frustrante. `satisfies` te da ambos. Me acuerdo del día que salió: me fui a tres proyectos y refactoricé cada objeto de configuración. Mis compañeros pensaron que estaba loco. Al final me dieron la razón.
 
 <Callout type="tip" title="Cuándo Usar satisfies">
-Usa `satisfies` siempre que tengas un objeto de configuración que deba coincidir con una forma pero donde también quieras inferencia de tipos literales. Configuraciones de navegación, tokens de tema, feature flags, mapas de permisos — todos son candidatos perfectos. Si estás anotando una variable con un tipo y después frustrado porque perdiste la inferencia literal, `satisfies` es tu respuesta.
+Usa `satisfies` siempre que tengas un objeto de configuración que deba coincidir con una forma pero donde también quieras inferencia de tipos literales. Configuraciones de navegación, tokens de tema, feature flags, mapas de permisos, todos son candidatos perfectos. Si estás anotando una variable con un tipo y después frustrado porque perdiste la inferencia literal, `satisfies` es tu respuesta.
 </Callout>
 
 ## Tipos de Template Literal
@@ -279,13 +279,13 @@ emitEvent('order.placed', { orderId: '123' });  // OK
 emitEvent('order.pending', { orderId: '123' });  // Error de compilación
 ```
 
-Un junior de mi equipo intentó emitir `'order.pending'` una vez. TypeScript lo atrapó de inmediato. Sin este patrón, habría sido un no-op silencioso en producción — el evento se habría disparado, nada lo habría escuchado, y habríamos pasado horas descifrando por qué nunca se envió el email de confirmación del pedido. Adivina cómo sé que este es un escenario real. Anda, adivina.
+Un junior de mi equipo intentó emitir `'order.pending'` una vez. TypeScript lo atrapó de inmediato. Sin este patrón, habría sido un no-op silencioso en producción: el evento se habría disparado, nada lo habría escuchado, y habríamos pasado horas descifrando por qué nunca se envió el email de confirmación del pedido. Adivina cómo sé que este es un escenario real. Anda, adivina.
 
 ## Zod para Validación en Tiempo de Ejecución
 
 Esto es lo que nadie te advierte sobre TypeScript: **tus tipos son mentiras**. Bueno, no exactamente mentiras, pero se desvanecen. Completamente. En tiempo de ejecución, TypeScript no existe. ¿Tu objeto `User` bellamente tipado? En runtime, es solo un objeto de JavaScript, y podría contener literalmente cualquier cosa.
 
-Esto está bien para código interno — tú controlas los tipos, el compilador los verifica, todo genial. Pero en el momento en que los datos cruzan un límite de confianza — respuestas de API, entradas de formularios, parámetros de URL, variables de entorno, payloads de webhooks — tus tipos son solo pensamiento positivo. Esperanza. Oraciones. (Narrador: los datos no eran lo que los tipos decían que eran.)
+Esto está bien para código interno: tú controlas los tipos, el compilador los verifica, todo genial. Pero en el momento en que los datos cruzan un límite de confianza (respuestas de API, entradas de formularios, parámetros de URL, variables de entorno, payloads de webhooks) tus tipos son solo pensamiento positivo. Esperanza. Oraciones. (Narrador: los datos no eran lo que los tipos decían que eran.)
 
 Zod soluciona esto dándote una única fuente de verdad para validación en tiempo de ejecución y tipos de TypeScript:
 
@@ -317,17 +317,17 @@ async function fetchUser(id: string): Promise<User> {
   const response = await fetch(`/api/users/${id}`);
   const data = await response.json();
   return UserSchema.parse(data);
-  // Lanza ZodError si los datos no coinciden — sin corrupción silenciosa
+  // Lanza ZodError si los datos no coinciden - sin corrupción silenciosa
 }
 ```
 
-La magia es `z.infer` — escribes el esquema una vez, y Zod te da el tipo de TypeScript gratis. No más mantener un `type User` Y una función de validación Y rezar para que se mantengan sincronizados. Literalmente no pueden desincronizarse porque el tipo ES el esquema. Este es el tipo de patrón que te hace preguntarte por qué alguna vez lo hiciste de la otra manera.
+La magia es `z.infer`: escribes el esquema una vez, y Zod te da el tipo de TypeScript gratis. No más mantener un `type User` Y una función de validación Y rezar para que se mantengan sincronizados. Literalmente no pueden desincronizarse porque el tipo ES el esquema. Este es el tipo de patrón que te hace preguntarte por qué alguna vez lo hiciste de la otra manera.
 
 ### Validación de Variables de Entorno
 
 Este es uno de mis patrones favoritos con Zod, y voy a explicar por qué con una historia de guerra.
 
-Una vez desplegué un servicio que funcionaba perfectamente en staging. Impecable. Lo mandamos a producción un viernes por la tarde (lo sé, LO SÉ). Todo se veía bien. Luego a las 3 AM del sábado, las transacciones empezaron a fallar silenciosamente. ¿La causa raíz? La variable de entorno `STRIPE_SECRET_KEY` estaba configurada... con la llave de staging. TypeScript estaba perfectamente feliz — ¡es un string, al fin y al cabo! ¿A quién le importa qué contiene?
+Una vez desplegué un servicio que funcionaba perfectamente en staging. Impecable. Lo mandamos a producción un viernes por la tarde (lo sé, LO SÉ). Todo se veía bien. Luego a las 3 AM del sábado, las transacciones empezaron a fallar silenciosamente. ¿La causa raíz? La variable de entorno `STRIPE_SECRET_KEY` estaba configurada... con la llave de staging. TypeScript estaba perfectamente feliz: ¡es un string, al fin y al cabo! ¿A quién le importa qué contiene?
 
 Ahora valido TODAS las variables de entorno al inicio, no cuando se acceden por primera vez:
 
@@ -392,10 +392,10 @@ Aprendí el lado de los "contras" por las malas. Teníamos barrel files para cad
 
 ### Contratos Explícitos de Módulos
 
-En lugar de barrel files para features, ahora defino APIs públicas explícitas. Piénsalo como la palabra clave `pub` en Rust o `public` en Java — estás siendo intencional sobre qué es parte del contrato de tu módulo:
+En lugar de barrel files para features, ahora defino APIs públicas explícitas. Piénsalo como la palabra clave `pub` en Rust o `public` en Java, estás siendo intencional sobre qué es parte del contrato de tu módulo:
 
 ```typescript
-// features/billing/public.ts — el contrato
+// features/billing/public.ts - el contrato
 export { BillingDashboard } from './components/BillingDashboard';
 export { useBillingStatus } from './hooks/useBillingStatus';
 export type { Invoice, BillingPlan, PaymentMethod } from './types';
@@ -405,7 +405,7 @@ export type { Invoice, BillingPlan, PaymentMethod } from './types';
 ```
 
 ```typescript
-// En otra feature — importaciones limpias y explícitas
+// En otra feature - importaciones limpias y explícitas
 import { BillingDashboard, type BillingPlan } from '@/features/billing/public';
 
 // Esto sería marcado por el linter:
@@ -441,7 +441,7 @@ Si estás leyendo esto y tu proyecto no tiene path aliases configurados, deja de
 Los tipos utilitarios integrados de TypeScript son poderosos, pero esto es lo que he notado: la mayoría de los equipos usan `Partial` y `Record` y luego actúan como si el capítulo de tipos utilitarios se hubiera acabado. Hay unas joyas seriamente subutilizadas aquí.
 
 ```typescript
-// Pick solo lo que un componente necesita — no la entidad completa
+// Pick solo lo que un componente necesita - no la entidad completa
 type UserCardProps = Pick<User, 'name' | 'email' | 'avatarUrl'>;
 
 // Hacer campos opcionales para operaciones de patch/update
@@ -464,19 +464,19 @@ interface SignupForm {
 
 const errors: FormErrors<SignupForm> = {
   email: 'Formato de email inválido',
-  // password y name son opcionales — sin error significa sin problema
+  // password y name son opcionales - sin error significa sin problema
 };
 ```
 
 El patrón de `Pick` para props de componentes es algo que desearía haber adoptado años antes. Pasar objetos de entidad completos a componentes que solo necesitan tres campos es la receta para terminar con componentes que se re-renderizan cuando cambian campos que ni les importan. Pregúntame cuántos bugs de performance he rastreado hasta esto. (La respuesta es "demasiados.")
 
 <Callout type="warning" title="Evita la Gimnasia de Tipos">
-Si tu tipo utilitario requiere más de dos niveles de anidamiento o inferencia condicional, detente. En serio, detente. Aléjate del teclado. Escribe un tipo más simple o usa validación en tiempo de ejecución. He revisado PRs con conditional mapped types de cinco niveles que NADIE en el equipo podía leer, incluyendo la persona que los escribió. Los tipos ilegibles son peores que `any` porque dan falsa confianza — CREES que estás seguro, pero nadie puede verificarlo.
+Si tu tipo utilitario requiere más de dos niveles de anidamiento o inferencia condicional, detente. En serio, detente. Aléjate del teclado. Escribe un tipo más simple o usa validación en tiempo de ejecución. He revisado PRs con conditional mapped types de cinco niveles que NADIE en el equipo podía leer, incluyendo la persona que los escribió. Los tipos ilegibles son peores que `any` porque dan falsa confianza: CREES que estás seguro, pero nadie puede verificarlo.
 </Callout>
 
 ## Juntando Todo: Una Ruta API de Next.js
 
-Bueno, la teoría está genial, pero déjame mostrarte cómo todos estos patrones se combinan en una ruta API real de Next.js. Esto es básicamente mi template para cada nueva ruta — uniones discriminadas para el tipo de respuesta, Zod para validación de entrada, tipos branded para IDs, y `satisfies` para asegurarte de que la respuesta coincida con la unión:
+Bueno, la teoría está genial, pero déjame mostrarte cómo todos estos patrones se combinan en una ruta API real de Next.js. Esto es básicamente mi template para cada nueva ruta, uniones discriminadas para el tipo de respuesta, Zod para validación de entrada, tipos branded para IDs, y `satisfies` para asegurarte de que la respuesta coincida con la unión:
 
 ```typescript
 // app/api/orders/route.ts
@@ -544,14 +544,14 @@ Mira cómo `satisfies ApiResult` funciona en cada respuesta. Si accidentalmente 
 
 La experiencia también me ha enseñado qué evitar activamente. Estos son patrones que yo antes defendía y de los que ahora alejo a los equipos:
 
-1. **Enums** — Estoy dispuesto a morir en esta colina. Usa objetos `as const` o tipos de unión en su lugar. Los enums tienen comportamiento en tiempo de ejecución sorprendente (¡emiten objetos JavaScript!), no hacen tree-shake bien, y tienen un tipado nominal raro que confunde a todos. He perdido la cuenta de las veces que me han preguntado "espera, ¿por qué este string no coincide con el enum?"
-2. **Fusión de namespaces** — Suena poderoso en teoría. En la práctica, hace confusa la navegación del código y engañosos los resultados de grep. Usa importaciones explícitas como una persona normal.
-3. **Tipos condicionales complejos en código de aplicación** — Estos son para autores de bibliotecas. Tu código de aplicación debería ser legible por un ingeniero mid-level que no se ha memorizado el manual de TypeScript. Si no pueden entender tu tipo, tu tipo está mal.
-4. **`interface` para todo** — Hot take: usa `type` por defecto. Las interfaces tienen fusión de declaraciones, que casi siempre es una trampa en código de aplicación. ¿Sabes qué es divertido? Que algún archivo random extienda tu interface sin que lo sepas. (Narrador: no fue divertido.) Reserva `interface` para cuando realmente QUIERAS extensión.
+1. **Enums**: Estoy dispuesto a morir en esta colina. Usa objetos `as const` o tipos de unión en su lugar. Los enums tienen comportamiento en tiempo de ejecución sorprendente (¡emiten objetos JavaScript!), no hacen tree-shake bien, y tienen un tipado nominal raro que confunde a todos. He perdido la cuenta de las veces que me han preguntado "espera, ¿por qué este string no coincide con el enum?"
+2. **Fusión de namespaces**: Suena poderoso en teoría. En la práctica, hace confusa la navegación del código y engañosos los resultados de grep. Usa importaciones explícitas como una persona normal.
+3. **Tipos condicionales complejos en código de aplicación**: Estos son para autores de bibliotecas. Tu código de aplicación debería ser legible por un ingeniero mid-level que no se ha memorizado el manual de TypeScript. Si no pueden entender tu tipo, tu tipo está mal.
+4. **`interface` para todo**: Hot take: usa `type` por defecto. Las interfaces tienen fusión de declaraciones, que casi siempre es una trampa en código de aplicación. ¿Sabes qué es divertido? Que algún archivo random extienda tu interface sin que lo sepas. (Narrador: no fue divertido.) Reserva `interface` para cuando realmente QUIERAS extensión.
 
 ## Conclusión
 
-Los patrones de TypeScript que escalan no son los ingeniosos — son los predecibles y aburridos. Las uniones discriminadas, los tipos branded, `satisfies` y Zod te dan seguridad real en los límites donde los bugs realmente ocurren. Todo lo demás es disciplina: contratos de módulos explícitos, configuraciones validadas, y resistir la tentación de codificar cada regla de negocio en el sistema de tipos.
+Los patrones de TypeScript que escalan no son los ingeniosos, son los predecibles y aburridos. Las uniones discriminadas, los tipos branded, `satisfies` y Zod te dan seguridad real en los límites donde los bugs realmente ocurren. Todo lo demás es disciplina: contratos de módulos explícitos, configuraciones validadas, y resistir la tentación de codificar cada regla de negocio en el sistema de tipos.
 
 La mejor base de código TypeScript en la que he trabajado casi no tenía genéricos avanzados. Tenía uniones discriminadas en todas partes, Zod en cada límite de API, y contratos de módulos estrictos. Los desarrolladores nuevos podían leer y entender los tipos en su primer día. Era aburrida. Era confiable. Nadie recibía alertas a las 3 AM por un bug a nivel de tipos.
 

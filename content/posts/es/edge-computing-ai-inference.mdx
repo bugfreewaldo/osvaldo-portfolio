@@ -1,18 +1,18 @@
 ---
 title: "Edge Computing para IA: Ejecutando Modelos Donde Importan"
-description: "Una guía práctica para ejecutar inferencia de IA en el edge — desde optimización y cuantización de modelos hasta despliegue en Jetson, Raspberry Pi y el navegador. Historias de guerra de un proyecto de monitoreo de salud donde la latencia del cloud casi mata el producto, y patrones reales para ONNX Runtime y TensorRT."
+description: "Una guía práctica para ejecutar inferencia de IA en el edge, desde optimización y cuantización de modelos hasta despliegue en Jetson, Raspberry Pi y el navegador. Historias de guerra de un proyecto de monitoreo de salud donde la latencia del cloud casi mata el producto, y patrones reales para ONNX Runtime y TensorRT."
 date: 2026-03-25
 published: true
 category: "Ingeniería de IA"
 tags: ["Edge Computing", "Inferencia de IA", "Machine Learning", "Rendimiento", "IoT"]
 author: "Osvaldo Restrepo"
 translationOf: "edge-computing-ai-inference"
-tldr: "La inferencia en la nube está bien hasta que no lo está. Cuando necesitas predicciones en menos de 50ms — monitoreo de salud en tiempo real, seguridad industrial, experiencias en el navegador — ejecutas el modelo donde viven los datos. Cuantiza agresivamente (INT8 te lleva al 80% del camino), usa ONNX Runtime como tu formato universal y perfila todo porque el hardware edge te va a humillar. Aprendí esto después de que un viaje de ida y vuelta de 400ms al cloud en una app de monitoreo de salud casi nos costó el contrato. El modelo corría en 12ms en un Jetson. Doce. Milisegundos."
+tldr: "La inferencia en la nube está bien hasta que no lo está. Cuando necesitas predicciones en menos de 50ms (monitoreo de salud en tiempo real, seguridad industrial, experiencias en el navegador) ejecutas el modelo donde viven los datos. Cuantiza agresivamente (INT8 te lleva al 80% del camino), usa ONNX Runtime como tu formato universal y perfila todo porque el hardware edge te va a humillar. Aprendí esto después de que un viaje de ida y vuelta de 400ms al cloud en una app de monitoreo de salud casi nos costó el contrato. El modelo corría en 12ms en un Jetson. Doce. Milisegundos."
 faqs:
   - question: "¿Cuándo debería usar inferencia de IA en el edge en vez del cloud?"
     answer: "Usa inferencia en el edge cuando la latencia es crítica (requisitos de menos de 100ms), cuando necesitas trabajar offline o con conectividad poco confiable, cuando regulaciones de privacidad de datos impiden enviar datos a la nube, o cuando los costos de ancho de banda para transmitir datos crudos de sensores serían prohibitivos. Para todo lo demás, la inferencia en la nube es más sencilla de gestionar."
   - question: "¿Qué es la cuantización de modelos y cuánto ayuda?"
-    answer: "La cuantización reduce los pesos del modelo de punto flotante de 32 bits a formatos de menor precisión como INT8 o incluso INT4. Esto típicamente reduce el tamaño del modelo en 4x, acelera la inferencia entre 2-4x y reduce el uso de memoria proporcionalmente — con solo 1-3% de pérdida de precisión para la mayoría de los modelos. Es la optimización de mayor impacto para el despliegue en edge."
+    answer: "La cuantización reduce los pesos del modelo de punto flotante de 32 bits a formatos de menor precisión como INT8 o incluso INT4. Esto típicamente reduce el tamaño del modelo en 4x, acelera la inferencia entre 2-4x y reduce el uso de memoria proporcionalmente, con solo 1-3% de pérdida de precisión para la mayoría de los modelos. Es la optimización de mayor impacto para el despliegue en edge."
   - question: "¿Se pueden ejecutar modelos de IA en el navegador?"
     answer: "Sí. ONNX Runtime Web usa WebAssembly y WebGL/WebGPU para ejecutar modelos directamente en el navegador. El rendimiento es sorprendentemente bueno para modelos pequeños (menos de 50M de parámetros). Esto elimina los costos de servidor completamente y proporciona la menor latencia posible ya que no hay ningún salto de red."
   - question: "¿Qué hardware debería usar para inferencia de IA en el edge?"
@@ -22,7 +22,7 @@ relatedPosts: ["building-ai-agents-production", "streaming-llm-responses-guide"]
 
 Déjame contarte de la vez que la latencia del cloud casi mata un proyecto que realmente me importaba.
 
-Estábamos construyendo un sistema de monitoreo de pacientes en tiempo real — del tipo que observa signos vitales de sensores wearable y señala anomalías antes de que se conviertan en emergencias. El modelo de ML en sí era sólido. Un modelo ligero de detección de anomalías entrenado con miles de horas de datos de pacientes, validado por médicos de verdad, todo el paquete. Podía detectar irregularidades cardíacas unos 45 segundos antes de que fueran clínicamente obvias. Cosas genuinamente impresionantes.
+Estábamos construyendo un sistema de monitoreo de pacientes en tiempo real: del tipo que observa signos vitales de sensores wearable y señala anomalías antes de que se conviertan en emergencias. El modelo de ML en sí era sólido. Un modelo ligero de detección de anomalías entrenado con miles de horas de datos de pacientes, validado por médicos de verdad, todo el paquete. Podía detectar irregularidades cardíacas unos 45 segundos antes de que fueran clínicamente obvias. Cosas genuinamente impresionantes.
 
 Desplegamos el modelo detrás de una API REST en AWS. El playbook estándar. Función Lambda, API Gateway, todo el combo. Y en nuestra linda oficina con fibra óptica y un servidor corriendo en us-east-1, todo era hermoso. La inferencia tomaba unos 30ms del lado del servidor. Se sentía rápido. Nos chocamos las manos. Éramos genios.
 
@@ -116,7 +116,7 @@ La cuantización convierte los pesos de tu modelo de FP32 (punto flotante de 32 
 import onnxruntime as ort
 from onnxruntime.quantization import quantize_dynamic, QuantType
 
-# Cuantización dinámica — el punto de inicio más fácil
+# Cuantización dinámica - el punto de inicio más fácil
 # Convierte pesos a INT8, mantiene activaciones en FP32
 # Típicamente 2-4x de aceleración con &lt;2% de pérdida de precisión
 quantize_dynamic(
@@ -125,7 +125,7 @@ quantize_dynamic(
     weight_type=QuantType.QInt8
 )
 
-# Cuantización estática — mejor rendimiento, más trabajo
+# Cuantización estática - mejor rendimiento, más trabajo
 # Requiere un dataset de calibración para determinar factores de escala óptimos
 from onnxruntime.quantization import quantize_static, CalibrationDataReader
 
@@ -181,13 +181,13 @@ La cuantización dinámica es una línea de código y te da el 80% del beneficio
 
 ### 2. Poda (Recorte Quirúrgico del Modelo)
 
-La poda elimina los pesos que menos contribuyen a la salida del modelo. Piensa en ello como Marie Kondo para redes neuronales — si un peso no genera alegría (o predicciones), se va.
+La poda elimina los pesos que menos contribuyen a la salida del modelo. Piensa en ello como Marie Kondo para redes neuronales: si un peso no genera alegría (o predicciones), se va.
 
 ```python
 import torch
 import torch.nn.utils.prune as prune
 
-# Poda no estructurada — elimina pesos individuales
+# Poda no estructurada - elimina pesos individuales
 # Bueno para: reducción general de tamaño
 model = load_your_model()
 
@@ -196,7 +196,7 @@ for name, module in model.named_modules():
         # Elimina 30% de los pesos con menor magnitud
         prune.l1_unstructured(module, name='weight', amount=0.3)
 
-# Poda estructurada — elimina neuronas/canales completos
+# Poda estructurada - elimina neuronas/canales completos
 # Bueno para: aceleración real (no solo archivos más chicos)
 for name, module in model.named_modules():
     if isinstance(module, torch.nn.Conv2d):
@@ -211,7 +211,7 @@ for name, module in model.named_modules():
         prune.remove(module, 'weight')
 
 # Fine-tune por unas cuantas epochs para recuperar precisión
-# Este paso importa — no te lo saltes
+# Este paso importa - no te lo saltes
 fine_tune(model, train_loader, epochs=5, lr=1e-5)
 ```
 
@@ -240,14 +240,14 @@ def distillation_loss(
     alpha: Balance entre conocimiento del profesor y verdad fundamental.
            0.7 significa 70% profesor, 30% etiquetas duras.
     """
-    # Soft loss — aprender de la distribución de probabilidad del profesor
+    # Soft loss - aprender de la distribución de probabilidad del profesor
     soft_loss = F.kl_div(
         F.log_softmax(student_logits / temperature, dim=-1),
         F.softmax(teacher_logits / temperature, dim=-1),
         reduction='batchmean'
     ) * (temperature ** 2)
 
-    # Hard loss — cross-entropy estándar con la verdad fundamental
+    # Hard loss - cross-entropy estándar con la verdad fundamental
     hard_loss = F.cross_entropy(student_logits, labels)
 
     return alpha * soft_loss + (1 - alpha) * hard_loss
@@ -274,7 +274,7 @@ La destilación es especialmente poderosa cuando se combina con cuantización: d
 
 ## ONNX Runtime: Tu Formato Universal para Edge
 
-Si te llevas una sola cosa de este artículo, que sea esta: **convierte tu modelo a ONNX.** No me importa en qué framework lo entrenaste — PyTorch, TensorFlow, JAX, lo que sea. ONNX es la lingua franca de la inferencia edge, y ONNX Runtime es el motor que lo corre en todas partes.
+Si te llevas una sola cosa de este artículo, que sea esta: **convierte tu modelo a ONNX.** No me importa en qué framework lo entrenaste: PyTorch, TensorFlow, JAX, lo que sea. ONNX es la lingua franca de la inferencia edge, y ONNX Runtime es el motor que lo corre en todas partes.
 
 ¿Por qué ONNX? Porque corre en todo:
 
@@ -342,7 +342,7 @@ print(f"Modelo exportado: {onnx_model.graph.input[0].type}")
 ### Ejecutando Inferencia con ONNX Runtime
 
 ```typescript
-// TypeScript — servidor edge en Node.js o app Electron
+// TypeScript - servidor edge en Node.js o app Electron
 import * as ort from 'onnxruntime-node';
 
 interface PredictionResult {
@@ -382,7 +382,7 @@ async function runEdgeInference(
   };
 }
 
-// Caché de sesión — ¡no recargues el modelo en cada request!
+// Caché de sesión - ¡no recargues el modelo en cada request!
 const sessionCache = new Map<string, ort.InferenceSession>();
 
 async function getOrCreateSession(
@@ -407,7 +407,7 @@ La carga de un modelo ONNX toma 100ms-2s dependiendo del tamaño del modelo. Cac
 
 ## TensorRT: Cuando Cada Milisegundo Cuenta
 
-Si estás desplegando en hardware NVIDIA (Jetson, T4, A10G), TensorRT es la opción nuclear para velocidad de inferencia. Toma tu modelo y lo compila con optimizaciones específicas del hardware — fusión de capas, auto-tuning de kernels, calibración de precisión, planificación de memoria. Los resultados son ridículos.
+Si estás desplegando en hardware NVIDIA (Jetson, T4, A10G), TensorRT es la opción nuclear para velocidad de inferencia. Toma tu modelo y lo compila con optimizaciones específicas del hardware: fusión de capas, auto-tuning de kernels, calibración de precisión, planificación de memoria. Los resultados son ridículos.
 
 ```python
 import tensorrt as trt
@@ -453,7 +453,7 @@ def build_tensorrt_engine(
     elif precision == "int8":
         if builder.platform_has_fast_int8:
             config.set_flag(trt.BuilderFlag.INT8)
-            # INT8 requiere calibración — ver sección de cuantización
+            # INT8 requiere calibración - ver sección de cuantización
             config.int8_calibrator = create_calibrator(calibration_data)
             print("Usando precisión INT8")
 
@@ -468,7 +468,7 @@ def build_tensorrt_engine(
     )
     config.add_optimization_profile(profile)
 
-    # Construir engine (esto toma minutos — hazlo una vez, guarda el resultado)
+    # Construir engine (esto toma minutos - hazlo una vez, guarda el resultado)
     print("Construyendo engine de TensorRT (esto toma un rato)...")
     serialized_engine = builder.build_serialized_network(network, config)
 
@@ -560,7 +560,7 @@ class EdgeInferenceEngine:
             providers.append(('CUDAExecutionProvider', {
                 'device_id': 0,
                 'arena_extend_strategy': 'kSameAsRequested',
-                'gpu_mem_limit': 512 * 1024 * 1024,  # 512MB — dejar espacio
+                'gpu_mem_limit': 512 * 1024 * 1024,  # 512MB - dejar espacio
                 'cudnn_conv_algo_search': 'HEURISTIC',
             }))
 
@@ -584,7 +584,7 @@ class EdgeInferenceEngine:
         actual_provider = self.session.get_providers()[0]
         logger.info(f"Modelo cargado en {actual_provider}")
 
-        # Corrida de calentamiento — la primera inferencia siempre es lenta
+        # Corrida de calentamiento - la primera inferencia siempre es lenta
         dummy = np.random.randn(*self.config.input_shape).astype(np.float32)
         self.session.run(None, {self.config.input_name: dummy})
         logger.info("Inferencia de calentamiento completa")
@@ -660,7 +660,7 @@ async def health():
 El Pi es sorprendentemente capaz para modelos ligeros, especialmente con el Coral USB Accelerator para inferencia INT8. Pero necesitas ser despiadado con el tamaño del modelo.
 
 ```python
-# Despliegue en Raspberry Pi — solo CPU o con Coral USB Accelerator
+# Despliegue en Raspberry Pi - solo CPU o con Coral USB Accelerator
 # Restricciones clave:
 #   - 4-8GB RAM (el modelo debe caber con espacio para el SO)
 #   - CPU ARM Cortex (sin GPU)
@@ -674,7 +674,7 @@ def create_pi_session(model_path: str) -> ort.InferenceSession:
     options = ort.SessionOptions()
 
     # Crítico: limitar threads a cores físicos
-    # Pi 5 tiene 4 cores — usar más causa thrashing
+    # Pi 5 tiene 4 cores - usar más causa thrashing
     options.intra_op_num_threads = 4
     options.inter_op_num_threads = 1
 
@@ -683,7 +683,7 @@ def create_pi_session(model_path: str) -> ort.InferenceSession:
         ort.GraphOptimizationLevel.ORT_ENABLE_ALL
     )
 
-    # Optimización de memoria — importante en Pi de 4GB
+    # Optimización de memoria - importante en Pi de 4GB
     options.enable_cpu_mem_arena = True
     options.enable_mem_pattern = True
 
@@ -705,7 +705,7 @@ def should_throttle() -> bool:
     """Verificar si debemos reducir la frecuencia de inferencia."""
     temp = get_cpu_temp()
     if temp > 75.0:
-        logger.warning(f"Temp CPU {temp}°C — reduciendo inferencia")
+        logger.warning(f"Temp CPU {temp}°C - reduciendo inferencia")
         return True
     return False
 ```
@@ -743,7 +743,7 @@ class BrowserInferenceEngine {
   }
 
   async initialize(): Promise<void> {
-    // Cargar modelo — esto descarga y compila el módulo WASM
+    // Cargar modelo - esto descarga y compila el módulo WASM
     // Muestra un indicador de carga porque esto toma 1-5 segundos
     this.session = await ort.InferenceSession.create(
       this.config.modelUrl,
@@ -812,7 +812,7 @@ La limitación es el tamaño del modelo. Mantenlo bajo 50MB para una buena exper
 
 Aquí es donde la mayoría de los equipos se tropiezan. Despliegan el modelo, funciona, y siguen adelante. Seis meses después alguien se da cuenta de que las predicciones son basura y no tiene idea de cuándo empezó.
 
-El monitoreo edge es más difícil que el monitoreo cloud porque no puedes simplemente mirar un dashboard — los dispositivos están esparcidos por el mundo, frecuentemente detrás de firewalls, a veces offline. Este es el patrón de telemetría que uso:
+El monitoreo edge es más difícil que el monitoreo cloud porque no puedes simplemente mirar un dashboard: los dispositivos están esparcidos por el mundo, frecuentemente detrás de firewalls, a veces offline. Este es el patrón de telemetría que uso:
 
 ```python
 import time
@@ -858,7 +858,7 @@ class EdgeTelemetryCollector:
         self._recent_latencies.append(metric.inference_ms)
         self._recent_confidences.append(metric.confidence)
 
-        # Detección de anomalías local — no esperar al cloud
+        # Detección de anomalías local - no esperar al cloud
         self._check_local_alerts(metric)
 
     def _check_local_alerts(self, metric: InferenceMetric) -> None:
@@ -869,7 +869,7 @@ class EdgeTelemetryCollector:
             if metric.inference_ms > avg * 3:
                 logging.warning(
                     f"Pico de latencia: {metric.inference_ms:.1f}ms "
-                    f"(prom: {avg:.1f}ms) — posible thermal throttling"
+                    f"(prom: {avg:.1f}ms) - posible thermal throttling"
                 )
 
         # Detección de drift de confianza
@@ -880,14 +880,14 @@ class EdgeTelemetryCollector:
             )
             if avg_conf < 0.5:
                 logging.warning(
-                    f"Confianza promedio baja: {avg_conf:.2f} — "
+                    f"Confianza promedio baja: {avg_conf:.2f} - "
                     "posible data drift o degradación del modelo"
                 )
 
         # Alerta de temperatura
         if metric.cpu_temp and metric.cpu_temp > 80:
             logging.warning(
-                f"Temp CPU alta: {metric.cpu_temp}°C — "
+                f"Temp CPU alta: {metric.cpu_temp}°C - "
                 "degradación de rendimiento probable"
             )
 
@@ -906,7 +906,7 @@ class EdgeTelemetryCollector:
         return batch
 ```
 
-El insight clave: **haz detección de anomalías localmente, sube métricas para tendencias.** No dependas de la conectividad al cloud para detectar problemas. Tu dispositivo edge debería poder detectar y alertar sobre sus propios problemas — picos de latencia, caídas de confianza, thermal throttling — sin llamar a casa.
+El insight clave: **haz detección de anomalías localmente, sube métricas para tendencias.** No dependas de la conectividad al cloud para detectar problemas. Tu dispositivo edge debería poder detectar y alertar sobre sus propios problemas (picos de latencia, caídas de confianza, thermal throttling) sin llamar a casa.
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -1001,7 +1001,7 @@ async def hybrid_inference(
                     "latency_ms": result.get("latency_ms", -1),
                 }
     except asyncio.TimeoutError:
-        logger.error("Edge y cloud fallaron — retornando resultado cacheado")
+        logger.error("Edge y cloud fallaron - retornando resultado cacheado")
         return {
             "source": "cache",
             "predictions": get_cached_prediction(input_data),
@@ -1017,7 +1017,7 @@ Si llegaste hasta aquí, esta es la secuencia que recomendaría para cualquier p
 
 2. **Mide la brecha.** ¿La latencia del cloud es realmente un problema? ¿Tienes restricciones de conectividad? ¿Hay un requisito de privacidad? Si la respuesta a las tres es "no," para aquí. Ya terminaste.
 
-3. **Convierte a ONNX.** Esto es buena idea de todos modos — estandariza tu modelo y usualmente te da 30-50% de aceleración en inferencia incluso en servidores cloud.
+3. **Convierte a ONNX.** Esto es buena idea de todos modos: estandariza tu modelo y usualmente te da 30-50% de aceleración en inferencia incluso en servidores cloud.
 
 4. **Cuantiza a INT8.** Cuantización dinámica primero. Mide el impacto en precisión. Si es aceptable (usualmente lo es), ya tienes tu modelo edge.
 

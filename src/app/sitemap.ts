@@ -5,14 +5,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://www.osvaldorestrepo.dev";
   const esSlugs = new Set(getAllPosts("es").map((p) => p.slug));
 
+  // Dates are fixed, not "now", so a rebuild does not tell crawlers every page changed.
+  // Bump STATIC_UPDATED when the static pages themselves change.
+  const STATIC_UPDATED = new Date("2026-12-23");
+  // Newest post by date (a pinned post sorts first, so index 0 is not it).
+  const latestContent = new Date(
+    Math.max(STATIC_UPDATED.getTime(), ...getAllPosts().map((p) => new Date(p.frontmatter.date).getTime()))
+  );
+  // Pages that list posts change whenever a post is published.
+  const listsPosts = new Set(["/", "/blog"]);
+
   type Freq = "weekly" | "monthly" | "yearly";
   const pair = (path: string, changeFrequency: Freq, priority: number): MetadataRoute.Sitemap => {
     const en = `${base}${path}`;
     const es = `${base}${path === "/" ? "/es" : `/es${path}`}`;
     const alternates = { languages: { en, es, "x-default": en } };
+    const lastModified =
+      listsPosts.has(path) && latestContent > STATIC_UPDATED ? latestContent : STATIC_UPDATED;
     return [
-      { url: en, lastModified: new Date(), changeFrequency, priority, alternates },
-      { url: es, lastModified: new Date(), changeFrequency, priority: Math.max(0.5, priority - 0.1), alternates },
+      { url: en, lastModified, changeFrequency, priority, alternates },
+      { url: es, lastModified, changeFrequency, priority: Math.max(0.5, priority - 0.1), alternates },
     ];
   };
 

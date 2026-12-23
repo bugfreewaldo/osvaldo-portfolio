@@ -7,14 +7,14 @@ category: "Ingeniería Backend"
 tags: ["Caché", "Redis", "Rendimiento", "CDN", "Arquitectura"]
 author: "Osvaldo Restrepo"
 translationOf: "caching-strategies-production"
-tldr: "Cachea cerca del usuario (CDN para estático, Redis para dinámico), usa cache-aside para la mayoría de las cosas, write-through cuando la consistencia importa. Los TTLs son tu red de seguridad — configúralos incluso cuando pienses que no los necesitas. La invalidación de caché SÍ es tan difícil como dicen los memes, pero la invalidación basada en eventos con un TTL de respaldo maneja el 95% de los casos. Y por favor, monitorea tus tasas de hit. Un caché que nadie consulta es solo una base de datos caliente por la que estás pagando."
+tldr: "Cachea cerca del usuario (CDN para estático, Redis para dinámico), usa cache-aside para la mayoría de las cosas, write-through cuando la consistencia importa. Los TTLs son tu red de seguridad: configúralos incluso cuando pienses que no los necesitas. La invalidación de caché SÍ es tan difícil como dicen los memes, pero la invalidación basada en eventos con un TTL de respaldo maneja el 95% de los casos. Y por favor, monitorea tus tasas de hit. Un caché que nadie consulta es solo una base de datos caliente por la que estás pagando."
 faqs:
   - question: "¿Cuándo debería usar Redis vs un CDN para caching?"
     answer: "Los CDNs cachean contenido estático o semi-estático en el edge (páginas HTML, imágenes, respuestas de API que no cambian por usuario). Redis cachea datos dinámicos y específicos por usuario en la capa de aplicación (datos de sesión, resultados computados, resultados de consultas a base de datos). La mayoría de sistemas en producción usan ambos: CDN para la capa exterior, Redis para la capa interior."
   - question: "¿Cómo manejo correctamente la invalidación de caché?"
     answer: "El patrón más confiable es invalidación basada en eventos con un TTL de seguridad. Cuando los datos cambian, publica un evento que invalide las claves de caché relevantes. Configura un TTL (incluso uno largo como 1 hora) como respaldo en caso de que el evento falle. Esto te da frescura cuando los eventos funcionan y consistencia eventual cuando no."
   - question: "¿Vale la pena cachear consultas de base de datos?"
-    answer: "Sí, si la consulta es costosa y los datos no cambian frecuentemente. Cachea el resultado usando los parámetros de consulta como clave. Pero ten cuidado con las claves de caché — una consulta con 10 filtros opcionales puede generar miles de claves únicas que raramente se consultan. Enfócate en cachear el hot path: las 5-10 consultas que representan el 80% de la carga de tu base de datos."
+    answer: "Sí, si la consulta es costosa y los datos no cambian frecuentemente. Cachea el resultado usando los parámetros de consulta como clave. Pero ten cuidado con las claves de caché: una consulta con 10 filtros opcionales puede generar miles de claves únicas que raramente se consultan. Enfócate en cachear el hot path: las 5-10 consultas que representan el 80% de la carga de tu base de datos."
   - question: "¿Cuál es la diferencia entre cache-aside y write-through?"
     answer: "Cache-aside (carga lazy): la aplicación verifica el caché primero, y en un miss, consulta la base de datos y llena el caché. Write-through: la aplicación escribe en el caché y la base de datos simultáneamente. Cache-aside es más simple y evita cachear datos que nunca se leen. Write-through garantiza que el caché siempre esté caliente pero puede desperdiciar memoria en datos poco accedidos."
 relatedPosts: ["postgres-beyond-basics", "scalable-microservices-architecture"]
@@ -63,7 +63,7 @@ No todos los cachés son iguales. Pienso en el caching por capas, desde lo más 
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-Cada capa tiene características diferentes. Los cachés del browser son los más rápidos pero los más difíciles de invalidar. Los cachés CDN son globales y rápidos pero funcionan mejor para contenido igual para todos los usuarios. Los cachés de aplicación (Redis) son el caballo de batalla — flexibles, rápidos, y los controlas completamente. Los cachés de base de datos son automáticos pero limitados.
+Cada capa tiene características diferentes. Los cachés del browser son los más rápidos pero los más difíciles de invalidar. Los cachés CDN son globales y rápidos pero funcionan mejor para contenido igual para todos los usuarios. Los cachés de aplicación (Redis) son el caballo de batalla: flexibles, rápidos, y los controlas completamente. Los cachés de base de datos son automáticos pero limitados.
 
 El arte del caching es saber qué capa usar para qué datos.
 
@@ -106,7 +106,7 @@ export async function cacheable<T>(
 
   const fresh = await fetcher();
 
-  // Almacenar en caché (no await — fire and forget)
+  // Almacenar en caché (no await - fire and forget)
   cacheSet(key, fresh, ttlSeconds).catch((err) =>
     console.error('Fallo escritura de caché:', err)
   );
@@ -128,7 +128,7 @@ async function getUserProfile(userId: string) {
 async function getProductCatalog(category: string, page: number) {
   return cacheable(
     `catalog:${category}:page:${page}`,
-    600, // 10 minutos — el catálogo no cambia seguido
+    600, // 10 minutos - el catálogo no cambia seguido
     () => db.query(
       'SELECT * FROM products WHERE category = $1 ORDER BY name LIMIT 20 OFFSET $2',
       [category, (page - 1) * 20]
@@ -170,7 +170,7 @@ El problema fundamental: cuando los datos subyacentes cambian, ¿cómo te asegur
 └───────────────────┴─────────────────────────────────────────────┘
 ```
 
-Mi patrón favorito es **TTL + invalidación por eventos**. Los eventos te dan invalidación casi instantánea cuando todo funciona. Los TTLs te dan consistencia eventual cuando los eventos fallan (y van a fallar — las colas se atrasan, los consumidores crashean, los eventos se pierden). El TTL es tu red de seguridad.
+Mi patrón favorito es **TTL + invalidación por eventos**. Los eventos te dan invalidación casi instantánea cuando todo funciona. Los TTLs te dan consistencia eventual cuando los eventos fallan (y van a fallar: las colas se atrasan, los consumidores crashean, los eventos se pierden). El TTL es tu red de seguridad.
 
 ```typescript
 // Invalidación por eventos con TTL de seguridad
@@ -199,7 +199,7 @@ cacheEvents.on('user:updated', async ({ userId }) => {
 ```
 
 <Callout type="warning" title="El Problema de Cache Stampede">
-Cuando una clave popular expira, cientos de peticiones concurrentes hacen miss al mismo tiempo y golpean la base de datos. Esto es un "cache stampede." Prevenlo con un mutex/lock — solo una petición consulta la base de datos mientras las demás esperan a que el caché se repopule. El `SET ... NX` de Redis funciona genial como lock distribuido para esto.
+Cuando una clave popular expira, cientos de peticiones concurrentes hacen miss al mismo tiempo y golpean la base de datos. Esto es un "cache stampede." Prevenlo con un mutex/lock, solo una petición consulta la base de datos mientras las demás esperan a que el caché se repopule. El `SET ... NX` de Redis funciona genial como lock distribuido para esto.
 </Callout>
 
 ## Patrones de Redis que Uso en Cada Proyecto
@@ -250,7 +250,7 @@ subscriber.on('message', async (channel, message) => {
 
 ## CDN y Caching en el Edge
 
-Para contenido que es igual para todos los usuarios, el caching CDN es la opción más rápida. El contenido se sirve desde un servidor geográficamente cercano al usuario — sin viaje de ida y vuelta a tu origen.
+Para contenido que es igual para todos los usuarios, el caching CDN es la opción más rápida. El contenido se sirve desde un servidor geográficamente cercano al usuario, sin viaje de ida y vuelta a tu origen.
 
 ```typescript
 // Ruta de API Next.js con headers de caché
@@ -276,7 +276,7 @@ La directiva `stale-while-revalidate` deja que el CDN sirva una respuesta obsole
 Las malas claves de caché son el asesino silencioso de las estrategias de caching. He visto cachés con 0.1% de hit rate porque las claves eran demasiado específicas, y cachés sirviendo datos incorrectos porque las claves eran demasiado genéricas.
 
 ```typescript
-// Mal: Demasiado específico — cada combinación crea una clave nueva
+// Mal: Demasiado específico - cada combinación crea una clave nueva
 const key = `products:${category}:${sort}:${page}:${limit}:${filters}`;
 // Con 10 categorías, 3 sorts, 100 páginas, 3 límites, y
 // 50 combos de filtros = 450,000 claves únicas. La mayoría se consultará una vez.
@@ -333,7 +333,7 @@ Después de años de caching en producción (y algunos incidentes memorables), e
 
 2. **Cachea el hot path primero.** No cachees todo. Encuentra las 5-10 consultas que representan la mayoría de tu carga y cachea esas. El resto puede esperar.
 
-3. **Un miss de caché nunca debería ser un error.** Si Redis se cae, tu app debería seguir funcionando — solo más lento. El caché es una optimización, no una dependencia.
+3. **Un miss de caché nunca debería ser un error.** Si Redis se cae, tu app debería seguir funcionando, solo más lento. El caché es una optimización, no una dependencia.
 
 4. **Monitorea hit rates desde el día uno.** Un caché que nadie consulta es solo una nada caliente y cara. Si tu hit rate está debajo del 50%, algo anda mal con el diseño de tus claves o TTLs.
 
@@ -341,6 +341,6 @@ Después de años de caching en producción (y algunos incidentes memorables), e
 
 6. **Nunca cachees errores.** Si una consulta a la base de datos falla, no cachees la respuesta de error. Lo hice una vez. El caché sirvió errores a los usuarios por 10 minutos hasta que el TTL expiró. Mis notificaciones de Slack fueron... voluminosas.
 
-7. **Piensa en los arranques en frío.** ¿Qué pasa cuando tu caché está vacío — después de un deploy, después de reiniciar Redis, en una nueva instancia? Si el 100% del tráfico de repente golpea tu base de datos, ¿sobrevivirá? Si no, necesitas calentamiento de caché.
+7. **Piensa en los arranques en frío.** ¿Qué pasa cuando tu caché está vacío: después de un deploy, después de reiniciar Redis, en una nueva instancia? Si el 100% del tráfico de repente golpea tu base de datos, ¿sobrevivirá? Si no, necesitas calentamiento de caché.
 
 La mejor estrategia de caching es la que entiendes completamente. Un simple cache-aside con TTLs razonables le gana a una arquitectura sofisticada de caching multi-capa que nadie en el equipo puede debuggear a las 3 AM. Empieza simple, mide, y agrega complejidad solo cuando los números te lo digan.

@@ -97,7 +97,7 @@ body {
   font-size: 0.7rem;
 }
 
-/* Global keyboard focus ring — visible only when navigating with keyboard.
+/* Global keyboard focus ring - visible only when navigating with keyboard.
    Applies the accent ring to every interactive element
    site-wide so we never miss one. */
 a:focus-visible,
@@ -389,7 +389,7 @@ html {
    Table Styling for MDX Content
    ============================================ */
 
-/* Table container wrapper — block layout so overflow-x scrolls cleanly on mobile */
+/* Table container wrapper - block layout so overflow-x scrolls cleanly on mobile */
 .prose table {
   display: block;
   width: 100%;

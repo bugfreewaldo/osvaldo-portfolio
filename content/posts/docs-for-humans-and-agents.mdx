@@ -9,11 +9,11 @@ author: "Osvaldo Restrepo"
 tldr: "Documentation now has two readers: the new engineer and the coding agent. They fail differently. A confused human asks a question in chat; a confused agent picks the most plausible interpretation and writes code against it. That changes how I write docs. I state invariants explicitly instead of describing behavior, I lead with examples instead of paragraphs, I keep a short 'do not' list for every service, I keep docs in the same folder and pull request as the code they describe, and I treat stale docs as bugs, because an agent trusts an outdated README completely. Tool descriptions surfaced through MCP are docs too, and they deserve the same care. The good news is that docs written for agents turn out to be better docs for humans."
 faqs:
   - question: "Do I need separate documentation for coding agents and for humans?"
-    answer: "Mostly no. The same qualities that make docs work for an agent — explicit rules, concrete examples, clear boundaries, and accuracy — make them work better for a new engineer too. The one exception is a short agent-facing file like CLAUDE.md that loads into every session; keep that one lean and point it to the longer docs instead of duplicating them."
+    answer: "Mostly no. The same qualities that make docs work for an agent (explicit rules, concrete examples, clear boundaries, and accuracy) make them work better for a new engineer too. The one exception is a short agent-facing file like CLAUDE.md that loads into every session; keep that one lean and point it to the longer docs instead of duplicating them."
   - question: "Why are stale docs worse for agents than for humans?"
     answer: "A human reading an outdated README usually notices something feels off, checks the code, or asks a teammate. An agent tends to treat the document as ground truth and act on it immediately, often confidently and at scale. A wrong sentence that costs a human ten minutes of confusion can cost you a plausible-looking pull request built on a rule that no longer exists."
   - question: "What is the single highest-value change to make documentation agent-friendly?"
-    answer: "Write down your invariants as explicit, testable rules — the things that must always be true, the things that must never happen — next to the code they govern. Descriptions of how things currently work drift quietly; invariants are short, hard to misread, and easy to check in review. If you only do one thing, do that."
+    answer: "Write down your invariants as explicit, testable rules (the things that must always be true, the things that must never happen) next to the code they govern. Descriptions of how things currently work drift quietly; invariants are short, hard to misread, and easy to check in review. If you only do one thing, do that."
 relatedPosts: ["claude-md-token-management", "reading-code-you-wont-write", "mcp-model-context-protocol-guide"]
 ---
 
@@ -52,12 +52,12 @@ Most documentation describes how a system behaves. "The upload endpoint encrypts
 What agents and new engineers actually need are the rules that must hold no matter how the implementation changes. Invariants. Short, explicit, checkable.
 
 ```markdown
-## Invariants — file service
+## Invariants - file service
 
 - Every stored blob is encrypted with a per-file data key (envelope encryption).
   Plaintext never touches blob storage. Not in temp files either.
 - A file is readable by: its owning app, OR an app holding an active grant.
-  Never by app ID alone — always go through `canRead(file, caller)`.
+  Never by app ID alone - always go through `canRead(file, caller)`.
 - Every mutation writes an audit entry in the same operation. No audit, no write.
 - Webhook payloads never contain file contents or PII. IDs and event types only.
 ```
@@ -149,7 +149,7 @@ file-service/
     └── README.md          ← how to run, what is flaky and why
 ```
 
-The `CLAUDE.md` at the root is deliberately small. It loads into every agent session, so every line costs tokens on every message — I learned that the expensive way and wrote about it in [the CLAUDE.md token post](/blog/claude-md-token-management). It does not duplicate the invariants. It points to them: "Before editing anything in `src/grants`, read `docs/invariants.md` and `src/grants/README.md`." Agents follow pointers well. They do not need everything pre-loaded. They need to know where to look.
+The `CLAUDE.md` at the root is deliberately small. It loads into every agent session, so every line costs tokens on every message: I learned that the expensive way and wrote about it in [the CLAUDE.md token post](/blog/claude-md-token-management). It does not duplicate the invariants. It points to them: "Before editing anything in `src/grants`, read `docs/invariants.md` and `src/grants/README.md`." Agents follow pointers well. They do not need everything pre-loaded. They need to know where to look.
 
 Folder-level READMEs are the other quiet winner. An agent editing a file in `src/grants/` tends to look around the folder it is in. A three-line README there, with the local rules, gets read at exactly the moment it matters.
 
@@ -159,7 +159,7 @@ This is the lesson from the opening story, and it is the one I want to underline
 
 For a human, a stale doc is an annoyance. It costs time and some trust, and the human compensates. For an agent, a stale doc is an instruction. The agent will follow it, faithfully, and produce work that looks correct, passes a casual review, and encodes a rule that no longer exists.
 
-Which means the old cultural shrug — "the docs are a bit out of date, just ask around" — is no longer acceptable. If agents are reading your docs, an incorrect doc is a latent bug with a delivery mechanism.
+Which means the old cultural shrug ("the docs are a bit out of date, just ask around") is no longer acceptable. If agents are reading your docs, an incorrect doc is a latent bug with a delivery mechanism.
 
 Three things I do about it:
 
@@ -185,7 +185,7 @@ server.tool(
   "Return the latest diagnostic snapshot for one company the caller can access. " +
     "Use for 'how is this company doing' questions. " +
     "Returns scores and the evidence they are based on; does not return raw documents. " +
-    "If the caller lacks access, returns an access error — do not retry with another ID.",
+    "If the caller lacks access, returns an access error - do not retry with another ID.",
   { companyId: z.string().describe("Company ID from list_companies, not a name.") },
   async ({ companyId }) => {
     // ...
@@ -213,7 +213,7 @@ None of that is exotic. It is the documentation discipline people have recommend
 
 ## The Throughline
 
-If I had to compress this into one sentence: **write your docs as if the reader will believe every word and never ask a question — because one of your readers now does exactly that.**
+If I had to compress this into one sentence: **write your docs as if the reader will believe every word and never ask a question, because one of your readers now does exactly that.**
 
 The funny part is what happened with the new engineer from the opening story. A few weeks after I restructured the file service docs around invariants, examples, and a "do not" list, she told me the onboarding for the second service she touched was dramatically easier than the first, because the docs "actually say what not to do." I had written them for the agent. The human benefited most.
 

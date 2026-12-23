@@ -25,7 +25,7 @@ It was a Tuesday afternoon. Deployment day. We had a migration that added a `NOT
 
 For 45 minutes, every API endpoint that touched the `orders` table returned 500 errors. The queue backed up. Webhooks timed out. Customer support lit up like a Christmas tree. Our Slack channel was a wall of red alerts. My manager's manager's manager learned my first name that day, and not for a good reason.
 
-The fix was embarrassingly simple — something I should have known, something I'm going to teach you right now so you never have to experience your CEO asking "what's a database lock?" in the middle of an incident call.
+The fix was embarrassingly simple: something I should have known, something I'm going to teach you right now so you never have to experience your CEO asking "what's a database lock?" in the middle of an incident call.
 
 This post is everything I've learned about database migrations since that day. The patterns, the tools, the PostgreSQL-specific tricks, and the checklist I now run through religiously before every single migration hits production.
 
@@ -54,7 +54,7 @@ Before we dive into patterns, let's get our vocabulary straight. I've seen teams
 
 ### Schema-Only Migrations
 
-These are your bread and butter. Adding a nullable column, creating a new table, adding an index. They're generally fast, low-risk, and easy to reverse. In PostgreSQL, adding a nullable column without a default is basically instant — it just updates the catalog, no table rewrite needed.
+These are your bread and butter. Adding a nullable column, creating a new table, adding an index. They're generally fast, low-risk, and easy to reverse. In PostgreSQL, adding a nullable column without a default is basically instant, it just updates the catalog, no table rewrite needed.
 
 ```sql
 -- Fast: just a catalog update, no table rewrite
@@ -69,7 +69,7 @@ ALTER TABLE orders ADD COLUMN priority INTEGER NOT NULL DEFAULT 0;
 
 ### Data Migrations
 
-This is where things get interesting. You need to transform existing data — backfill a column, merge duplicate records, convert a comma-separated string into a proper junction table (we've all inherited that schema, don't pretend you haven't). Data migrations are slower, riskier, and harder to reverse because you're changing actual values, not just structure.
+This is where things get interesting. You need to transform existing data: backfill a column, merge duplicate records, convert a comma-separated string into a proper junction table (we've all inherited that schema, don't pretend you haven't). Data migrations are slower, riskier, and harder to reverse because you're changing actual values, not just structure.
 
 ```typescript
 // A data migration to backfill a new 'slug' column from 'title'
@@ -492,7 +492,7 @@ export async function down(knex: Knex): Promise<void> {
 
 ### Raw SQL (Flyway / Manual)
 
-For complex migrations, nothing beats raw SQL. You get the full power of PostgreSQL, full control over locking, and no abstraction layer guessing what you meant. The downside is that you're responsible for everything — rollback scripts, idempotency, testing.
+For complex migrations, nothing beats raw SQL. You get the full power of PostgreSQL, full control over locking, and no abstraction layer guessing what you meant. The downside is that you're responsible for everything: rollback scripts, idempotency, testing.
 
 ```sql
 -- V20260320_001__add_order_currency.sql (Flyway naming convention)
@@ -533,7 +533,7 @@ Use your ORM's migration tool for schema changes (convenience wins), but write d
 
 ### Shadow Databases
 
-A shadow database is a copy of your production schema (not data — that would be a compliance nightmare) that you run migrations against in CI.
+A shadow database is a copy of your production schema (not data, that would be a compliance nightmare) that you run migrations against in CI.
 
 ```typescript
 // shadow-migration-test.ts
@@ -655,7 +655,7 @@ Let me walk you through rollback strategies that actually work in the real world
 
 ### Strategy 1: Forward-Fix Over Rollback
 
-The best rollback is not needing one. If you use expand-contract, every step is additive. If something goes wrong, you just stop the migration process — you don't need to reverse it. The old code still works against the current schema because you haven't removed anything yet.
+The best rollback is not needing one. If you use expand-contract, every step is additive. If something goes wrong, you just stop the migration process: you don't need to reverse it. The old code still works against the current schema because you haven't removed anything yet.
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -872,9 +872,9 @@ FROM pg_stat_replication;
 
 ## Wrapping Up
 
-Database migrations don't have to be terrifying. They're terrifying when you're unprepared — when you don't know how big the table is, when you haven't tested against realistic data, when your rollback plan is "I guess we restore from backup?"
+Database migrations don't have to be terrifying. They're terrifying when you're unprepared, when you don't know how big the table is, when you haven't tested against realistic data, when your rollback plan is "I guess we restore from backup?"
 
-The patterns in this post — expand-contract, ghost tables, concurrent indexes, advisory locks, shadow database testing — they're not rocket science. They're just discipline. The discipline to split a "simple rename" into three migrations. The discipline to time your migrations against production-scale data. The discipline to write a down migration even when you're sure you won't need it.
+The patterns in this post (expand-contract, ghost tables, concurrent indexes, advisory locks, shadow database testing) they're not rocket science. They're just discipline. The discipline to split a "simple rename" into three migrations. The discipline to time your migrations against production-scale data. The discipline to write a down migration even when you're sure you won't need it.
 
 That 45-minute outage I mentioned at the start? It was a $0 column addition that cost us roughly $30,000 in SLA credits and about 200 hours of lost engineering time across the incident response, postmortem, and remediation. The expand-contract approach that would have prevented it takes maybe an extra 30 minutes of engineering time per migration.
 

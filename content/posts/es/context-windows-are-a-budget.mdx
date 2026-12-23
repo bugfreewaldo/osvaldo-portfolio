@@ -1,30 +1,30 @@
 ---
 title: "Las Ventanas de Contexto Son un Presupuesto, No una Bandera"
-description: "Las ventanas de 200K tokens se sienten infinitas hasta que las mides. El contexto es un presupuesto real que gastas en cada llamada — cada token cuesta dinero, compite por atención y arriesga jalar al modelo hacia el hilo equivocado. Una guía práctica de eficiencia de contexto, poda y de qué pertenece al prompt en primer lugar."
+description: "Las ventanas de 200K tokens se sienten infinitas hasta que las mides. El contexto es un presupuesto real que gastas en cada llamada, cada token cuesta dinero, compite por atención y arriesga jalar al modelo hacia el hilo equivocado. Una guía práctica de eficiencia de contexto, poda y de qué pertenece al prompt en primer lugar."
 date: 2026-05-23
 published: true
 category: "Ingeniería de IA"
 tags: ["Ingeniería de IA", "LLM", "Prompting", "Contexto", "Performance"]
 author: "Osvaldo Restrepo"
 translationOf: "context-windows-are-a-budget"
-tldr: "Las ventanas grandes de contexto no te liberan de la ingeniería de contexto — la vuelven más difícil, porque el costo de saturar el prompt ahora es invisible hasta que llega la factura o el modelo empieza a desviarse. Trata el contexto como un presupuesto por llamada. Decide qué pertenece al system prompt versus qué se recupera bajo demanda, qué debe resumirse, y qué debe descartarse por completo. Mide la eficiencia de contexto (tokens útiles divididos entre tokens totales) y poda sin piedad. El modelo con el prompt más pequeño y limpio casi siempre gana en precisión, latencia y precio."
+tldr: "Las ventanas grandes de contexto no te liberan de la ingeniería de contexto, la vuelven más difícil, porque el costo de saturar el prompt ahora es invisible hasta que llega la factura o el modelo empieza a desviarse. Trata el contexto como un presupuesto por llamada. Decide qué pertenece al system prompt versus qué se recupera bajo demanda, qué debe resumirse, y qué debe descartarse por completo. Mide la eficiencia de contexto (tokens útiles divididos entre tokens totales) y poda sin piedad. El modelo con el prompt más pequeño y limpio casi siempre gana en precisión, latencia y precio."
 faqs:
   - question: "Si la ventana es de 200K tokens, ¿por qué no usarla?"
     answer: "Porque la atención no es uniforme a lo largo de la ventana. Los modelos pierden información en la mitad de contextos largos (el efecto lost-in-the-middle), la latencia crece con el tamaño del input, y pagas por cada token sin importar si cambió la respuesta. Un prompt limpio de 4K rutinariamente supera a uno ruidoso de 80K en la misma tarea."
   - question: "¿Cómo mido eficiencia de contexto en la práctica?"
-    answer: "Loguea dos números por llamada: total de tokens de input y el subconjunto que realmente se necesitó para producir una respuesta correcta. El segundo es difuso — yo lo aproximo ablando secciones y volviendo a correr un eval set, preguntándome '¿bajó la precisión?'. Todo lo que pueda eliminarse sin afectar el score es peso muerto. Apunta a un ratio de eficiencia arriba de 0.6 en hot paths."
+    answer: "Loguea dos números por llamada: total de tokens de input y el subconjunto que realmente se necesitó para producir una respuesta correcta. El segundo es difuso: yo lo aproximo ablando secciones y volviendo a correr un eval set, preguntándome '¿bajó la precisión?'. Todo lo que pueda eliminarse sin afectar el score es peso muerto. Apunta a un ratio de eficiencia arriba de 0.6 en hot paths."
   - question: "¿Qué es lo primero que cortas cuando un prompt es demasiado grande?"
     answer: "El historial de conversación verboso. Casi toda app de chat que he auditado mantiene logs turn-by-turn completos para siempre. Reemplaza los turnos viejos con un resumen rodante que capture decisiones y restricciones, no transcripciones. Usualmente recuperas entre 40 y 70 por ciento del contexto gratis, y el modelo se vuelve más nítido porque deja de distraerse con charla vieja."
 relatedPosts: ["claude-md-token-management", "daily-prompt-audit-llm-cost-control", "prompt-caching-system-prompts"]
 ---
 
-La primera vez que vi a un colega pegar un PDF entero de 60 páginas en un prompt y hacerle al modelo una pregunta de una línea, tuve dos reacciones en rápida sucesión. La primera fue envidia — la ventana realmente lo aguantó. La segunda fue la lenta y pesada constatación de que íbamos a pagar por ese pegado, en efectivo y en calidad, en cada llamada que viniera.
+La primera vez que vi a un colega pegar un PDF entero de 60 páginas en un prompt y hacerle al modelo una pregunta de una línea, tuve dos reacciones en rápida sucesión. La primera fue envidia: la ventana realmente lo aguantó. La segunda fue la lenta y pesada constatación de que íbamos a pagar por ese pegado, en efectivo y en calidad, en cada llamada que viniera.
 
 Ese fue el momento en que las ventanas de contexto dejaron de sentirse como una bandera y empezaron a sentirse como un presupuesto.
 
 ## La Ventana No Es Gratis
 
-El slide de marketing de cualquier modelo de frontera abre con la ventana. 200K. Un millón. "Mete tu codebase entero". El mensaje implícito es que la ingeniería de contexto es un problema resuelto — apílalo todo y que el modelo lo ordene.
+El slide de marketing de cualquier modelo de frontera abre con la ventana. 200K. Un millón. "Mete tu codebase entero". El mensaje implícito es que la ingeniería de contexto es un problema resuelto: apílalo todo y que el modelo lo ordene.
 
 No está resuelto. Solo está escondido detrás de un número más grande.
 
@@ -77,7 +77,7 @@ Ritual de poda (una tarde, cada trimestre)
   3. Para cada sección: borra, re-corre, registra delta
   4. Mantén solo secciones cuyo borrado cueste > X puntos
   5. Lanza la versión trimmed detrás de un flag por una semana
-  6. Observa telemetría real — promueve o haz rollback
+  6. Observa telemetría real - promueve o haz rollback
 ```
 
 Es el trabajo de performance más barato que hago en todo el año. Presupuesto una tarde por trimestre en cada prompt importante.
@@ -96,7 +96,7 @@ Algunas reglas a las que he llegado:
 El último está subvalorado. Mucho del bloat de contexto son datos que el modelo podría simplemente consultar si le dieras una herramienta. Un prompt de 4K con una calculadora supera a un prompt de 80K con los números pre-pegados en la mayoría de tareas de razonamiento numérico, porque al modelo no se le está pidiendo leer y hacer aritmética al mismo tiempo.
 
 <Callout type="tip" title="El Prompt Caching Cambia el Cálculo">
-Si tu proveedor soporta prompt caching, el system prompt se vuelve dramáticamente más barato de reusar entre llamadas. Eso lo hace el hogar correcto para contenido estable y caro — sets largos de instrucciones, schemas grandes de tools — siempre que el prefijo sea genuinamente estable. Los cache misses en un prefijo de 30K son brutales; los cache hits son casi gratis.
+Si tu proveedor soporta prompt caching, el system prompt se vuelve dramáticamente más barato de reusar entre llamadas. Eso lo hace el hogar correcto para contenido estable y caro (sets largos de instrucciones, schemas grandes de tools) siempre que el prefijo sea genuinamente estable. Los cache misses en un prefijo de 30K son brutales; los cache hits son casi gratis.
 </Callout>
 
 ## La Disciplina Compone
@@ -109,4 +109,4 @@ Y dejas de impresionarte con tu propio prompt. El system message de 12,000 token
 Corre un reporte diario que imprima el promedio de tokens de input por request, desglosado por feature. Observa la tendencia. Cualquier prompt que esté subiendo 10 por ciento semana a semana o está creciendo a propósito o creciendo porque nadie lo notó. De cualquier forma quieres saberlo antes de que la factura te lo diga.
 </Callout>
 
-El modelo con el contexto más limpio gana. No siempre en el demo — al demo le encanta el pegado gigante. Pero en la factura, en la gráfica de latencia, en el eval score, y en los días raros donde estar equivocado realmente cuesta algo. Gasta tus tokens como si fueran tuyos. Porque lo son.
+El modelo con el contexto más limpio gana. No siempre en el demo, al demo le encanta el pegado gigante. Pero en la factura, en la gráfica de latencia, en el eval score, y en los días raros donde estar equivocado realmente cuesta algo. Gasta tus tokens como si fueran tuyos. Porque lo son.

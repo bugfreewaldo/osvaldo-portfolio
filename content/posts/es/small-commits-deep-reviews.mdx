@@ -1,16 +1,16 @@
 ---
 title: "Commits Pequeños, Reviews Profundos: Reducir la Fatiga de PRs Sin Frenar el Equipo"
-description: "Cómo mantengo el code review como una práctica útil en lugar de una carga — reduciendo la unidad de cambio, haciendo el contexto obvio, y siendo estricto con lo que el PR no es."
+description: "Cómo mantengo el code review como una práctica útil en lugar de una carga, reduciendo la unidad de cambio, haciendo el contexto obvio, y siendo estricto con lo que el PR no es."
 date: 2026-04-22
 published: true
 category: "Ingeniería de Software"
 tags: ["Code Review", "Git", "Práctica de Ingeniería", "Productividad", "Equipo"]
 author: "Osvaldo Restrepo"
 translationOf: "small-commits-deep-reviews"
-tldr: "La mayor parte de la fatiga de review es síntoma de PRs demasiado grandes y vagos. Los míos los mantengo pequeños por default: un commit por idea, un PR por unidad revisable, y una descripción que le dice al reviewer qué no mirar. La ganancia no es reviews más rápidos — son más profundos. Los PRs pequeños dejan que los reviewers se enfoquen en corrección e intención en lugar de escanear por minas, que es la única razón por la que el code review vale la pena."
+tldr: "La mayor parte de la fatiga de review es síntoma de PRs demasiado grandes y vagos. Los míos los mantengo pequeños por default: un commit por idea, un PR por unidad revisable, y una descripción que le dice al reviewer qué no mirar. La ganancia no es reviews más rápidos, son más profundos. Los PRs pequeños dejan que los reviewers se enfoquen en corrección e intención en lugar de escanear por minas, que es la única razón por la que el code review vale la pena."
 faqs:
   - question: "¿Cuál es el tamaño correcto de un PR?"
-    answer: "Tan pequeño como pueda ser y aún tener sentido por sí solo. Apunto a menos de 400 líneas de diff real — excluyendo archivos generados, lockfiles y actualizaciones de snapshots. Si un cambio no cabe, casi siempre son dos cambios disfrazados de uno."
+    answer: "Tan pequeño como pueda ser y aún tener sentido por sí solo. Apunto a menos de 400 líneas de diff real: excluyendo archivos generados, lockfiles y actualizaciones de snapshots. Si un cambio no cabe, casi siempre son dos cambios disfrazados de uno."
   - question: "¿Esto no mueve el overhead de revisión a gestión de PRs?"
     answer: "Un poco, al principio. El overhead de abrir un segundo PR es como 90 segundos una vez que tienes la memoria muscular. El overhead de un reviewer manteniendo 900 líneas en su cabeza mientras busca bugs sutiles es enorme y silencioso. El trade siempre vale la pena."
   - question: "¿Y los refactors? Esos tocan muchos archivos por naturaleza."
@@ -38,9 +38,9 @@ Rompe cualquiera de esas y estás pagando por un proceso de review pero no lo es
 ├───────────────────────────────────────────────────────────┤
 │                                                            │
 │   < 50 líneas     → profundo, rápido, a veces quisquilloso│
-│   50–200 líneas   → profundo, sustantivo, encuentra bugs  │
-│   200–400 líneas  → superficial a ratos, llega a la idea  │
-│   400–800 líneas  → ojeado; solo comentarios de estilo    │
+│   50-200 líneas   → profundo, sustantivo, encuentra bugs  │
+│   200-400 líneas  → superficial a ratos, llega a la idea  │
+│   400-800 líneas  → ojeado; solo comentarios de estilo    │
 │   > 800 líneas    → LGTM y una oración                    │
 │                                                            │
 └───────────────────────────────────────────────────────────┘
@@ -54,17 +54,17 @@ Uso tres reglas para mantener pequeña la unidad de review. Ninguna es original.
 
 ### Regla 1: Un commit por idea
 
-Un commit es la unidad más pequeña que tiene sentido por sí sola — tiene un mensaje, un diff, y un pensamiento completo. Si no puedes describir un commit sin la palabra "y", divídelo.
+Un commit es la unidad más pequeña que tiene sentido por sí sola: tiene un mensaje, un diff, y un pensamiento completo. Si no puedes describir un commit sin la palabra "y", divídelo.
 
 Esto importa más de lo que suena, porque el diff que eventualmente pusheas es la suma de tus commits. Si cada commit es una idea, el PR es naturalmente una lista de ideas, y el reviewer puede leerlas en orden. Si tus commits son un desastre de "wip", "fix", y "address review comments", el reviewer tiene que reconstruir el pensamiento desde el diff final solo, que es mucho más difícil.
 
 <Callout type="tip" title="El Momento del Rebase">
-Antes de abrir un PR, hago un rebase interactivo para hacer squash de los fix-ups y reordenar commits para que cuenten una historia. Esos cinco minutos son la mayor palanca que tengo sobre calidad de review — y casi no me cuestan nada.
+Antes de abrir un PR, hago un rebase interactivo para hacer squash de los fix-ups y reordenar commits para que cuenten una historia. Esos cinco minutos son la mayor palanca que tengo sobre calidad de review, y casi no me cuestan nada.
 </Callout>
 
 ### Regla 2: Un PR por unidad revisable
 
-Una unidad revisable es el cambio más pequeño que puede lanzarse independientemente y aún tener sentido. No el cambio más pequeño que puedas imaginar — el cambio más pequeño que entrega valor o prepara el siguiente.
+Una unidad revisable es el cambio más pequeño que puede lanzarse independientemente y aún tener sentido. No el cambio más pequeño que puedas imaginar, el cambio más pequeño que entrega valor o prepara el siguiente.
 
 Concretamente: agregar un endpoint nuevo y usarlo en la UI son dos PRs. El endpoint puede lanzarse detrás de un feature flag, ser revisado por corrección, y mergearse. El cambio de UI es entonces un diff revisable contra un API estable. Juntarlos fuerza al reviewer a sostener dos modelos mentales a la vez y usualmente esconde bugs en la costura entre ellos.
 
@@ -101,6 +101,6 @@ De igual forma, los PRs pequeños no ayudan si el trabajo subyacente está mal a
 
 La ganancia medible es aburrida: los PRs se mergean más rápido, los reviewers se sienten menos agotados, las regresiones bajan. La ganancia real es más difícil de medir y más importante: el code review vuelve a ser algo que el equipo valora.
 
-Un reviewer en un PR de 50 líneas puede decir "esto queda más limpio si mueves el check al validador" y tener una conversación real. Un reviewer en un PR de 900 líneas solo puede decir "se ve bien" o "esto es muy grande para revisar" — y el primero pasa mucho más seguido de lo que debería.
+Un reviewer en un PR de 50 líneas puede decir "esto queda más limpio si mueves el check al validador" y tener una conversación real. Un reviewer en un PR de 900 líneas solo puede decir "se ve bien" o "esto es muy grande para revisar", y el primero pasa mucho más seguido de lo que debería.
 
 Reduce la unidad. Los reviews se cuidan solos.

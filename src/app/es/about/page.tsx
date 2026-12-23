@@ -16,16 +16,16 @@ const experience = [
     period: "mar 2026 - presente",
     location: "Orlando, FL (remoto)",
     type: "current",
-    description: "Diseño y construyo la columna vertebral de la plataforma para un ecosistema SaaS de IA multiproducto — más de 17 apps verticales, servicios compartidos de identidad y archivos, servidores MCP, flujos agénticos y clientes móviles nativos, todo orquestado por un cerebro de IA central.",
+    description: "Diseño y construyo la columna vertebral de la plataforma para un ecosistema SaaS de IA multiproducto: más de 17 apps verticales, servicios compartidos de identidad y archivos, servidores MCP, flujos agénticos y clientes móviles nativos, todo orquestado por un cerebro de IA central.",
     highlights: [
-      "Diseño y desarrollo GreyMatter 3.0 — el núcleo de la plataforma, con federación OAuth 2.0 + JWT, facturación por niveles (Free / Professional / Enterprise), cifrado de documentos por sobre con AES-256-GCM y orquestación de conversaciones y agentes con Claude",
+      "Diseño y desarrollo GreyMatter 3.0: el núcleo de la plataforma, con federación OAuth 2.0 + JWT, facturación por niveles (Free / Professional / Enterprise), cifrado de documentos por sobre con AES-256-GCM y orquestación de conversaciones y agentes con Claude",
       "Diseño y lidero la entrega de más de 17 apps del ecosistema sobre un stack compartido (React 18 + TypeScript, Azure Functions v4, Cosmos DB, Claude API): DueDiligence9, Forecast9, Contracts9, Culture9, OrgDesign9, Pipeline9, SupplyChain9, Board9, SWOTAnalysis9, Operate9, ExitReady9, Integration9, NPS9, DDQ9, Interview9 y más",
       "Construyo la capa de servicios compartidos que consume cada producto: servicio de autenticación OAuth SSO + JWKS con SDK cliente en TypeScript, servicio centralizado de archivos (cifrado por sobre + webhooks HMAC), servicio de comunicaciones con plantillas y servicio de conectores externos (Salesforce, HubSpot, QuickBooks)",
       "Construyo servidores de Model Context Protocol (MCP) que exponen las APIs de Snapshot9, 9Vectors y Measurement13 directamente a agentes de Claude, con autenticación, rate limiting, observabilidad y registros de auditoría",
-      "Desarrollo sistemas de IA agéntica — The Fixer (remediación de auditorías de cumplimiento), Vector_10 (agente de la ontología de 9 vectores) y TheHacker (escaneo automatizado de seguridad y vulnerabilidades)",
+      "Desarrollo sistemas de IA agéntica: The Fixer (remediación de auditorías de cumplimiento), Vector_10 (agente de la ontología de 9 vectores) y TheHacker (escaneo automatizado de seguridad y vulnerabilidades)",
       "Lanzo clientes móviles nativos: iOS (Swift + SwiftUI) y Android (Kotlin) con federación OAuth contra la capa central de identidad",
       "Implemento RBAC a nivel de deal y de empresa, registro de auditoría en cada mutación, cifrado de PII a nivel de campo con Azure Key Vault e ingesta orientada a eventos (carga de archivo → extracción → análisis con IA → notificaciones)",
-      "Defino el modelo de federación y propiedad de datos: cada app del ecosistema es dueña de su Cosmos DB; los datos se comparten solo a través de APIs y de la capa compartida de identidad / archivos — nunca con lecturas directas entre apps",
+      "Defino el modelo de federación y propiedad de datos: cada app del ecosistema es dueña de su Cosmos DB; los datos se comparten solo a través de APIs y de la capa compartida de identidad / archivos, nunca con lecturas directas entre apps",
       "Soy responsable de la estrategia tecnológica y la ingeniería del ecosistema: arquitectura, modelos de datos, escalabilidad, seguridad y el arnés de QA (Playwright + Vitest) que valida cada release",
     ],
     skills: ["Python", "FastAPI", "TypeScript", "Node.js", "React", "Azure", "Cosmos DB", "Redis", "Docker", "Claude", "MCP", "Swift", "Kotlin"],
@@ -36,7 +36,7 @@ const experience = [
     role: "Ingeniero de Inteligencia Artificial",
     period: "nov 2025 - mar 2026",
     location: "Orlando, FL (remoto)",
-    description: "Me uní para diseñar GreyMatter 3.0 — la columna vertebral detrás del ecosistema SaaS de IA — antes de asumir el rol de CTO.",
+    description: "Me uní para diseñar GreyMatter 3.0, la columna vertebral detrás del ecosistema SaaS de IA, antes de asumir el rol de CTO.",
     highlights: [
       "Diseñé el núcleo de la plataforma: federación OAuth 2.0 + JWT, servicios compartidos de identidad y archivos, y orquestación de agentes con Claude",
       "Colaboré con el CTO y el liderazgo de producto en arquitectura, modelos de datos y escalabilidad",
@@ -229,7 +229,7 @@ const languages = [
 
 // ---------- Logros ----------
 const highlights = [
-  "Diseño de GreyMatter 3.0 — la columna vertebral que impulsa más de 17 apps verticales de IA, servicios compartidos, servidores MCP, sistemas agénticos y clientes iOS + Android",
+  "Diseño de GreyMatter 3.0: la columna vertebral que impulsa más de 17 apps verticales de IA, servicios compartidos, servidores MCP, sistemas agénticos y clientes iOS + Android",
   "Construí servidores MCP y sistemas de IA agéntica (The Fixer, Vector_10, TheHacker) que permiten a Claude consultar, evaluar y actuar sobre datos empresariales de forma segura",
   "Construí asistentes de voz con IA que atienden llamadas en tiempo real con Twilio, Whisper, GPT-4 y ElevenLabs",
   "Automaticé flujos que redujeron el trabajo contable manual en más de 70% mediante la integración de QuickBooks/Stripe",
@@ -444,7 +444,7 @@ export default function AboutPageEs() {
             </h1>
             <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl">
               Ingeniero de IA full stack especializado en sistemas LLM en producción, agentes autónomos y plataformas cloud-native.
-              Actualmente soy CTO de TheGreyMatter.ai (desde marzo de 2026), donde lidero la tecnología detrás de un ecosistema SaaS multiproducto — más de 17 apps verticales de IA,
+              Actualmente soy CTO de TheGreyMatter.ai (desde marzo de 2026), donde lidero la tecnología detrás de un ecosistema SaaS multiproducto: más de 17 apps verticales de IA,
               servicios compartidos de identidad y archivos, servidores MCP, flujos agénticos y clientes móviles nativos, todo orquestado por un cerebro de IA central.
               Más de 10 años construyendo software, más de 4 enfocado en IA aplicada, con clientes en EE. UU., Canadá, Europa y Latinoamérica.
             </p>
@@ -665,7 +665,7 @@ export default function AboutPageEs() {
                 className="px-5 py-3 rounded-xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm border border-zinc-200 dark:border-zinc-800"
               >
                 <span className="font-semibold text-zinc-900 dark:text-white">{lang.name}</span>
-                <span className="text-zinc-600 dark:text-zinc-400 ml-2">— {lang.level}</span>
+                <span className="text-zinc-600 dark:text-zinc-400 ml-2">· {lang.level}</span>
               </div>
             ))}
           </Reveal>

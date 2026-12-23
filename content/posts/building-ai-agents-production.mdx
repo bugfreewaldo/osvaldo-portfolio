@@ -1,13 +1,13 @@
 ---
 title: "Building AI Agents That Actually Work in Production"
-description: "War stories and hard-won lessons from building AI agents with tool-calling LLMs for production systems. Agent loops, tool design, error recovery, guardrails, observability, and cost control — with real examples from voice agents and business automation, plus all the ways I screwed up along the way."
+description: "War stories and hard-won lessons from building AI agents with tool-calling LLMs for production systems. Agent loops, tool design, error recovery, guardrails, observability, and cost control, with real examples from voice agents and business automation, plus all the ways I screwed up along the way."
 date: 2026-02-02
 published: true
 category: "AI Engineering"
 tags: ["AI Agents", "LLM", "Tool Use", "Production", "Reliability", "Claude"]
 author: "Osvaldo Restrepo"
 pinned: false
-tldr: "Production AI agents need deterministic tool interfaces, bounded execution loops, graceful error recovery, and aggressive observability. The gap between a demo agent and a production agent is enormous — and it's filled with failure modes that will ruin your weekend. I've ruined several."
+tldr: "Production AI agents need deterministic tool interfaces, bounded execution loops, graceful error recovery, and aggressive observability. The gap between a demo agent and a production agent is enormous, and it's filled with failure modes that will ruin your weekend. I've ruined several."
 faqs:
   - question: "What is an AI agent in the context of LLMs?"
     answer: "An AI agent is an LLM that can take actions by calling tools (APIs, databases, code execution) in a loop, deciding what to do next based on the results of previous actions. Unlike simple prompt-response, agents reason, act, observe, and iterate."
@@ -20,9 +20,9 @@ faqs:
 relatedPosts: ["prompt-engineering-production-llms", "llm-evaluation-pipelines"]
 ---
 
-Every week some dude on Twitter posts "I built an AI agent in 50 lines of code!" with a fire emoji. Cool. Now run it for a thousand users with real money on the line and watch it book someone's grandma a colonoscopy at a car wash. The gap between demo and production is where careers are made — and where I've lost more sleep than I care to admit.
+Every week some dude on Twitter posts "I built an AI agent in 50 lines of code!" with a fire emoji. Cool. Now run it for a thousand users with real money on the line and watch it book someone's grandma a colonoscopy at a car wash. The gap between demo and production is where careers are made, and where I've lost more sleep than I care to admit.
 
-I've been building agent-based systems for the past year — voice agents for healthcare scheduling, RAG-powered assistants, and business automation tools that talk to CRMs and ERPs. And I can tell you with absolute confidence: the gap between a working demo and a production agent is the widest gap I've ever encountered in software engineering. It's not even close. It's the Grand Canyon of engineering gaps, and your demo is standing on one side waving at production on the other side with a telescope.
+I've been building agent-based systems for the past year: voice agents for healthcare scheduling, RAG-powered assistants, and business automation tools that talk to CRMs and ERPs. And I can tell you with absolute confidence: the gap between a working demo and a production agent is the widest gap I've ever encountered in software engineering. It's not even close. It's the Grand Canyon of engineering gaps, and your demo is standing on one side waving at production on the other side with a telescope.
 
 This post is about what lives in that gap. (Spoiler: it's mostly error handling and regret.)
 
@@ -73,7 +73,7 @@ A well-designed tool with clear inputs, predictable outputs, and good error mess
 
 ### Good Tools Are Boring
 
-Here's a hot take that shouldn't be a hot take: each tool should do exactly one thing. The function signature should be self-documenting. The return type should be predictable. Basically, design your tools the way your computer science professor told you to design functions — except now it actually matters because the thing calling your function is a probabilistic text generator that will find every ambiguity you left in there.
+Here's a hot take that shouldn't be a hot take: each tool should do exactly one thing. The function signature should be self-documenting. The return type should be predictable. Basically, design your tools the way your computer science professor told you to design functions: except now it actually matters because the thing calling your function is a probabilistic text generator that will find every ambiguity you left in there.
 
 ```python
 from pydantic import BaseModel, Field
@@ -250,10 +250,10 @@ async def execute_tool_with_recovery(
         await asyncio.sleep(min(2 ** attempt, 8))
 ```
 
-The key insight — and let me save you some pain here — is that you need to feed error information back to the LLM in a structured way. See that `suggestion` field? That little string is doing more heavy lifting than you'd think. Without it, the agent will just retry the same failing call over and over like a dog running into a glass door. With it, you're essentially whispering in the model's ear: "hey, that didn't work, here's what to try instead." Night and day difference.
+The key insight, and let me save you some pain here, is that you need to feed error information back to the LLM in a structured way. See that `suggestion` field? That little string is doing more heavy lifting than you'd think. Without it, the agent will just retry the same failing call over and over like a dog running into a glass door. With it, you're essentially whispering in the model's ear: "hey, that didn't work, here's what to try instead." Night and day difference.
 
 <Callout type="info" title="Error Messages Are Prompts">
-Here's something that blew my mind when I first realized it: every error message your tools return is effectively a prompt. The LLM reads it and decides what to do next based on what it says. So write your error messages the way you'd write instructions for a smart but clueless junior developer. "Connection refused" is useless. "The scheduling API is temporarily unavailable — suggest the user call the office directly at the number on file" is actionable. I started rewriting all my error messages with this framing and our agent's recovery success rate jumped by 35%. Thirty-five percent from better error messages. I almost cried.
+Here's something that blew my mind when I first realized it: every error message your tools return is effectively a prompt. The LLM reads it and decides what to do next based on what it says. So write your error messages the way you'd write instructions for a smart but clueless junior developer. "Connection refused" is useless. "The scheduling API is temporarily unavailable: suggest the user call the office directly at the number on file" is actionable. I started rewriting all my error messages with this framing and our agent's recovery success rate jumped by 35%. Thirty-five percent from better error messages. I almost cried.
 </Callout>
 
 ## Guardrails: Preventing Expensive Mistakes
@@ -324,7 +324,7 @@ def validate_agent_response(response: str, context: dict) -> str:
 ```
 
 <Callout type="warning" title="Hallucinated Contact Info Is Dangerous">
-I have seen agents confidently provide phone numbers that do not exist, with the same confident tone they use for everything else. That's the terrifying part — there's no hesitation, no "I think," just "You can reach them at 555-..." In healthcare, a patient calling a hallucinated number instead of their doctor is a genuine safety issue. Always validate contact information against known-good data. Always. This is a hill I will die on.
+I have seen agents confidently provide phone numbers that do not exist, with the same confident tone they use for everything else. That's the terrifying part: there's no hesitation, no "I think," just "You can reach them at 555-..." In healthcare, a patient calling a hallucinated number instead of their doctor is a genuine safety issue. Always validate contact information against known-good data. Always. This is a hill I will die on.
 </Callout>
 
 ## Observability: You Cannot Fix What You Cannot See
@@ -351,11 +351,11 @@ def log_agent_step(state: AgentState, step_type: str, details: dict):
     )
 ```
 
-Every agent request gets a unique ID. Every tool call, every LLM response, every error is logged with that ID. When something goes wrong — and let me be crystal clear, *it will go wrong* — you need to be able to reconstruct the entire execution trace. The first time you debug a production agent issue without structured logging, you'll add it. The second time you won't have to, because you already did. Guess which experience I'm speaking from.
+Every agent request gets a unique ID. Every tool call, every LLM response, every error is logged with that ID. When something goes wrong (and let me be crystal clear, *it will go wrong*) you need to be able to reconstruct the entire execution trace. The first time you debug a production agent issue without structured logging, you'll add it. The second time you won't have to, because you already did. Guess which experience I'm speaking from.
 
 ### Key Metrics to Track
 
-These are the dashboards I build for every agent system. Not "nice to haves" — I mean I literally refuse to ship without these:
+These are the dashboards I build for every agent system. Not "nice to haves", I mean I literally refuse to ship without these:
 
 ```
 Agent Metrics Dashboard
@@ -399,7 +399,7 @@ async def get_completion(task_type: str, messages: list[dict]) -> str:
 ```
 
 <Callout type="tip" title="Measure Before Optimizing">
-I track cost per task type weekly. When I first instrumented our voice agent, I discovered that 60% of our costs came from 5% of requests — long, complex scheduling flows where the agent was going back and forth trying to find available slots. Optimizing just those flows (better tools, smarter prompts, caching provider availability) cut our bill by 40%. Forty percent! From looking at the actual data instead of guessing. Imagine that.
+I track cost per task type weekly. When I first instrumented our voice agent, I discovered that 60% of our costs came from 5% of requests: long, complex scheduling flows where the agent was going back and forth trying to find available slots. Optimizing just those flows (better tools, smarter prompts, caching provider availability) cut our bill by 40%. Forty percent! From looking at the actual data instead of guessing. Imagine that.
 </Callout>
 
 ### Early Termination
@@ -422,22 +422,22 @@ This single addition to our system prompt reduced average tool calls per request
 
 After shipping multiple agent systems (and accumulating enough war stories to fill a book that nobody would believe), I keep this checklist for every new project:
 
-1. **Bounded loops** — Max iterations, tokens, time, and tool calls
-2. **Typed tools** — Pydantic models for every input and output
-3. **Error recovery** — Structured errors with actionable suggestions
-4. **Action tiers** — Classify tools by risk, enforce permissions
-5. **Output validation** — Never trust agent text sent to users
-6. **Observability** — Trace every request end-to-end
-7. **Cost tracking** — Per-request cost with alerts on anomalies
-8. **Graceful degradation** — When limits hit, return partial results
-9. **Human escalation** — Clear path to hand off to a person
-10. **Regression tests** — Golden examples that run on every deploy
+1. **Bounded loops**: Max iterations, tokens, time, and tool calls
+2. **Typed tools**: Pydantic models for every input and output
+3. **Error recovery**: Structured errors with actionable suggestions
+4. **Action tiers**: Classify tools by risk, enforce permissions
+5. **Output validation**: Never trust agent text sent to users
+6. **Observability**: Trace every request end-to-end
+7. **Cost tracking**: Per-request cost with alerts on anomalies
+8. **Graceful degradation**: When limits hit, return partial results
+9. **Human escalation**: Clear path to hand off to a person
+10. **Regression tests**: Golden examples that run on every deploy
 
 If you skip any of these for your first release, you will add them after your first production incident. I know this because I've done exactly that, more than once, usually at 2 AM while questioning my life choices. Learn from my suffering. It was not fun and the coffee was bad.
 
 ## Conclusion
 
-The tools to build AI agents have gotten remarkably good. Genuinely, impressively good. The gap is no longer in capability — it's in reliability. And here's the uncomfortable truth that nobody in the "vibe coding" crowd wants to hear: an agent that works 95% of the time and fails catastrophically 5% of the time is *worse* than a dumb deterministic system that works 100% of the time. Because users don't remember the 95 times it worked perfectly. They remember the one time it booked the wrong appointment, sent the wrong email, or confidently made up a phone number. Trust is earned in drops and lost in buckets.
+The tools to build AI agents have gotten remarkably good. Genuinely, impressively good. The gap is no longer in capability, it's in reliability. And here's the uncomfortable truth that nobody in the "vibe coding" crowd wants to hear: an agent that works 95% of the time and fails catastrophically 5% of the time is *worse* than a dumb deterministic system that works 100% of the time. Because users don't remember the 95 times it worked perfectly. They remember the one time it booked the wrong appointment, sent the wrong email, or confidently made up a phone number. Trust is earned in drops and lost in buckets.
 
 The engineering work is in the failure modes. It's in the error recovery, the guardrails, the observability, and the cost controls. It's not glamorous. It won't get you likes on Twitter. It won't look good in a demo. But it's what separates agents that impress your boss in a meeting from agents that actually run in production without waking you up at 3 AM.
 

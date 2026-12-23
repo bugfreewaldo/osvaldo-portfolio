@@ -1,12 +1,12 @@
 ---
 title: "Data Modeling for the Real World: Beyond Tutorial Examples"
-description: "The data modeling patterns that tutorials conveniently skip — temporal data, soft deletes, polymorphic associations, audit logging, state machines, multi-currency handling, and the moments when you realize your beautiful normalized schema needs to get its hands dirty. Learned the hard way so you don't have to."
+description: "The data modeling patterns that tutorials conveniently skip: temporal data, soft deletes, polymorphic associations, audit logging, state machines, multi-currency handling, and the moments when you realize your beautiful normalized schema needs to get its hands dirty. Learned the hard way so you don't have to."
 date: 2026-03-02
 published: true
 category: "System Design"
 tags: ["Data Modeling", "Database", "PostgreSQL", "Schema Design", "Architecture"]
 author: "Osvaldo Restrepo"
-tldr: "Tutorial schemas fall apart in production faster than a sandcastle at high tide. Real data has temporal dimensions your PM will ask about on day 30, audit requirements that compliance will demand on day 60, and messy polymorphism that makes your clean ERD weep. Use valid-time columns for historical data, implement soft deletes only when you actually need them (not 'just in case'), avoid EAV like the plague it is, model state machines explicitly in your schema, and denormalize deliberately — not accidentally. Your database is your last line of defense against bad data, so make it earn its keep."
+tldr: "Tutorial schemas fall apart in production faster than a sandcastle at high tide. Real data has temporal dimensions your PM will ask about on day 30, audit requirements that compliance will demand on day 60, and messy polymorphism that makes your clean ERD weep. Use valid-time columns for historical data, implement soft deletes only when you actually need them (not 'just in case'), avoid EAV like the plague it is, model state machines explicitly in your schema, and denormalize deliberately, not accidentally. Your database is your last line of defense against bad data, so make it earn its keep."
 faqs:
   - question: "Should I use soft deletes or hard deletes?"
     answer: "Use soft deletes only when you have a concrete business requirement for data recovery or audit trails. Otherwise, hard deletes with an archive table are simpler and avoid the performance and query complexity overhead of filtering deleted records everywhere."
@@ -25,11 +25,11 @@ Then your PM asks "can we see what the price was when they ordered, not what it 
 
 I've modeled databases for healthcare systems where a wrong data type could literally affect patient outcomes, financial platforms where a floating-point rounding error across millions of transactions became *actual money that was missing*, and multi-tenant SaaS products where one customer's data leaking into another's query results is a company-ending event. The patterns that matter in production are rarely the ones taught in tutorials, and the distance between a CS textbook ERD and a schema that survives contact with real users is roughly the distance between a paper airplane and a 747.
 
-This post covers the patterns I keep reaching for — the ones I wish someone had taught me before I learned them at 2 AM staring at a production database that was quietly losing data.
+This post covers the patterns I keep reaching for: the ones I wish someone had taught me before I learned them at 2 AM staring at a production database that was quietly losing data.
 
 ## Temporal Data: Your Data Has a Time Dimension (And It's Already Biting You)
 
-Here's a story. Early in my career, I built an e-commerce system. Products had prices. Simple column: `price NUMERIC(10,2)`. Beautiful. Then a customer called support and said "I was charged $49.99 but the product page says $39.99." They were both right — we had updated the price after their order, and there was no record of what the price was when they actually bought it. The `UPDATE` statement had cheerfully destroyed that information forever.
+Here's a story. Early in my career, I built an e-commerce system. Products had prices. Simple column: `price NUMERIC(10,2)`. Beautiful. Then a customer called support and said "I was charged $49.99 but the product page says $39.99." They were both right: we had updated the price after their order, and there was no record of what the price was when they actually bought it. The `UPDATE` statement had cheerfully destroyed that information forever.
 
 Most tutorials treat data as if it exists in an eternal present. A row has a value, you update the value, the old value ceases to exist. In reality, almost every business domain needs to answer: "What was the value at a specific point in time?" And if you didn't plan for that question, the answer is: "We have no idea, and we can't find out."
 
@@ -96,7 +96,7 @@ WHERE employee_id = 1
 ```
 
 <Callout type="tip" title="PostgreSQL Range Types">
-The EXCLUDE constraint with tstzrange prevents overlapping salary periods for the same employee at the database level. No application code needed — the database does the enforcement for you. This is one of PostgreSQL's most underused features, and I genuinely get a little emotional every time I use it. It's beautiful. Other databases wish they had this. Your application code *will* have bugs that let overlapping periods sneak in. The EXCLUDE constraint won't.
+The EXCLUDE constraint with tstzrange prevents overlapping salary periods for the same employee at the database level. No application code needed, the database does the enforcement for you. This is one of PostgreSQL's most underused features, and I genuinely get a little emotional every time I use it. It's beautiful. Other databases wish they had this. Your application code *will* have bugs that let overlapping periods sneak in. The EXCLUDE constraint won't.
 </Callout>
 
 That `EXCLUDE USING gist` constraint is doing more work than it looks. Without it, you're relying on your application code to ensure an employee never has two concurrent salary records. Your application code will have edge cases around race conditions, bulk imports, and that one developer who writes a migration script that doesn't check for overlaps. The database constraint doesn't have edge cases. It just says no.
@@ -206,7 +206,7 @@ BEFORE DELETE ON orders
 FOR EACH ROW EXECUTE FUNCTION archive_order();
 ```
 
-The beauty of this pattern: your main table stays clean. No ghost records. No forgotten `WHERE` clauses. No performance degradation from a table that only grows and never shrinks. Unique constraints work normally. GDPR compliance is straightforward — you control exactly what goes into the archive and can purge it independently. And if you ever need to "undelete" something, you have the full record right there in the archive table.
+The beauty of this pattern: your main table stays clean. No ghost records. No forgotten `WHERE` clauses. No performance degradation from a table that only grows and never shrinks. Unique constraints work normally. GDPR compliance is straightforward: you control exactly what goes into the archive and can purge it independently. And if you ever need to "undelete" something, you have the full record right there in the archive table.
 
 <Callout type="warning" title="When Soft Deletes Are Actually Right">
 Use soft deletes when the deleted entity is still referenced by active records and you need to display its data (for example, a deleted user whose comments are still visible), or when your domain requires an "undo" feature with a short window. These are real use cases. "We might need it someday" is not a real use case. I've deleted more `deleted_at` columns from schemas than I've added.
@@ -214,7 +214,7 @@ Use soft deletes when the deleted entity is still referenced by active records a
 
 ## Polymorphic Associations: The Right Way (After Doing It Wrong Three Times)
 
-Polymorphic associations — where one table references multiple other tables — are one of those patterns where the easy solution is wrong and the right solution feels like overkill. Comments on posts, photos, and events. Notifications about orders, messages, and system events. Activity feeds spanning every entity type in your system.
+Polymorphic associations, where one table references multiple other tables, are one of those patterns where the easy solution is wrong and the right solution feels like overkill. Comments on posts, photos, and events. Notifications about orders, messages, and system events. Activity feeds spanning every entity type in your system.
 
 The first time I needed this, I did what every Rails developer does. Two columns: `commentable_type` (a string!) and `commentable_id` (an integer that could refer to any table). It worked. It deployed. And then six months later, someone renamed the `Photo` model to `Image`, and suddenly every polymorphic reference to photos was broken because the type column still said "Photo." No foreign key constraint caught this. No migration warned about it. We found out from user bug reports. (Yes, I've done this.)
 
@@ -259,7 +259,7 @@ CREATE TABLE photo_comments (
 
 The intermediate join table approach preserves referential integrity, allows proper foreign keys, and scales to any number of parent types without modifying the comments table. Yes, it's more tables. Yes, it's more joins. But your database will actually *prevent* invalid data instead of cheerfully storing references to rows that don't exist in tables that might have been renamed. I'll take the extra `JOIN` over the "I wonder if this comment still has a valid parent" uncertainty every single time.
 
-The nullable FK approach (the "BETTER" option) works well when you have 2-4 parent types and don't expect more. Once you hit 5+, the CHECK constraint gets unwieldy and adding a new parent type requires an ALTER TABLE. The join table approach scales indefinitely — you just create a new junction table.
+The nullable FK approach (the "BETTER" option) works well when you have 2-4 parent types and don't expect more. Once you hit 5+, the CHECK constraint gets unwieldy and adding a new parent type requires an ALTER TABLE. The join table approach scales indefinitely: you just create a new junction table.
 
 ## The EAV Anti-Pattern (A.K.A. The Road to Hell Is Paved with Flexible Schemas)
 
@@ -268,7 +268,7 @@ Entity-Attribute-Value. Three innocent words that have caused more suffering tha
 I have inherited two EAV systems in my career. The first one had 47 million rows in the attributes table for 200,000 products. A query to find all products with weight over 5kg took 45 seconds. The second one had been in production for four years, and by that point, the same attribute name was spelled three different ways across different records ("color", "Color", "colour"), there were prices stored as strings with currency symbols embedded ("$49.99"), and someone had stored a JSON blob as a single attribute value. Total flexibility indeed.
 
 ```sql
--- The EAV anti-pattern — DO NOT DO THIS
+-- The EAV anti-pattern - DO NOT DO THIS
 CREATE TABLE product_attributes (
   product_id  BIGINT REFERENCES products(id),
   attr_name   VARCHAR(100),
@@ -285,7 +285,7 @@ WHERE pa.attr_name = 'weight'
 -- No index can help. No type safety. No constraints.
 ```
 
-The fundamental problem with EAV is that it takes everything the relational database is good at — type safety, constraints, indexing, query optimization — and throws it all in the garbage. Your database becomes a glorified key-value store, except slower than an actual key-value store because it still has the overhead of a relational engine.
+The fundamental problem with EAV is that it takes everything the relational database is good at (type safety, constraints, indexing, query optimization) and throws it all in the garbage. Your database becomes a glorified key-value store, except slower than an actual key-value store because it still has the overhead of a relational engine.
 
 ### What to Use Instead
 
@@ -339,7 +339,7 @@ Using JSONB for dynamic attributes is not the same as the EAV anti-pattern, and 
 
 ## State Machines in the Database (Because Application Code Has Bugs)
 
-Order statuses, approval workflows, ticket lifecycles, subscription states — these are all state machines. And here's the thing that tutorials don't emphasize enough: if you only enforce valid state transitions in your application code, someone *will* find a way to put an order into an invalid state. A bulk update script that doesn't check transitions. A race condition between two concurrent requests. A well-meaning developer who adds a "quick fix" that skips the validation. I've seen orders go from "draft" directly to "delivered" (skipping, you know, the whole "shipping" part), and subscriptions that were simultaneously "active" and "cancelled."
+Order statuses, approval workflows, ticket lifecycles, subscription states: these are all state machines. And here's the thing that tutorials don't emphasize enough: if you only enforce valid state transitions in your application code, someone *will* find a way to put an order into an invalid state. A bulk update script that doesn't check transitions. A race condition between two concurrent requests. A well-meaning developer who adds a "quick fix" that skips the validation. I've seen orders go from "draft" directly to "delivered" (skipping, you know, the whole "shipping" part), and subscriptions that were simultaneously "active" and "cancelled."
 
 Model your state machines explicitly in the database. Let the database be the bouncer that checks IDs at the door.
 
@@ -425,7 +425,7 @@ I added this pattern to a system that had been running for two years without it.
 
 If your application handles money in multiple currencies, you need to store the currency with every monetary amount. Always. No exceptions. "We only support USD" is a temporary condition that your PM will change their mind about the week before a major launch (ask me how I know).
 
-But the real trap isn't multi-currency — it's floating point. I once spent three days tracking down a bug where a financial reconciliation report was off by $0.03. Three cents. Across a million transactions. The culprit? Someone had used `FLOAT` instead of `NUMERIC` for an intermediate calculation. The rounding errors accumulated silently, transaction by transaction, until the discrepancy was large enough for accounting to notice. Three cents doesn't sound like much until your auditor tells you it means your books don't balance.
+But the real trap isn't multi-currency, it's floating point. I once spent three days tracking down a bug where a financial reconciliation report was off by $0.03. Three cents. Across a million transactions. The culprit? Someone had used `FLOAT` instead of `NUMERIC` for an intermediate calculation. The rounding errors accumulated silently, transaction by transaction, until the discrepancy was large enough for accounting to notice. Three cents doesn't sound like much until your auditor tells you it means your books don't balance.
 
 ```sql
 CREATE TABLE transactions (
@@ -465,12 +465,12 @@ CREATE TABLE exchange_rates (
 Notice the `EXCLUDE USING gist` constraint on exchange rates? Same pattern as the temporal salary table. It prevents overlapping rate periods for the same currency pair. Because if you have two conflicting USD-to-EUR rates for the same time period, every conversion during that overlap is ambiguous, and "ambiguous" in financial systems translates directly to "expensive audit finding."
 
 <Callout type="warning" title="Money Is Not a Float">
-Never use FLOAT or DOUBLE for monetary values. Never. I don't care if it "works in testing." Use NUMERIC (PostgreSQL) or DECIMAL with explicit precision. Floating-point arithmetic introduces rounding errors that accumulate silently. That $0.03 discrepancy I mentioned? It took three days to find because the individual transaction amounts all *looked* correct — the error only appeared in aggregations. A fraction-of-a-cent error multiplied across millions of transactions becomes real money, real audit findings, and real conversations with your compliance team that you don't want to have.
+Never use FLOAT or DOUBLE for monetary values. Never. I don't care if it "works in testing." Use NUMERIC (PostgreSQL) or DECIMAL with explicit precision. Floating-point arithmetic introduces rounding errors that accumulate silently. That $0.03 discrepancy I mentioned? It took three days to find because the individual transaction amounts all *looked* correct: the error only appeared in aggregations. A fraction-of-a-cent error multiplied across millions of transactions becomes real money, real audit findings, and real conversations with your compliance team that you don't want to have.
 </Callout>
 
 ## Event Sourcing Lite (For People Who Want History Without the PhD)
 
-Full event sourcing — storing every state change as an immutable event and rebuilding current state by replaying the event log — is powerful, fascinating, and approximately 10x more complex than most teams realize when they decide to adopt it. I've seen event sourcing implementations that started enthusiastically and ended up with teams spending more time maintaining the event infrastructure than building features.
+Full event sourcing, storing every state change as an immutable event and rebuilding current state by replaying the event log, is powerful, fascinating, and approximately 10x more complex than most teams realize when they decide to adopt it. I've seen event sourcing implementations that started enthusiastically and ended up with teams spending more time maintaining the event infrastructure than building features.
 
 For most applications, what I call "event sourcing lite" gives you 80% of the benefits with 20% of the complexity. And honestly? That 80% is the part you actually needed.
 
@@ -499,7 +499,7 @@ CREATE INDEX idx_order_events_order ON order_events(order_id, created_at);
 CREATE INDEX idx_order_events_type ON order_events(event_type);
 ```
 
-The pattern: your main table holds the current state for fast reads — no replaying events to figure out what an order looks like right now. The events table captures every change for audit, debugging, analytics, and those wonderful moments when a customer says "I definitely didn't cancel that order" and you can pull up the event log showing the exact timestamp, their user ID, and the IP address from which the cancellation came. (Not that I'm bitter about any specific incident.)
+The pattern: your main table holds the current state for fast reads, no replaying events to figure out what an order looks like right now. The events table captures every change for audit, debugging, analytics, and those wonderful moments when a customer says "I definitely didn't cancel that order" and you can pull up the event log showing the exact timestamp, their user ID, and the IP address from which the cancellation came. (Not that I'm bitter about any specific incident.)
 
 You get the best of both worlds without the complexity of rebuilding state from events, handling event versioning, managing snapshots, or explaining to your team why reads now require processing 400 events to figure out the current price of a product.
 
@@ -566,7 +566,7 @@ Normalization is the default. Denormalization is the optimization. And like any 
 
 I've seen teams denormalize on day one "because we'll need it for performance" and then spend months maintaining sync logic between redundant data sources. I've also seen teams refuse to denormalize even when their dashboard takes 12 seconds to load because "normalization is the right way." Both extremes are wrong.
 
-Here's my rule: if you can point at a specific query that's slow, show me the `EXPLAIN ANALYZE` output proving the joins are the bottleneck (not missing indexes, not N+1 queries, not a full table scan you could fix with a `WHERE` clause), and you've already tried materialized views and caching — *then* we can talk about denormalization.
+Here's my rule: if you can point at a specific query that's slow, show me the `EXPLAIN ANALYZE` output proving the joins are the bottleneck (not missing indexes, not N+1 queries, not a full table scan you could fix with a `WHERE` clause), and you've already tried materialized views and caching, *then* we can talk about denormalization.
 
 ```sql
 -- Normalized: correct but slow for dashboards
@@ -603,15 +603,15 @@ CREATE UNIQUE INDEX idx_order_summaries_id ON order_summaries(order_id);
 REFRESH MATERIALIZED VIEW CONCURRENTLY order_summaries;
 ```
 
-Materialized views are often the sweet spot between "pure normalization with slow queries" and "full denormalization with sync nightmares." The database maintains the denormalized data for you. You just refresh it when you need to. It's like having a cache that speaks SQL. The `CONCURRENTLY` keyword means the refresh doesn't block reads — users can still query the old data while the new data is being computed.
+Materialized views are often the sweet spot between "pure normalization with slow queries" and "full denormalization with sync nightmares." The database maintains the denormalized data for you. You just refresh it when you need to. It's like having a cache that speaks SQL. The `CONCURRENTLY` keyword means the refresh doesn't block reads, users can still query the old data while the new data is being computed.
 
 The rule: keep the normalized tables as your source of truth. Always. Denormalized views, caches, and search indexes are derived data that can always be rebuilt from the source. If your denormalized data ever conflicts with your normalized data, the normalized data wins. No exceptions.
 
 ## Lessons Learned (The Hard Way, Obviously)
 
-After modeling databases across healthcare, finance, and SaaS domains — and after every single mistake described in this post (yes, all of them, some more than once) — these are the principles I keep coming back to:
+After modeling databases across healthcare, finance, and SaaS domains (and after every single mistake described in this post (yes, all of them, some more than once)) these are the principles I keep coming back to:
 
-1. **Model time explicitly.** Almost every domain has temporal requirements that the PM hasn't thought of yet but will ask about in month two. Add valid_from and valid_to early — retrofitting temporal data onto an existing schema is one of the most painful migrations I've ever done. You essentially have to rewrite every query that touches the table.
+1. **Model time explicitly.** Almost every domain has temporal requirements that the PM hasn't thought of yet but will ask about in month two. Add valid_from and valid_to early, retrofitting temporal data onto an existing schema is one of the most painful migrations I've ever done. You essentially have to rewrite every query that touches the table.
 2. **Enforce invariants in the database.** CHECK constraints, EXCLUDE constraints, triggers. Your application code has bugs. Your ORM has quirks. That bulk import script someone wrote at 6 PM on a Friday definitely has bugs. The database is your last line of defense, and it never gets tired, never takes shortcuts, and never says "eh, it's probably fine."
 3. **Separate current state from history.** Keep your main tables lean for fast reads. Use event tables or audit tables for the historical record. Don't make your hot path query wade through ten years of historical records to find the current value.
 4. **Prefer JSONB over EAV.** If you need flexible attributes, JSONB gives you indexing, validation, and query syntax that doesn't make you want to quit engineering. EAV gives you a table with 50 million rows and queries that take a minute. The choice is not hard.
@@ -630,7 +630,7 @@ Snodgrass, R. T. (2000). *Developing Time-Oriented Database Applications in SQL*
 
 Kleppmann, M. (2017). *Designing Data-Intensive Applications*. O'Reilly Media.
 
-Winand, M. (2024). *Use The Index, Luke — SQL Indexing and Tuning*. https://use-the-index-luke.com
+Winand, M. (2024). *Use The Index, Luke: SQL Indexing and Tuning*. https://use-the-index-luke.com
 
 ---
 

@@ -7,12 +7,12 @@ category: "Ingeniería de IA"
 tags: ["LLM", "Optimización de Costos", "Observabilidad", "Prompt Engineering", "Operaciones"]
 author: "Osvaldo Restrepo"
 translationOf: "daily-prompt-audit-llm-cost-control"
-tldr: "Trata tu gasto en LLMs como un sistema pequeño y ruidoso que necesita un pulso diario. Cada mañana dedico cinco minutos a cuatro dashboards: tokens por request, tasa de cache hit, tasa de reintentos, y costo por resultado exitoso. Cuando cualquiera de esos se desvía más de 15% respecto a ayer, abro un issue antes del almuerzo. Este hábito me ha salvado de tres sorpresas de seis cifras en el último año — todas causadas por cambios pequeños que parecían inofensivos en el diff."
+tldr: "Trata tu gasto en LLMs como un sistema pequeño y ruidoso que necesita un pulso diario. Cada mañana dedico cinco minutos a cuatro dashboards: tokens por request, tasa de cache hit, tasa de reintentos, y costo por resultado exitoso. Cuando cualquiera de esos se desvía más de 15% respecto a ayer, abro un issue antes del almuerzo. Este hábito me ha salvado de tres sorpresas de seis cifras en el último año: todas causadas por cambios pequeños que parecían inofensivos en el diff."
 faqs:
   - question: "¿Por qué cinco minutos? ¿Por qué no una revisión semanal?"
     answer: "Los problemas de costo de LLM se acumulan diariamente. Un prompt que agrega 2,000 tokens extra por request se ve bien en una gráfica durante una semana y después se convierte en un item en la reunión de finanzas. Los chequeos diarios atrapan la desviación antes de que se acumule."
   - question: "¿Cuál es la métrica más valiosa para trackear?"
-    answer: "Costo por resultado exitoso, no costo por request. Un 'resultado exitoso' es lo que sea que le importe a tu producto — un ticket resuelto, un borrador aprobado, un flujo completado. Las métricas a nivel de token te dicen qué cambió; las métricas de resultado te dicen si importa."
+    answer: "Costo por resultado exitoso, no costo por request. Un 'resultado exitoso' es lo que sea que le importe a tu producto: un ticket resuelto, un borrador aprobado, un flujo completado. Las métricas a nivel de token te dicen qué cambió; las métricas de resultado te dicen si importa."
   - question: "¿Necesito una herramienta de observabilidad sofisticada para esto?"
     answer: "No. Una hoja de cálculo alimentada por un cron nocturno funciona. La herramienta importa mucho menos que el ritual de mirar los números cada día. Yo empecé con cuatro queries SQL y un mensaje de Slack antes de tocar una plataforma dedicada."
 relatedPosts: ["prompt-engineering-production-llms", "claude-md-token-management", "llm-evaluation-pipelines"]
@@ -27,25 +27,25 @@ Lo arreglé con un ritual de cinco minutos que hago antes de mi primer café.
 Cuatro números. Comparados contra ayer. Eso es todo.
 
 1. **Tokens por request (input y output, separados)**
-2. **Tasa de cache hit** — para prompt caching o cache semántico
-3. **Tasa de reintentos** — cuántas veces el primer call falló validación o parseo
-4. **Costo por resultado exitoso** — en la unidad que tu producto define
+2. **Tasa de cache hit**: para prompt caching o cache semántico
+3. **Tasa de reintentos**: cuántas veces el primer call falló validación o parseo
+4. **Costo por resultado exitoso**: en la unidad que tu producto define
 
 Si cualquiera de estos se desvía más del 15% respecto a ayer, abro un issue antes del almuerzo. Por debajo del 15% es ruido; por encima es una señal.
 
 <Callout type="tip" title="La Regla del 15%">
-Quince por ciento no es un umbral científico — es uno conductual. Es la desviación más pequeña que puedo notar consistentemente sin falsos positivos por variación normal de tráfico. Elige tu propio número después de observar las métricas por dos semanas.
+Quince por ciento no es un umbral científico, es uno conductual. Es la desviación más pequeña que puedo notar consistentemente sin falsos positivos por variación normal de tráfico. Elige tu propio número después de observar las métricas por dos semanas.
 </Callout>
 
 ## Qué Te Dice Cada Número
 
 ### Tokens por request
 
-Este es el canario. Un edit al prompt, un nuevo few-shot, un context window más grande — todos aparecen aquí primero. Input tokens subiendo usualmente significa que alguien agregó contexto. Output tokens subiendo usualmente significa que el modelo se volvió más parlanchín, lo que a menudo significa que el prompt dejó de restringirlo bien.
+Este es el canario. Un edit al prompt, un nuevo few-shot, un context window más grande, todos aparecen aquí primero. Input tokens subiendo usualmente significa que alguien agregó contexto. Output tokens subiendo usualmente significa que el modelo se volvió más parlanchín, lo que a menudo significa que el prompt dejó de restringirlo bien.
 
 ```
 ┌─────────────────────────────────────────────────────┐
-│  Tokens por request — qué significa la desviación   │
+│  Tokens por request - qué significa la desviación   │
 ├─────────────────────────────────────────────────────┤
 │                                                      │
 │  Input sube, output igual   → prompts/context       │
@@ -63,7 +63,7 @@ Este es el canario. Un edit al prompt, un nuevo few-shot, un context window más
 
 ### Tasa de cache hit
 
-Si estás usando prompt caching (y deberías, para cualquier cosa con system prompt estable), tu hit rate te dice si el borde de tu cache está saludable. Una caída usualmente significa que algo dinámico se coló en lo que debería ser un prefijo estático — un timestamp, un user ID, un `Date.now()` en un template.
+Si estás usando prompt caching (y deberías, para cualquier cosa con system prompt estable), tu hit rate te dice si el borde de tu cache está saludable. Una caída usualmente significa que algo dinámico se coló en lo que debería ser un prefijo estático: un timestamp, un user ID, un `Date.now()` en un template.
 
 He visto cache hit rates caer de 94% a 11% porque alguien interpoló la hora actual en un system prompt "para debuggear." Eso costó cerca de $4,000 antes de que alguien lo notara.
 
@@ -110,6 +110,6 @@ Manda el output a Slack a las 7am. Léelo con tu café. Si algo está raro, abre
 
 La mayoría de los desastres de costo de LLM que he visto no fueron causados por malas decisiones. Fueron causados por pequeñas decisiones razonables tomadas sin un feedback loop. Alguien agrega un ejemplo útil a un prompt. Alguien interpola un valor de debug en un system message. Alguien apaga el caching mientras prueba y olvida prenderlo de vuelta.
 
-Un ritual diario de cinco minutos es más barato que cualquier plataforma de observabilidad y atrapa el 90% de estos. El 10% restante es para lo que existe la plataforma — y para entonces sabrás exactamente qué necesitas de ella.
+Un ritual diario de cinco minutos es más barato que cualquier plataforma de observabilidad y atrapa el 90% de estos. El 10% restante es para lo que existe la plataforma, y para entonces sabrás exactamente qué necesitas de ella.
 
 La disciplina es la herramienta. El dashboard es solo donde lo escribes.

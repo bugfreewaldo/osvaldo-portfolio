@@ -13,7 +13,7 @@ faqs:
   - question: "¿Cuándo debería usar Kubernetes?"
     answer: "Kubernetes tiene sentido cuando tienes múltiples servicios que necesitan escalado, despliegue y gestión de ciclo de vida independientes. Para una sola aplicación o equipo pequeño, plataformas administradas como Heroku, Render o Cloud Run pueden ser más simples y rentables."
   - question: "¿Qué son requests vs limits de recursos?"
-    answer: "Los requests son los recursos mínimos que un contenedor necesita para ejecutarse—Kubernetes usa esto para scheduling. Los limits son los recursos máximos que un contenedor puede usar. Configura requests basados en uso típico y limits para prevenir que procesos descontrolados afecten otras cargas de trabajo."
+    answer: "Los requests son los recursos mínimos que un contenedor necesita para ejecutarse: Kubernetes usa esto para scheduling. Los limits son los recursos máximos que un contenedor puede usar. Configura requests basados en uso típico y limits para prevenir que procesos descontrolados afecten otras cargas de trabajo."
   - question: "¿Cómo manejo secrets en Kubernetes?"
     answer: "Los Secrets nativos de Kubernetes están codificados en base64 (no encriptados). Para producción, usa gestión externa de secrets como HashiCorp Vault, AWS Secrets Manager o sealed-secrets. Habilita encriptación en reposo para etcd donde se almacenan los secrets."
   - question: "¿Cuál es la diferencia entre Deployment y StatefulSet?"
@@ -118,7 +118,7 @@ spec:
 ```
 
 <Callout type="warning" title="Error Común">
-No hagas que las probes de liveness verifiquen dependencias externas. Una caída de base de datos no debería reiniciar tus pods—eso empeora las cosas. Liveness verifica si TU contenedor está funcionando.
+No hagas que las probes de liveness verifiquen dependencias externas. Una caída de base de datos no debería reiniciar tus pods, eso empeora las cosas. Liveness verifica si TU contenedor está funcionando.
 </Callout>
 
 ## Endurecimiento de Seguridad

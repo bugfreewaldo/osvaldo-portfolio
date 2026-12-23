@@ -31,7 +31,7 @@ Here is what that decision actually bought us, and what I would change if I did 
 
 The platform uses a shared OAuth SSO service, and every app trusts the same identity layer. On the web, that flow is well understood. On a phone, it has a few rules that are easy to break and expensive to get wrong.
 
-The first rule: do not run the login page inside your own embedded web view. The user cannot verify where they are typing their password, your app can technically see everything in that view, and many identity providers actively discourage or block it. The platform-native answer is the system authentication session — `ASWebAuthenticationSession` on iOS and Custom Tabs on Android — which shows a real browser surface the user can trust and hands control back to the app through a redirect.
+The first rule: do not run the login page inside your own embedded web view. The user cannot verify where they are typing their password, your app can technically see everything in that view, and many identity providers actively discourage or block it. The platform-native answer is the system authentication session, `ASWebAuthenticationSession` on iOS and Custom Tabs on Android, which shows a real browser surface the user can trust and hands control back to the app through a redirect.
 
 The second rule: mobile apps are public clients. They cannot keep a client secret, because anything shipped in the binary can be extracted. That is what PKCE is for. The app generates a one-time secret, sends only its hash when the flow starts, and proves it has the original when exchanging the code for tokens. An attacker who intercepts the redirect gets a code they cannot use.
 
@@ -72,7 +72,7 @@ The third rule: tokens live in the platform's secure storage. On iOS that is the
 Running your OAuth sign-in inside an in-app web view trains users to type credentials into a surface they cannot verify, and gives your own app access to them. Use the system authentication session, use PKCE because a mobile app cannot keep a secret, and put tokens in the Keychain or Keystore. Those three rules cover most mobile auth mistakes I have seen.
 </Callout>
 
-The client SDK work I described in [the SDK is the real API](/blog/sdk-is-the-real-api) mattered here too. The mobile clients follow the same rules the web SDK enforces — refresh before expiry, one refresh at a time, a closed set of auth errors — just implemented natively. Same contract, different language.
+The client SDK work I described in [the SDK is the real API](/blog/sdk-is-the-real-api) mattered here too. The mobile clients follow the same rules the web SDK enforces (refresh before expiry, one refresh at a time, a closed set of auth errors) just implemented natively. Same contract, different language.
 
 ## 2. On a Phone, the Stream Is Not the Source of Truth
 
@@ -169,7 +169,7 @@ Native platforms make this easier than wrappers do, because network reachability
 
 Native was the right call. It was not free, and I made mistakes along the way that I would avoid if I started again.
 
-**Generate the API models from one contract, from day one.** Early on, the Swift models, the Kotlin models, and the TypeScript types for the same API objects were written by hand, three times. They drifted. A field became optional on the server and one client crashed decoding it. The fix — generating client models from a single API contract — should have been the starting point, not a cleanup project.
+**Generate the API models from one contract, from day one.** Early on, the Swift models, the Kotlin models, and the TypeScript types for the same API objects were written by hand, three times. They drifted. A field became optional on the server and one client crashed decoding it. The fix, generating client models from a single API contract, should have been the starting point, not a cleanup project.
 
 **Ship fewer screens, deeper.** The temptation with native clients is parity: everything the web app does, the phone should do too. That is a trap. Mobile is where people check results, approve things, and get notified, not where they build complex dashboards. A small number of excellent mobile flows beat a full mirror of the web app with every screen half-finished.
 
@@ -178,7 +178,7 @@ Native was the right call. It was not free, and I made mistakes along the way th
 **Put the mobile clients in the release gate.** The web apps had automated tests gating releases; the mobile clients were tested more by hand. Backend changes that were technically compatible occasionally broke a mobile decoding path. Contract tests that run against the mobile models on every backend change would have caught those before any user did.
 
 <Callout type="info" title="Native is a commitment, not a feature">
-Choosing native clients means maintaining two more codebases with their own toolchains, review processes, and store releases. It pays off when the hard problems — auth, long-running AI work, notifications, offline — are central to the product. If they are not, a wrapper may genuinely be the right trade. Decide based on where your hard problems live.
+Choosing native clients means maintaining two more codebases with their own toolchains, review processes, and store releases. It pays off when the hard problems (auth, long-running AI work, notifications, offline) are central to the product. If they are not, a wrapper may genuinely be the right trade. Decide based on where your hard problems live.
 </Callout>
 
 ## The Throughline

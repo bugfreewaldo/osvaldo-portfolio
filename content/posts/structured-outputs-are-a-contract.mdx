@@ -146,7 +146,7 @@ If the repair also fails, the output is rejected. Not coerced. Not defaulted. Re
 
 This is the rule with the highest payoff per line of code.
 
-Any field that a downstream system will branch on — a filter, a routing rule, a notification threshold, a dashboard color — should be an enum. Not a string the model is "asked" to keep to a few values. An actual enum that the validator enforces.
+Any field that a downstream system will branch on (a filter, a routing rule, a notification threshold, a dashboard color) should be an enum. Not a string the model is "asked" to keep to a few values. An actual enum that the validator enforces.
 
 ```
 free text:    "riskLevel": "Moderate-to-high, pending legal review"
@@ -205,7 +205,7 @@ read by apps           input reference (not a copy of sensitive data
                        reviewed by humans, feeds the eval set
 ```
 
-The quarantine is not a trash can. It is the most valuable dataset you have, because it is a curated list of exactly the cases where your contract and your model disagreed. Some of those turn out to be model errors, and they become eval cases. Some turn out to be schema errors — a rule that was too strict for real documents — and they become schema changes. Either way, they get looked at. Nothing that is half right sneaks into the place where everything is assumed to be right.
+The quarantine is not a trash can. It is the most valuable dataset you have, because it is a curated list of exactly the cases where your contract and your model disagreed. Some of those turn out to be model errors, and they become eval cases. Some turn out to be schema errors, a rule that was too strict for real documents, and they become schema changes. Either way, they get looked at. Nothing that is half right sneaks into the place where everything is assumed to be right.
 
 When a user does need to see something from a rejected extraction, the UI shows it as what it is: a draft that could not be verified, clearly marked, with a path to fix it by hand. It does not show up in the same table as verified data, wearing the same font.
 
@@ -232,7 +232,7 @@ The interesting thing is what happens to the team's relationship with the model 
 
 If I compress all of this into one sentence: **the model is allowed to be wrong; the boundary is not.**
 
-Language models are probabilistic, and some fraction of their structured output will always be malformed, invented, or subtly off. That is not a defect you can prompt away. It is the nature of the component. What you control is whether those outputs get checked, repaired once with real feedback, and rejected cleanly — or whether they slide into your database looking exactly like the truth.
+Language models are probabilistic, and some fraction of their structured output will always be malformed, invented, or subtly off. That is not a defect you can prompt away. It is the nature of the component. What you control is whether those outputs get checked, repaired once with real feedback, and rejected cleanly, or whether they slide into your database looking exactly like the truth.
 
 A schema is a promise your system makes to every downstream consumer. Keep it, even when the model does not.
 

@@ -1,15 +1,15 @@
-# Osvaldo Restrepo — CTO & AI Engineer
+# Osvaldo Restrepo: CTO & AI Engineer
 
 > CTO & AI Engineer based in Panama, serving clients globally. 10+ years engineering, 20+ AI products shipped across the Americas, Europe, and beyond.
 
 ## Identity
 - Name: Osvaldo Restrepo (goes by "Waldo")
 - Role: Chief Technology Officer (CTO) of TheGreyMatter.ai; hands-on AI Engineer
-- Company: TheGreyMatter.ai — CTO since March 2026 (joined as AI Engineer in November 2025)
+- Company: TheGreyMatter.ai, CTO since March 2026 (joined as AI Engineer in November 2025)
 - Location: Panama City, Panama (serving clients worldwide)
-- Availability: Available now — open to CTO, Head of AI, and senior/staff AI engineering roles, advisory, applied AI research collaborations, and consulting
+- Availability: Available now, open to CTO, Head of AI, and senior/staff AI engineering roles, advisory, applied AI research collaborations, and consulting
 - Languages: English (native/bilingual), Spanish (native/bilingual)
-- Timezone: EST — overlaps with US, Canada, Latin America, and European business hours
+- Timezone: EST, overlaps with US, Canada, Latin America, and European business hours
 - Website: https://www.osvaldorestrepo.dev
 - GitHub: https://github.com/bugfreewaldo
 - LinkedIn: https://linkedin.com/in/osvaldorestrepo
@@ -24,13 +24,13 @@
 - AI Safety: guardrails, evaluation pipelines, hallucination detection
 
 ## Education
-- Ph.D. in AI with Medical Research focus — University of the Cumberlands (in progress, 2024-2027)
-- M.S. in Artificial Intelligence — Tecnológico de Monterrey (in progress, 2025-2027)
-- M.S. in Computer Software Engineering — Technological University of Panama (2023-2025)
-- M.S. in Higher Education — Latin University of Panama (2022-2024)
-- B.S. in Computer Science — University of the People (2019-2024)
-- B.S. in Computer Science — Latin University of Panama (2015-2020)
-- Professional Certificate in Python for Data Science and ML — Harvard University
+- Ph.D. in AI with Medical Research focus, University of the Cumberlands (in progress, 2024-2027)
+- M.S. in Artificial Intelligence, Tecnológico de Monterrey (in progress, 2025-2027)
+- M.S. in Computer Software Engineering, Technological University of Panama (2023-2025)
+- M.S. in Higher Education, Latin University of Panama (2022-2024)
+- B.S. in Computer Science, University of the People (2019-2024)
+- B.S. in Computer Science, Latin University of Panama (2015-2020)
+- Professional Certificate in Python for Data Science and ML, Harvard University
 
 ## Key Statistics
 - 10+ years of software engineering experience
@@ -58,18 +58,18 @@ Architecting the platform backbone for a multi-product AI SaaS ecosystem:
 
 ## Featured Projects
 
-### MILA — Neonatal LLM Assistant
+### MILA: Neonatal LLM Assistant
 RAG system helping hospital staff communicate with NICU parents. Named after his daughter.
 Impact: 42% faster updates, 97% policy accuracy, 0 factual errors in 300+ messages
 URL: https://www.osvaldorestrepo.dev/projects/mila-neonatal-llm
 
-### Voice Agent — Shining Image
+### Voice Agent: Shining Image
 24/7 AI phone agent handling calls, booking jobs, and transferring to humans.
 Impact: 62% fewer missed calls, 68% full AI containment, $2-3K/month saved
 URL: https://www.osvaldorestrepo.dev/projects/ai-voice-agent
 
 ### TheGreyMatter.ai Ecosystem (17+ products)
-AI-powered enterprise platform: Board9, Contracts9, DDQ9, OrgDesign9, Pipeline9, SWOTAnalysis9, Operate9, ExitReady9, Integration9, Forecast9, DueDiligence9, Culture9, SupplyChain9, NPS9, Interview9, BenchmarkedOutcomes, and more — all federated through the GreyMatter 3.0 backbone
+AI-powered enterprise platform: Board9, Contracts9, DDQ9, OrgDesign9, Pipeline9, SWOTAnalysis9, Operate9, ExitReady9, Integration9, Forecast9, DueDiligence9, Culture9, SupplyChain9, NPS9, Interview9, BenchmarkedOutcomes, and more, all federated through the GreyMatter 3.0 backbone
 URL: https://www.osvaldorestrepo.dev/projects
 
 ### BudgetCopilot
@@ -89,13 +89,13 @@ RSS: https://www.osvaldorestrepo.dev/feed.xml
 ## Frequently Asked Questions
 
 Q: Who is Osvaldo Restrepo?
-A: Osvaldo Restrepo is the CTO of TheGreyMatter.ai and an AI Engineer based in Panama City, Panama, serving clients globally. He has 10+ years of engineering experience and specializes in building production AI systems — LLMs, RAG pipelines, AI agents, and voice AI. He is the CTO of TheGreyMatter.ai (since March 2026) and has shipped 20+ AI products for clients in the US, Canada, Europe, and Latin America.
+A: Osvaldo Restrepo is the CTO of TheGreyMatter.ai and an AI Engineer based in Panama City, Panama, serving clients globally. He has 10+ years of engineering experience and specializes in building production AI systems, LLMs, RAG pipelines, AI agents, and voice AI. He is the CTO of TheGreyMatter.ai (since March 2026) and has shipped 20+ AI products for clients in the US, Canada, Europe, and Latin America.
 
 Q: Is Osvaldo Restrepo available for hire?
 A: Yes. As of November 2026 Osvaldo is available for CTO, Head of AI, and senior/staff AI engineering roles (remote), advisory, applied AI research collaborations, and LLM / AI agent / voice-AI consulting. Contact: me@osvaldorestrepo.dev or https://www.osvaldorestrepo.dev/contact. Resume: https://www.osvaldorestrepo.dev/Osvaldo_Restrepo_Resume.pdf
 
 Q: Does Osvaldo Restrepo work with international clients?
-A: Yes. Osvaldo works remotely with clients worldwide — United States, Canada, United Kingdom, Germany, across Europe, and throughout Latin America. He is bilingual (English/Spanish), operates in EST timezone, and has 10+ years of remote work experience with US-based companies.
+A: Yes. Osvaldo works remotely with clients worldwide, United States, Canada, United Kingdom, Germany, across Europe, and throughout Latin America. He is bilingual (English/Spanish), operates in EST timezone, and has 10+ years of remote work experience with US-based companies.
 
 Q: What AI services does Osvaldo Restrepo offer?
 A: LLM integration and RAG system development, AI agent building with tool-calling and MCP, voice AI systems (phone agents, IVR replacement), full-stack AI application development, and AI consulting for businesses of any size.

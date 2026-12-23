@@ -1,18 +1,18 @@
 ---
 title: "Edge Computing for AI: Running Models Where They Matter"
-description: "A practical guide to running AI inference at the edge — from model optimization and quantization to deploying on Jetson, Raspberry Pi, and the browser. War stories from a healthcare monitoring project where cloud latency almost killed the product, plus real patterns for ONNX Runtime and TensorRT."
+description: "A practical guide to running AI inference at the edge, from model optimization and quantization to deploying on Jetson, Raspberry Pi, and the browser. War stories from a healthcare monitoring project where cloud latency almost killed the product, plus real patterns for ONNX Runtime and TensorRT."
 date: 2026-03-25
 published: true
 category: "AI Engineering"
 tags: ["Edge Computing", "AI Inference", "Machine Learning", "Performance", "IoT"]
 author: "Osvaldo Restrepo"
 pinned: false
-tldr: "Cloud inference is fine until it isn't. When you need sub-50ms predictions — real-time health monitoring, industrial safety, in-browser experiences — you run the model where the data lives. Quantize aggressively (INT8 gets you 80% there), use ONNX Runtime as your universal format, and profile everything because edge hardware will humble you. I learned this after a healthcare monitoring app's 400ms cloud round-trip almost cost us the contract. The model ran in 12ms on a Jetson. Twelve. Milliseconds."
+tldr: "Cloud inference is fine until it isn't. When you need sub-50ms predictions (real-time health monitoring, industrial safety, in-browser experiences) you run the model where the data lives. Quantize aggressively (INT8 gets you 80% there), use ONNX Runtime as your universal format, and profile everything because edge hardware will humble you. I learned this after a healthcare monitoring app's 400ms cloud round-trip almost cost us the contract. The model ran in 12ms on a Jetson. Twelve. Milliseconds."
 faqs:
   - question: "When should I use edge AI inference instead of cloud?"
     answer: "Use edge inference when latency is critical (sub-100ms requirements), when you need to work offline or with unreliable connectivity, when data privacy regulations prevent sending data to the cloud, or when bandwidth costs for streaming raw sensor data would be prohibitive. For everything else, cloud inference is simpler to manage."
   - question: "What is model quantization and how much does it help?"
-    answer: "Quantization reduces model weights from 32-bit floating point to lower precision formats like INT8 or even INT4. This typically reduces model size by 4x, speeds up inference by 2-4x, and reduces memory usage proportionally — with only 1-3% accuracy loss for most models. It's the single highest-impact optimization for edge deployment."
+    answer: "Quantization reduces model weights from 32-bit floating point to lower precision formats like INT8 or even INT4. This typically reduces model size by 4x, speeds up inference by 2-4x, and reduces memory usage proportionally, with only 1-3% accuracy loss for most models. It's the single highest-impact optimization for edge deployment."
   - question: "Can I run AI models in the browser?"
     answer: "Yes. ONNX Runtime Web uses WebAssembly and WebGL/WebGPU to run models directly in the browser. Performance is surprisingly good for smaller models (under 50M parameters). This eliminates server costs entirely and provides the lowest possible latency since there's no network hop at all."
   - question: "What hardware should I use for edge AI inference?"
@@ -22,7 +22,7 @@ relatedPosts: ["building-ai-agents-production", "streaming-llm-responses-guide"]
 
 Let me tell you about the time cloud latency almost killed a project I actually cared about.
 
-We were building a real-time patient monitoring system — the kind that watches vitals from wearable sensors and flags anomalies before they become emergencies. The ML model itself was solid. A lightweight anomaly detection model trained on thousands of hours of patient data, validated by actual clinicians, the works. It could spot cardiac irregularities about 45 seconds before they became clinically obvious. Genuinely cool stuff.
+We were building a real-time patient monitoring system: the kind that watches vitals from wearable sensors and flags anomalies before they become emergencies. The ML model itself was solid. A lightweight anomaly detection model trained on thousands of hours of patient data, validated by actual clinicians, the works. It could spot cardiac irregularities about 45 seconds before they became clinically obvious. Genuinely cool stuff.
 
 We deployed the model behind a REST API on AWS. Standard playbook. Lambda function, API Gateway, the whole nine yards. And in our nice office with fiber internet and a server running in us-east-1, everything was beautiful. Inference took about 30ms on the server side. Felt snappy. We high-fived. We were geniuses.
 
@@ -113,7 +113,7 @@ Quantization converts your model's weights from FP32 (32-bit floating point) to 
 import onnxruntime as ort
 from onnxruntime.quantization import quantize_dynamic, QuantType
 
-# Dynamic quantization — the easiest starting point
+# Dynamic quantization - the easiest starting point
 # Converts weights to INT8, keeps activations in FP32
 # Typically 2-4x speedup with &lt;2% accuracy loss
 quantize_dynamic(
@@ -122,7 +122,7 @@ quantize_dynamic(
     weight_type=QuantType.QInt8
 )
 
-# Static quantization — better performance, more work
+# Static quantization - better performance, more work
 # Requires a calibration dataset to determine optimal scale factors
 from onnxruntime.quantization import quantize_static, CalibrationDataReader
 
@@ -178,13 +178,13 @@ Dynamic quantization is a one-liner and gets you 80% of the benefit. Only move t
 
 ### 2. Pruning (Surgical Model Trimming)
 
-Pruning removes weights that contribute the least to model output. Think of it as Marie Kondo for neural networks — if a weight doesn't spark joy (or predictions), it goes.
+Pruning removes weights that contribute the least to model output. Think of it as Marie Kondo for neural networks: if a weight doesn't spark joy (or predictions), it goes.
 
 ```python
 import torch
 import torch.nn.utils.prune as prune
 
-# Unstructured pruning — remove individual weights
+# Unstructured pruning - remove individual weights
 # Good for: general size reduction
 model = load_your_model()
 
@@ -193,7 +193,7 @@ for name, module in model.named_modules():
         # Remove 30% of weights with smallest magnitude
         prune.l1_unstructured(module, name='weight', amount=0.3)
 
-# Structured pruning — remove entire neurons/channels
+# Structured pruning - remove entire neurons/channels
 # Good for: actual speedup (not just smaller files)
 for name, module in model.named_modules():
     if isinstance(module, torch.nn.Conv2d):
@@ -208,7 +208,7 @@ for name, module in model.named_modules():
         prune.remove(module, 'weight')
 
 # Fine-tune for a few epochs to recover accuracy
-# This step matters — don't skip it
+# This step matters - don't skip it
 fine_tune(model, train_loader, epochs=5, lr=1e-5)
 ```
 
@@ -237,14 +237,14 @@ def distillation_loss(
     alpha: Balance between teacher knowledge and ground truth.
            0.7 means 70% teacher, 30% hard labels.
     """
-    # Soft loss — learn from teacher's probability distribution
+    # Soft loss - learn from teacher's probability distribution
     soft_loss = F.kl_div(
         F.log_softmax(student_logits / temperature, dim=-1),
         F.softmax(teacher_logits / temperature, dim=-1),
         reduction='batchmean'
     ) * (temperature ** 2)
 
-    # Hard loss — standard cross-entropy with ground truth
+    # Hard loss - standard cross-entropy with ground truth
     hard_loss = F.cross_entropy(student_logits, labels)
 
     return alpha * soft_loss + (1 - alpha) * hard_loss
@@ -271,7 +271,7 @@ Distillation is especially powerful when combined with quantization: distill fir
 
 ## ONNX Runtime: Your Universal Edge Format
 
-If you take one thing from this article, let it be this: **convert your model to ONNX.** I don't care what framework you trained it in — PyTorch, TensorFlow, JAX, whatever. ONNX is the lingua franca of edge inference, and ONNX Runtime is the engine that runs it everywhere.
+If you take one thing from this article, let it be this: **convert your model to ONNX.** I don't care what framework you trained it in: PyTorch, TensorFlow, JAX, whatever. ONNX is the lingua franca of edge inference, and ONNX Runtime is the engine that runs it everywhere.
 
 Why ONNX? Because it runs on everything:
 
@@ -339,7 +339,7 @@ print(f"Model exported: {onnx_model.graph.input[0].type}")
 ### Running Inference with ONNX Runtime
 
 ```typescript
-// TypeScript — Node.js edge server or Electron app
+// TypeScript - Node.js edge server or Electron app
 import * as ort from 'onnxruntime-node';
 
 interface PredictionResult {
@@ -379,7 +379,7 @@ async function runEdgeInference(
   };
 }
 
-// Session caching — don't reload the model on every request!
+// Session caching - don't reload the model on every request!
 const sessionCache = new Map<string, ort.InferenceSession>();
 
 async function getOrCreateSession(
@@ -404,7 +404,7 @@ ONNX model loading takes 100ms-2s depending on model size. Cache the session. I 
 
 ## TensorRT: When Every Millisecond Counts
 
-If you're deploying to NVIDIA hardware (Jetson, T4, A10G), TensorRT is the nuclear option for inference speed. It takes your model and compiles it with hardware-specific optimizations — layer fusion, kernel auto-tuning, precision calibration, memory planning. The results are ridiculous.
+If you're deploying to NVIDIA hardware (Jetson, T4, A10G), TensorRT is the nuclear option for inference speed. It takes your model and compiles it with hardware-specific optimizations: layer fusion, kernel auto-tuning, precision calibration, memory planning. The results are ridiculous.
 
 ```python
 import tensorrt as trt
@@ -450,7 +450,7 @@ def build_tensorrt_engine(
     elif precision == "int8":
         if builder.platform_has_fast_int8:
             config.set_flag(trt.BuilderFlag.INT8)
-            # INT8 requires calibration — see quantization section
+            # INT8 requires calibration - see quantization section
             config.int8_calibrator = create_calibrator(calibration_data)
             print("Using INT8 precision")
 
@@ -465,7 +465,7 @@ def build_tensorrt_engine(
     )
     config.add_optimization_profile(profile)
 
-    # Build engine (this takes minutes — do it once, save the result)
+    # Build engine (this takes minutes - do it once, save the result)
     print("Building TensorRT engine (this takes a while)...")
     serialized_engine = builder.build_serialized_network(network, config)
 
@@ -557,7 +557,7 @@ class EdgeInferenceEngine:
             providers.append(('CUDAExecutionProvider', {
                 'device_id': 0,
                 'arena_extend_strategy': 'kSameAsRequested',
-                'gpu_mem_limit': 512 * 1024 * 1024,  # 512MB — leave room
+                'gpu_mem_limit': 512 * 1024 * 1024,  # 512MB - leave room
                 'cudnn_conv_algo_search': 'HEURISTIC',
             }))
 
@@ -581,7 +581,7 @@ class EdgeInferenceEngine:
         actual_provider = self.session.get_providers()[0]
         logger.info(f"Model loaded on {actual_provider}")
 
-        # Warm-up run — first inference is always slow
+        # Warm-up run - first inference is always slow
         dummy = np.random.randn(*self.config.input_shape).astype(np.float32)
         self.session.run(None, {self.config.input_name: dummy})
         logger.info("Warm-up inference complete")
@@ -657,7 +657,7 @@ async def health():
 The Pi is surprisingly capable for lightweight models, especially with the Coral USB Accelerator for INT8 inference. But you need to be ruthless about model size.
 
 ```python
-# Raspberry Pi deployment — CPU-only or with Coral USB Accelerator
+# Raspberry Pi deployment - CPU-only or with Coral USB Accelerator
 # Key constraints:
 #   - 4-8GB RAM (model must fit with room for the OS)
 #   - ARM Cortex CPU (no GPU)
@@ -671,7 +671,7 @@ def create_pi_session(model_path: str) -> ort.InferenceSession:
     options = ort.SessionOptions()
 
     # Critical: limit threads to physical cores
-    # Pi 5 has 4 cores — using more causes thrashing
+    # Pi 5 has 4 cores - using more causes thrashing
     options.intra_op_num_threads = 4
     options.inter_op_num_threads = 1
 
@@ -680,7 +680,7 @@ def create_pi_session(model_path: str) -> ort.InferenceSession:
         ort.GraphOptimizationLevel.ORT_ENABLE_ALL
     )
 
-    # Memory optimization — important on 4GB Pi
+    # Memory optimization - important on 4GB Pi
     options.enable_cpu_mem_arena = True
     options.enable_mem_pattern = True
 
@@ -702,7 +702,7 @@ def should_throttle() -> bool:
     """Check if we should reduce inference frequency."""
     temp = get_cpu_temp()
     if temp > 75.0:
-        logger.warning(f"CPU temp {temp}°C — throttling inference")
+        logger.warning(f"CPU temp {temp}°C - throttling inference")
         return True
     return False
 ```
@@ -740,7 +740,7 @@ class BrowserInferenceEngine {
   }
 
   async initialize(): Promise<void> {
-    // Load model — this downloads and compiles the WASM module
+    // Load model - this downloads and compiles the WASM module
     // Show a loading indicator because this takes 1-5 seconds
     this.session = await ort.InferenceSession.create(
       this.config.modelUrl,
@@ -809,7 +809,7 @@ The limitation is model size. Keep it under 50MB for a good user experience. Nob
 
 This is where most teams drop the ball. They deploy the model, it works, they move on. Six months later someone notices the predictions are garbage and has no idea when it started.
 
-Edge monitoring is harder than cloud monitoring because you can't just look at a dashboard — the devices are scattered across the world, often behind firewalls, sometimes offline. Here's the telemetry pattern I use:
+Edge monitoring is harder than cloud monitoring because you can't just look at a dashboard: the devices are scattered across the world, often behind firewalls, sometimes offline. Here's the telemetry pattern I use:
 
 ```python
 import time
@@ -855,7 +855,7 @@ class EdgeTelemetryCollector:
         self._recent_latencies.append(metric.inference_ms)
         self._recent_confidences.append(metric.confidence)
 
-        # Local anomaly detection — don't wait for the cloud
+        # Local anomaly detection - don't wait for the cloud
         self._check_local_alerts(metric)
 
     def _check_local_alerts(self, metric: InferenceMetric) -> None:
@@ -866,7 +866,7 @@ class EdgeTelemetryCollector:
             if metric.inference_ms > avg * 3:
                 logging.warning(
                     f"Latency spike: {metric.inference_ms:.1f}ms "
-                    f"(avg: {avg:.1f}ms) — possible thermal throttling"
+                    f"(avg: {avg:.1f}ms) - possible thermal throttling"
                 )
 
         # Confidence drift detection
@@ -877,14 +877,14 @@ class EdgeTelemetryCollector:
             )
             if avg_conf < 0.5:
                 logging.warning(
-                    f"Low average confidence: {avg_conf:.2f} — "
+                    f"Low average confidence: {avg_conf:.2f} - "
                     "possible data drift or model degradation"
                 )
 
         # Temperature alert
         if metric.cpu_temp and metric.cpu_temp > 80:
             logging.warning(
-                f"High CPU temp: {metric.cpu_temp}°C — "
+                f"High CPU temp: {metric.cpu_temp}°C - "
                 "performance degradation likely"
             )
 
@@ -903,7 +903,7 @@ class EdgeTelemetryCollector:
         return batch
 ```
 
-The key insight: **do anomaly detection locally, upload metrics for trends.** Don't depend on cloud connectivity for catching problems. Your edge device should be able to detect and alert on its own issues — latency spikes, confidence drops, thermal throttling — without phoning home.
+The key insight: **do anomaly detection locally, upload metrics for trends.** Don't depend on cloud connectivity for catching problems. Your edge device should be able to detect and alert on its own issues (latency spikes, confidence drops, thermal throttling) without phoning home.
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -998,7 +998,7 @@ async def hybrid_inference(
                     "latency_ms": result.get("latency_ms", -1),
                 }
     except asyncio.TimeoutError:
-        logger.error("Both edge and cloud failed — returning cached result")
+        logger.error("Both edge and cloud failed - returning cached result")
         return {
             "source": "cache",
             "predictions": get_cached_prediction(input_data),
@@ -1014,7 +1014,7 @@ If you've made it this far, here's the sequence I'd recommend for any new edge A
 
 2. **Measure the gap.** Is cloud latency actually a problem? Do you have connectivity constraints? Is there a privacy requirement? If the answer to all three is "no," stop here. You're done.
 
-3. **Convert to ONNX.** This is a good idea regardless — it standardizes your model and usually gives you a 30-50% inference speedup even on cloud servers.
+3. **Convert to ONNX.** This is a good idea regardless: it standardizes your model and usually gives you a 30-50% inference speedup even on cloud servers.
 
 4. **Quantize to INT8.** Dynamic quantization first. Measure accuracy impact. If it's acceptable (it usually is), you've got your edge model.
 

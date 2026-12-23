@@ -10,11 +10,11 @@ translationOf: "when-the-answer-is-a-sql-query"
 tldr: "Una cantidad sorprendente de solicitudes de funciones de IA son problemas determinísticos disfrazados: una consulta SQL, una regla de negocio, o una expresión regular. Enviar un LLM para eso hace la función más lenta, más cara, más difícil de probar, y ocasionalmente incorrecta, sin ningún beneficio. La señal es simple: si puedes escribir la salida correcta exacta para cada entrada, no necesitas un modelo. Uso una lista corta antes de recurrir a un LLM, y cuando la entrada realmente es lenguaje natural desordenado, uso un patrón híbrido: el modelo traduce la intención del usuario a una estructura pequeña y validada, y el código determinístico la ejecuta. El modelo maneja la ambigüedad. El código maneja la verdad. Decirle que no al modelo, en los lugares correctos, es lo que hace confiables los lugares donde dices que sí."
 faqs:
   - question: "¿No es más simple usar un LLM para todo, ya que una sola herramienta maneja todos los casos?"
-    answer: "Se siente más simple el primer día y se vuelve más complicado cada día después. Una función respaldada por un LLM necesita prompts, evals, reintentos, respaldos, monitoreo de costos y presupuestos de latencia. Una consulta SQL necesita una prueba. Cuando el problema es determinístico, la versión con LLM no es una herramienta manejando todos los casos — es una aproximación probabilística de una función que podrías simplemente haber escrito, más toda la infraestructura necesaria para mantener honesta esa aproximación."
+    answer: "Se siente más simple el primer día y se vuelve más complicado cada día después. Una función respaldada por un LLM necesita prompts, evals, reintentos, respaldos, monitoreo de costos y presupuestos de latencia. Una consulta SQL necesita una prueba. Cuando el problema es determinístico, la versión con LLM no es una herramienta manejando todos los casos, es una aproximación probabilística de una función que podrías simplemente haber escrito, más toda la infraestructura necesaria para mantener honesta esa aproximación."
   - question: "¿Cómo dejo que los usuarios hagan preguntas en lenguaje natural sin dejar que el modelo escriba SQL crudo?"
-    answer: "Haz que el modelo produzca una descripción pequeña y estructurada de lo que el usuario quiere — qué métrica, qué filtros, qué rango de tiempo — validada contra un esquema estricto con campos y operadores en lista permitida. Luego el código determinístico convierte esa estructura en una consulta parametrizada. El modelo nunca toca la base de datos directamente, cada consulta es segura por construcción, y puedes probar la traducción y la ejecución por separado."
+    answer: "Haz que el modelo produzca una descripción pequeña y estructurada de lo que el usuario quiere (qué métrica, qué filtros, qué rango de tiempo) validada contra un esquema estricto con campos y operadores en lista permitida. Luego el código determinístico convierte esa estructura en una consulta parametrizada. El modelo nunca toca la base de datos directamente, cada consulta es segura por construcción, y puedes probar la traducción y la ejecución por separado."
   - question: "¿Cuándo es un LLM claramente la elección correcta sobre el código determinístico?"
-    answer: "Cuando la entrada es genuinamente no estructurada y variada — texto libre, voz, documentos desordenados — y la salida correcta no se puede enumerar por completo de antemano: resumir, redactar, extraer significado de lenguaje que la gente escribió para otra gente, o mapear una intención difusa a una estructura conocida. Si no puedes escribir la regla porque la regla sería todo el lenguaje humano, ese es el trabajo del modelo."
+    answer: "Cuando la entrada es genuinamente no estructurada y variada (texto libre, voz, documentos desordenados) y la salida correcta no se puede enumerar por completo de antemano: resumir, redactar, extraer significado de lenguaje que la gente escribió para otra gente, o mapear una intención difusa a una estructura conocida. Si no puedes escribir la regla porque la regla sería todo el lenguaje humano, ese es el trabajo del modelo."
 relatedPosts: ["build-buy-wrap-ai-features", "structured-outputs-are-a-contract", "first-ai-feature-should-be-read-only"]
 ---
 
@@ -40,7 +40,7 @@ ORDER BY last_job ASC;
 
 Entregué eso, como una lista semanal con un botón de "llamarlos," en menos tiempo del que había pasado en el diagrama. Era instantáneo, gratis de correr, perfectamente explicable, y exactamente lo que el negocio quería. El diagrama se fue a una carpeta que no abro.
 
-He pensado en ese momento muchas veces desde entonces, porque sigo viendo versiones de él — en mi propio trabajo, en otros equipos, a toda escala. Mucho de lo que se etiqueta como "IA" es una consulta, una regla o una regex con disfraz. Este post es sobre reconocer el disfraz, y sobre qué hacer cuando el problema realmente es mitad lenguaje y mitad lógica.
+He pensado en ese momento muchas veces desde entonces, porque sigo viendo versiones de él, en mi propio trabajo, en otros equipos, a toda escala. Mucho de lo que se etiqueta como "IA" es una consulta, una regla o una regex con disfraz. Este post es sobre reconocer el disfraz, y sobre qué hacer cuando el problema realmente es mitad lenguaje y mitad lógica.
 
 ## La Señal: ¿Puedes Escribir la Respuesta Correcta?
 
@@ -50,7 +50,7 @@ Esta es la pregunta más útil que conozco para esta decisión:
 
 Si sí, tienes una función. Escribe la función. Un modelo solo la va a aproximar, y aproximar una función que podrías haber escrito es pagar extra por un resultado peor.
 
-Si no — porque las entradas son lenguaje libre, o la salida "correcta" es un juicio, o el espacio de entradas es demasiado amplio y extraño para enumerarlo — entonces un modelo puede estar ganándose su lugar.
+Si no (porque las entradas son lenguaje libre, o la salida "correcta" es un juicio, o el espacio de entradas es demasiado amplio y extraño para enumerarlo) entonces un modelo puede estar ganándose su lugar.
 
 "Clientes que no han agendado en 90 días" tiene una respuesta correcta para cada cliente. "Resume por qué este cliente parece descontento según sus últimos cinco correos" no la tiene. El primero es una consulta. El segundo es una tarea de lenguaje. El error es tratarlos como el mismo tipo de problema porque ambos se pidieron con la palabra "IA."
 
@@ -134,7 +134,7 @@ Cuando defiendo el código determinístico ante un equipo emocionado con un mode
 | **Costo de cambio** | Edita código o config, redespliega | Edita el prompt, re-corre evals, vigila regresiones |
 | **Modo de falla** | Ruidoso: error o resultado vacío | Silencioso: fluido y equivocado |
 
-La fila que más me importa es la última. El código determinístico tiende a fallar de forma ruidosa — una excepción, una lista vacía, una prueba que se pone roja. Los modelos tienden a fallar en silencio — una respuesta segura, bien formateada, que resulta estar equivocada. Las fallas silenciosas son mucho más caras, porque nadie las nota hasta que lo hace un cliente.
+La fila que más me importa es la última. El código determinístico tiende a fallar de forma ruidosa: una excepción, una lista vacía, una prueba que se pone roja. Los modelos tienden a fallar en silencio: una respuesta segura, bien formateada, que resulta estar equivocada. Las fallas silenciosas son mucho más caras, porque nadie las nota hasta que lo hace un cliente.
 
 <Callout type="warning" title="Fluido y equivocado es la falla cara">
 Cuando una consulta está mal, usualmente se rompe de forma visible. Cuando un modelo está mal, usualmente suena bien. Cada lugar donde pones un modelo donde el código determinístico habría funcionado es un lugar donde cambiaste fallas ruidosas por fallas silenciosas.
@@ -227,7 +227,7 @@ Nada de esto es un argumento contra los LLMs. Paso la mayor parte de mi vida lab
 
 Un modelo es la herramienta correcta cuando la entrada es lenguaje que la gente escribió para otra gente y la salida requiere entenderlo: resumir un hilo largo, redactar una respuesta en el tono correcto, extraer significado de un contrato que nadie formateó de forma consistente, convertir una llamada de voz divagante en un mensaje estructurado, o mapear una pregunta difusa a un esquema conocido como el ejemplo de arriba. En esos lugares, un enfoque basado en reglas necesitaría codificar todo el lenguaje humano, y fallaría más seguido que el modelo.
 
-Incluso entonces, mantengo la huella del modelo tan pequeña como el problema lo permita. Lenguaje que entra, estructura que sale, y luego pasarle el control al código lo más rápido posible. Mientras menos del camino crítico ocupe un modelo, menos lugares hay donde se puede esconder una respuesta fluida y equivocada. Escribí sobre la versión más amplia de este balance en [construir, comprar o envolver funciones de IA](/es/blog/build-buy-wrap-ai-features) — la función de IA más barata a menudo es aquella donde la parte de IA es muy pequeña.
+Incluso entonces, mantengo la huella del modelo tan pequeña como el problema lo permita. Lenguaje que entra, estructura que sale, y luego pasarle el control al código lo más rápido posible. Mientras menos del camino crítico ocupe un modelo, menos lugares hay donde se puede esconder una respuesta fluida y equivocada. Escribí sobre la versión más amplia de este balance en [construir, comprar o envolver funciones de IA](/es/blog/build-buy-wrap-ai-features): la función de IA más barata a menudo es aquella donde la parte de IA es muy pequeña.
 
 ## El Hilo
 
@@ -239,4 +239,4 @@ Decirle que no al modelo no es estar en contra de la IA. Es lo que hace que los 
 
 ---
 
-*Si tu equipo tiene una "función de IA" en el roadmap y sospechas que parte de ella podría ser una consulta disfrazada, [contáctame](/contact). Con gusto te ayudo a trazar la línea entre lo que debería hacer el modelo y lo que debería hacer el código — usualmente es la hora más valiosa del proyecto.*
+*Si tu equipo tiene una "función de IA" en el roadmap y sospechas que parte de ella podría ser una consulta disfrazada, [contáctame](/contact). Con gusto te ayudo a trazar la línea entre lo que debería hacer el modelo y lo que debería hacer el código: usualmente es la hora más valiosa del proyecto.*

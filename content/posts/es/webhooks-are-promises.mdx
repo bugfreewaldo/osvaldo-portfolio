@@ -147,7 +147,7 @@ Así que entregamos **al menos una vez**, y el receptor es responsable de hacer 
 export async function handleFileEvent(event: FileEvent, store: EventStore) {
   // Registra el ID del evento de forma atómica. Si ya existe, ya lo vimos.
   const firstTime = await store.claim(event.id, { ttlDays: 7 });
-  if (!firstTime) return; // entrega duplicada, ya manejada — igual devuelve 200
+  if (!firstTime) return; // entrega duplicada, ya manejada - igual devuelve 200
 
   switch (event.type) {
     case "file.extraction.completed":
@@ -158,7 +158,7 @@ export async function handleFileEvent(event: FileEvent, store: EventStore) {
 }
 ```
 
-El `claim` debe ser atómico — una inserción con restricción de unicidad, o una escritura condicional — no un par de "verificar, luego insertar," que permite que dos entregas concurrentes crean ser la primera. Y el handler debería devolver un 2xx para los duplicados. Un duplicado no es un error; es el sistema funcionando como fue diseñado. Si devuelves un error, el emisor reintenta otra vez, y construiste un pequeño bucle.
+El `claim` debe ser atómico (una inserción con restricción de unicidad, o una escritura condicional) no un par de "verificar, luego insertar," que permite que dos entregas concurrentes crean ser la primera. Y el handler debería devolver un 2xx para los duplicados. Un duplicado no es un error; es el sistema funcionando como fue diseñado. Si devuelves un error, el emisor reintenta otra vez, y construiste un pequeño bucle.
 
 <Callout type="tip" title="Haz idempotente también el handler, no solo la puerta">
 La verificación del ID del evento es tu primera línea de defensa. La segunda es escribir handlers cuyos efectos sean naturalmente idempotentes: "pon el estado en listo" en vez de "incrementa el contador," upserts en vez de inserts. Cuando la puerta falle por alguna razón imprevista, los efectos idempotentes significan que un duplicado igual no hace daño.
@@ -225,7 +225,7 @@ Todo esto es inútil si solo vive en mi cabeza, así que el servicio de archivos
 ```
 ENTREGA         al menos una vez. Habrá duplicados.
 ORDEN           no garantizado. Usa data.version; consulta el estado actual.
-FIRMA           X-Signature: t=..,v1=.. — HMAC-SHA256 sobre "t.rawBody".
+FIRMA           X-Signature: t=..,v1=.. - HMAC-SHA256 sobre "t.rawBody".
                 Rechaza si |ahora - t| supera 300s. Comparación de tiempo constante.
 REINTENTOS      backoff exponencial + jitter, 8 intentos en ~1.5 días.
 TIMEOUT         responde 2xx en 10s o el intento cuenta como fallido.

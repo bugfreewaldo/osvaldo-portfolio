@@ -42,7 +42,7 @@ Un modelo 95% preciso que siempre habla con confianza producirá, sobre mil borr
 
 Quiero ser honesto sobre por qué me tomó tanto interiorizar esto. Como la mayoría de los ingenieros, mi primer instinto fue empujar el número de precisión hacia arriba. Más datos, mejores prompts, recuperación sobre las notas de la unidad, evals encima de evals. Todas son cosas buenas. Las sigo haciendo. Pero en algún punto de la tercera o cuarta ronda de "solo necesitamos que este número suba más," noté que el *tipo* de error que enviábamos al 92% se veía exactamente como el que enviábamos al 88%. El número se movía. El perfil de peligro no.
 
-El perfil de peligro solo cambió cuando dejé de optimizar el modelo de forma aislada y comencé a diseñar la *superficie* — el lenguaje, el formato, el flujo alrededor de la salida — para que cargara la confianza como una señal visible.
+El perfil de peligro solo cambió cuando dejé de optimizar el modelo de forma aislada y comencé a diseñar la *superficie* (el lenguaje, el formato, el flujo alrededor de la salida) para que cargara la confianza como una señal visible.
 
 Esta es la parte que la mayoría de los demos de IA clínica saltan. Muestran una respuesta limpia en una caja limpia y le dejan al médico recordar "esto es IA, vuelvelo a revisar." Eso funciona durante una hora. No funciona en la historia número setecientas de una semana larga. La superficie tiene que hacer el recordar, no el humano.
 
@@ -93,9 +93,9 @@ Si tu modelo emite un score de confianza que vive al lado de la respuesta pero n
 
 Esta es la pieza por la que más tuve que pelear. Al principio, cada vez que MILA devolvía algo como "no hay suficientes notas nocturnas para caracterizar esta tendencia; favor revisar directamente," alguien lo registraba como una falla. Vacío de cobertura. Respuesta perdida. Los tableros la castigaban.
 
-Cambié los tableros. Una negativa donde la negativa era correcta no es una falla. Es el sistema haciendo exactamente lo que haría un clínico cuidadoso: decir "no sé lo suficiente para decirlo." Tratar eso como un modo de falla presiona al modelo — y a las personas que lo promptean — a empujar más allá de la incertidumbre genuina hacia una respuesta confiadamente equivocada, que es el peor resultado en toda la superficie.
+Cambié los tableros. Una negativa donde la negativa era correcta no es una falla. Es el sistema haciendo exactamente lo que haría un clínico cuidadoso: decir "no sé lo suficiente para decirlo." Tratar eso como un modo de falla presiona al modelo, y a las personas que lo promptean, a empujar más allá de la incertidumbre genuina hacia una respuesta confiadamente equivocada, que es el peor resultado en toda la superficie.
 
-Entonces en MILA, la abstención se registra como un tipo de salida normal. La rastreamos. Incluso vemos su tasa como una señal de *salud*: si la abstención cae a cero, algo está mal con la calibración, el modelo empezó a responder con confianza cosas que no debería. (He escrito más directamente sobre esto en [cuándo los modelos deberían decir "no sé"](/es/blog/when-models-should-say-i-dont-know) — el diseño de la abstención y la calibración del tono son hermanos, pero este texto es sobre cómo se *siente* el estar equivocado una vez que está en la página.)
+Entonces en MILA, la abstención se registra como un tipo de salida normal. La rastreamos. Incluso vemos su tasa como una señal de *salud*: si la abstención cae a cero, algo está mal con la calibración, el modelo empezó a responder con confianza cosas que no debería. (He escrito más directamente sobre esto en [cuándo los modelos deberían decir "no sé"](/es/blog/when-models-should-say-i-dont-know), el diseño de la abstención y la calibración del tono son hermanos, pero este texto es sobre cómo se *siente* el estar equivocado una vez que está en la página.)
 
 ## El Flujo de Aprobación Carga la Calibración
 

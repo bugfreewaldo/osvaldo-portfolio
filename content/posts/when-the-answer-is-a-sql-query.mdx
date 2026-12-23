@@ -9,11 +9,11 @@ author: "Osvaldo Restrepo"
 tldr: "A surprising number of AI feature requests are deterministic problems in disguise: a SQL query, a business rule, or a regular expression. Shipping an LLM for those makes the feature slower, more expensive, harder to test, and occasionally wrong, for no benefit. The tell is simple: if you can write down the exact correct output for every input, you do not need a model. I use a short checklist before reaching for an LLM, and when the input really is messy natural language, I use a hybrid pattern: the model translates the user's intent into a small, validated structure, and deterministic code executes it. The model handles ambiguity. The code handles truth. Saying no to the model, in the right places, is what makes the places where you say yes trustworthy."
 faqs:
   - question: "Isn't using an LLM for everything simpler, since one tool handles all cases?"
-    answer: "It feels simpler on day one and gets more complicated every day after. An LLM-backed feature needs prompts, evals, retries, fallbacks, cost monitoring, and latency budgets. A SQL query needs a test. When the problem is deterministic, the LLM version is not one tool handling every case — it is a probabilistic approximation of a function you could have just written, plus all the infrastructure needed to keep that approximation honest."
+    answer: "It feels simpler on day one and gets more complicated every day after. An LLM-backed feature needs prompts, evals, retries, fallbacks, cost monitoring, and latency budgets. A SQL query needs a test. When the problem is deterministic, the LLM version is not one tool handling every case, it is a probabilistic approximation of a function you could have just written, plus all the infrastructure needed to keep that approximation honest."
   - question: "How do I let users ask questions in natural language without letting the model write raw SQL?"
-    answer: "Have the model produce a small, structured description of what the user wants — which metric, which filters, which time range — validated against a strict schema with allowlisted fields and operators. Then deterministic code turns that structure into a parameterized query. The model never touches the database directly, every query is safe by construction, and you can unit-test the translation and the execution separately."
+    answer: "Have the model produce a small, structured description of what the user wants (which metric, which filters, which time range) validated against a strict schema with allowlisted fields and operators. Then deterministic code turns that structure into a parameterized query. The model never touches the database directly, every query is safe by construction, and you can unit-test the translation and the execution separately."
   - question: "When is an LLM clearly the right choice over deterministic code?"
-    answer: "When the input is genuinely unstructured and varied — free-form text, speech, messy documents — and the correct output cannot be fully enumerated in advance: summarizing, drafting, extracting meaning from language people wrote for other people, or mapping fuzzy intent onto a known structure. If you cannot write the rule because the rule would be the whole of human language, that is the model's job."
+    answer: "When the input is genuinely unstructured and varied (free-form text, speech, messy documents) and the correct output cannot be fully enumerated in advance: summarizing, drafting, extracting meaning from language people wrote for other people, or mapping fuzzy intent onto a known structure. If you cannot write the rule because the rule would be the whole of human language, that is the model's job."
 relatedPosts: ["build-buy-wrap-ai-features", "structured-outputs-are-a-contract", "first-ai-feature-should-be-read-only"]
 ---
 
@@ -39,7 +39,7 @@ ORDER BY last_job ASC;
 
 I shipped that, as a weekly list with a "call them" button, in less time than I had spent on the diagram. It was instant, free to run, perfectly explainable, and exactly what the business wanted. The diagram went into a folder I do not open.
 
-I have thought about that moment many times since, because I keep seeing versions of it — in my own work, in other teams, at every scale. A lot of what gets labeled "AI" is a query, a rule, or a regex wearing a costume. This post is about recognizing the costume, and about what to do when the problem really is half-language and half-logic.
+I have thought about that moment many times since, because I keep seeing versions of it, in my own work, in other teams, at every scale. A lot of what gets labeled "AI" is a query, a rule, or a regex wearing a costume. This post is about recognizing the costume, and about what to do when the problem really is half-language and half-logic.
 
 ## The Tell: Can You Write Down the Right Answer?
 
@@ -49,7 +49,7 @@ Here is the single most useful question I know for this decision:
 
 If yes, you have a function. Write the function. A model will only ever approximate it, and approximating a function you could have written is paying extra for a worse result.
 
-If no — because the inputs are free-form language, or the "correct" output is a judgment call, or the space of inputs is too wide and weird to enumerate — then a model may be earning its place.
+If no (because the inputs are free-form language, or the "correct" output is a judgment call, or the space of inputs is too wide and weird to enumerate) then a model may be earning its place.
 
 "Customers who haven't booked in 90 days" has a correct answer for every customer. "Summarize why this customer seems unhappy based on their last five emails" does not. The first is a query. The second is a language task. The mistake is treating them as the same kind of problem because both were requested with the word "AI."
 
@@ -133,7 +133,7 @@ When I make the case for deterministic code to a team that is excited about a mo
 | **Cost of change** | Edit code or config, redeploy | Edit prompt, re-run evals, watch for regressions |
 | **Failure mode** | Loud: error or empty result | Quiet: fluent and wrong |
 
-The row I care about most is the last one. Deterministic code tends to fail loudly — an exception, an empty list, a test that goes red. Models tend to fail quietly — a confident, well-formatted answer that happens to be wrong. Quiet failures are far more expensive, because nobody notices them until a customer does.
+The row I care about most is the last one. Deterministic code tends to fail loudly: an exception, an empty list, a test that goes red. Models tend to fail quietly: a confident, well-formatted answer that happens to be wrong. Quiet failures are far more expensive, because nobody notices them until a customer does.
 
 <Callout type="warning" title="Fluent and wrong is the expensive failure">
 When a query is wrong, it usually breaks visibly. When a model is wrong, it usually sounds right. Every place you put a model where deterministic code would have worked is a place you have traded loud failures for quiet ones.
@@ -225,7 +225,7 @@ None of this is an argument against LLMs. I spend most of my working life buildi
 
 A model is the right tool when the input is language people wrote for other people and the output requires understanding it: summarizing a long thread, drafting a reply in the right tone, extracting meaning from a contract nobody formatted consistently, turning a rambling voice call into a structured message, or mapping a fuzzy question onto a known schema like the example above. In those places, a rule-based approach would need to encode the whole of human language, and it would fail more often than the model does.
 
-Even then, I keep the model's footprint as small as the problem allows. Language in, structure out, and then hand off to code as fast as possible. The less of the critical path a model sits on, the fewer places a fluent wrong answer can hide. I wrote about the broader version of this tradeoff in [build, buy, or wrap AI features](/blog/build-buy-wrap-ai-features) — the cheapest AI feature is often the one where the AI part is very small.
+Even then, I keep the model's footprint as small as the problem allows. Language in, structure out, and then hand off to code as fast as possible. The less of the critical path a model sits on, the fewer places a fluent wrong answer can hide. I wrote about the broader version of this tradeoff in [build, buy, or wrap AI features](/blog/build-buy-wrap-ai-features): the cheapest AI feature is often the one where the AI part is very small.
 
 ## The Throughline
 
@@ -237,4 +237,4 @@ Saying no to the model is not anti-AI. It is what makes the places where you say
 
 ---
 
-*If your team has an "AI feature" on the roadmap and you suspect part of it might be a query in disguise, [reach out](/contact). I am happy to help draw the line between what the model should do and what code should do — it is usually the most valuable hour of the project.*
+*If your team has an "AI feature" on the roadmap and you suspect part of it might be a query in disguise, [reach out](/contact). I am happy to help draw the line between what the model should do and what code should do: it is usually the most valuable hour of the project.*

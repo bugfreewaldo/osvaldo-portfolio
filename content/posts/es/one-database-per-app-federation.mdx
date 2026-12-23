@@ -1,20 +1,20 @@
 ---
 title: "Una Base de Datos por App: La Regla de Federación en un Ecosistema de 17 Apps"
-description: "GreyMatter corre más de diecisiete apps verticales de IA sobre una sola plataforma, y cada una es dueña de su propio Cosmos DB. Las apps comparten a través de APIs y la capa compartida de identidad y archivos — nunca leyendo los contenedores de otra. Por qué esa regla se sintió dolorosamente lenta al principio, qué tan tentador es 'solo leer su contenedor', qué nos compró en despliegues independientes, radio de impacto y propiedad, y los costos reales que no le escondería a nadie: duplicación y consistencia eventual."
+description: "GreyMatter corre más de diecisiete apps verticales de IA sobre una sola plataforma, y cada una es dueña de su propio Cosmos DB. Las apps comparten a través de APIs y la capa compartida de identidad y archivos, nunca leyendo los contenedores de otra. Por qué esa regla se sintió dolorosamente lenta al principio, qué tan tentador es 'solo leer su contenedor', qué nos compró en despliegues independientes, radio de impacto y propiedad, y los costos reales que no le escondería a nadie: duplicación y consistencia eventual."
 date: 2026-06-09
 published: true
 category: "Diseño de Sistemas"
 tags: ["Diseño de Sistemas", "Arquitectura", "Cosmos DB", "Microservicios", "GreyMatter"]
 author: "Osvaldo Restrepo"
 translationOf: "one-database-per-app-federation"
-tldr: "En la plataforma GreyMatter, cada app vertical — DueDiligence9, Forecast9, Contracts9, Board9 y el resto — es dueña de su propio Cosmos DB. La regla de federación dice que las apps comparten datos solo a través de APIs y los servicios compartidos de identidad y archivos, nunca leyendo directamente los contenedores de otra app. Al principio se sintió como burocracia: una consulta de una línea se convertía en un endpoint, un cliente y un contrato. La tentación de simplemente leer el otro contenedor nunca se va. Pero la regla compró tres cosas que importan más a medida que el ecosistema crece: las apps se despliegan de forma independiente, una mala migración o una consulta desbocada se queda dentro de una app, y cada pedazo de datos tiene exactamente un dueño que puede cambiarlo. Los costos son reales — algunos datos se duplican, y las copias son eventualmente consistentes en vez de instantáneamente correctas — y tienes que diseñar para ellos a propósito. Tomaría la misma decisión otra vez."
+tldr: "En la plataforma GreyMatter, cada app vertical (DueDiligence9, Forecast9, Contracts9, Board9 y el resto) es dueña de su propio Cosmos DB. La regla de federación dice que las apps comparten datos solo a través de APIs y los servicios compartidos de identidad y archivos, nunca leyendo directamente los contenedores de otra app. Al principio se sintió como burocracia: una consulta de una línea se convertía en un endpoint, un cliente y un contrato. La tentación de simplemente leer el otro contenedor nunca se va. Pero la regla compró tres cosas que importan más a medida que el ecosistema crece: las apps se despliegan de forma independiente, una mala migración o una consulta desbocada se queda dentro de una app, y cada pedazo de datos tiene exactamente un dueño que puede cambiarlo. Los costos son reales (algunos datos se duplican, y las copias son eventualmente consistentes en vez de instantáneamente correctas) y tienes que diseñar para ellos a propósito. Tomaría la misma decisión otra vez."
 faqs:
   - question: "¿No es una base de datos por app simplemente dogma de microservicios?"
     answer: "Puede serlo, si lo aplicas a un sistema pequeño con un solo equipo. La regla se gana su costo cuando tienes muchas apps evolucionando a velocidades distintas sobre una plataforma compartida. En ese punto una base de datos compartida se vuelve un esquema compartido, y un esquema compartido se vuelve un impuesto de coordinación sobre cada cambio. Bases de datos separadas convierten ese acoplamiento implícito en APIs explícitas, que son más lentas de crear pero mucho más baratas para vivir con ellas."
   - question: "¿Y los reportes o funciones de IA que necesitan datos de varias apps?"
     answer: "Componen a través de APIs, o leen de una proyección construida para ese propósito. Una vista entre apps es su propio consumidor con sus propios datos, alimentada por las APIs o eventos de las apps dueñas. Lo que nunca hace es consultar directamente los contenedores fuente, porque en el momento en que lo hace, los esquemas de esos contenedores quedan congelados por un consumidor que sus dueños no conocen."
   - question: "¿Cómo manejas la consistencia eventual entre apps?"
-    answer: "Decides, por cada pedazo de datos, qué tan desactualizado se le permite estar, y diseñas la UI para ser honesta al respecto. Para la mayoría de los datos entre apps, segundos o minutos de retraso están bien. Donde no — permisos, por ejemplo — no copias los datos para nada; le preguntas al dueño en el momento del request. El error es fingir que las copias siempre están al día."
+    answer: "Decides, por cada pedazo de datos, qué tan desactualizado se le permite estar, y diseñas la UI para ser honesta al respecto. Para la mayoría de los datos entre apps, segundos o minutos de retraso están bien. Donde no (permisos, por ejemplo) no copias los datos para nada; le preguntas al dueño en el momento del request. El error es fingir que las copias siempre están al día."
 relatedPosts: ["scalable-microservices-architecture", "multi-tenant-saas-architecture", "api-design-lessons-learned"]
 ---
 
@@ -24,11 +24,11 @@ La consulta habría sido de cinco líneas. Sabía exactamente cuál contenedor. 
 
 En cambio, escribí un endpoint en la app dueña, agregué un método a su cliente, escribí una prueba para el contrato, e hice que la app consumidora lo llamara. Me tomó la tarde. Recuerdo estar levemente molesto con una regla que yo mismo había ayudado a escribir.
 
-Unos meses después, la app dueña cambió cómo guardaba ese estado — dividió un campo en dos, por buenas razones. Nada se rompió en la otra app. Nadie tuvo que coordinar nada. El equipo dueño actualizó su endpoint para seguir devolviendo la misma forma, y eso fue todo. Ese es el momento en que la regla dejó de sentirse como burocracia para mí.
+Unos meses después, la app dueña cambió cómo guardaba ese estado: dividió un campo en dos, por buenas razones. Nada se rompió en la otra app. Nadie tuvo que coordinar nada. El equipo dueño actualizó su endpoint para seguir devolviendo la misma forma, y eso fue todo. Ese es el momento en que la regla dejó de sentirse como burocracia para mí.
 
 ## La Regla
 
-GreyMatter 3.0 es la columna vertebral de plataforma detrás de más de diecisiete apps verticales de IA en TheGreyMatter.ai — DueDiligence9, Forecast9, Contracts9, Culture9, OrgDesign9, Pipeline9, SupplyChain9, Board9, y otras. Comparten mucho: un servicio de autenticación con OAuth SSO y JWKS, un servicio central de archivos, un servicio de comunicaciones, un servicio de conectores para CRMs y sistemas contables.
+GreyMatter 3.0 es la columna vertebral de plataforma detrás de más de diecisiete apps verticales de IA en TheGreyMatter.ai: DueDiligence9, Forecast9, Contracts9, Culture9, OrgDesign9, Pipeline9, SupplyChain9, Board9, y otras. Comparten mucho: un servicio de autenticación con OAuth SSO y JWKS, un servicio central de archivos, un servicio de comunicaciones, un servicio de conectores para CRMs y sistemas contables.
 
 Lo que no comparten es una base de datos. La regla de federación es corta:
 
@@ -77,7 +77,7 @@ Nada de eso es imaginario. Si eres un equipo construyendo un producto, probablem
 
 La regla no se vuelve más fácil de seguir. Se vuelve más fácil de justificar, que es distinto.
 
-La tentación aparece en una forma muy consistente. Alguien — a menudo yo — tiene una fecha límite y una necesidad perfectamente razonable. Los datos están justo ahí. El SDK puede conectarse a cualquier cuenta de Cosmos a la que la identidad tenga acceso. Y el argumento siempre es el mismo: "Es solo lectura. No estoy cambiando nada. ¿Qué daño hace?"
+La tentación aparece en una forma muy consistente. Alguien, a menudo yo, tiene una fecha límite y una necesidad perfectamente razonable. Los datos están justo ahí. El SDK puede conectarse a cualquier cuenta de Cosmos a la que la identidad tenga acceso. Y el argumento siempre es el mismo: "Es solo lectura. No estoy cambiando nada. ¿Qué daño hace?"
 
 El daño es que una lectura sigue siendo una dependencia. En el momento en que una app lee el contenedor de otra, el esquema de ese contenedor ya no es propiedad de su equipo. No pueden renombrar un campo, cambiar una partition key, dividir un contenedor, o migrar la forma de un documento sin romper a un consumidor que quizás ni saben que existe. Una consulta de solo lectura es una promesa de solo escritura que hiciste en nombre de otro.
 
@@ -116,7 +116,7 @@ Cada app envía en su propio calendario. Una migración en Contracts9 no necesit
 
 ### 2. Radio de impacto contenido
 
-Cuando algo sale mal en la capa de datos de una app — una mala migración, una consulta desbocada que se come el presupuesto de throughput, un hot spot de partición — se queda en esa app. Los requests de otras apps hacia ella pueden fallar o ponerse lentos, pero fallan en un límite de API donde pueden hacer timeout, reintentar o degradarse con gracia. No descubren que sus propias consultas están siendo limitadas porque un vecino agotó una base de datos compartida. Escribí más sobre diseñar para fallas parciales en [arquitectura de microservicios escalables](/es/blog/scalable-microservices-architecture); la federación es lo que hace posible la falla parcial en primer lugar.
+Cuando algo sale mal en la capa de datos de una app (una mala migración, una consulta desbocada que se come el presupuesto de throughput, un hot spot de partición) se queda en esa app. Los requests de otras apps hacia ella pueden fallar o ponerse lentos, pero fallan en un límite de API donde pueden hacer timeout, reintentar o degradarse con gracia. No descubren que sus propias consultas están siendo limitadas porque un vecino agotó una base de datos compartida. Escribí más sobre diseñar para fallas parciales en [arquitectura de microservicios escalables](/es/blog/scalable-microservices-architecture); la federación es lo que hace posible la falla parcial en primer lugar.
 
 ### 3. Propiedad clara
 
@@ -124,7 +124,7 @@ Cada pedazo de datos tiene un dueño. Si el estado de un deal está mal, hay exa
 
 ### 4. Seguridad que sigue a los datos
 
-Esta no la esperaba. Como cada lectura pasa por la API de la app dueña, cada lectura también pasa por la autorización de la app dueña — RBAC a nivel de deal y a nivel de empresa, log de auditoría en cada mutación. Una base de datos compartida habría necesitado que cada consumidor reimplementara esas verificaciones correctamente. La federación significa que las verificaciones viven en un solo lugar, junto a los datos.
+Esta no la esperaba. Como cada lectura pasa por la API de la app dueña, cada lectura también pasa por la autorización de la app dueña: RBAC a nivel de deal y a nivel de empresa, log de auditoría en cada mutación. Una base de datos compartida habría necesitado que cada consumidor reimplementara esas verificaciones correctamente. La federación significa que las verificaciones viven en un solo lugar, junto a los datos.
 
 <Callout type="tip" title="La API es donde vive la autorización">
 En una plataforma multi-app, el argumento más fuerte para la federación no es la pureza arquitectónica. Es que la API de la app dueña es el único lugar que entiende completamente quién puede ver qué. Cada atajo alrededor de esa API es un atajo alrededor de esas reglas.
@@ -136,7 +136,7 @@ Prometí los costos reales, así que aquí están sin barniz.
 
 ### Duplicación
 
-A veces una app necesita datos de otra app con suficiente frecuencia como para que llamar a una API cada vez sea un desperdicio o demasiado lento. En esos casos guarda una copia local — una proyección — de las partes que necesita.
+A veces una app necesita datos de otra app con suficiente frecuencia como para que llamar a una API cada vez sea un desperdicio o demasiado lento. En esos casos guarda una copia local, una proyección, de las partes que necesita.
 
 Esa copia es duplicación, y la duplicación tiene que ser administrada. Las reglas que usamos:
 
@@ -188,7 +188,7 @@ Si estuviera empezando una plataforma multi-app mañana, haría algunas cosas an
 
 Si tuviera que comprimir todo en una oración: **una base de datos compartida es un esquema compartido, y un esquema compartido es una reunión a la que vas a tener que asistir para siempre.**
 
-La federación cambia la velocidad de la consulta de cinco líneas por la libertad de cambiar tus propios datos sin pedirle permiso a nadie. En un sistema pequeño, ese intercambio a menudo no vale la pena. En un ecosistema de diecisiete y más apps moviéndose a velocidades distintas, construido sobre una capa compartida de identidad y archivos, es lo que mantiene a cada app enviable, a cada falla contenida, y a cada pedazo de datos con un dueño que de verdad puede arreglarlo. Los costos — duplicación y retraso — son reales, pero son costos visibles para los que puedes diseñar. Los costos de una base de datos compartida son invisibles hasta que llegan todos al mismo tiempo.
+La federación cambia la velocidad de la consulta de cinco líneas por la libertad de cambiar tus propios datos sin pedirle permiso a nadie. En un sistema pequeño, ese intercambio a menudo no vale la pena. En un ecosistema de diecisiete y más apps moviéndose a velocidades distintas, construido sobre una capa compartida de identidad y archivos, es lo que mantiene a cada app enviable, a cada falla contenida, y a cada pedazo de datos con un dueño que de verdad puede arreglarlo. Los costos, duplicación y retraso, son reales, pero son costos visibles para los que puedes diseñar. Los costos de una base de datos compartida son invisibles hasta que llegan todos al mismo tiempo.
 
 ---
 

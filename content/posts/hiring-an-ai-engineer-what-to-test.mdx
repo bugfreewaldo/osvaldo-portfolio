@@ -142,7 +142,7 @@ Six separate interview rounds for six skills is too much. The good news is that 
 Here is the format I like. Give the candidate a small repository with an LLM feature that works sometimes. For example, a function that extracts structured fields from customer emails: the order number, the request type, and whether it is urgent. Include a tiny eval set, maybe ten or fifteen cases, with a few that currently fail.
 
 ```python
-# feature.py — intentionally flawed starting point
+# feature.py - intentionally flawed starting point
 def classify_email(email: str) -> dict:
     prompt = f"Read this email and tell me the order number, request type, and urgency.\n\n{email}"
     response = call_model(prompt)          # free text, no schema
@@ -150,7 +150,7 @@ def classify_email(email: str) -> dict:
 ```
 
 ```python
-# evals/cases.py — a tiny eval set, a few cases currently fail
+# evals/cases.py - a tiny eval set, a few cases currently fail
 CASES = [
     {"id": "basic-refund", "email": "Order 48213, I want a refund.",
      "expect": {"order_id": "48213", "type": "refund", "urgent": False}},

@@ -1,6 +1,6 @@
 ---
 title: "Envelope Encryption for Documents an AI Has to Read"
-description: "Every document in GreyMatter's central file service is encrypted with AES-256-GCM envelope encryption — per-file data keys wrapped by Key Vault keys. And yet the AI pipelines have to read those documents to do their job. This is how I decide where plaintext is allowed to exist, for how long, what the LLM call is allowed to log, how rotation works without re-encrypting the world, and why I decrypt at the edge of the extraction step and nowhere else."
+description: "Every document in GreyMatter's central file service is encrypted with AES-256-GCM envelope encryption: per-file data keys wrapped by Key Vault keys. And yet the AI pipelines have to read those documents to do their job. This is how I decide where plaintext is allowed to exist, for how long, what the LLM call is allowed to log, how rotation works without re-encrypting the world, and why I decrypt at the edge of the extraction step and nowhere else."
 date: 2026-06-02
 published: true
 category: "Security"
@@ -27,7 +27,7 @@ That is the real problem with documents an AI has to read. Encryption at rest is
 
 ## The Setup: Envelope Encryption in the File Service
 
-At TheGreyMatter.ai, the GreyMatter 3.0 platform sits behind more than seventeen vertical AI apps — DueDiligence9, Contracts9, Forecast9, Board9 and the rest. None of them store files on their own. They all go through a central file service, and that service encrypts every document with envelope encryption.
+At TheGreyMatter.ai, the GreyMatter 3.0 platform sits behind more than seventeen vertical AI apps: DueDiligence9, Contracts9, Forecast9, Board9 and the rest. None of them store files on their own. They all go through a central file service, and that service encrypts every document with envelope encryption.
 
 If you have not met the pattern, it is two layers of keys:
 
@@ -50,7 +50,7 @@ If you have not met the pattern, it is two layers of keys:
    └──────────────────────────────┘
 ```
 
-Each file gets a fresh random data key. That key encrypts the file locally with AES-256-GCM, which gives you confidentiality and integrity in one pass — if anyone flips a bit in the ciphertext, decryption fails instead of returning garbage. Then the data key itself is sent to Key Vault to be wrapped by the key-encryption key, and only the wrapped version is stored.
+Each file gets a fresh random data key. That key encrypts the file locally with AES-256-GCM, which gives you confidentiality and integrity in one pass: if anyone flips a bit in the ciphertext, decryption fails instead of returning garbage. Then the data key itself is sent to Key Vault to be wrapped by the key-encryption key, and only the wrapped version is stored.
 
 The master key never enters application memory. A leaked data key exposes one file. A leaked blob container exposes a pile of ciphertext and a pile of wrapped keys that are useless without Key Vault access.
 
@@ -115,12 +115,12 @@ export async function decryptFile(
 
 Two details in there matter more than they look.
 
-The **additional authenticated data** binds the ciphertext to its context — tenant and file identifier. If someone copies an encrypted blob from one tenant's record into another's, decryption fails, because the AAD no longer matches. It costs one line and closes a whole category of confused-deputy bugs.
+The **additional authenticated data** binds the ciphertext to its context: tenant and file identifier. If someone copies an encrypted blob from one tenant's record into another's, decryption fails, because the AAD no longer matches. It costs one line and closes a whole category of confused-deputy bugs.
 
 The **`kekId`** records which version of the master key wrapped this data key. That is what makes rotation cheap, which I will get to.
 
 <Callout type="info" title="GCM nonces are not optional">
-AES-GCM is only safe if you never reuse an IV with the same key. With a fresh random data key per file, that risk mostly disappears — but if you ever re-encrypt a file with its existing data key, generate a new IV. Reusing one is not a small weakness. It breaks both confidentiality and integrity.
+AES-GCM is only safe if you never reuse an IV with the same key. With a fresh random data key per file, that risk mostly disappears, but if you ever re-encrypt a file with its existing data key, generate a new IV. Reusing one is not a small weakness. It breaks both confidentiality and integrity.
 </Callout>
 
 So far, this is textbook. Now the AI shows up.
@@ -164,7 +164,7 @@ My answer is that plaintext is allowed to exist in exactly one place: inside the
 
 The event that travels between stages carries a file identifier, a tenant identifier, and a version. Never content. If a queue gets inspected, replayed, or dead-lettered, there is nothing sensitive in it.
 
-The extraction step's output — the extracted text, the structured fields — is itself sensitive, so it goes back through the file service and gets its own envelope. The analysis step decrypts it, calls the model, and encrypts the result. Each stage opens the envelope, does one job, and seals it again.
+The extraction step's output (the extracted text, the structured fields) is itself sensitive, so it goes back through the file service and gets its own envelope. The analysis step decrypts it, calls the model, and encrypts the result. Each stage opens the envelope, does one job, and seals it again.
 
 Is this slower than passing text through queues? A little. One extra Key Vault unwrap per stage, and you can cache unwrapped data keys in memory for a short window if it matters. In practice the model call dwarfs all of it. I would trade those milliseconds for a pipeline where a dead-letter queue is boring every single time.
 
@@ -227,7 +227,7 @@ When the key-encryption key rotates in Key Vault, nothing about the encrypted fi
 
 Re-wrapping a 32-byte key is fast. Re-encrypting a large document library would be a project. And because each record stores its `kekId`, the job is resumable and safe to run alongside live traffic: old versions stay enabled for unwrap until the job confirms nothing references them anymore, and only then are they disabled.
 
-Rotating the data keys themselves — actually re-encrypting a file — is a separate, rarer operation. I reserve it for when a specific file's key might have been exposed, not as a routine.
+Rotating the data keys themselves, actually re-encrypting a file, is a separate, rarer operation. I reserve it for when a specific file's key might have been exposed, not as a routine.
 
 ## Rule 5: Plaintext Has a Lifetime, and You Should Know It
 
@@ -243,7 +243,7 @@ That also connects to the derived data. The extracted text and the AI analysis a
 
 Since I promised candor: my first version of this pipeline passed extracted text through the queue. It was faster to build, the payloads were small, and it worked fine in testing. I only rebuilt it after I sat down and listed every place a single document's content could end up. The list had nine entries. Only one of them was encrypted.
 
-That exercise — list every place plaintext can exist — is the most useful thing in this post. It takes an hour, and the first time you do it the result will probably embarrass you a little. Mine did.
+That exercise, list every place plaintext can exist, is the most useful thing in this post. It takes an hour, and the first time you do it the result will probably embarrass you a little. Mine did.
 
 ## The Throughline
 

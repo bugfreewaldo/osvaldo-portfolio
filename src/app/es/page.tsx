@@ -3,12 +3,12 @@ import Home from "@/app/components/Home";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Osvaldo Restrepo — CTO e ingeniero de IA (LLMs, agentes de IA, IA de voz)",
+    absolute: "Osvaldo Restrepo | CTO e ingeniero de IA (LLMs, agentes de IA, IA de voz)",
   },
   description:
-    "Portafolio de Osvaldo (Waldo) Restrepo — CTO e ingeniero de IA en Panamá, especializado en LLMs, sistemas RAG, agentes de voz con IA y ML en producción. Construyo sistemas inteligentes que resuelven problemas reales.",
+    "Portafolio de Osvaldo (Waldo) Restrepo, CTO e ingeniero de IA en Panamá, especializado en LLMs, sistemas RAG, agentes de voz con IA y ML en producción. Construyo sistemas inteligentes que resuelven problemas reales.",
   openGraph: {
-    title: "Osvaldo Restrepo — CTO e ingeniero de IA",
+    title: "Osvaldo Restrepo | CTO e ingeniero de IA",
     description:
       "Construyo sistemas de IA en producción: LLMs, RAG, agentes de voz y automatización inteligente. Proyectos reales con impacto medible.",
     url: "/es",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Osvaldo Restrepo — Ingeniero de IA",
+    title: "Osvaldo Restrepo | Ingeniero de IA",
     description:
       "Construyo sistemas de IA en producción: LLMs, RAG, agentes de voz y automatización inteligente.",
     images: ["/og.png"],

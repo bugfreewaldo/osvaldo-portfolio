@@ -17,7 +17,7 @@ type Project = {
   impact?: string[];        // Human-readable impact statements
   stack: string[];
   links?: { label: string; href: string }[];
-  /** Live deployment is private (client/NDA) — show a stub instead of a link. */
+  /** Live deployment is private (client/NDA) - show a stub instead of a link. */
   nda?: boolean;
   gradient: string;
 };
@@ -610,7 +610,7 @@ const DATA: Record<string, Project> = {
     approach: [
       "Mapeo de la red de proveedores, logística y distribución con visualización de dependencias en tiempo real",
       "Seguimiento de KPIs de desempeño y benchmarking frente a referencias de la industria",
-      "Detección de cuellos de botella que identifica los 2–3 nodos cuya falla tendría el mayor efecto en cascada",
+      "Detección de cuellos de botella que identifica los 2-3 nodos cuya falla tendría el mayor efecto en cascada",
       "Mapeo de vulnerabilidades y riesgos (geográficos, de proveedor único, financieros) junto con modelado de escenarios de optimización",
       "Colaboración en tiempo real mediante Socket.io para talleres de evaluación entre áreas",
     ],
@@ -998,7 +998,7 @@ export default function ProjectPageEs({ params }: { params: Promise<{ slug: stri
           >
             <div className="inline-flex flex-wrap items-center gap-3 px-5 py-3 rounded-xl border border-dashed border-zinc-300 dark:border-zinc-600 text-zinc-600 dark:text-zinc-400">
               <Lock className="w-4 h-4" />
-              <span className="font-medium">Despliegue privado — bajo NDA</span>
+              <span className="font-medium">Despliegue privado: bajo NDA</span>
               <span className="text-sm text-zinc-600 dark:text-zinc-400">Demo y código disponibles bajo solicitud.</span>
             </div>
           </motion.section>

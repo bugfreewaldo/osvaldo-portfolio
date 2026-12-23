@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 const caseStudies = [
   {
     slug: "mila-neonatal-llm",
-    title: "MILA — Neonatal LLM Assistant",
+    title: "MILA: Neonatal LLM Assistant",
     client: "Hospital System (Panama)",
     duration: "4 months",
     category: "Healthcare AI",
@@ -35,7 +35,7 @@ const caseStudies = [
       "Built a RAG pipeline over hospital policies and protocols using LangChain + Pinecone",
       "Created a simple clinician interface for drafting messages with automatic clarity checks",
       "Implemented role-based access with full audit trails for healthcare compliance",
-      "Added a mandatory human approval step — no fully automated patient communication",
+      "Added a mandatory human approval step, no fully automated patient communication",
     ],
     results: [
       { metric: "42%", label: "Faster update writing", icon: Clock },
@@ -45,21 +45,21 @@ const caseStudies = [
     ],
     stack: ["Python", "LangChain", "Pinecone", "FastAPI", "OpenAI", "PostgreSQL", "Next.js"],
     lesson:
-      "The biggest challenge wasn't the AI — it was earning trust from clinicians who were skeptical about AI touching patient communication. The mandatory human approval step was the key to adoption.",
+      "The biggest challenge wasn't the AI, it was earning trust from clinicians who were skeptical about AI touching patient communication. The mandatory human approval step was the key to adoption.",
   },
   {
     slug: "ai-voice-agent",
-    title: "Voice Agent — Shining Image",
+    title: "Voice Agent: Shining Image",
     client: "Shining Image of Texas (Small Business)",
     duration: "3 months",
     category: "Voice AI",
     gradient: "from-accent to-accent-soft",
     problem:
-      "A window cleaning business was losing 30-40% of calls to voicemail — callers during jobs, after hours, and weekends just called the next company. Every missed call was $200-500 in lost revenue.",
+      "A window cleaning business was losing 30-40% of calls to voicemail: callers during jobs, after hours, and weekends just called the next company. Every missed call was $200-500 in lost revenue.",
     approach: [
       "Built a Twilio-based voice agent that answers calls like a real receptionist",
       "Trained on service FAQs, pricing, and availability using a custom knowledge base",
-      "Added real booking capability — the AI actually schedules appointments, not just takes messages",
+      "Added real booking capability: the AI actually schedules appointments, not just takes messages",
       "Implemented smart handoff: complex or emotional calls transfer to humans with full context",
     ],
     results: [
@@ -70,11 +70,11 @@ const caseStudies = [
     ],
     stack: ["Python", "Twilio", "Whisper", "GPT-4", "ElevenLabs", "WebSockets", "PostgreSQL"],
     lesson:
-      "The 'smart handoff' was the most important feature. Knowing WHEN to transfer to a human — detecting frustration, complex questions, or high-value opportunities — made the difference between a useful tool and an annoying robot.",
+      "The 'smart handoff' was the most important feature. Knowing WHEN to transfer to a human (detecting frustration, complex questions, or high-value opportunities) made the difference between a useful tool and an annoying robot.",
   },
   {
     slug: "stripe-qb-reconcile",
-    title: "Reconciler — Stripe to QuickBooks",
+    title: "Reconciler: Stripe to QuickBooks",
     client: "Shining Image of Texas",
     duration: "2 months",
     category: "Automation",

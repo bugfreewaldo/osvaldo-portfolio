@@ -32,7 +32,7 @@ Esto es lo que esa decisión realmente nos compró, y lo que cambiaría si lo hi
 
 La plataforma usa un servicio compartido de OAuth SSO, y cada app confía en la misma capa de identidad. En la web, ese flujo está bien entendido. En un teléfono, tiene algunas reglas que son fáciles de romper y caras de hacer mal.
 
-La primera regla: no corras la página de login dentro de tu propio web view embebido. El usuario no puede verificar dónde está escribiendo su contraseña, tu app técnicamente puede ver todo lo que pasa en esa vista, y muchos proveedores de identidad lo desaconsejan activamente o lo bloquean. La respuesta nativa de la plataforma es la sesión de autenticación del sistema — `ASWebAuthenticationSession` en iOS y Custom Tabs en Android — que muestra una superficie de navegador real en la que el usuario puede confiar y le devuelve el control a la app a través de una redirección.
+La primera regla: no corras la página de login dentro de tu propio web view embebido. El usuario no puede verificar dónde está escribiendo su contraseña, tu app técnicamente puede ver todo lo que pasa en esa vista, y muchos proveedores de identidad lo desaconsejan activamente o lo bloquean. La respuesta nativa de la plataforma es la sesión de autenticación del sistema, `ASWebAuthenticationSession` en iOS y Custom Tabs en Android, que muestra una superficie de navegador real en la que el usuario puede confiar y le devuelve el control a la app a través de una redirección.
 
 La segunda regla: las apps móviles son clientes públicos. No pueden guardar un client secret, porque cualquier cosa que vaya en el binario se puede extraer. Para eso existe PKCE. La app genera un secreto de un solo uso, envía solo su hash cuando inicia el flujo, y demuestra que tiene el original al intercambiar el código por tokens. Un atacante que intercepte la redirección obtiene un código que no puede usar.
 
@@ -73,7 +73,7 @@ La tercera regla: los tokens viven en el almacenamiento seguro de la plataforma.
 Correr tu inicio de sesión OAuth dentro de un web view dentro de la app entrena a los usuarios a escribir credenciales en una superficie que no pueden verificar, y le da acceso a ellas a tu propia app. Usa la sesión de autenticación del sistema, usa PKCE porque una app móvil no puede guardar un secreto, y pon los tokens en el Keychain o el Keystore. Esas tres reglas cubren la mayoría de los errores de autenticación móvil que he visto.
 </Callout>
 
-El trabajo del SDK cliente que describí en [el SDK es la API real](/es/blog/sdk-is-the-real-api) también importó aquí. Los clientes móviles siguen las mismas reglas que el SDK web hace cumplir — refrescar antes de la expiración, un refresco a la vez, un conjunto cerrado de errores de autenticación — solo que implementadas de forma nativa. El mismo contrato, otro lenguaje.
+El trabajo del SDK cliente que describí en [el SDK es la API real](/es/blog/sdk-is-the-real-api) también importó aquí. Los clientes móviles siguen las mismas reglas que el SDK web hace cumplir (refrescar antes de la expiración, un refresco a la vez, un conjunto cerrado de errores de autenticación) solo que implementadas de forma nativa. El mismo contrato, otro lenguaje.
 
 ## 2. En un Teléfono, el Stream No Es la Fuente de Verdad
 
@@ -172,7 +172,7 @@ Las plataformas nativas hacen esto más fácil que los wrappers, porque la detec
 
 Ir nativo fue la decisión correcta. No fue gratis, y cometí errores en el camino que evitaría si empezara de nuevo.
 
-**Generar los modelos de la API a partir de un solo contrato, desde el primer día.** Al principio, los modelos en Swift, los modelos en Kotlin y los tipos de TypeScript para los mismos objetos de la API se escribieron a mano, tres veces. Se desviaron. Un campo se volvió opcional en el servidor y un cliente se cayó al decodificarlo. El arreglo — generar los modelos del cliente a partir de un solo contrato de API — debió ser el punto de partida, no un proyecto de limpieza.
+**Generar los modelos de la API a partir de un solo contrato, desde el primer día.** Al principio, los modelos en Swift, los modelos en Kotlin y los tipos de TypeScript para los mismos objetos de la API se escribieron a mano, tres veces. Se desviaron. Un campo se volvió opcional en el servidor y un cliente se cayó al decodificarlo. El arreglo, generar los modelos del cliente a partir de un solo contrato de API, debió ser el punto de partida, no un proyecto de limpieza.
 
 **Enviar menos pantallas, más profundas.** La tentación con los clientes nativos es la paridad: todo lo que hace la app web, el teléfono también debería hacerlo. Es una trampa. El móvil es donde la gente revisa resultados, aprueba cosas y recibe notificaciones, no donde construye dashboards complejos. Un número pequeño de flujos móviles excelentes le gana a un espejo completo de la app web con cada pantalla a medio terminar.
 
@@ -181,7 +181,7 @@ Ir nativo fue la decisión correcta. No fue gratis, y cometí errores en el cami
 **Meter los clientes móviles en la compuerta de releases.** Las apps web tenían pruebas automatizadas que controlaban los releases; los clientes móviles se probaban más a mano. Cambios del backend que técnicamente eran compatibles ocasionalmente rompían una ruta de decodificación en móvil. Pruebas de contrato que corran contra los modelos móviles en cada cambio del backend los habrían atrapado antes que cualquier usuario.
 
 <Callout type="info" title="Lo nativo es un compromiso, no una funcionalidad">
-Elegir clientes nativos significa mantener dos codebases más con sus propias herramientas, procesos de revisión y releases en las tiendas. Vale la pena cuando los problemas difíciles — autenticación, trabajo de IA de larga duración, notificaciones, offline — son centrales para el producto. Si no lo son, un wrapper genuinamente puede ser el intercambio correcto. Decide según dónde viven tus problemas difíciles.
+Elegir clientes nativos significa mantener dos codebases más con sus propias herramientas, procesos de revisión y releases en las tiendas. Vale la pena cuando los problemas difíciles (autenticación, trabajo de IA de larga duración, notificaciones, offline) son centrales para el producto. Si no lo son, un wrapper genuinamente puede ser el intercambio correcto. Decide según dónde viven tus problemas difíciles.
 </Callout>
 
 ## El Hilo

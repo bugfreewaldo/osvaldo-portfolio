@@ -46,7 +46,7 @@ const noBs = [
   "Prometer de más y entregar de menos",
   "Meter IA solo por meter IA",
   "Desaparecer semanas sin dar noticias",
-  "Entregar y desaparecer — yo me quedo",
+  "Entregar y desaparecer: yo me quedo",
   "Cobrarte investigación que no necesitas",
   "Esconderme detrás de tecnicismos cuando algo sale mal",
 ];
@@ -58,7 +58,7 @@ const deliverables = [
   "Documentación de entrega clara al terminar",
   "Soporte on-call en lanzamientos críticos",
   "Estimaciones de tiempo honestas (con margen para la realidad)",
-  "Acceso directo — sin account managers de por medio",
+  "Acceso directo, sin account managers de por medio",
 ];
 
 // Process phases - simplified and friendly
@@ -79,7 +79,7 @@ const phases = [
     icon: Code,
     step: "02",
     title: "Construir algo real, rápido",
-    description: "En 1-2 semanas tendrás algo funcionando para probar. No un PowerPoint — software de verdad.",
+    description: "En 1-2 semanas tendrás algo funcionando para probar. No un PowerPoint, software de verdad.",
     details: [
       "Versión mínima viable de la funcionalidad principal",
       "Puedes usarlo, probarlo y romperlo",
@@ -359,11 +359,11 @@ export default function ProcessPageEs() {
                 </h3>
                 <p className="text-zinc-600 dark:text-zinc-400 mt-3">
                   Seamos realistas: soy ingeniero de IA. Claro que uso IA en mi flujo de trabajo.
-                  Copilot, Claude, GPT — están en mi caja de herramientas todos los días. Sería absurdo no hacerlo.
+                  Copilot, Claude, GPT: están en mi caja de herramientas todos los días. Sería absurdo no hacerlo.
                 </p>
                 <p className="text-zinc-600 dark:text-zinc-400 mt-3">
                   <strong className="text-zinc-900 dark:text-white">Qué significa esto para ti:</strong> Trabajas con alguien que sabe aprovechar estas herramientas
-                  para avanzar más rápido sin sacrificar calidad. No copio y pego a ciegas lo que genera la IA —
+                  para avanzar más rápido sin sacrificar calidad. No copio y pego a ciegas lo que genera la IA:
                   reviso, pruebo y asumo total responsabilidad por cada línea de código que sale a producción.
                 </p>
                 <div className="mt-6 grid sm:grid-cols-2 gap-4">
@@ -398,7 +398,7 @@ export default function ProcessPageEs() {
                 </div>
                 <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-6 pt-4 border-t border-zinc-200 dark:border-zinc-700">
                   Si buscas a alguien que finja que la IA no existe, no soy la persona indicada.
-                  Pero si quieres a alguien que sepa usarla <em>bien</em> para darte resultados más rápido — hablemos.
+                  Pero si quieres a alguien que sepa usarla <em>bien</em> para darte resultados más rápido: hablemos.
                 </p>
               </div>
             </div>

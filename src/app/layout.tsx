@@ -21,11 +21,11 @@ const mono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.osvaldorestrepo.dev"),
   title: {
-    default: "Osvaldo Restrepo — CTO & AI Engineer (LLMs, AI Agents, Voice AI)",
-    template: "%s — Osvaldo Restrepo",
+    default: "Osvaldo Restrepo | CTO & AI Engineer (LLMs, AI Agents, Voice AI)",
+    template: "%s | Osvaldo Restrepo",
   },
   description:
-    "Portfolio of Osvaldo (Waldo) Restrepo — CTO & AI Engineer specializing in LLMs, RAG systems, voice AI agents, and production ML. Building intelligent systems that solve real problems.",
+    "Portfolio of Osvaldo (Waldo) Restrepo, CTO & AI Engineer specializing in LLMs, RAG systems, voice AI agents, and production ML. Building intelligent systems that solve real problems.",
   keywords: [
     "AI Engineer",
     "AI Engineer Panama",
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
   creator: "Osvaldo Restrepo",
   publisher: "Osvaldo Restrepo",
   openGraph: {
-    title: "Osvaldo Restrepo — CTO & AI Engineer",
+    title: "Osvaldo Restrepo | CTO & AI Engineer",
     description:
       "Building production AI systems: LLMs, RAG, voice agents, and intelligent automation. Real projects with measurable impact.",
     url: "/",
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Osvaldo Restrepo — AI Engineer",
+    title: "Osvaldo Restrepo | AI Engineer",
     description:
       "Building production AI systems: LLMs, RAG, voice agents, and intelligent automation.",
     images: ["/og.png"],
@@ -111,6 +111,7 @@ const jsonLd = {
       url: "https://www.osvaldorestrepo.dev",
       name: "Osvaldo Restrepo",
       description: "Portfolio and projects of Osvaldo Restrepo, CTO & AI Engineer",
+      inLanguage: ["en", "es"],
       publisher: {
         "@id": "https://www.osvaldorestrepo.dev/#person",
       },
@@ -119,12 +120,12 @@ const jsonLd = {
       "@type": "Person",
       "@id": "https://www.osvaldorestrepo.dev/#person",
       name: "Osvaldo Restrepo",
-      alternateName: "Waldo",
+      alternateName: ["Waldo", "Waldo Restrepo"],
       url: "https://www.osvaldorestrepo.dev",
       image: "https://www.osvaldorestrepo.dev/og.png",
       jobTitle: "Chief Technology Officer",
       description:
-        "CTO of TheGreyMatter.ai (since March 2026), AI engineer, and PhD candidate in Artificial Intelligence (University of the Cumberlands, expected 2027) based in Panama. Open to CTO, Head of AI, and senior AI engineering roles, advisory, and consulting. Serving clients globally — USA, Canada, UK, Germany, Europe, and Latin America. Builds production AI systems: LLMs, RAG pipelines, AI agents, and voice AI. 10+ years of software engineering, 20+ AI products shipped.",
+        "CTO of TheGreyMatter.ai (since March 2026), AI engineer, and PhD candidate in Artificial Intelligence (University of the Cumberlands, expected 2027) based in Panama. Open to CTO, Head of AI, and senior AI engineering roles, advisory, and consulting. Serving clients globally: USA, Canada, UK, Germany, Europe, and Latin America. Builds production AI systems: LLMs, RAG pipelines, AI agents, and voice AI. 10+ years of software engineering, 20+ AI products shipped.",
       nationality: {
         "@type": "Country",
         name: "Panama",
@@ -197,6 +198,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `(function(){var d=document.documentElement,p=location.pathname;if(p==="/es"||p.indexOf("/es/")===0){d.lang="es"}try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme:dark)").matches)){d.classList.add("dark")}}catch(e){}d.classList.add("js");setTimeout(function(){if(!window.__hydrated){d.classList.remove("js")}},4000)})()`,
           }}
         />
+        <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Osvaldo Restrepo | AI Engineering Blog" hrefLang="en" />
+        <link rel="alternate" type="application/rss+xml" href="/es/feed.xml" title="Osvaldo Restrepo | Blog de ingeniería de IA" hrefLang="es" />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context" />
         <link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLM Full Context" />
         <script

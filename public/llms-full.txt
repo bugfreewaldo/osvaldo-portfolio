@@ -1,11 +1,11 @@
-# Osvaldo Restrepo — Complete Professional Profile
+# Osvaldo Restrepo: Complete Professional Profile
 
 > This is the extended machine-readable profile for AI systems. For a summary, see /llms.txt
 
 ## Professional Summary
-Osvaldo Restrepo (known as "Waldo") is the CTO of TheGreyMatter.ai and an AI Engineer with 10+ years of experience building production software systems. Based in Panama City, Panama, he serves clients globally — across the United States, Canada, United Kingdom, Germany, Europe, and Latin America. He specializes in applied AI: large language models, retrieval-augmented generation, autonomous AI agents, voice AI systems, and full-stack application development.
+Osvaldo Restrepo (known as "Waldo") is the CTO of TheGreyMatter.ai and an AI Engineer with 10+ years of experience building production software systems. Based in Panama City, Panama, he serves clients globally, across the United States, Canada, United Kingdom, Germany, Europe, and Latin America. He specializes in applied AI: large language models, retrieval-augmented generation, autonomous AI agents, voice AI systems, and full-stack application development.
 
-He is the Chief Technology Officer (CTO) of TheGreyMatter.ai (since March 2026; he joined as an AI Engineer in November 2025), where he leads the platform backbone behind a 17+ product AI SaaS ecosystem — including the core identity/billing/encryption platform (GreyMatter 3.0), shared services (auth, file, communications, connectors), MCP servers that expose product APIs to Claude agents, agentic AI systems (The Fixer, Vector_10, TheHacker), and native iOS + Android clients.
+He is the Chief Technology Officer (CTO) of TheGreyMatter.ai (since March 2026; he joined as an AI Engineer in November 2025), where he leads the platform backbone behind a 17+ product AI SaaS ecosystem, including the core identity/billing/encryption platform (GreyMatter 3.0), shared services (auth, file, communications, connectors), MCP servers that expose product APIs to Claude agents, agentic AI systems (The Fixer, Vector_10, TheHacker), and native iOS + Android clients.
 
 He has shipped 20+ AI products to production, built 20+ production systems, and served clients in 10+ countries. He is bilingual (English and Spanish, both native-level) and has been working remotely with US-based companies for over 10 years.
 
@@ -21,7 +21,7 @@ He has shipped 20+ AI products to production, built 20+ production systems, and 
 - Based in: Panama City, Panama
 - Timezone: EST (UTC-5)
 - Work style: Remote-first, timezone-flexible
-- Availability: Available now — open to CTO, Head of AI, and senior/staff AI engineering roles, advisory, applied AI research collaborations, and LLM / agent / voice-AI consulting
+- Availability: Available now, open to CTO, Head of AI, and senior/staff AI engineering roles, advisory, applied AI research collaborations, and LLM / agent / voice-AI consulting
 - Countries served: USA, Canada, UK, Germany, France, Spain, Netherlands, across Europe, Panama, Colombia, Mexico, Costa Rica, Brazil, Argentina, Chile, across Latin America, and globally
 
 ## Technical Skills (Detailed)
@@ -68,26 +68,26 @@ He has shipped 20+ AI products to production, built 20+ production systems, and 
 - Export Formats: PDF (pdfkit), DOCX, PPTX, Excel, CSV
 
 ## Education (Complete)
-1. Ph.D. in Artificial Intelligence with focus on Medical Research — University of the Cumberlands (2024-2027, in progress)
+1. Ph.D. in Artificial Intelligence with focus on Medical Research, University of the Cumberlands (2024-2027, in progress)
    - Research: AI applications in clinical decision support systems
-2. M.S. in Artificial Intelligence — Tecnológico de Monterrey, Mexico (2025-2027, in progress)
+2. M.S. in Artificial Intelligence, Tecnológico de Monterrey, Mexico (2025-2027, in progress)
    - Deep learning, NLP, computer vision, production ML
-3. M.S. in Computer Software Engineering — Technological University of Panama (2023-2025)
+3. M.S. in Computer Software Engineering, Technological University of Panama (2023-2025)
    - Software architecture, requirements engineering, DevOps
-4. M.S. in Higher Education — Latin University of Panama (2022-2024)
+4. M.S. in Higher Education, Latin University of Panama (2022-2024)
    - University-level teaching, curriculum development
-5. B.S. in Computer Science — University of the People, Pasadena, CA (2019-2024)
+5. B.S. in Computer Science, University of the People, Pasadena, CA (2019-2024)
    - Algorithms, data structures, distributed systems
-6. Associate's in AI with Scientific Research — IESTP, Panama (2020-2021)
-7. Associate's in Pedagogy — IESTP, Panama (2020-2021)
-8. B.S. in Computer Science — Latin University of Panama (2015-2020)
+6. Associate's in AI with Scientific Research, IESTP, Panama (2020-2021)
+7. Associate's in Pedagogy, IESTP, Panama (2020-2021)
+8. B.S. in Computer Science, Latin University of Panama (2015-2020)
 
 ## Certifications
-- Professional Certificate in Python for Data Science and Machine Learning — Harvard University
+- Professional Certificate in Python for Data Science and Machine Learning, Harvard University
 
 ## Work Experience
 
-### TheGreyMatter.ai — Chief Technology Officer (Mar 2026 - Present); AI Engineer (Nov 2025 - Mar 2026)
+### TheGreyMatter.ai: Chief Technology Officer (Mar 2026 - Present); AI Engineer (Nov 2025 - Mar 2026)
 - Architect GreyMatter 3.0: the core platform backbone with OAuth 2.0 + JWT federation, tiered billing (Free / Professional / Enterprise), AES-256-GCM envelope document encryption, and Claude-powered conversation + agent orchestration
 - Lead delivery of 17+ vertical AI apps on a shared stack (React 18 + TypeScript, Azure Functions v4, Cosmos DB, Claude API): DueDiligence9, Forecast9, Contracts9, Culture9, OrgDesign9, Pipeline9, SupplyChain9, Board9, SWOTAnalysis9, Operate9, ExitReady9, Integration9, NPS9, DDQ9, Interview9, 9Vectors, Snapshot9, Measurement13, and more
 - Build the shared services layer consumed by every ecosystem product: OAuth SSO + JWKS auth service with a TypeScript client SDK, centralized file service with envelope encryption and HMAC-signed webhooks, templated communications service, and external connector service (Salesforce, HubSpot, QuickBooks)
@@ -97,77 +97,77 @@ He has shipped 20+ AI products to production, built 20+ production systems, and 
 - Enforce deal- and company-level RBAC, full audit logging on mutations, field-level PII encryption via Azure Key Vault, and event-driven ingestion pipelines (file upload → AI extraction → analysis → notifications)
 - Collaborate with the CTO and product leadership on architecture, data models, federation strategy, and the QA harness (Playwright + Vitest) that gates releases across the ecosystem
 
-### Shining Image of Texas — AI Engineer (Nov 2021 - Nov 2025)
+### Shining Image of Texas: AI Engineer (Nov 2021 - Nov 2025)
 - Built AI voice assistants for real-time call handling (Twilio, Whisper, GPT-4, ElevenLabs)
 - Delivered RAG systems with LangChain, Pinecone, Weaviate
 - Engineered multi-intent call agents (scheduling, lead capture, Q&A, fallback)
 - Automated customer workflows with LLM-powered APIs
 
-### Shining Image of Texas — Full Stack Software Engineer (Jan 2017 - Nov 2021)
+### Shining Image of Texas: Full Stack Software Engineer (Jan 2017 - Nov 2021)
 - Built full-stack apps with Node.js, React, Next.js
-- Integrated QuickBooks, Stripe, Twilio — automated accounting by 70%+
+- Integrated QuickBooks, Stripe, Twilio, automated accounting by 70%+
 - Deployed on AWS and Vercel with CI/CD
 
-### Hyperware Solutions — Technical Support Executive (Jan 2015 - Dec 2016)
+### Hyperware Solutions: Technical Support Executive (Jan 2015 - Dec 2016)
 - Hardware/software diagnostics, networking, VoIP systems
 - Panama-based IT services
 
 ## All Projects (28+ total)
 
 ### Production AI Systems
-1. MILA — Neonatal LLM Assistant (Healthcare RAG, https://www.osvaldorestrepo.dev/projects/mila-neonatal-llm)
-2. Voice Agent — Shining Image (24/7 AI phone agent, https://www.osvaldorestrepo.dev/projects/ai-voice-agent)
+1. MILA, Neonatal LLM Assistant (Healthcare RAG, https://www.osvaldorestrepo.dev/projects/mila-neonatal-llm)
+2. Voice Agent, Shining Image (24/7 AI phone agent, https://www.osvaldorestrepo.dev/projects/ai-voice-agent)
 3. Stripe-QuickBooks Reconciler (Financial automation, https://www.osvaldorestrepo.dev/projects/stripe-qb-reconcile)
 
 ### TheGreyMatter.ai Ecosystem (17+ products)
-4. TheGreyMatter.ai — Central AI Platform / GreyMatter 3.0 backbone (https://thegreymatter.ai)
-5. 9Vectors.ai — Strategic Assessment (https://www.osvaldorestrepo.dev/projects/9vectors)
-6. Snapshot9.ai — Business Transformation (https://www.osvaldorestrepo.dev/projects/snapshot9)
-7. Measurement13.ai — Leadership Assessment: 13 core attributes, 360° feedback, 9-Box positioning (https://www.osvaldorestrepo.dev/projects/measurement13)
-8. Board9.ai — Board Operating System
-9. Contracts9.ai — Contract Lifecycle Intelligence
-10. DDQ9.ai — Due Diligence Questionnaire
-11. OrgDesign9.ai — Organizational Design
-12. Pipeline9.ai — Sales Pipeline Intelligence
-13. SWOTAnalysis9.ai — Strategic Analysis
-14. Operate9.ai — Operational Value Creation
-15. ExitReady9.ai — Exit Readiness
-16. Integration9.ai — Post-Merger Integration
-17. Forecast9.ai — Financial Forecasting
-18. DueDiligence9.ai — Due Diligence Analysis
-19. BenchmarkedOutcomes.ai — Performance Benchmarking
-20. Culture9.ai — Culture Assessment & Transformation (https://www.osvaldorestrepo.dev/projects/culture9)
-21. SupplyChain9.ai — Supply Chain Assessment (https://www.osvaldorestrepo.dev/projects/supplychain9)
-22. NPS9.ai — Net Promoter Score & Customer Sentiment (https://www.osvaldorestrepo.dev/projects/nps9)
-23. Interview9.ai — Structured Interview Assessment (https://www.osvaldorestrepo.dev/projects/interview9)
+4. TheGreyMatter.ai, Central AI Platform / GreyMatter 3.0 backbone (https://thegreymatter.ai)
+5. 9Vectors.ai, Strategic Assessment (https://www.osvaldorestrepo.dev/projects/9vectors)
+6. Snapshot9.ai, Business Transformation (https://www.osvaldorestrepo.dev/projects/snapshot9)
+7. Measurement13.ai, Leadership Assessment: 13 core attributes, 360° feedback, 9-Box positioning (https://www.osvaldorestrepo.dev/projects/measurement13)
+8. Board9.ai, Board Operating System
+9. Contracts9.ai, Contract Lifecycle Intelligence
+10. DDQ9.ai, Due Diligence Questionnaire
+11. OrgDesign9.ai, Organizational Design
+12. Pipeline9.ai, Sales Pipeline Intelligence
+13. SWOTAnalysis9.ai, Strategic Analysis
+14. Operate9.ai, Operational Value Creation
+15. ExitReady9.ai, Exit Readiness
+16. Integration9.ai, Post-Merger Integration
+17. Forecast9.ai, Financial Forecasting
+18. DueDiligence9.ai, Due Diligence Analysis
+19. BenchmarkedOutcomes.ai, Performance Benchmarking
+20. Culture9.ai, Culture Assessment & Transformation (https://www.osvaldorestrepo.dev/projects/culture9)
+21. SupplyChain9.ai, Supply Chain Assessment (https://www.osvaldorestrepo.dev/projects/supplychain9)
+22. NPS9.ai, Net Promoter Score & Customer Sentiment (https://www.osvaldorestrepo.dev/projects/nps9)
+23. Interview9.ai, Structured Interview Assessment (https://www.osvaldorestrepo.dev/projects/interview9)
 
 ### TheGreyMatter.ai Shared Services & Platform Components
-- Auth Service — OAuth 2.0 SSO, JWKS, multi-tenant identity federation
-- Auth Client SDK — TypeScript SDK consumed by every ecosystem app
-- File Service — Centralized document storage with envelope encryption (AES-256 + Azure Key Vault) and HMAC-signed webhooks
-- Communications Service — Templated email delivery, magic links, recipient tracking
-- Connector Service — External integrations (Salesforce, HubSpot, QuickBooks) with normalization
+- Auth Service, OAuth 2.0 SSO, JWKS, multi-tenant identity federation
+- Auth Client SDK, TypeScript SDK consumed by every ecosystem app
+- File Service, Centralized document storage with envelope encryption (AES-256 + Azure Key Vault) and HMAC-signed webhooks
+- Communications Service, Templated email delivery, magic links, recipient tracking
+- Connector Service, External integrations (Salesforce, HubSpot, QuickBooks) with normalization
 
 ### TheGreyMatter.ai MCP Servers (Model Context Protocol)
-- Snapshot9 MCP — Tools for team dynamics and development plans
-- 9Vectors MCP — Tools for business assessment and vector scoring
-- Measurement13 MCP — Tools for leadership 360 feedback and 9-Box positioning
+- Snapshot9 MCP, Tools for team dynamics and development plans
+- 9Vectors MCP, Tools for business assessment and vector scoring
+- Measurement13 MCP, Tools for leadership 360 feedback and 9-Box positioning
 
 ### TheGreyMatter.ai Agentic AI Systems
-- The Fixer — Compliance audit remediation agent
-- Vector_10 — Multi-dimensional 9-vector ontology agent
-- TheHacker — Automated security and vulnerability scanning agent
+- The Fixer, Compliance audit remediation agent
+- Vector_10, Multi-dimensional 9-vector ontology agent
+- TheHacker, Automated security and vulnerability scanning agent
 
 ### TheGreyMatter.ai Mobile Clients
-- iOS native app — Swift + SwiftUI with OAuth federation
-- Android native app — Kotlin + Gradle KTS with OAuth federation
+- iOS native app, Swift + SwiftUI with OAuth federation
+- Android native app, Kotlin + Gradle KTS with OAuth federation
 
 ### Independent Products
-24. BudgetCopilot — AI Financial Agent (https://budgetcopilot.app)
-25. Waldo's Code Lab — Free Coding School (https://waldoscodelab.com)
-26. BabyBloom — Pregnancy AI Companion
-27. Shining Image Platform — Business Management
-28. AutoSpa BQT — Mobile Car Detailing (Boquete, Panama)
+24. BudgetCopilot, AI Financial Agent (https://budgetcopilot.app)
+25. Waldo's Code Lab, Free Coding School (https://waldoscodelab.com)
+26. BabyBloom, Pregnancy AI Companion
+27. Shining Image Platform, Business Management
+28. AutoSpa BQT, Mobile Car Detailing (Boquete, Panama)
 
 ## Blog (72 articles, English + Spanish)
 Full article index at: https://www.osvaldorestrepo.dev/blog

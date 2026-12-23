@@ -1,6 +1,6 @@
 ---
 title: "PostgreSQL Beyond the Basics: Patterns I Use in Every Project"
-description: "Fifteen years of PostgreSQL war stories distilled into the patterns I actually use — partial indexes, JSONB with GIN, row-level security, advisory locks, LISTEN/NOTIFY, connection pooling, and partitioning. With the mistakes that taught me each one."
+description: "Fifteen years of PostgreSQL war stories distilled into the patterns I actually use: partial indexes, JSONB with GIN, row-level security, advisory locks, LISTEN/NOTIFY, connection pooling, and partitioning. With the mistakes that taught me each one."
 date: 2026-02-06
 published: true
 category: "Backend Engineering"
@@ -14,19 +14,19 @@ faqs:
   - question: "Is JSONB a good replacement for relational columns?"
     answer: "No. Use JSONB for truly dynamic or variable-structure data like user preferences, API payloads, or metadata. Keep core business data in typed columns for integrity constraints, joins, and query performance. Mixing both is the right approach."
   - question: "How does row-level security work for multi-tenant applications?"
-    answer: "RLS adds automatic WHERE clauses to every query based on the current session context. You set the tenant ID in a session variable at connection time, and PostgreSQL ensures queries only see rows belonging to that tenant — even if application code forgets to filter."
+    answer: "RLS adds automatic WHERE clauses to every query based on the current session context. You set the tenant ID in a session variable at connection time, and PostgreSQL ensures queries only see rows belonging to that tenant, even if application code forgets to filter."
   - question: "Should I use PgBouncer in production?"
     answer: "Almost always yes. PostgreSQL connections are expensive (each is a separate OS process). PgBouncer pools connections efficiently, typically letting you serve thousands of application connections through dozens of database connections. Use transaction-level pooling for most workloads."
 relatedPosts: ["multi-tenant-saas-architecture", "event-driven-data-pipelines"]
 ---
 
-PostgreSQL is the database I reach for on every project. Not because it's trendy — it's literally older than some of the engineers I work with — but because after ten years of using it, I *keep* discovering features that eliminate entire categories of problems. Problems I used to solve with application code, cron jobs, Redis, extra microservices, or "temporary" infrastructure that became permanent. Every time I think I've seen everything Postgres can do, it pulls another rabbit out of the hat.
+PostgreSQL is the database I reach for on every project. Not because it's trendy, it's literally older than some of the engineers I work with, but because after ten years of using it, I *keep* discovering features that eliminate entire categories of problems. Problems I used to solve with application code, cron jobs, Redis, extra microservices, or "temporary" infrastructure that became permanent. Every time I think I've seen everything Postgres can do, it pulls another rabbit out of the hat.
 
 This post covers the patterns I now consider essential. Every one of them has either saved me significant time or prevented a production disaster. A few of them have done both. Let me save you some pain.
 
 ## Partial Indexes: The Performance Win Nobody Uses
 
-Most developers know how to create indexes. Congratulations, you passed the interview. Far fewer know about partial indexes — indexes that only include rows matching a condition. They're smaller, faster to maintain, and for common query patterns they're so much better it's almost unfair.
+Most developers know how to create indexes. Congratulations, you passed the interview. Far fewer know about partial indexes: indexes that only include rows matching a condition. They're smaller, faster to maintain, and for common query patterns they're so much better it's almost unfair.
 
 Here's the scenario. You have a jobs table with millions of rows. 99% are completed. You only ever query the pending ones. So why are you indexing all ten million rows?
 
@@ -73,11 +73,11 @@ From 45ms to 0.3ms. That's a 150x improvement. From adding a WHERE clause to an 
 
 ## JSONB with GIN Indexes: Flexible Without Sacrificing Speed
 
-I used to waste so much energy on the relational-vs-document database holy war. "Should we use Postgres or MongoDB?" Wrong question. The right answer — and I wish someone had told me this a decade ago — is: use both, in the same table. PostgreSQL's JSONB type with GIN indexes gives you document-store flexibility with relational guarantees. Best of both worlds, no extra infrastructure.
+I used to waste so much energy on the relational-vs-document database holy war. "Should we use Postgres or MongoDB?" Wrong question. The right answer, and I wish someone had told me this a decade ago, is: use both, in the same table. PostgreSQL's JSONB type with GIN indexes gives you document-store flexibility with relational guarantees. Best of both worlds, no extra infrastructure.
 
 ### When JSONB Makes Sense
 
-Use JSONB for data that varies between rows or changes frequently in structure. Keep your core business data in proper typed columns. This isn't an either/or — it's a "use the right tool for each column":
+Use JSONB for data that varies between rows or changes frequently in structure. Keep your core business data in proper typed columns. This isn't an either/or, it's a "use the right tool for each column":
 
 ```sql
 CREATE TABLE products (
@@ -129,7 +129,7 @@ Okay, I need to say this because I've seen it too many times: JSONB is not an ex
 
 ### JSONB Computed Columns
 
-Here's a neat trick for when you have JSONB attributes you query frequently — pull them out into generated columns:
+Here's a neat trick for when you have JSONB attributes you query frequently, pull them out into generated columns:
 
 ```sql
 ALTER TABLE products
@@ -145,7 +145,7 @@ Best of both worlds: flexible storage in JSONB, but fast typed queries on the fi
 
 Common Table Expressions make complex queries readable. They're beautiful. They're elegant. And for years, they had a dirty secret that bit people in production.
 
-Until PostgreSQL 12, CTEs were optimization fences — the planner couldn't push predicates into them. Your beautiful, readable CTE was also secretly preventing the query planner from doing its job. Since PostgreSQL 12, CTEs are inlined by default unless they have side effects or are referenced multiple times. So if you're on a modern Postgres (and if you're not, we need to have a different conversation), you're probably fine.
+Until PostgreSQL 12, CTEs were optimization fences: the planner couldn't push predicates into them. Your beautiful, readable CTE was also secretly preventing the query planner from doing its job. Since PostgreSQL 12, CTEs are inlined by default unless they have side effects or are referenced multiple times. So if you're on a modern Postgres (and if you're not, we need to have a different conversation), you're probably fine.
 
 The practical implication:
 
@@ -173,7 +173,7 @@ SELECT * FROM expensive_calculation WHERE user_id = 'usr_123';
 ```
 
 <Callout type="info" title="My Rule of Thumb">
-Use CTEs freely for readability — they're one of the best things to happen to SQL. If you suspect a performance issue, check EXPLAIN ANALYZE and add MATERIALIZED or NOT MATERIALIZED explicitly. Do not pre-optimize. The query planner is smarter than you think. (It's honestly smarter than me most of the time, and I've been doing this for ten years.)
+Use CTEs freely for readability: they're one of the best things to happen to SQL. If you suspect a performance issue, check EXPLAIN ANALYZE and add MATERIALIZED or NOT MATERIALIZED explicitly. Do not pre-optimize. The query planner is smarter than you think. (It's honestly smarter than me most of the time, and I've been doing this for ten years.)
 </Callout>
 
 ## Row-Level Security for Multi-Tenant Applications
@@ -224,14 +224,14 @@ async def tenant_connection(pool: asyncpg.Pool, tenant_id: str):
 
 # Usage
 async with tenant_connection(pool, request.tenant_id) as conn:
-    # This query automatically filters by tenant — no WHERE clause needed
+    # This query automatically filters by tenant - no WHERE clause needed
     rows = await conn.fetch("SELECT * FROM documents ORDER BY created_at DESC")
 ```
 
 Look at that usage code. No `WHERE tenant_id = ...` anywhere. The database handles it. Every query, every time, no exceptions, no "oops I forgot." That's the beauty of it.
 
 <Callout type="warning" title="Never Use Superuser in Application Code">
-Superuser bypasses all RLS policies. ALL of them. Your beautiful tenant isolation becomes decorative if your application connects as superuser. I create a dedicated `app_user` role with only the permissions it needs. This is the one thing you absolutely must not get wrong, because if you do, you don't have multi-tenancy — you have a shared database with a false sense of security, which is worse than no security because at least with no security you're scared enough to be careful.
+Superuser bypasses all RLS policies. ALL of them. Your beautiful tenant isolation becomes decorative if your application connects as superuser. I create a dedicated `app_user` role with only the permissions it needs. This is the one thing you absolutely must not get wrong, because if you do, you don't have multi-tenancy, you have a shared database with a false sense of security, which is worse than no security because at least with no security you're scared enough to be careful.
 </Callout>
 
 ## Advisory Locks: Coordination Without Extra Infrastructure
@@ -267,20 +267,20 @@ async def process_payment_safely(conn, payment_id: str):
         logger.info(f"Payment {payment_id} already being processed, skipping")
         return
 
-    # Lock acquired — safe to process
+    # Lock acquired - safe to process
     # Lock auto-releases when transaction ends
     await do_payment_processing(conn, payment_id)
 ```
 
-I once spent two weeks debugging a double-payment issue in a system that was using application-level locking with Redis. Race condition between the Redis check and the actual database write. Switched to advisory locks — problem gone, and we got to remove Redis from that part of the stack. Fewer moving parts, fewer things to break. That's always the right direction.
+I once spent two weeks debugging a double-payment issue in a system that was using application-level locking with Redis. Race condition between the Redis check and the actual database write. Switched to advisory locks: problem gone, and we got to remove Redis from that part of the stack. Fewer moving parts, fewer things to break. That's always the right direction.
 
 <Callout type="tip" title="Transaction vs Session Locks">
-Use `pg_try_advisory_xact_lock` (transaction-scoped) by default. It auto-releases when the transaction ends, so you literally cannot leak locks even if your code crashes. Session-scoped locks (`pg_advisory_lock`) persist until explicitly released or the connection closes — use them only when you need cross-transaction locking, and treat them like live grenades. I've seen leaked session locks cause production deadlocks that took hours to diagnose.
+Use `pg_try_advisory_xact_lock` (transaction-scoped) by default. It auto-releases when the transaction ends, so you literally cannot leak locks even if your code crashes. Session-scoped locks (`pg_advisory_lock`) persist until explicitly released or the connection closes: use them only when you need cross-transaction locking, and treat them like live grenades. I've seen leaked session locks cause production deadlocks that took hours to diagnose.
 </Callout>
 
 ## LISTEN/NOTIFY: Lightweight Real-Time
 
-Here's another one of Postgres's hidden gems that saves you from adding infrastructure: a built-in pub/sub system. It's not a replacement for Kafka or Redis Pub/Sub at scale — let's be real — but for a surprising number of use cases, it eliminates the need for additional infrastructure entirely.
+Here's another one of Postgres's hidden gems that saves you from adding infrastructure: a built-in pub/sub system. It's not a replacement for Kafka or Redis Pub/Sub at scale, let's be real, but for a surprising number of use cases, it eliminates the need for additional infrastructure entirely.
 
 ### Setting Up a Notification Trigger
 
@@ -334,7 +334,7 @@ I use this pattern for dashboards that need near-real-time updates. It works bea
 
 ## Connection Pooling with PgBouncer
 
-Okay, let's talk about something that will bite you exactly once, and then you'll never forget it. PostgreSQL spawns a new OS process for each connection. Not a thread — a full process. At 200+ connections, you start feeling it: memory usage climbs, context switching murders your performance, and eventually you hit `max_connections` and your app starts throwing errors and your phone starts ringing.
+Okay, let's talk about something that will bite you exactly once, and then you'll never forget it. PostgreSQL spawns a new OS process for each connection. Not a thread, a full process. At 200+ connections, you start feeling it: memory usage climbs, context switching murders your performance, and eventually you hit `max_connections` and your app starts throwing errors and your phone starts ringing.
 
 PgBouncer sits between your application and PostgreSQL, multiplexing many application connections through a smaller number of database connections. It's one of those things that, once you set it up, you wonder why it isn't the default.
 
@@ -384,10 +384,10 @@ Application Architecture with PgBouncer
 600 application connections funneled through 50 database connections. That ratio alone should make you want to install PgBouncer right now.
 
 <Callout type="warning" title="Transaction Pooling Gotcha">
-With `pool_mode = transaction`, you cannot use session-level features like prepared statements, SET commands, or LISTEN/NOTIFY across transactions. Each transaction may hit a different backend connection. This trips people up constantly — I've seen it confuse senior engineers. If you need session features, use `pool_mode = session` for those specific connections.
+With `pool_mode = transaction`, you cannot use session-level features like prepared statements, SET commands, or LISTEN/NOTIFY across transactions. Each transaction may hit a different backend connection. This trips people up constantly: I've seen it confuse senior engineers. If you need session features, use `pool_mode = session` for those specific connections.
 </Callout>
 
-And here's where it gets interesting: this directly impacts the RLS pattern I described above. If you're using `SET app.current_tenant` with transaction pooling, you must set it inside every transaction, not once per connection. Because with transaction pooling, "your connection" is a lie — it's a different backend connection every time. Yes, I learned this the hard way. Yes, it was in production. No, I don't want to discuss the details.
+And here's where it gets interesting: this directly impacts the RLS pattern I described above. If you're using `SET app.current_tenant` with transaction pooling, you must set it inside every transaction, not once per connection. Because with transaction pooling, "your connection" is a lie: it's a different backend connection every time. Yes, I learned this the hard way. Yes, it was in production. No, I don't want to discuss the details.
 
 ## Table Partitioning for Large Datasets
 
@@ -424,7 +424,7 @@ CREATE INDEX idx_events_2026_02_tenant ON events_2026_02(tenant_id, created_at);
 
 ### Automated Partition Management
 
-Do not — I repeat, do NOT — create partitions by hand. I made this mistake exactly once. Forgot to create the next month's partition. Midnight on the 1st, inserts start failing. Fun times. Automate it:
+Do not (I repeat, do NOT) create partitions by hand. I made this mistake exactly once. Forgot to create the next month's partition. Midnight on the 1st, inserts start failing. Fun times. Automate it:
 
 ```sql
 -- Function to create next month's partition
@@ -457,10 +457,10 @@ SELECT create_monthly_partition('events', now() + interval '2 months');
 SELECT create_monthly_partition('events', now() + interval '3 months');
 ```
 
-Three months of runway. Run this monthly (or put it in a cron job that runs weekly — belt and suspenders). Never get paged at midnight because your partitions ran out.
+Three months of runway. Run this monthly (or put it in a cron job that runs weekly: belt and suspenders). Never get paged at midnight because your partitions ran out.
 
 <Callout type="tip" title="Partition Pruning Is Automatic">
-When your query includes a WHERE clause on the partition key, PostgreSQL automatically skips irrelevant partitions. A query for last week's data only scans one partition, not the entire table. This is huge. Check with EXPLAIN to confirm pruning is happening — look for "Partitions pruned" in the output. If you don't see it, your WHERE clause probably isn't matching the partition key correctly.
+When your query includes a WHERE clause on the partition key, PostgreSQL automatically skips irrelevant partitions. A query for last week's data only scans one partition, not the entire table. This is huge. Check with EXPLAIN to confirm pruning is happening: look for "Partitions pruned" in the output. If you don't see it, your WHERE clause probably isn't matching the partition key correctly.
 </Callout>
 
 ### Dropping Old Data Is Instant
@@ -491,9 +491,9 @@ These patterns aren't isolated tricks you pull out at dinner parties to impress 
 - **PgBouncer** for connection management
 - **Partitioning** on event and audit log tables
 
-PostgreSQL handles all of this in a single system. No Redis for locking, no message broker for simple notifications, no document database for flexible schemas. Each additional piece of infrastructure you don't need is infrastructure you don't have to monitor, back up, debug at 3 AM, or explain to the new hire. Simplicity isn't just elegant — it's operational sanity.
+PostgreSQL handles all of this in a single system. No Redis for locking, no message broker for simple notifications, no document database for flexible schemas. Each additional piece of infrastructure you don't need is infrastructure you don't have to monitor, back up, debug at 3 AM, or explain to the new hire. Simplicity isn't just elegant, it's operational sanity.
 
-That's the real lesson after ten years: PostgreSQL isn't just a database. It's a platform. And the engineers who learn its features deeply build fundamentally simpler systems than the ones who reach for a new tool every time they hit a new problem. I've been both of those engineers. Trust me — being the first one is way better for your sleep schedule.
+That's the real lesson after ten years: PostgreSQL isn't just a database. It's a platform. And the engineers who learn its features deeply build fundamentally simpler systems than the ones who reach for a new tool every time they hit a new problem. I've been both of those engineers. Trust me: being the first one is way better for your sleep schedule.
 
 ---
 

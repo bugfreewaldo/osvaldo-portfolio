@@ -12,7 +12,7 @@ faqs:
   - question: "When should I use Kubernetes?"
     answer: "Kubernetes makes sense when you have multiple services that need independent scaling, deployment, and lifecycle management. For a single application or small team, managed platforms like Heroku, Render, or Cloud Run may be simpler and more cost-effective."
   - question: "What are resource requests vs limits?"
-    answer: "Requests are the minimum resources a container needs to run—Kubernetes uses this for scheduling. Limits are the maximum resources a container can use. Set requests based on typical usage and limits to prevent runaway processes from affecting other workloads."
+    answer: "Requests are the minimum resources a container needs to run: Kubernetes uses this for scheduling. Limits are the maximum resources a container can use. Set requests based on typical usage and limits to prevent runaway processes from affecting other workloads."
   - question: "How do I handle secrets in Kubernetes?"
     answer: "Native Kubernetes Secrets are base64-encoded (not encrypted). For production, use external secret management like HashiCorp Vault, AWS Secrets Manager, or sealed-secrets. Enable encryption at rest for etcd where secrets are stored."
   - question: "What's the difference between Deployment and StatefulSet?"
@@ -197,7 +197,7 @@ async def check_database():
 ```
 
 <Callout type="warning" title="Common Mistake">
-Don't make liveness probes check external dependencies. A database outage shouldn't restart your pods—that makes things worse. Liveness checks if YOUR container is working.
+Don't make liveness probes check external dependencies. A database outage shouldn't restart your pods, that makes things worse. Liveness checks if YOUR container is working.
 </Callout>
 
 ## Security Hardening

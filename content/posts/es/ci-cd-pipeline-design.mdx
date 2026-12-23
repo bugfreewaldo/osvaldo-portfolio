@@ -1,16 +1,16 @@
 ---
 title: "Diseñando Pipelines de CI/CD Que No Te Hagan Querer Renunciar"
-description: "Diseño de pipelines de CI/CD probado en batalla con GitHub Actions — ciclos de retroalimentación rápidos, testing paralelo, estrategias de caché, despliegues de vista previa, cuarentena de tests inestables y la filosofía de 'main verde'. Escrito por alguien al que le han llamado a las 3 AM porque el pipeline estaba mintiendo."
+description: "Diseño de pipelines de CI/CD probado en batalla con GitHub Actions: ciclos de retroalimentación rápidos, testing paralelo, estrategias de caché, despliegues de vista previa, cuarentena de tests inestables y la filosofía de 'main verde'. Escrito por alguien al que le han llamado a las 3 AM porque el pipeline estaba mintiendo."
 date: 2026-02-14
 published: true
 category: "DevOps"
 tags: ["CI/CD", "GitHub Actions", "DevOps", "Testing", "Automatización", "DX"]
 author: "Osvaldo Restrepo"
 translationOf: "ci-cd-pipeline-design"
-tldr: "Los grandes pipelines de CI/CD optimizan para retroalimentación rápida, no para completitud. Paraleliza tests, usa caché agresivamente, despliega vistas previas en cada PR, pon en cuarentena los tests inestables y protege main a toda costa. Un pipeline que toma 20 minutos es un pipeline que los desarrolladores van a evadir — y van a tener razón."
+tldr: "Los grandes pipelines de CI/CD optimizan para retroalimentación rápida, no para completitud. Paraleliza tests, usa caché agresivamente, despliega vistas previas en cada PR, pon en cuarentena los tests inestables y protege main a toda costa. Un pipeline que toma 20 minutos es un pipeline que los desarrolladores van a evadir, y van a tener razón."
 faqs:
   - question: "¿Qué tan rápido debería ser un pipeline de CI/CD?"
-    answer: "Tu ciclo de retroalimentación de PR debería completarse en menos de 10 minutos — idealmente menos de 5. Cualquier cosa más larga y los desarrolladores cambian de contexto, apilan PRs o empiezan a hacer push sin esperar las verificaciones. Optimiza implacablemente para este número."
+    answer: "Tu ciclo de retroalimentación de PR debería completarse en menos de 10 minutos: idealmente menos de 5. Cualquier cosa más larga y los desarrolladores cambian de contexto, apilan PRs o empiezan a hacer push sin esperar las verificaciones. Optimiza implacablemente para este número."
   - question: "¿Cómo manejas tests inestables en CI?"
     answer: "Ponlos en cuarentena. Mueve los tests inestables a un job separado que se ejecuta pero no bloquea los merges. Rastrea la frecuencia de tests inestables con un dashboard. Asigna responsables y establece SLAs para corregirlos. Nunca dejes que los tests inestables erosionen la confianza en el pipeline."
   - question: "¿Cada rama debería tener un despliegue de vista previa?"
@@ -22,7 +22,7 @@ relatedPosts: ["kubernetes-production-best-practices", "clean-code-principles-pr
 
 Déjame contarte sobre el peor pipeline de CI/CD con el que he trabajado. Empezó como un workflow limpio de 5 minutos. Hermoso, incluso. Luego alguien agregó tests E2E. Después otro agregó un matrix build para tres versiones de Node ("por si acaso"). Después escaneo de seguridad. Después verificación de licencias. Después un paso de notificación a Slack que, por razones que nadie podía explicar, tardaba 90 segundos.
 
-En seis meses, ese pipeline de 5 minutos se convirtió en una monstruosidad de 45 minutos. Los desarrolladores empezaron a hacer push a main sin esperar las verificaciones. Los PRs se acumulaban como platos sucios. Los tests inestables recibían un encogimiento de hombros colectivo. El pipeline — la cosa que supuestamente nos mantenía seguros — se convirtió en lo que todos evitaban.
+En seis meses, ese pipeline de 5 minutos se convirtió en una monstruosidad de 45 minutos. Los desarrolladores empezaron a hacer push a main sin esperar las verificaciones. Los PRs se acumulaban como platos sucios. Los tests inestables recibían un encogimiento de hombros colectivo. El pipeline, la cosa que supuestamente nos mantenía seguros, se convirtió en lo que todos evitaban.
 
 He visto esta película en cuatro empresas diferentes. La trama siempre es la misma. Pero aquí está la cosa: no tiene que terminar así.
 
@@ -30,7 +30,7 @@ He visto esta película en cuatro empresas diferentes. La trama siempre es la mi
 
 Cada decisión de diseño del pipeline debería filtrarse a través de una sola pregunta: **¿esto hace el ciclo de retroalimentación más rápido o más lento?** Eso es todo. Ese es todo el framework.
 
-Esto es lo que nadie te advierte sobre los pipelines lentos: los desarrolladores son increíblemente ingeniosos para rodear obstáculos. Un pipeline de 20 minutos no es solo lento — está entrenando activamente a tu equipo para ignorar los resultados de CI. Hacen push, cambian de contexto, y para cuando el pipeline falla, ya se olvidaron en qué estaban trabajando. Pregúntame cómo lo sé.
+Esto es lo que nadie te advierte sobre los pipelines lentos: los desarrolladores son increíblemente ingeniosos para rodear obstáculos. Un pipeline de 20 minutos no es solo lento, está entrenando activamente a tu equipo para ignorar los resultados de CI. Hacen push, cambian de contexto, y para cuando el pipeline falla, ya se olvidaron en qué estaban trabajando. Pregúntame cómo lo sé.
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -55,12 +55,12 @@ Esto es lo que nadie te advierte sobre los pipelines lentos: los desarrolladores
 ¿Esa columna de "> 20 min / Broken"? No es hipérbole. He visto LITERALMENTE a un ingeniero senior configurar un Git hook personal que auto-mergeaba cuando ÉL decidía que el código estaba listo, saltándose CI por completo. ¿Su razonamiento? "El pipeline tarda 35 minutos y es inestable. Tengo deadlines." No estaba equivocado sobre el problema. Su solución era aterradora, pero no estaba equivocado sobre el problema.
 
 <Callout type="tip" title="La Regla de los 10 Minutos">
-Si tu pipeline de PR toma más de 10 minutos, los desarrolladores empezarán a manipularlo. Van a hacer push de cambios más pequeños con más frecuencia (bien), agrupar cambios no relacionados (mal), o saltarse el pipeline por completo (MUY mal). Trata 10 minutos como un techo absoluto y optimiza hacia atrás desde ahí. Esto no es aspiracional — es supervivencia.
+Si tu pipeline de PR toma más de 10 minutos, los desarrolladores empezarán a manipularlo. Van a hacer push de cambios más pequeños con más frecuencia (bien), agrupar cambios no relacionados (mal), o saltarse el pipeline por completo (MUY mal). Trata 10 minutos como un techo absoluto y optimiza hacia atrás desde ahí. Esto no es aspiracional, es supervivencia.
 </Callout>
 
 ## Arquitectura del Pipeline
 
-Estructuro cada pipeline en niveles. No porque lo haya leído en un libro — porque aprendí por las malas que ejecutar todo secuencialmente es como terminas con pipelines de 45 minutos, y ejecutar todo en paralelo es como desperdicias dinero en builds que estaban condenados desde el primer error de lint.
+Estructuro cada pipeline en niveles. No porque lo haya leído en un libro, porque aprendí por las malas que ejecutar todo secuencialmente es como terminas con pipelines de 45 minutos, y ejecutar todo en paralelo es como desperdicias dinero en builds que estaban condenados desde el primer error de lint.
 
 Niveles. Lo rápido primero. Lo caro al final. Falla rápido, falla barato.
 
@@ -143,7 +143,7 @@ jobs:
           retention-days: 1
 ```
 
-El insight clave aquí — y me tomó vergonzosamente mucho tiempo darme cuenta — es que el linting y el type checking actúan como una puerta rápida. Si tu código ni siquiera pasa `tsc --noEmit`, ¿para qué demonios vas a levantar cuatro shards de tests en paralelo y un build? Mátalo temprano. Mátalo barato.
+El insight clave aquí, y me tomó vergonzosamente mucho tiempo darme cuenta, es que el linting y el type checking actúan como una puerta rápida. Si tu código ni siquiera pasa `tsc --noEmit`, ¿para qué demonios vas a levantar cuatro shards de tests en paralelo y un build? Mátalo temprano. Mátalo barato.
 
 ¿Ese bloque de `concurrency` arriba? Un salvavidas absoluto. Sin él, si haces push de tres commits rápidos a un PR, obtienes tres ejecuciones del pipeline en paralelo peleando por recursos. Con `cancel-in-progress: true`, solo corre el último push. He visto que esta sola configuración redujo nuestra factura mensual de GitHub Actions un 30%.
 
@@ -155,7 +155,7 @@ Cada minuto que se gasta descargando dependencias o reconstruyendo código sin c
 
 ### Caché de Dependencias
 
-Este es fácil — `actions/setup-node` se encarga por ti:
+Este es fácil, `actions/setup-node` se encarga por ti:
 
 ```yaml
   - uses: actions/setup-node@v4
@@ -188,7 +188,7 @@ Aquí se pone más interesante. Next.js tiene un caché de build incremental que
 
 ### Caché de Capas Docker
 
-Si construyes imágenes Docker en CI, el caché de capas no es opcional — es esencial. Sin él, cada build arranca desde `FROM node:20` y re-descarga todo. Cada. Bendita. Vez.
+Si construyes imágenes Docker en CI, el caché de capas no es opcional, es esencial. Sin él, cada build arranca desde `FROM node:20` y re-descarga todo. Cada. Bendita. Vez.
 
 ```yaml
   build-image:
@@ -242,7 +242,7 @@ Vitest tiene soporte de sharding integrado, y configurarlo es casi criminalmente
 
 Cuatro shards significa que tu suite de tests corre en aproximadamente 1/4 del tiempo. Sí, pagas por cuatro runners en paralelo, pero los runners son baratos y el tiempo de los desarrolladores es caro. Acepto ese intercambio cualquier día.
 
-El `fail-fast: false` es importante y contraintuitivo. Tu instinto es "si un shard falla, cancela los demás — ¡ahorra dinero!" Pero en la práctica, los desarrolladores quieren ver TODOS los fallos a la vez, no arreglar uno, hacer push de nuevo, esperar, descubrir otro, arreglar, push de nuevo, esperar... Ese ciclo es aplastante para el alma. Muestra todos los fallos de frente. Deja que lo arreglen todo de un tiro.
+El `fail-fast: false` es importante y contraintuitivo. Tu instinto es "si un shard falla, cancela los demás: ¡ahorra dinero!" Pero en la práctica, los desarrolladores quieren ver TODOS los fallos a la vez, no arreglar uno, hacer push de nuevo, esperar, descubrir otro, arreglar, push de nuevo, esperar... Ese ciclo es aplastante para el alma. Muestra todos los fallos de frente. Deja que lo arreglen todo de un tiro.
 
 ### Dividir Tests E2E por Feature
 
@@ -324,7 +324,7 @@ Una vez escribí un documento de 12 páginas sobre cómo mejorar la calidad del 
 
 Déjame contarte qué pasa cuando no lidias con los tests inestables: metastatizan. Un test inestable se convierte en dos. Dos se convierten en cinco. Los desarrolladores empiezan a ver fallos y automáticamente hacen clic en "re-run" sin siquiera leer el error. "Ah, eso es solo el test de auth siendo inestable de nuevo." Hasta que un día NO es el test inestable, es un bug real, y todos lo ignoran porque el pipeline ha estado gritando "¡lobo!" durante meses.
 
-Los tests inestables son un cáncer. No uso esa palabra a la ligera. Sin control, erosionan la confianza en todo tu pipeline hasta que CI se vuelve teatro — algo que técnicamente tienes pero en lo que nadie confía realmente. Necesitas un sistema.
+Los tests inestables son un cáncer. No uso esa palabra a la ligera. Sin control, erosionan la confianza en todo tu pipeline hasta que CI se vuelve teatro, algo que técnicamente tienes pero en lo que nadie confía realmente. Necesitas un sistema.
 
 ```yaml
   # Los tests en cuarentena se ejecutan pero no bloquean merges
@@ -392,14 +392,14 @@ Este es el sistema que he refinado a lo largo de varios equipos. No es glamoroso
 El paso 5 es el que los equipos siempre se saltan. "Lo arreglé, pasa, déjame moverlo de vuelta." No. Que demuestre su valía. Veinte pasadas consecutivas. ¿Por qué 20? Porque me han quemado tests que estaban "arreglados" y luego fallaban de nuevo dos semanas después. (Narrador: la corrección no corrigió la causa raíz.)
 
 <Callout type="warning" title="El SLA de Cuarentena">
-Cada test en cuarentena necesita un responsable y una fecha límite de corrección. CADA. UNO. DE. ELLOS. Sin responsabilidad, la cuarentena se convierte en un cementerio donde los tests van a morir. Yo pongo un SLA de 2 semanas: corrígelo o elimínalo. Los tests que aportan valor se corrigen. Los que no, se eliminan. Si no puedes descifrar qué se suponía que verificaba un test, esa es tu respuesta — elimínalo. Ningún test es mejor que un test que de vez en cuando miente.
+Cada test en cuarentena necesita un responsable y una fecha límite de corrección. CADA. UNO. DE. ELLOS. Sin responsabilidad, la cuarentena se convierte en un cementerio donde los tests van a morir. Yo pongo un SLA de 2 semanas: corrígelo o elimínalo. Los tests que aportan valor se corrigen. Los que no, se eliminan. Si no puedes descifrar qué se suponía que verificaba un test, esa es tu respuesta, elimínalo. Ningún test es mejor que un test que de vez en cuando miente.
 </Callout>
 
 ## Promoción de Entornos
 
 Esta es una regla que ahora impongo con convicción religiosa: el código fluye a través de los entornos en una sola dirección. Desarrollo a staging a producción. Nunca de lado. NUNCA parchees producción directamente.
 
-"¡Pero es solo un pequeño cambio de config!" No. "¡Pero es urgente!" No. "Pero —" No. Cada "solo un arreglo rápido en producción" que he visto ha terminado de una de dos maneras: funcionó y nadie lo documentó (así que staging se desincroniza de producción), o no funcionó y ahora tienes un incidente en producción Y ninguna verificación de CI para atraparlo. Pregúntame cómo lo sé.
+"¡Pero es solo un pequeño cambio de config!" No. "¡Pero es urgente!" No. "Pero..." No. Cada "solo un arreglo rápido en producción" que he visto ha terminado de una de dos maneras: funcionó y nadie lo documentó (así que staging se desincroniza de producción), o no funcionó y ahora tienes un incidente en producción Y ninguna verificación de CI para atraparlo. Pregúntame cómo lo sé.
 
 ```yaml
   # .github/workflows/deploy.yml
@@ -473,12 +473,12 @@ Usa la feature de entornos de GitHub con revisores requeridos para secretos de p
         run: ./deploy.sh
 ```
 
-Reglas clave para secretos — y sí, he visto cada una de estas violadas:
+Reglas clave para secretos, y sí, he visto cada una de estas violadas:
 
-1. **Limita los secretos a entornos** — Los secretos de staging nunca deberían ser accesibles en jobs de producción. Una vez vi a un equipo desplegar a producción usando la URL de la base de datos de staging porque los secretos no estaban limitados. Tiempos divertidos. (Narrador: no fueron tiempos divertidos.)
-2. **Rota regularmente** — Automatiza la rotación donde sea posible. Si estás rotando secretos manualmente, no estás rotando secretos. Estás planeando rotar secretos algún día.
-3. **Audita el acceso** — Revisa quién puede disparar despliegues a producción trimestralmente. La gente sale de equipos. La gente cambia de roles. El acceso se acumula.
-4. **Nunca registres secretos en logs** — Agrega `::add-mask::` para cualquier secreto generado dinámicamente. GitHub Actions los eliminará de los logs.
+1. **Limita los secretos a entornos**: Los secretos de staging nunca deberían ser accesibles en jobs de producción. Una vez vi a un equipo desplegar a producción usando la URL de la base de datos de staging porque los secretos no estaban limitados. Tiempos divertidos. (Narrador: no fueron tiempos divertidos.)
+2. **Rota regularmente**: Automatiza la rotación donde sea posible. Si estás rotando secretos manualmente, no estás rotando secretos. Estás planeando rotar secretos algún día.
+3. **Audita el acceso**: Revisa quién puede disparar despliegues a producción trimestralmente. La gente sale de equipos. La gente cambia de roles. El acceso se acumula.
+4. **Nunca registres secretos en logs**: Agrega `::add-mask::` para cualquier secreto generado dinámicamente. GitHub Actions los eliminará de los logs.
 
 ```yaml
       - name: Generate token
@@ -493,7 +493,7 @@ Ese comando `::add-mask::` le dice a GitHub Actions que redacte el valor de todo
 
 ## Consideraciones de Monorepo
 
-Si estás corriendo un monorepo — y honestamente, incluso si solo estás corriendo una app de Next.js con unos paquetes compartidos — el enfoque ingenuo de correr TODOS los tests para CADA cambio va a destruir absolutamente la velocidad de tu pipeline. Alguien cambia un typo en el README y toda la suite E2E corre. Eso no es solo lento, es una falta de respeto al tiempo de todos.
+Si estás corriendo un monorepo (y honestamente, incluso si solo estás corriendo una app de Next.js con unos paquetes compartidos) el enfoque ingenuo de correr TODOS los tests para CADA cambio va a destruir absolutamente la velocidad de tu pipeline. Alguien cambia un typo en el README y toda la suite E2E corre. Eso no es solo lento, es una falta de respeto al tiempo de todos.
 
 Filtrado por rutas. Úsalo.
 
@@ -528,15 +528,15 @@ Filtrado por rutas. Úsalo.
         run: pnpm --filter api test
 ```
 
-¿Notas cómo `packages/shared/**` dispara AMBOS tests de frontend y backend? Es intencional. El código compartido es compartido — cambios ahí podrían romper cualquiera de los dos lados. Pero si solo tocaste `apps/web/`, ¿para qué correr tests de backend? No deberías. Tu pipeline debería ser lo suficientemente inteligente para saber la diferencia.
+¿Notas cómo `packages/shared/**` dispara AMBOS tests de frontend y backend? Es intencional. El código compartido es compartido: cambios ahí podrían romper cualquiera de los dos lados. Pero si solo tocaste `apps/web/`, ¿para qué correr tests de backend? No deberías. Tu pipeline debería ser lo suficientemente inteligente para saber la diferencia.
 
-La etiqueta de escape `run-all` también es importante. A veces NECESITAS correr todo — cambios de infraestructura, actualizaciones de dependencias, "algo está raro y quiero verificar." Ponle la etiqueta y la suite completa corre. Sin ella, el filtrado por rutas es una barrera de seguridad. Con ella, tienes un override para los casos que genuinamente lo necesitan.
+La etiqueta de escape `run-all` también es importante. A veces NECESITAS correr todo: cambios de infraestructura, actualizaciones de dependencias, "algo está raro y quiero verificar." Ponle la etiqueta y la suite completa corre. Sin ella, el filtrado por rutas es una barrera de seguridad. Con ella, tienes un override para los casos que genuinamente lo necesitan.
 
 ## La Filosofía de Main Verde
 
 Estoy dispuesto a morir en esta colina: **main siempre debe ser desplegable**.
 
-No "generalmente desplegable." No "desplegable después de que revises los últimos commits." SIEMPRE. Cada commit en main debería pasar todas las verificaciones y ser seguro para mandar a producción en cualquier momento. Esto no es un ideal teórico — es un requisito duro impuesto por herramientas, y es la base sobre la que todo lo demás en este post se construye.
+No "generalmente desplegable." No "desplegable después de que revises los últimos commits." SIEMPRE. Cada commit en main debería pasar todas las verificaciones y ser seguro para mandar a producción en cualquier momento. Esto no es un ideal teórico, es un requisito duro impuesto por herramientas, y es la base sobre la que todo lo demás en este post se construye.
 
 ```yaml
 # Reglas de protección de rama (configuradas en ajustes de GitHub, mostradas como código)
@@ -551,11 +551,11 @@ No "generalmente desplegable." No "desplegable después de que revises los últi
 
 Esto es lo que "main verde" significa en la práctica, y por qué cada pieza importa:
 
-1. **Protección de rama** — Nadie hace push directamente a main. Sin excepciones. Ni el CTO. Ni durante un incidente. Ni "solo esta vez." Especialmente no "solo esta vez." (Así es como siempre empieza.)
-2. **Verificaciones requeridas** — Los PRs no pueden mergearse hasta que lint, tests y build pasen. Si CI está rojo, el botón de merge está gris. Punto.
-3. **Verificaciones de estado estrictas** — La rama debe estar actualizada con main antes de mergear. Sin esto, dos PRs pueden pasar individualmente pero entrar en conflicto cuando se mergean juntos. He visto esto causar caídas en producción que ninguno de los dos PRs habría causado solo. El modo estricto los atrapa.
-4. **Squash merges** — Un commit por PR en main. Historial limpio y legible. Cuando algo se rompe, `git bisect` realmente funciona porque cada commit es una unidad coherente.
-5. **Si main se rompe, para todo** — Un main roto es el P0 del equipo hasta que se arregle. No P1. No "ya le llegaremos." P0. Suelta lo que estás haciendo. Arregla main. Todo lo demás puede esperar. (Sí, incluso esa feature que el PM está preguntando.)
+1. **Protección de rama**: Nadie hace push directamente a main. Sin excepciones. Ni el CTO. Ni durante un incidente. Ni "solo esta vez." Especialmente no "solo esta vez." (Así es como siempre empieza.)
+2. **Verificaciones requeridas**: Los PRs no pueden mergearse hasta que lint, tests y build pasen. Si CI está rojo, el botón de merge está gris. Punto.
+3. **Verificaciones de estado estrictas**: La rama debe estar actualizada con main antes de mergear. Sin esto, dos PRs pueden pasar individualmente pero entrar en conflicto cuando se mergean juntos. He visto esto causar caídas en producción que ninguno de los dos PRs habría causado solo. El modo estricto los atrapa.
+4. **Squash merges**: Un commit por PR en main. Historial limpio y legible. Cuando algo se rompe, `git bisect` realmente funciona porque cada commit es una unidad coherente.
+5. **Si main se rompe, para todo**: Un main roto es el P0 del equipo hasta que se arregle. No P1. No "ya le llegaremos." P0. Suelta lo que estás haciendo. Arregla main. Todo lo demás puede esperar. (Sí, incluso esa feature que el PM está preguntando.)
 
 <Callout type="info" title="Las Verificaciones de Estado Estrictas Importan">
 Sin verificaciones de estado estrictas, esto es lo que pasa: El Desarrollador A mergea un PR que modifica la API de login. El Desarrollador B, cuya rama estaba basada en el main de ayer, mergea un PR que depende de la API de login vieja. Ambos PRs pasaron CI individualmente. ¿Juntos en main? Roto. El modo estricto previene esto al requerir que la rama de B se rebase sobre el último main (que incluye los cambios de A) antes de mergear.
@@ -606,16 +606,16 @@ Bueno, juntemos todo. Así se ve un pipeline maduro y probado en batalla:
 
 ## Lo Que Le Diría a Mi Yo del Pasado
 
-Después de construir docenas de pipelines de CI/CD en startups y organizaciones más grandes — y cometer cada error de esta lista al menos una vez — estas son las lecciones que desearía poder enviar al pasado:
+Después de construir docenas de pipelines de CI/CD en startups y organizaciones más grandes, y cometer cada error de esta lista al menos una vez, estas son las lecciones que desearía poder enviar al pasado:
 
-1. **La velocidad es una feature** — Un pipeline de 5 minutos recibe 10 veces más respeto que uno de 30 minutos con 20% más de cobertura. Optimiza para la confianza del desarrollador, no para la completitud teórica. A nadie le importa tu 98% de cobertura si el pipeline tarda media hora.
-2. **Los tests inestables son un problema de gestión** — Esta me tomó años aprenderla. Si el liderazgo no prioriza arreglarlos, no se van a arreglar. Los equipos de ingeniería no pueden arreglar lo que la gerencia no agenda. Rastrea las tasas de tests inestables y escálalas de la misma forma que escalarías cualquier problema de confiabilidad. Porque eso es lo que son.
-3. **Los despliegues de vista previa no son negociables** — El costo es casi cero y la mejora en la calidad del code review es inmensa. Si tu equipo no tiene despliegues de vista previa configurados, deja de leer este post y ve a configurarlos. Ahora mismo. Todavía voy a estar aquí cuando vuelvas.
-4. **Cachea todo** — Dependencias, builds, capas Docker, resultados de tests. Tu proveedor de CI cobra por minuto. Cachear no es optimización — es responsabilidad fiscal básica. Y hace más felices a tus desarrolladores. Todos ganan.
-5. **Protege main como producción** — Porque lo ES producción. O al menos, debería estar a un botón de distancia de producción en todo momento. Cada commit en main debería ser desplegable. En el momento en que relajas esto, estás a un mal merge de un incidente en producción.
-6. **Automatiza lo aburrido** — Actualizaciones de dependencias (Renovate/Dependabot), generación de changelog, bumping de versiones. Si un humano lo hace, un humano lo va a olvidar. Si un humano lo olvida, se convierte en deuda técnica. Si se convierte en deuda técnica, se une al cementerio de cosas a las que "le vamos a llegar eventualmente." Automatízalo ahora.
+1. **La velocidad es una feature**: Un pipeline de 5 minutos recibe 10 veces más respeto que uno de 30 minutos con 20% más de cobertura. Optimiza para la confianza del desarrollador, no para la completitud teórica. A nadie le importa tu 98% de cobertura si el pipeline tarda media hora.
+2. **Los tests inestables son un problema de gestión**: Esta me tomó años aprenderla. Si el liderazgo no prioriza arreglarlos, no se van a arreglar. Los equipos de ingeniería no pueden arreglar lo que la gerencia no agenda. Rastrea las tasas de tests inestables y escálalas de la misma forma que escalarías cualquier problema de confiabilidad. Porque eso es lo que son.
+3. **Los despliegues de vista previa no son negociables**: El costo es casi cero y la mejora en la calidad del code review es inmensa. Si tu equipo no tiene despliegues de vista previa configurados, deja de leer este post y ve a configurarlos. Ahora mismo. Todavía voy a estar aquí cuando vuelvas.
+4. **Cachea todo**: Dependencias, builds, capas Docker, resultados de tests. Tu proveedor de CI cobra por minuto. Cachear no es optimización, es responsabilidad fiscal básica. Y hace más felices a tus desarrolladores. Todos ganan.
+5. **Protege main como producción**: Porque lo ES producción. O al menos, debería estar a un botón de distancia de producción en todo momento. Cada commit en main debería ser desplegable. En el momento en que relajas esto, estás a un mal merge de un incidente en producción.
+6. **Automatiza lo aburrido**: Actualizaciones de dependencias (Renovate/Dependabot), generación de changelog, bumping de versiones. Si un humano lo hace, un humano lo va a olvidar. Si un humano lo olvida, se convierte en deuda técnica. Si se convierte en deuda técnica, se une al cementerio de cosas a las que "le vamos a llegar eventualmente." Automatízalo ahora.
 
-El mejor pipeline es uno del que nadie se queja. Eso es en realidad un listón muy alto cuando lo piensas — a los desarrolladores les encanta quejarse. Pero es alcanzable si tratas tu CI/CD como un producto con los desarrolladores como tus usuarios. Escucha sus quejas. Mide qué es lento. Arregla los cuellos de botella implacablemente. Y nunca, nunca dejes que main se quede rojo de un día para otro.
+El mejor pipeline es uno del que nadie se queja. Eso es en realidad un listón muy alto cuando lo piensas: a los desarrolladores les encanta quejarse. Pero es alcanzable si tratas tu CI/CD como un producto con los desarrolladores como tus usuarios. Escucha sus quejas. Mide qué es lento. Arregla los cuellos de botella implacablemente. Y nunca, nunca dejes que main se quede rojo de un día para otro.
 
 ---
 
@@ -631,4 +631,4 @@ Fowler, M. (2024). *Continuous Integration*. https://martinfowler.com/articles/c
 
 ---
 
-*¿Luchando con pipelines lentos o tests inestables? [Contáctame](/contact) — he ayudado a equipos a reducir sus tiempos de CI en un 70%, y tengo las historias de guerra para probarlo.*
+*¿Luchando con pipelines lentos o tests inestables? [Contáctame](/contact): he ayudado a equipos a reducir sus tiempos de CI en un 70%, y tengo las historias de guerra para probarlo.*

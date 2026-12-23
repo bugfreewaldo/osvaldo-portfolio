@@ -1,13 +1,13 @@
 ---
 title: "Construyendo Agentes de IA Que Realmente Funcionan en Producción"
-description: "Historias de guerra y lecciones duramente aprendidas construyendo agentes de IA con LLMs que llaman herramientas para sistemas en producción. Bucles de agentes, diseño de herramientas, recuperación de errores, barreras de seguridad, observabilidad y control de costos — con ejemplos reales de agentes de voz y automatización empresarial, y todas las formas en que la cagué en el camino."
+description: "Historias de guerra y lecciones duramente aprendidas construyendo agentes de IA con LLMs que llaman herramientas para sistemas en producción. Bucles de agentes, diseño de herramientas, recuperación de errores, barreras de seguridad, observabilidad y control de costos, con ejemplos reales de agentes de voz y automatización empresarial, y todas las formas en que la cagué en el camino."
 date: 2026-02-02
 published: true
 category: "Ingeniería de IA"
 tags: ["Agentes de IA", "LLM", "Uso de Herramientas", "Producción", "Confiabilidad", "Claude"]
 author: "Osvaldo Restrepo"
 translationOf: "building-ai-agents-production"
-tldr: "Los agentes de IA en producción necesitan interfaces de herramientas deterministas, bucles de ejecución acotados, recuperación elegante de errores y observabilidad agresiva. La brecha entre un agente de demo y uno de producción es enorme — y está llena de modos de fallo que te van a arruinar el fin de semana. Yo ya me arruiné varios."
+tldr: "Los agentes de IA en producción necesitan interfaces de herramientas deterministas, bucles de ejecución acotados, recuperación elegante de errores y observabilidad agresiva. La brecha entre un agente de demo y uno de producción es enorme, y está llena de modos de fallo que te van a arruinar el fin de semana. Yo ya me arruiné varios."
 faqs:
   - question: "¿Qué es un agente de IA en el contexto de los LLMs?"
     answer: "Un agente de IA es un LLM que puede tomar acciones llamando herramientas (APIs, bases de datos, ejecución de código) en un bucle, decidiendo qué hacer a continuación basándose en los resultados de acciones anteriores. A diferencia de la simple interacción prompt-respuesta, los agentes razonan, actúan, observan e iteran."
@@ -20,9 +20,9 @@ faqs:
 relatedPosts: ["prompt-engineering-production-llms", "llm-evaluation-pipelines"]
 ---
 
-Todas las semanas algún tipo en Twitter publica "Construí un agente de IA en 50 líneas de código!" con un emoji de fuego. Qué bien. Ahora ponlo a correr para mil usuarios con plata de verdad en juego y mira cómo le agenda a la abuela de alguien una colonoscopía en un autolavado. La brecha entre demo y producción es donde se forjan las carreras — y donde yo he perdido más horas de sueño de las que me gustaría admitir.
+Todas las semanas algún tipo en Twitter publica "Construí un agente de IA en 50 líneas de código!" con un emoji de fuego. Qué bien. Ahora ponlo a correr para mil usuarios con plata de verdad en juego y mira cómo le agenda a la abuela de alguien una colonoscopía en un autolavado. La brecha entre demo y producción es donde se forjan las carreras, y donde yo he perdido más horas de sueño de las que me gustaría admitir.
 
-He estado construyendo sistemas basados en agentes durante el último año — agentes de voz para programación de citas médicas, asistentes potenciados por RAG y herramientas de automatización empresarial que hablan con CRMs y ERPs. Y te puedo decir con absoluta confianza: la brecha entre una demo funcional y un agente en producción es la más amplia que he encontrado en ingeniería de software. No se le acerca nada. Es el Gran Cañón de las brechas de ingeniería, y tu demo está parada de un lado saludando a producción del otro lado con un telescopio.
+He estado construyendo sistemas basados en agentes durante el último año: agentes de voz para programación de citas médicas, asistentes potenciados por RAG y herramientas de automatización empresarial que hablan con CRMs y ERPs. Y te puedo decir con absoluta confianza: la brecha entre una demo funcional y un agente en producción es la más amplia que he encontrado en ingeniería de software. No se le acerca nada. Es el Gran Cañón de las brechas de ingeniería, y tu demo está parada de un lado saludando a producción del otro lado con un telescopio.
 
 Este post trata sobre lo que vive en esa brecha. (Spoiler: es mayormente manejo de errores y arrepentimiento.)
 
@@ -73,7 +73,7 @@ Una herramienta bien diseñada con entradas claras, salidas predecibles y buenos
 
 ### Las Buenas Herramientas Son Aburridas
 
-Una opinión picante que no debería serlo: cada herramienta debe hacer exactamente una cosa. La firma de la función debe ser autodocumentada. El tipo de retorno debe ser predecible. Básicamente, diseña tus herramientas como tu profesor de computación te dijo que diseñaras funciones — excepto que ahora sí importa porque lo que está llamando tu función es un generador probabilístico de texto que va a encontrar cada ambigüedad que dejaste ahí.
+Una opinión picante que no debería serlo: cada herramienta debe hacer exactamente una cosa. La firma de la función debe ser autodocumentada. El tipo de retorno debe ser predecible. Básicamente, diseña tus herramientas como tu profesor de computación te dijo que diseñaras funciones, excepto que ahora sí importa porque lo que está llamando tu función es un generador probabilístico de texto que va a encontrar cada ambigüedad que dejaste ahí.
 
 ```python
 from pydantic import BaseModel, Field
@@ -250,10 +250,10 @@ async def execute_tool_with_recovery(
         await asyncio.sleep(min(2 ** attempt, 8))
 ```
 
-La idea clave — y déjame ahorrarte algo de dolor — es que necesitas alimentar la información de errores de vuelta al LLM de forma estructurada. ¿Ves ese campo `suggestion`? Ese pequeño string está haciendo más trabajo pesado del que te imaginas. Sin él, el agente simplemente reintenta la misma llamada fallida una y otra vez como un perro corriendo contra una puerta de vidrio. Con él, básicamente le estás susurrando al modelo: "hey, eso no funcionó, prueba esto en vez." La diferencia es abismal.
+La idea clave, y déjame ahorrarte algo de dolor, es que necesitas alimentar la información de errores de vuelta al LLM de forma estructurada. ¿Ves ese campo `suggestion`? Ese pequeño string está haciendo más trabajo pesado del que te imaginas. Sin él, el agente simplemente reintenta la misma llamada fallida una y otra vez como un perro corriendo contra una puerta de vidrio. Con él, básicamente le estás susurrando al modelo: "hey, eso no funcionó, prueba esto en vez." La diferencia es abismal.
 
 <Callout type="info" title="Los Mensajes de Error Son Prompts">
-Esto me voló la cabeza cuando me di cuenta: cada mensaje de error que devuelven tus herramientas es efectivamente un prompt. El LLM lo lee y decide qué hacer basándose en lo que dice. Así que escribe tus mensajes de error como le escribirías instrucciones a un junior inteligente pero despistado. "Connection refused" no sirve para nada. "La API de programación no está disponible temporalmente — sugiere al usuario llamar directamente a la oficina al número que tiene registrado" sí es accionable. Empecé a reescribir todos mis mensajes de error con este enfoque y la tasa de recuperación exitosa de nuestro agente subió un 35%. Treinta y cinco por ciento por mejores mensajes de error. Casi lloro.
+Esto me voló la cabeza cuando me di cuenta: cada mensaje de error que devuelven tus herramientas es efectivamente un prompt. El LLM lo lee y decide qué hacer basándose en lo que dice. Así que escribe tus mensajes de error como le escribirías instrucciones a un junior inteligente pero despistado. "Connection refused" no sirve para nada. "La API de programación no está disponible temporalmente, sugiere al usuario llamar directamente a la oficina al número que tiene registrado" sí es accionable. Empecé a reescribir todos mis mensajes de error con este enfoque y la tasa de recuperación exitosa de nuestro agente subió un 35%. Treinta y cinco por ciento por mejores mensajes de error. Casi lloro.
 </Callout>
 
 ## Barreras de Seguridad: Previniendo Errores Costosos
@@ -324,7 +324,7 @@ def validate_agent_response(response: str, context: dict) -> str:
 ```
 
 <Callout type="warning" title="La Información de Contacto Alucinada Es Peligrosa">
-He visto agentes proporcionar números de teléfono que no existen con una confianza total, con el mismo tono seguro que usan para todo lo demás. Eso es lo aterrador — no hay duda, no hay "creo que," solo "Puede comunicarse al 555-..." En el sector salud, un paciente llamando a un número inventado en vez de a su médico es un problema de seguridad real. Siempre valida la información de contacto contra datos verificados. Siempre. En esta colina me muero.
+He visto agentes proporcionar números de teléfono que no existen con una confianza total, con el mismo tono seguro que usan para todo lo demás. Eso es lo aterrador, no hay duda, no hay "creo que," solo "Puede comunicarse al 555-..." En el sector salud, un paciente llamando a un número inventado en vez de a su médico es un problema de seguridad real. Siempre valida la información de contacto contra datos verificados. Siempre. En esta colina me muero.
 </Callout>
 
 ## Observabilidad: No Puedes Arreglar Lo Que No Puedes Ver
@@ -351,11 +351,11 @@ def log_agent_step(state: AgentState, step_type: str, details: dict):
     )
 ```
 
-Cada solicitud del agente recibe un ID único. Cada llamada a herramienta, cada respuesta del LLM, cada error se registra con ese ID. Cuando algo sale mal — y déjame ser cristalino, *va a salir mal* — necesitas poder reconstruir toda la traza de ejecución. La primera vez que depuras un problema de agente en producción sin logging estructurado, lo vas a agregar. La segunda vez no vas a tener que hacerlo, porque ya lo hiciste. Adivina desde cuál experiencia estoy hablando.
+Cada solicitud del agente recibe un ID único. Cada llamada a herramienta, cada respuesta del LLM, cada error se registra con ese ID. Cuando algo sale mal (y déjame ser cristalino, *va a salir mal*) necesitas poder reconstruir toda la traza de ejecución. La primera vez que depuras un problema de agente en producción sin logging estructurado, lo vas a agregar. La segunda vez no vas a tener que hacerlo, porque ya lo hiciste. Adivina desde cuál experiencia estoy hablando.
 
 ### Métricas Clave a Rastrear
 
-Estos son los dashboards que construyo para cada sistema de agentes. No son "estaría bueno tener" — me refiero a que literalmente me niego a lanzar sin ellos:
+Estos son los dashboards que construyo para cada sistema de agentes. No son "estaría bueno tener", me refiero a que literalmente me niego a lanzar sin ellos:
 
 ```
 Agent Metrics Dashboard
@@ -399,7 +399,7 @@ async def get_completion(task_type: str, messages: list[dict]) -> str:
 ```
 
 <Callout type="tip" title="Mide Antes de Optimizar">
-Rastreo el costo por tipo de tarea semanalmente. Cuando instrumenté nuestro agente de voz por primera vez, descubrí que el 60% de nuestros costos venía del 5% de las solicitudes — flujos largos y complejos de programación donde el agente iba y venía tratando de encontrar horarios disponibles. Optimizar solo esos flujos (mejores herramientas, prompts más inteligentes, cacheo de disponibilidad de proveedores) redujo nuestra factura un 40%. ¡Cuarenta por ciento! Por mirar los datos reales en vez de adivinar. Imagínate.
+Rastreo el costo por tipo de tarea semanalmente. Cuando instrumenté nuestro agente de voz por primera vez, descubrí que el 60% de nuestros costos venía del 5% de las solicitudes: flujos largos y complejos de programación donde el agente iba y venía tratando de encontrar horarios disponibles. Optimizar solo esos flujos (mejores herramientas, prompts más inteligentes, cacheo de disponibilidad de proveedores) redujo nuestra factura un 40%. ¡Cuarenta por ciento! Por mirar los datos reales en vez de adivinar. Imagínate.
 </Callout>
 
 ### Terminación Temprana
@@ -422,22 +422,22 @@ Esta única adición a nuestro prompt de sistema redujo el promedio de llamadas 
 
 Después de enviar múltiples sistemas de agentes (y acumular suficientes historias de guerra para llenar un libro que nadie se creería), mantengo esta lista de verificación para cada proyecto nuevo:
 
-1. **Bucles acotados** — Máximo de iteraciones, tokens, tiempo y llamadas a herramientas
-2. **Herramientas tipadas** — Modelos Pydantic para cada entrada y salida
-3. **Recuperación de errores** — Errores estructurados con sugerencias accionables
-4. **Niveles de acción** — Clasificar herramientas por riesgo, aplicar permisos
-5. **Validación de salidas** — Nunca confiar en texto del agente enviado a usuarios
-6. **Observabilidad** — Trazar cada solicitud de extremo a extremo
-7. **Rastreo de costos** — Costo por solicitud con alertas de anomalías
-8. **Degradación elegante** — Cuando se alcanzan límites, devolver resultados parciales
-9. **Escalación humana** — Camino claro para transferir a una persona
-10. **Pruebas de regresión** — Ejemplos dorados que se ejecutan en cada despliegue
+1. **Bucles acotados**: Máximo de iteraciones, tokens, tiempo y llamadas a herramientas
+2. **Herramientas tipadas**: Modelos Pydantic para cada entrada y salida
+3. **Recuperación de errores**: Errores estructurados con sugerencias accionables
+4. **Niveles de acción**: Clasificar herramientas por riesgo, aplicar permisos
+5. **Validación de salidas**: Nunca confiar en texto del agente enviado a usuarios
+6. **Observabilidad**: Trazar cada solicitud de extremo a extremo
+7. **Rastreo de costos**: Costo por solicitud con alertas de anomalías
+8. **Degradación elegante**: Cuando se alcanzan límites, devolver resultados parciales
+9. **Escalación humana**: Camino claro para transferir a una persona
+10. **Pruebas de regresión**: Ejemplos dorados que se ejecutan en cada despliegue
 
 Si te saltas alguno de estos para tu primer lanzamiento, los vas a agregar después de tu primer incidente en producción. Lo sé porque he hecho exactamente eso, más de una vez, generalmente a las 2 AM mientras cuestionaba mis decisiones de vida. Aprende de mi sufrimiento. No fue divertido y el café estaba malo.
 
 ## Conclusión
 
-Las herramientas para construir agentes de IA se han vuelto increíblemente buenas. De verdad, impresionantemente buenas. La brecha ya no está en la capacidad — está en la confiabilidad. Y aquí va la verdad incómoda que nadie en el club del "vibe coding" quiere escuchar: un agente que funciona el 95% del tiempo y falla catastróficamente el 5% del tiempo es *peor* que un sistema determinista tonto que funciona el 100% del tiempo. Porque los usuarios no recuerdan las 95 veces que funcionó perfecto. Recuerdan la vez que reservó la cita equivocada, envió el correo equivocado o inventó un número de teléfono con total confianza. La confianza se gana a gotas y se pierde a baldes.
+Las herramientas para construir agentes de IA se han vuelto increíblemente buenas. De verdad, impresionantemente buenas. La brecha ya no está en la capacidad, está en la confiabilidad. Y aquí va la verdad incómoda que nadie en el club del "vibe coding" quiere escuchar: un agente que funciona el 95% del tiempo y falla catastróficamente el 5% del tiempo es *peor* que un sistema determinista tonto que funciona el 100% del tiempo. Porque los usuarios no recuerdan las 95 veces que funcionó perfecto. Recuerdan la vez que reservó la cita equivocada, envió el correo equivocado o inventó un número de teléfono con total confianza. La confianza se gana a gotas y se pierde a baldes.
 
 El trabajo de ingeniería está en los modos de fallo. Está en la recuperación de errores, las barreras de seguridad, la observabilidad y los controles de costos. No es glamoroso. No te va a dar likes en Twitter. No va a quedar bien en una demo. Pero es lo que separa a los agentes que impresionan a tu jefe en una reunión de los agentes que corren en producción sin despertarte a las 3 AM.
 

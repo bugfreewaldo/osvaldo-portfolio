@@ -6,14 +6,14 @@ published: true
 category: "Backend Engineering"
 tags: ["Caching", "Redis", "Performance", "CDN", "Architecture"]
 author: "Osvaldo Restrepo"
-tldr: "Cache close to the user (CDN for static, Redis for dynamic), use cache-aside for most things, write-through when consistency matters. TTLs are your safety net — set them even when you think you don't need them. Cache invalidation IS as hard as the memes say, but event-driven invalidation with a short TTL fallback handles 95% of cases. And please, please monitor your cache hit rates. A cache nobody hits is just a warm database you're paying for."
+tldr: "Cache close to the user (CDN for static, Redis for dynamic), use cache-aside for most things, write-through when consistency matters. TTLs are your safety net: set them even when you think you don't need them. Cache invalidation IS as hard as the memes say, but event-driven invalidation with a short TTL fallback handles 95% of cases. And please, please monitor your cache hit rates. A cache nobody hits is just a warm database you're paying for."
 faqs:
   - question: "When should I use Redis vs a CDN for caching?"
     answer: "CDNs cache static or semi-static content at the edge (HTML pages, images, API responses that don't change per-user). Redis caches dynamic, user-specific data at the application layer (session data, computed results, database query results). Most production systems use both: CDN for the outer layer, Redis for the inner layer."
   - question: "How do I handle cache invalidation properly?"
     answer: "The most reliable pattern is event-driven invalidation with a TTL safety net. When data changes, publish an event that invalidates the relevant cache keys. Set a TTL (even a long one like 1 hour) as a fallback in case the invalidation event fails. This gives you freshness when events work and eventual consistency when they don't."
   - question: "Is it worth caching database queries?"
-    answer: "Yes, if the query is expensive and the data doesn't change frequently. Cache the result keyed by the query parameters. But be careful with cache keys — a query with 10 optional filters can generate thousands of unique cache keys that rarely get hit. Focus on caching the hot path: the 5-10 queries that account for 80% of your database load."
+    answer: "Yes, if the query is expensive and the data doesn't change frequently. Cache the result keyed by the query parameters. But be careful with cache keys: a query with 10 optional filters can generate thousands of unique cache keys that rarely get hit. Focus on caching the hot path: the 5-10 queries that account for 80% of your database load."
   - question: "What's the difference between cache-aside and write-through caching?"
     answer: "Cache-aside (lazy loading): the application checks the cache first, and on a miss, fetches from the database and populates the cache. Write-through: the application writes to both the cache and database simultaneously. Cache-aside is simpler and avoids caching data that's never read. Write-through guarantees the cache is always warm but can waste memory on rarely-accessed data."
 relatedPosts: ["postgres-beyond-basics", "scalable-microservices-architecture"]
@@ -62,7 +62,7 @@ Not all caches are created equal. I think about caching in layers, from closest 
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-Each layer has different characteristics. Browser caches are the fastest but hardest to invalidate (you can't reach into someone's browser and clear their cache). CDN caches are global and fast but work best for content that's the same for all users. Application caches (Redis) are the workhorse — flexible, fast, and you control them completely. Database caches are automatic but limited.
+Each layer has different characteristics. Browser caches are the fastest but hardest to invalidate (you can't reach into someone's browser and clear their cache). CDN caches are global and fast but work best for content that's the same for all users. Application caches (Redis) are the workhorse: flexible, fast, and you control them completely. Database caches are automatic but limited.
 
 The art of caching is knowing which layer to use for which data.
 
@@ -104,10 +104,10 @@ export async function cacheable<T>(
   const cached = await cacheGet<T>(key);
   if (cached !== null) return cached;
 
-  // Cache miss — fetch from source
+  // Cache miss - fetch from source
   const fresh = await fetcher();
 
-  // Store in cache (don't await — fire and forget)
+  // Store in cache (don't await - fire and forget)
   cacheSet(key, fresh, ttlSeconds).catch((err) =>
     console.error('Cache write failed:', err)
   );
@@ -129,7 +129,7 @@ async function getUserProfile(userId: string) {
 async function getProductCatalog(category: string, page: number) {
   return cacheable(
     `catalog:${category}:page:${page}`,
-    600, // 10 minutes — catalog doesn't change often
+    600, // 10 minutes - catalog doesn't change often
     () => db.query(
       'SELECT * FROM products WHERE category = $1 ORDER BY name LIMIT 20 OFFSET $2',
       [category, (page - 1) * 20]
@@ -171,7 +171,7 @@ The fundamental problem: when the underlying data changes, how do you make sure 
 └───────────────────┴─────────────────────────────────────────────┘
 ```
 
-My go-to pattern is **TTL + event-driven invalidation**. Here's why: events give you near-instant invalidation when everything works. TTLs give you eventual consistency when events fail (and they will fail — queues back up, consumers crash, events get lost). The TTL is your safety net.
+My go-to pattern is **TTL + event-driven invalidation**. Here's why: events give you near-instant invalidation when everything works. TTLs give you eventual consistency when events fail (and they will fail: queues back up, consumers crash, events get lost). The TTL is your safety net.
 
 ```typescript
 // Event-driven invalidation with TTL safety net
@@ -204,14 +204,14 @@ cacheEvents.on('user:updated', async ({ userId }) => {
 async function getUserProfile(userId: string) {
   return cacheable(
     `user:profile:${userId}`,
-    300, // 5-minute TTL — even if event fails, max staleness is 5 min
+    300, // 5-minute TTL - even if event fails, max staleness is 5 min
     () => db.query('SELECT * FROM users WHERE id = $1', [userId])
   );
 }
 ```
 
 <Callout type="warning" title="The Cache Stampede Problem">
-When a popular cache key expires, hundreds of concurrent requests all miss the cache simultaneously and hit the database. This is a "cache stampede" (or thundering herd). Prevent it with a mutex/lock — only one request fetches from the database while others wait for the cache to be repopulated. Redis's `SET ... NX` (set if not exists) works great as a distributed lock for this.
+When a popular cache key expires, hundreds of concurrent requests all miss the cache simultaneously and hit the database. This is a "cache stampede" (or thundering herd). Prevent it with a mutex/lock, only one request fetches from the database while others wait for the cache to be repopulated. Redis's `SET ... NX` (set if not exists) works great as a distributed lock for this.
 </Callout>
 
 ```typescript
@@ -230,7 +230,7 @@ async function cacheableWithLock<T>(
 
   if (lockAcquired) {
     try {
-      // We got the lock — fetch and cache
+      // We got the lock - fetch and cache
       const fresh = await fetcher();
       await cacheSet(key, fresh, ttlSeconds);
       return fresh;
@@ -238,7 +238,7 @@ async function cacheableWithLock<T>(
       await redis.del(lockKey);
     }
   } else {
-    // Someone else is fetching — wait and retry
+    // Someone else is fetching - wait and retry
     await new Promise((resolve) => setTimeout(resolve, 100));
     return cacheableWithLock(key, ttlSeconds, fetcher, lockTimeoutMs);
   }
@@ -300,7 +300,7 @@ async function invalidatePattern(pattern: string) {
 
 ## CDN and Edge Caching
 
-For content that's the same for all users (or for groups of users), CDN caching is the fastest option. The content is served from a server geographically close to the user — no round trip to your origin.
+For content that's the same for all users (or for groups of users), CDN caching is the fastest option. The content is served from a server geographically close to the user, no round trip to your origin.
 
 ```typescript
 // Next.js API route with cache headers
@@ -340,7 +340,7 @@ The `stale-while-revalidate` directive lets the CDN serve a stale response immed
 Bad cache keys are the silent killer of caching strategies. I've seen caches with 0.1% hit rates because the keys were too specific, and caches serving wrong data because the keys were too generic.
 
 ```typescript
-// Bad: Too specific — every combination creates a new key
+// Bad: Too specific - every combination creates a new key
 const key = `products:${category}:${sort}:${page}:${limit}:${filters}`;
 // With 10 categories, 3 sorts, 100 pages, 3 limits, and
 // 50 filter combos = 450,000 unique keys. Most will be hit once.
@@ -349,7 +349,7 @@ const key = `products:${category}:${sort}:${page}:${limit}:${filters}`;
 const key = `products:${category}:page:${page}`;
 // Sort and filter in the application layer after cache hit
 
-// Bad: Too generic — serves stale data to wrong users
+// Bad: Too generic - serves stale data to wrong users
 const key = `user:dashboard`;
 // Every user gets the same dashboard? Probably not.
 
@@ -436,7 +436,7 @@ After years of caching in production (and a few memorable incidents), these are 
 
 2. **Cache the hot path first.** Don't cache everything. Find the 5-10 queries that account for most of your load and cache those. The rest can wait.
 
-3. **A cache miss should never be an error.** If Redis is down, your app should still work — just slower. Cache is an optimization, not a dependency.
+3. **A cache miss should never be an error.** If Redis is down, your app should still work, just slower. Cache is an optimization, not a dependency.
 
 4. **Monitor hit rates from day one.** A cache nobody hits is just a warm, expensive nothing. If your hit rate is below 50%, something is wrong with your key design or TTLs.
 
@@ -444,6 +444,6 @@ After years of caching in production (and a few memorable incidents), these are 
 
 6. **Never cache errors.** If a database query fails, don't cache the error response. I did this once. The cache served errors to users for 10 minutes until the TTL expired. My Slack notifications were... voluminous.
 
-7. **Think about cold starts.** What happens when your cache is empty — after a deploy, after a Redis restart, on a new instance? If 100% of traffic suddenly hits your database, will it survive? If not, you need cache warming.
+7. **Think about cold starts.** What happens when your cache is empty: after a deploy, after a Redis restart, on a new instance? If 100% of traffic suddenly hits your database, will it survive? If not, you need cache warming.
 
 The best caching strategy is the one you understand completely. A simple cache-aside with reasonable TTLs beats a sophisticated multi-layer caching architecture that nobody on the team can debug at 3 AM. Start simple, measure, and add complexity only when the numbers tell you to.

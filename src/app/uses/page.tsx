@@ -27,7 +27,7 @@ interface ToolCategory {
 const toolCategories: ToolCategory[] = [
   {
     title: "Languages",
-    description: "The languages I actually write — daily, weekly, or earned through study",
+    description: "The languages I actually write: daily, weekly, or earned through study",
     tools: [
       {
         name: "TypeScript",
@@ -100,13 +100,13 @@ const toolCategories: ToolCategory[] = [
       },
       {
         name: "DeepSeek",
-        description: "Strong open-source reasoning model — good for benchmarking and self-hosting",
+        description: "Strong open-source reasoning model: good for benchmarking and self-hosting",
         logo: "deepseek",
         url: "https://www.deepseek.com",
       },
       {
         name: "Kimi",
-        description: "Moonshot's long-context model — useful when context budget is the bottleneck",
+        description: "Moonshot's long-context model: useful when context budget is the bottleneck",
         logo: "kimi",
         url: "https://kimi.moonshot.cn",
         useFallback: true,
@@ -120,7 +120,7 @@ const toolCategories: ToolCategory[] = [
       },
       {
         name: "OpenClaw",
-        description: "Local-first personal AI assistant framework — multi-channel agent that runs on my own hardware",
+        description: "Local-first personal AI assistant framework: multi-channel agent that runs on my own hardware",
         logo: "openclaw",
         url: "https://github.com/openclaw/openclaw",
         useFallback: true,
@@ -134,7 +134,7 @@ const toolCategories: ToolCategory[] = [
       },
       {
         name: "LangChain",
-        description: "Composable LLM pipelines and tooling — used where it earns its weight",
+        description: "Composable LLM pipelines and tooling: used where it earns its weight",
         logo: "langchain",
         url: "https://langchain.com",
       },
@@ -152,7 +152,7 @@ const toolCategories: ToolCategory[] = [
     tools: [
       {
         name: "Twilio Voice",
-        description: "Production telephony — inbound/outbound calls, SIP, media streams",
+        description: "Production telephony: inbound/outbound calls, SIP, media streams",
         logo: "twilio",
         url: "https://www.twilio.com/voice",
       },
@@ -185,7 +185,7 @@ const toolCategories: ToolCategory[] = [
       },
       {
         name: "Giskard",
-        description: "Open-source testing for LLMs and ML — robustness, bias, hallucination probes",
+        description: "Open-source testing for LLMs and ML: robustness, bias, hallucination probes",
         logo: "giskard",
         url: "https://www.giskard.ai",
         useFallback: true,
@@ -212,7 +212,7 @@ const toolCategories: ToolCategory[] = [
     tools: [
       {
         name: "Next.js",
-        description: "App Router, RSC, server actions — the default for new product surfaces",
+        description: "App Router, RSC, server actions: the default for new product surfaces",
         logo: "nextdotjs",
         url: "https://nextjs.org",
         invertInDark: true,
@@ -326,7 +326,7 @@ const toolCategories: ToolCategory[] = [
     tools: [
       {
         name: "PostgreSQL",
-        description: "Default relational store — sometimes with Neon serverless on top",
+        description: "Default relational store, sometimes with Neon serverless on top",
         logo: "postgresql",
         url: "https://postgresql.org",
       },
@@ -372,7 +372,7 @@ const toolCategories: ToolCategory[] = [
     ],
   },
   {
-    title: "Cloud — Azure (primary)",
+    title: "Cloud: Azure (primary)",
     description: "Where most production services live",
     tools: [
       {
@@ -402,7 +402,7 @@ const toolCategories: ToolCategory[] = [
     ],
   },
   {
-    title: "Cloud — beyond Azure",
+    title: "Cloud: beyond Azure",
     description: "The other platforms I deploy to",
     tools: [
       {
@@ -447,7 +447,7 @@ const toolCategories: ToolCategory[] = [
       },
       {
         name: "JWT / JOSE",
-        description: "Token format of choice — jsonwebtoken, jose, PyJWT depending on language",
+        description: "Token format of choice: jsonwebtoken, jose, PyJWT depending on language",
         logo: "jsonwebtokens",
         url: "https://jwt.io",
       },
@@ -479,14 +479,14 @@ const toolCategories: ToolCategory[] = [
     tools: [
       {
         name: "OpenTelemetry",
-        description: "Vendor-neutral instrumentation — traces, metrics, and logs everywhere",
+        description: "Vendor-neutral instrumentation: traces, metrics, and logs everywhere",
         logo: "opentelemetry",
         url: "https://opentelemetry.io",
         invertInDark: true,
       },
       {
         name: "Grafana",
-        description: "Dashboards backed by the LGTM stack — Loki for logs, Tempo for traces",
+        description: "Dashboards backed by the LGTM stack: Loki for logs, Tempo for traces",
         logo: "grafana",
         url: "https://grafana.com",
       },
@@ -523,7 +523,7 @@ const toolCategories: ToolCategory[] = [
       },
       {
         name: "GitHub Actions",
-        description: "CI/CD across every repo — build, test, deploy, scan",
+        description: "CI/CD across every repo: build, test, deploy, scan",
         logo: "githubactions",
         url: "https://github.com/features/actions",
       },
@@ -548,7 +548,7 @@ const toolCategories: ToolCategory[] = [
       },
       {
         name: "browserless",
-        description: "Headless Chrome as a service — powers automated scanning, PDF, and screenshot pipelines",
+        description: "Headless Chrome as a service: powers automated scanning, PDF, and screenshot pipelines",
         logo: "browserless",
         url: "https://www.browserless.io",
         useFallback: true,
@@ -655,7 +655,7 @@ const toolCategories: ToolCategory[] = [
       },
       {
         name: "Claude Code",
-        description: "Anthropic's CLI — does serious autonomous work in the terminal",
+        description: "Anthropic's CLI: does serious autonomous work in the terminal",
         logo: "anthropic",
         url: "https://www.anthropic.com/claude-code",
         invertInDark: true,
@@ -770,13 +770,13 @@ export default function UsesPage() {
               What I Use
             </h1>
             <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl">
-              The languages, frameworks, platforms, and tools I actually reach for —
+              The languages, frameworks, platforms, and tools I actually reach for
               across AI engineering, fullstack web, native mobile, data and event
               streaming, observability, and ops. Most of it earns its keep in
               production; some lives in studies, side projects, and course work.
             </p>
             <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400 max-w-2xl">
-              Updated regularly. Not exhaustive — the things below are the ones I
+              Updated regularly. Not exhaustive, the things below are the ones I
               actively use or have meaningfully shipped with.
             </p>
           </motion.div>
@@ -811,7 +811,7 @@ export default function UsesPage() {
         <Reveal className="max-w-4xl mx-auto">
           <div className="p-6 rounded-2xl bg-gradient-to-r from-accent/10 to-accent-soft/10 border border-accent/20">
             <p className="text-zinc-600 dark:text-zinc-400 text-center">
-              Curious why I picked a particular tool — or what I&apos;d reach for instead?{" "}
+              Curious why I picked a particular tool, or what I&apos;d reach for instead?{" "}
               <a
                 href="/contact"
                 className="text-accent dark:text-accent-soft font-medium hover:underline"

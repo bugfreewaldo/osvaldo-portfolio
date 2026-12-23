@@ -7,7 +7,7 @@ category: "Producto de IA"
 tags: ["Producto de IA", "BudgetCopilot", "Finanzas Personales", "Agentes de IA", "Privacidad"]
 author: "Osvaldo Restrepo"
 translationOf: "personal-finance-agents-helpful-with-money"
-tldr: "Construí BudgetCopilot porque estaba enterrado en deudas y no podía pagar un asesor. La primera lección llegó rápido: un modelo de lenguaje es un explicador maravilloso y un contador terrible. Un agente de finanzas se gana la confianza siendo humilde. Categoriza y explica, pero nunca mueve dinero de forma autónoma. Cada número que muestra lo calcula código determinístico, y el modelo solo narra hechos que se le entregaron. Las cuentas siempre están a un toque de distancia. Los datos de transacciones se tratan con el mismo cuidado que los datos clínicos, porque cuentan la historia de la vida de alguien. Y el agente se queda del lado de la información — dice qué pasó y cuánto cuesta cada opción, y deja la decisión a la persona dueña del dinero."
+tldr: "Construí BudgetCopilot porque estaba enterrado en deudas y no podía pagar un asesor. La primera lección llegó rápido: un modelo de lenguaje es un explicador maravilloso y un contador terrible. Un agente de finanzas se gana la confianza siendo humilde. Categoriza y explica, pero nunca mueve dinero de forma autónoma. Cada número que muestra lo calcula código determinístico, y el modelo solo narra hechos que se le entregaron. Las cuentas siempre están a un toque de distancia. Los datos de transacciones se tratan con el mismo cuidado que los datos clínicos, porque cuentan la historia de la vida de alguien. Y el agente se queda del lado de la información: dice qué pasó y cuánto cuesta cada opción, y deja la decisión a la persona dueña del dinero."
 faqs:
   - question: "¿Por qué no dejar que el LLM haga la aritmética si casi siempre acierta?"
     answer: "Porque 'casi siempre' es la vara equivocada para el dinero. Un modelo que suma cuarenta transacciones correctamente la mayoría de las veces eventualmente producirá un total desviado por una cantidad plausible, dicho con voz segura, y nadie lo notará hasta que importe. El código determinístico es barato, se puede probar, y acierta siempre. El trabajo del modelo es explicar números, nunca producirlos."
@@ -20,7 +20,7 @@ relatedPosts: ["first-ai-feature-should-be-read-only", "when-models-should-say-i
 
 La noche que decidí construir BudgetCopilot, estaba sentado en la mesa de mi cocina con tres estados de cuenta de tarjetas de crédito, el saldo de un préstamo, y una hoja de cálculo que había reconstruido desde cero por cuarta vez. No estaba tratando de hacerme rico. Estaba tratando de descifrar qué tarjeta pagar primero, y si podía respirar ese mes. Un asesor financiero cobraba por sesión más de lo que me quedaba después del alquiler. Así que hice lo que hacen los ingenieros cuando están estresados y sin dinero: empecé a escribir código.
 
-El primer prototipo era vergonzosamente simple. Traer las transacciones, dárselas a un modelo, pedirle que me dijera a dónde se fue mi dinero. Y lo hizo — hermosamente. Escribió un párrafo cálido y claro sobre mis gastos. Notó patrones que yo había estado evitando. Incluso dijo algo amable sobre el progreso que había hecho con una tarjeta.
+El primer prototipo era vergonzosamente simple. Traer las transacciones, dárselas a un modelo, pedirle que me dijera a dónde se fue mi dinero. Y lo hizo: hermosamente. Escribió un párrafo cálido y claro sobre mis gastos. Notó patrones que yo había estado evitando. Incluso dijo algo amable sobre el progreso que había hecho con una tarjeta.
 
 También me dijo un total gastado en restaurantes ese mes que estaba mal. No tremendamente mal. Mal por una cantidad lo bastante pequeña para sonar plausible y lo bastante grande para importar cuando tu margen es estrecho. Solo lo atrapé porque tenía la hoja de cálculo abierta al lado y los números no coincidían.
 
@@ -30,7 +30,7 @@ Así se ve la humildad en la práctica.
 
 ## 1. Categoriza y Explica. Nunca Muevas Dinero.
 
-El demo más emocionante para un agente de finanzas es aquel donde hace cosas. "Noté que tienes una suscripción que nunca usas — la cancelé." "Tu cuenta corriente está alta, así que moví el excedente a ahorros." "Tu pago de tarjeta vence, así que lo pagué." Cada uno de esos demos recibe aplausos, y cada uno es una función que me niego a enviar de forma autónoma.
+El demo más emocionante para un agente de finanzas es aquel donde hace cosas. "Noté que tienes una suscripción que nunca usas, la cancelé." "Tu cuenta corriente está alta, así que moví el excedente a ahorros." "Tu pago de tarjeta vence, así que lo pagué." Cada uno de esos demos recibe aplausos, y cada uno es una función que me niego a enviar de forma autónoma.
 
 La asimetría es todo el argumento. Cuando el agente acierta, le ahorra al usuario un clic. Cuando se equivoca, sobregira una cuenta la noche antes de que se cobre el alquiler, paga una factura dos veces, o cancela la única suscripción que el usuario realmente necesitaba para trabajar. Las personas que más necesitan una herramienta como BudgetCopilot son exactamente las personas para quienes una transferencia equivocada no es un inconveniente. Es una crisis.
 
@@ -47,7 +47,7 @@ preparar una acción sugerida          ejecutar esa acción
 señalar algo inusual                  ocultar o borrar una transacción
 ```
 
-Fíjate en la penúltima fila. El agente puede preparar una acción — "esto es lo que un pago de este monto a la tarjeta A haría con tu plan" — pero un humano la mira, la entiende, y presiona el botón en su propio banco. Esa separación es el mismo principio sobre el que escribí en [por qué tu primera función de IA debería ser de solo lectura](/es/blog/first-ai-feature-should-be-read-only), aplicado al lugar donde más importa. El acceso de lectura construye confianza. El acceso de escritura la gasta.
+Fíjate en la penúltima fila. El agente puede preparar una acción, "esto es lo que un pago de este monto a la tarjeta A haría con tu plan", pero un humano la mira, la entiende, y presiona el botón en su propio banco. Esa separación es el mismo principio sobre el que escribí en [por qué tu primera función de IA debería ser de solo lectura](/es/blog/first-ai-feature-should-be-read-only), aplicado al lugar donde más importa. El acceso de lectura construye confianza. El acceso de escritura la gasta.
 
 <Callout type="warning" title="Ahorrar un clic no vale una crisis">
 Antes de darle a un agente de finanzas cualquier capacidad de escritura, compara el mejor caso y el peor caso con honestidad. El mejor caso es conveniencia. El peor caso es un sobregiro, un pago perdido, o una transferencia duplicada para alguien que ya está al límite. Si el peor caso es dinero real y estrés real, el agente prepara y el humano ejecuta.
@@ -59,7 +59,7 @@ Esta es la regla que salió directamente de aquella noche en la mesa de la cocin
 
 Los modelos de lenguaje son extraordinarios con el lenguaje y poco confiables con las sumas. Sumarán cuarenta números correctamente la mayoría de las veces, y luego un día no lo harán, y el total equivocado llegará exactamente con la misma voz calmada y fluida que los correctos. "La mayoría de las veces" no es un estándar que nadie debería aceptar para el dinero.
 
-Así que en BudgetCopilot, cada número que ve el usuario lo calcula código simple y determinístico antes de que el modelo siquiera participe. Totales, promedios, cambios mes a mes, plazos de pago, proyecciones de intereses — todo. El modelo recibe los resultados como hechos y solo se le permite narrarlos.
+Así que en BudgetCopilot, cada número que ve el usuario lo calcula código simple y determinístico antes de que el modelo siquiera participe. Totales, promedios, cambios mes a mes, plazos de pago, proyecciones de intereses, todo. El modelo recibe los resultados como hechos y solo se le permite narrarlos.
 
 ```typescript
 // Toda la matemática del dinero ocurre aquí, en código, en centavos enteros.
@@ -104,9 +104,9 @@ Esta es también, de forma más general, la lección detrás de [cuando la respu
 
 ## 3. Muestra las Cuentas, Siempre
 
-Incluso cuando el número es correcto, un número sin su procedimiento es un número que tienes que aceptar por fe. Y la gente no confía en herramientas de dinero por fe — ni debería.
+Incluso cuando el número es correcto, un número sin su procedimiento es un número que tienes que aceptar por fe. Y la gente no confía en herramientas de dinero por fe, ni debería.
 
-Cada cifra en BudgetCopilot está a un toque de su derivación. "Gastaste más en delivery este mes" se expande en la lista real de transacciones que conforman esa categoría, con fechas y comercios. Una proyección de pago de deuda se expande en la tabla mes a mes: saldo inicial, interés, pago, restante. Cuando el agente compara dos estrategias — pagar primero la tarjeta con mayor interés versus el saldo más pequeño — muestra ambas tablas lado a lado, no solo un veredicto.
+Cada cifra en BudgetCopilot está a un toque de su derivación. "Gastaste más en delivery este mes" se expande en la lista real de transacciones que conforman esa categoría, con fechas y comercios. Una proyección de pago de deuda se expande en la tabla mes a mes: saldo inicial, interés, pago, restante. Cuando el agente compara dos estrategias, pagar primero la tarjeta con mayor interés versus el saldo más pequeño, muestra ambas tablas lado a lado, no solo un veredicto.
 
 ```
 "Pagar primero la tarjeta A te ahorra más en intereses."
@@ -131,7 +131,7 @@ Mostrar las cuentas también cambió algo que no esperaba: hizo que la gente se 
 
 Hay una línea en las finanzas personales en la que pienso constantemente, y quiero ser cuidadoso aquí porque soy ingeniero, no un profesional financiero certificado, y BudgetCopilot es una herramienta, no un asesor.
 
-La **información** describe lo que pasó y cuánto cuestan las opciones. "Tu gasto en delivery subió comparado con el mes pasado." "Si pones el mismo monto mensual a la tarjeta A primero, esta es la diferencia proyectada en intereses." "Esta suscripción te ha cobrado cada mes y no veo actividad relacionada — ¿todavía te es útil?"
+La **información** describe lo que pasó y cuánto cuestan las opciones. "Tu gasto en delivery subió comparado con el mes pasado." "Si pones el mismo monto mensual a la tarjeta A primero, esta es la diferencia proyectada en intereses." "Esta suscripción te ha cobrado cada mes y no veo actividad relacionada, ¿todavía te es útil?"
 
 El **consejo** le dice a alguien qué hacer con su vida. "Cancela eso." "Deja de comer fuera." "Pon tus ahorros en esto." "No debiste comprar eso."
 
@@ -159,7 +159,7 @@ No juzgar también es parte de esto. La deuda carga vergüenza, y la gente ya la
 
 ## 5. Los Datos de Transacciones Son los Datos Más Íntimos que Vas a Tener
 
-Paso mis días en TheGreyMatter.ai trabajando en seguridad de plataforma — cifrado de sobre para documentos, cifrado a nivel de campo para PII, registros de auditoría en cada mutación. Paso mis noches, en mi investigación de doctorado, pensando en datos clínicos. Y estoy convencido de que un flujo de transacciones bancarias es casi tan íntimo como un expediente médico.
+Paso mis días en TheGreyMatter.ai trabajando en seguridad de plataforma: cifrado de sobre para documentos, cifrado a nivel de campo para PII, registros de auditoría en cada mutación. Paso mis noches, en mi investigación de doctorado, pensando en datos clínicos. Y estoy convencido de que un flujo de transacciones bancarias es casi tan íntimo como un expediente médico.
 
 Piensa en lo que revelan unos pocos meses de transacciones. Dónde vive y trabaja alguien. Cuándo va a la farmacia y a cuál. Si apuesta, bebe, da a una iglesia, envía dinero a su familia en otro país, le paga a un abogado, visita una clínica. Las transacciones son un diario escrito por un lector de tarjetas.
 
@@ -191,4 +191,4 @@ La construí porque la necesitaba. La humildad es lo que la hace segura para com
 
 ---
 
-*Si estás construyendo un producto de IA que toca dinero — o cualquier dato donde una respuesta equivocada dicha con seguridad tiene un costo real — y quieres un segundo par de ojos sobre dónde termina el modelo y empieza el código, [contáctame](/contact). Ya cometí los errores, en la mesa de mi propia cocina.*
+*Si estás construyendo un producto de IA que toca dinero, o cualquier dato donde una respuesta equivocada dicha con seguridad tiene un costo real, y quieres un segundo par de ojos sobre dónde termina el modelo y empieza el código, [contáctame](/contact). Ya cometí los errores, en la mesa de mi propia cocina.*

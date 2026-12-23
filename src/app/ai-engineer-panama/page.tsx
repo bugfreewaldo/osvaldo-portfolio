@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     images: ["/og.png"],
-    title: "AI Engineer in Panama — Osvaldo Restrepo",
+    title: "AI Engineer in Panama | Osvaldo Restrepo",
     description:
       "One of the few AI engineers based in Panama. Building production LLMs, RAG systems, AI agents, and voice AI for companies across Latin America and the US.",
     url: "/ai-engineer-panama",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: "Osvaldo Restrepo — AI Engineering",
+  name: "Osvaldo Restrepo | AI Engineering",
   description:
     "AI engineering services from Panama. Production LLMs, RAG systems, AI agents, voice AI, and intelligent automation for businesses in Latin America and globally.",
   url: "https://www.osvaldorestrepo.dev/ai-engineer-panama",
@@ -142,14 +142,14 @@ const services = [
     icon: Cpu,
     title: "Voice AI Systems",
     description:
-      "End-to-end voice agents for phone systems — speech recognition, synthesis, real-time conversation, and IVR replacement.",
+      "End-to-end voice agents for phone systems: speech recognition, synthesis, real-time conversation, and IVR replacement.",
     tech: ["Twilio", "Whisper", "ElevenLabs", "WebRTC"],
   },
   {
     icon: Zap,
     title: "Full-Stack AI Applications",
     description:
-      "Complete web applications powered by AI — from frontend to backend, database to deployment, with modern frameworks and best practices.",
+      "Complete web applications powered by AI, from frontend to backend, database to deployment, with modern frameworks and best practices.",
     tech: ["Next.js", "TypeScript", "Python", "PostgreSQL", "Redis"],
   },
 ];
@@ -199,7 +199,7 @@ export default function AIEngineerPanama() {
             </h1>
 
             <p className="mt-6 text-lg sm:text-xl text-zinc-600 dark:text-zinc-400 max-w-3xl mx-auto">
-              I&apos;m Osvaldo Restrepo — one of the few AI engineers based in Panama building production-grade
+              I&apos;m Osvaldo Restrepo, one of the few AI engineers based in Panama building production-grade
               LLMs, RAG systems, autonomous agents, and voice AI for companies across Latin America and the
               United States.
             </p>
@@ -253,7 +253,7 @@ export default function AIEngineerPanama() {
                 AI Engineering Services
               </h2>
               <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400">
-                Production AI systems — not demos, not proofs of concept. Systems that run 24/7 and handle real traffic.
+                Production AI systems, not demos, not proofs of concept. Systems that run 24/7 and handle real traffic.
               </p>
             </div>
 
@@ -295,7 +295,7 @@ export default function AIEngineerPanama() {
               Why an AI Engineer in Panama?
             </h2>
             <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400 text-center max-w-3xl mx-auto">
-              Panama sits at the crossroads of the Americas — the same timezone as the US East Coast, bilingual
+              Panama sits at the crossroads of the Americas: the same timezone as the US East Coast, bilingual
               (English/Spanish), and a growing tech hub. I bring Silicon Valley-grade AI engineering with Latin
               American cultural understanding and competitive rates.
             </p>
@@ -427,7 +427,7 @@ export default function AIEngineerPanama() {
             </h2>
             <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400">
               Looking for an AI engineer who ships production systems? Whether you&apos;re in Panama, Latin America,
-              or anywhere in the world — let&apos;s talk.
+              or anywhere in the world: let&apos;s talk.
             </p>
             <div className="mt-8">
               <Link

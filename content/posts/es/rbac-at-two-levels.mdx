@@ -7,7 +7,7 @@ category: "Ingeniería Backend"
 tags: ["Ingeniería Backend", "RBAC", "Autorización", "Multi-Tenancy", "Seguridad de IA"]
 author: "Osvaldo Restrepo"
 translationOf: "rbac-at-two-levels"
-tldr: "En una plataforma de IA multi-tenant, el control de acceso tiene dos trabajos que la mayoría de los diseños de RBAC solo hacen a medias. El primero es el conocido: decidir qué puede ver y cambiar un usuario. El segundo es nuevo: asegurar que la IA, actuando en nombre de ese usuario, nunca pueda ver más que él. En TheGreyMatter.ai, los permisos viven en dos niveles — empresa y deal — y se componen por intersección: tu rol en la empresa dice qué tipo de acciones puedes tomar, tu membresía en el deal dice dónde. La recuperación para el modelo se filtra con la misma función authorize() que la UI, en el momento de la consulta, nunca después. Los resúmenes, embeddings y otros artefactos derivados heredan el acceso de sus fuentes. Y cada mutación, la haga una persona o un agente, escribe una entrada de auditoría que nombra a ambos. La regla debajo de todo: el modelo es un invitado dentro de los permisos del usuario, nunca un superusuario."
+tldr: "En una plataforma de IA multi-tenant, el control de acceso tiene dos trabajos que la mayoría de los diseños de RBAC solo hacen a medias. El primero es el conocido: decidir qué puede ver y cambiar un usuario. El segundo es nuevo: asegurar que la IA, actuando en nombre de ese usuario, nunca pueda ver más que él. En TheGreyMatter.ai, los permisos viven en dos niveles, empresa y deal, y se componen por intersección: tu rol en la empresa dice qué tipo de acciones puedes tomar, tu membresía en el deal dice dónde. La recuperación para el modelo se filtra con la misma función authorize() que la UI, en el momento de la consulta, nunca después. Los resúmenes, embeddings y otros artefactos derivados heredan el acceso de sus fuentes. Y cada mutación, la haga una persona o un agente, escribe una entrada de auditoría que nombra a ambos. La regla debajo de todo: el modelo es un invitado dentro de los permisos del usuario, nunca un superusuario."
 faqs:
   - question: "¿Por qué no usar solo roles a nivel de empresa para todo?"
     answer: "Porque en el trabajo orientado a deals, el límite más sensible usualmente está dentro de una empresa, no entre empresas. Dos colegas de la misma firma pueden tener derechos muy distintos sobre un deal específico, un data room específico o un paquete de directorio específico. Los roles a nivel de empresa por sí solos te obligan a sobre-compartir dentro de la firma o a crear una explosión combinatoria de roles. Un segundo nivel, acotado al deal, mantiene la lista de roles corta y los límites precisos."
@@ -18,7 +18,7 @@ faqs:
 relatedPosts: ["multi-tenant-saas-architecture", "authentication-patterns-modern-apps", "mcp-servers-that-dont-leak"]
 ---
 
-El reporte de bug que cambió cómo pienso la autorización fue amable, corto y ligeramente aterrador. Durante pruebas internas, un usuario le pidió al asistente "un resumen de todo lo que sabemos sobre las finanzas de esta empresa." La respuesta fue buena. Demasiado buena. Incluía un detalle de un documento adjunto a otro deal — un deal del que ese tester no era miembro.
+El reporte de bug que cambió cómo pienso la autorización fue amable, corto y ligeramente aterrador. Durante pruebas internas, un usuario le pidió al asistente "un resumen de todo lo que sabemos sobre las finanzas de esta empresa." La respuesta fue buena. Demasiado buena. Incluía un detalle de un documento adjunto a otro deal: un deal del que ese tester no era miembro.
 
 Nadie había hecho click en nada que no debiera. La UI había hecho su trabajo perfectamente. Cada pantalla verificaba permisos. Cada link de descarga estaba acotado. Pero el paso de recuperación que alimentaba al modelo estaba haciendo una pregunta ligeramente distinta: "¿qué documentos son sobre esta empresa?" en vez de "¿qué documentos sobre esta empresa tiene permitido leer *este usuario*?" Una cláusula faltante en una consulta, y el modelo había pasado directo a través de un muro que la UI respetaba.
 
@@ -56,13 +56,13 @@ El rol de empresa es un techo de capacidad. El rol de deal es una concesión de 
 
 La pregunta que todo diseño de dos niveles tiene que responder es: cuando los niveles no están de acuerdo, ¿quién gana?
 
-He visto sistemas que responden eso con unión — tus derechos son todo lo que te da tu rol de empresa más todo lo que te da tu rol de deal. Así terminas con un admin de empresa que puede leer en silencio el data room de cada deal, incluyendo los que están bajo un acuerdo estricto de necesidad de saber. La unión es conveniente. También es cómo una sola cuenta con demasiados privilegios se vuelve un punto único de catástrofe.
+He visto sistemas que responden eso con unión: tus derechos son todo lo que te da tu rol de empresa más todo lo que te da tu rol de deal. Así terminas con un admin de empresa que puede leer en silencio el data room de cada deal, incluyendo los que están bajo un acuerdo estricto de necesidad de saber. La unión es conveniente. También es cómo una sola cuenta con demasiados privilegios se vuelve un punto único de catástrofe.
 
 Mi regla es intersección, con una lista corta de excepciones deliberadas:
 
 - **El acceso a contenido requiere ambos niveles.** Para leer los documentos de un deal, necesitas un rol de empresa que permita leer *y* membresía en el deal. Ser admin de la empresa no te convierte, por sí solo, en lector de cada deal.
 - **Las acciones administrativas son de nivel empresa.** Gestionar usuarios, facturación e integraciones es sobre la organización, no sobre un deal en particular, así que esas acciones verifican solo el rol de empresa.
-- **La denegación explícita gana.** Si alguien está excluido de un deal — un conflicto de interés, un muro que tiene que sostenerse — esa exclusión le gana a cualquier otra concesión. Ningún rol, en ningún nivel, la anula.
+- **La denegación explícita gana.** Si alguien está excluido de un deal (un conflicto de interés, un muro que tiene que sostenerse) esa exclusión le gana a cualquier otra concesión. Ningún rol, en ningún nivel, la anula.
 - **No hay herencia implícita hacia abajo para el contenido.** Los admins pueden *gestionar* la membresía de un deal, incluso agregarse a sí mismos, pero esa acción es una mutación explícita y auditada. No pueden leer en silencio.
 
 Esa última es la que genera más resistencia. "Nuestros admins deberían poder ver todo." Quizás. Pero "puede darse acceso a sí mismo, de forma visible, con una entrada de log" y "puede ver todo sin que nadie lo sepa" son propiedades muy distintas, y solo la primera sobrevive una revisión de seguridad seria de un cliente.
@@ -164,7 +164,7 @@ Hay dos formas de filtrar la recuperación, y solo una es segura:
     el recuperador es físicamente incapaz de devolver un doc prohibido
 ```
 
-En la práctica eso significa que cada documento y cada chunk carga su alcance de acceso como metadata — empresa, deal y cualquier restricción más estrecha — y el recuperador construye su filtro a partir de las mismas reglas que usa `authorize()` antes de rankear cualquier cosa.
+En la práctica eso significa que cada documento y cada chunk carga su alcance de acceso como metadata (empresa, deal y cualquier restricción más estrecha) y el recuperador construye su filtro a partir de las mismas reglas que usa `authorize()` antes de rankear cualquier cosa.
 
 ```typescript
 async function retrieveForUser(p: Principal, query: string, companyId: string) {
@@ -182,7 +182,7 @@ async function retrieveForUser(p: Principal, query: string, companyId: string) {
 }
 ```
 
-El mismo principio aplica a las herramientas. Cuando el modelo llama una herramienta — traer un documento, listar los archivos de un deal, buscar contratos — la herramienta recibe el principal del usuario y llama `authorize()` ella misma. El modelo nunca sostiene una credencial de servicio que pueda ver más que la persona que está escribiendo. Profundicé en esto para MCP específicamente en [servidores MCP que no filtran](/es/blog/mcp-servers-that-dont-leak): el servidor aplica, el modelo solicita.
+El mismo principio aplica a las herramientas. Cuando el modelo llama una herramienta (traer un documento, listar los archivos de un deal, buscar contratos) la herramienta recibe el principal del usuario y llama `authorize()` ella misma. El modelo nunca sostiene una credencial de servicio que pueda ver más que la persona que está escribiendo. Profundicé en esto para MCP específicamente en [servidores MCP que no filtran](/es/blog/mcp-servers-that-dont-leak): el servidor aplica, el modelo solicita.
 
 <Callout type="danger" title="Filtra dentro de la consulta, nunca después">
 Post-filtrar los resultados de recuperación es una fuga esperando una línea de código olvidada. Si el recuperador puede devolver un documento que el usuario no puede leer, eventualmente lo hará, y el modelo lo resumirá de forma hermosa. Restringe el espacio de búsqueda con los permisos del usuario antes del ranking, para que un documento prohibido no esté simplemente oculto sino inalcanzable.
@@ -214,7 +214,7 @@ interface AuditEntry {
 }
 ```
 
-Dos campos importan más. `actingAgent` significa que cuando un agente hace algo en nombre de un usuario — archiva un documento, actualiza un campo, redacta un cambio — el registro muestra tanto al humano cuya autoridad se usó como al agente que actuó. "¿Quién hizo esto?" tiene una respuesta honesta incluso cuando la respuesta es "lo hizo el asistente, en nombre de María." Y `decision.reason` viene directo de `authorize()`, así que el log explica no solo qué pasó sino por qué se permitió.
+Dos campos importan más. `actingAgent` significa que cuando un agente hace algo en nombre de un usuario (archiva un documento, actualiza un campo, redacta un cambio) el registro muestra tanto al humano cuya autoridad se usó como al agente que actuó. "¿Quién hizo esto?" tiene una respuesta honesta incluso cuando la respuesta es "lo hizo el asistente, en nombre de María." Y `decision.reason` viene directo de `authorize()`, así que el log explica no solo qué pasó sino por qué se permitió.
 
 Los campos que ciframos a nivel de campo por ser PII también se enmascaran en el rastro de auditoría. Un log de auditoría que copia valores sensibles en texto plano es solo otro lugar para filtrarlos.
 
@@ -226,7 +226,7 @@ Una entrada de auditoría que dice "permitido" es media respuesta. Una entrada q
 
 Si tuviera que comprimir todo este post en una oración: **el modelo es un invitado dentro de los permisos del usuario, nunca un superusuario.**
 
-Dos niveles de roles te dejan dibujar los límites donde realmente están — dentro de la empresa, alrededor del deal. Componerlos por intersección evita que los privilegios se acumulen en silencio. Un solo `authorize()` llamado por la UI, la API, las herramientas y el recuperador significa que hay un solo lugar donde hacerlo bien. Que los artefactos derivados hereden el acceso de sus fuentes cierra los huecos que la IA crea. Y una entrada de auditoría en cada mutación, nombrando tanto a la persona como al agente, significa que siempre puedes responder la pregunta que más importa cuando algo sale mal: ¿quién hizo esto, y por qué se le permitió?
+Dos niveles de roles te dejan dibujar los límites donde realmente están: dentro de la empresa, alrededor del deal. Componerlos por intersección evita que los privilegios se acumulen en silencio. Un solo `authorize()` llamado por la UI, la API, las herramientas y el recuperador significa que hay un solo lugar donde hacerlo bien. Que los artefactos derivados hereden el acceso de sus fuentes cierra los huecos que la IA crea. Y una entrada de auditoría en cada mutación, nombrando tanto a la persona como al agente, significa que siempre puedes responder la pregunta que más importa cuando algo sale mal: ¿quién hizo esto, y por qué se le permitió?
 
 La UI en ese bug del inicio era perfecta. No importó. En una plataforma de IA, la pantalla ya no es la única puerta.
 

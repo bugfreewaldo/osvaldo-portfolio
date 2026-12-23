@@ -13,7 +13,7 @@ faqs:
   - question: "What should a discovery spike actually produce?"
     answer: "A decision, not a demo. The spike runs the riskiest assumption against the client's real data, measures it against the 'good enough' definition you wrote together, and ends with a short memo that recommends one of three things: go ahead as scoped, narrow the scope to the part that works, or stop. Stopping after a cheap spike is a success, because it saved the client the cost of the full project."
   - question: "How do you define 'good enough' with someone who does not know what an eval is?"
-    answer: "You do not call it an eval. You sit with them and collect real examples — calls, emails, documents — and ask, for each one, what a good result looks like and what would be unacceptable. Then you agree on how many out of a sample need to be right, and which mistakes are never allowed. That list is the acceptance criteria. It is an eval set in disguise, and it becomes the single most useful artifact in the project."
+    answer: "You do not call it an eval. You sit with them and collect real examples (calls, emails, documents) and ask, for each one, what a good result looks like and what would be unacceptable. Then you agree on how many out of a sample need to be right, and which mistakes are never allowed. That list is the acceptance criteria. It is an eval set in disguise, and it becomes the single most useful artifact in the project."
 relatedPosts: ["why-ai-pilots-stall", "eval-set-is-the-spec", "building-for-small-business"]
 ---
 
@@ -27,7 +27,7 @@ The phone integration was done in about a week. The calendar connection took a f
 
 The owner was gracious about it. But I remember the phone call where I had to explain the delay, and I remember that I could not explain *why* in a way that made sense to someone who does not build software. To him, the phone either answered or it did not. It answered in week one. What was I still doing?
 
-That call taught me more about scoping AI work than anything I have read since. Here is the method I use now — for small businesses, and for platform work at TheGreyMatter.ai, where the stakeholders are different but the question is exactly the same.
+That call taught me more about scoping AI work than anything I have read since. Here is the method I use now, for small businesses, and for platform work at TheGreyMatter.ai, where the stakeholders are different but the question is exactly the same.
 
 ## The Question Behind "How Long Will It Take?"
 
@@ -69,7 +69,7 @@ The deterministic pile is regular software. Integrations, screens, storage, auth
 
 The uncertain pile is everything whose success depends on how a model behaves on real-world inputs. Understanding speech. Extracting fields from documents nobody standardized. Classifying requests that do not fit neatly into categories. These are not engineering tasks in the usual sense. They are experiments, and experiments do not have due dates. They have budgets.
 
-Showing a client this split is, by itself, half the conversation. Non-technical people understand it immediately once it is drawn out. "This side is like building a website. This side is like training a new employee — we won't know how good they are until we see them work." That framing has never failed me.
+Showing a client this split is, by itself, half the conversation. Non-technical people understand it immediately once it is drawn out. "This side is like building a website. This side is like training a new employee: we won't know how good they are until we see them work." That framing has never failed me.
 
 <Callout type="tip" title="Most of the project is not AI">
 In nearly every AI project I have scoped, the deterministic pile is bigger than the uncertain one. That is good news: it means most of the work can be estimated with confidence. Say so. Clients relax when they learn that the scary unknown part is a slice, not the whole pie.
@@ -81,7 +81,7 @@ A useful side effect: the split often reveals that part of the uncertain pile do
 
 For the uncertain pile, I do not give an estimate up front. I sell a spike.
 
-A discovery spike is short and time-boxed — usually a week or two, depending on the project. It has exactly one job: run the riskiest assumption against the client's *real* data and come back with a decision. Not a demo. A decision.
+A discovery spike is short and time-boxed, usually a week or two, depending on the project. It has exactly one job: run the riskiest assumption against the client's *real* data and come back with a decision. Not a demo. A decision.
 
 The decision has three possible outcomes, and I tell the client all three before we start:
 
@@ -106,7 +106,7 @@ The "stop" option matters more than it looks. When a client knows from day one t
 "Narrow" is the most common outcome, and the most valuable. The voice agent that cannot handle every call might handle appointment scheduling extremely well and struggle with complicated quotes. So the scope becomes: the agent books appointments, and everything else becomes a well-written message for the owner. That is a real product, shipped sooner, that does one thing reliably.
 
 <Callout type="info" title="A spike produces a memo, not a prototype">
-The deliverable of a discovery spike is a one-page memo: what we tested, on what data, against which definition of good enough, what we found, and which of go, narrow, or stop I recommend. Prototypes are seductive and get mistaken for nearly-done products. A memo gets read as what it is — evidence for a decision.
+The deliverable of a discovery spike is a one-page memo: what we tested, on what data, against which definition of good enough, what we found, and which of go, narrow, or stop I recommend. Prototypes are seductive and get mistaken for nearly-done products. A memo gets read as what it is: evidence for a decision.
 </Callout>
 
 ## 3. Give Ranges, and Name What Moves Them
@@ -137,12 +137,12 @@ I also keep the illustrative numbers here deliberately round. In practice, the e
 
 This is the step that would have saved my three-week promise, and it is the one I now refuse to skip.
 
-Before any real building starts — ideally during the spike — I sit down with the client and define, in writing, what "good enough" means. Not in metrics they do not care about. In examples they recognize.
+Before any real building starts, ideally during the spike, I sit down with the client and define, in writing, what "good enough" means. Not in metrics they do not care about. In examples they recognize.
 
 For the voice agent, that conversation looks like this. We pull twenty or thirty real calls, or realistic recreations of them. For each one, we write down what a good outcome is, and what would be unacceptable. Then we agree on a bar.
 
 ```yaml
-# Acceptance criteria — after-hours call agent (illustrative)
+# Acceptance criteria - after-hours call agent (illustrative)
 good_enough:
   scheduling_calls:
     sample: "the 30 calls we collected together"
@@ -160,12 +160,12 @@ good_enough:
     who: "owner listens to a sample of calls weekly for the first month"
 ```
 
-Two things about this document matter. First, the `never_allowed` lists. Clients are usually much clearer about what must never happen than about what success looks like, and those lines become hard guardrails in the system. Second, it is written in the client's language — addresses, prices, appointments — not mine.
+Two things about this document matter. First, the `never_allowed` lists. Clients are usually much clearer about what must never happen than about what success looks like, and those lines become hard guardrails in the system. Second, it is written in the client's language (addresses, prices, appointments) not mine.
 
 This is an eval set in disguise. I wrote a whole post arguing that [the eval set is the spec](/blog/eval-set-is-the-spec), and scoping is where that idea pays off first. The examples we collected are what the spike measures against, what the range depends on, and what we test every release against afterward. Without them, "done" is a feeling. With them, "done" is a conversation you can actually finish.
 
 <Callout type="warning" title="Without a written bar, the bar moves">
-If "good enough" is not written down before building, it will be defined after — by the one bad call the client happens to hear. AI systems always have some failures. Agreeing in advance which ones are acceptable and which are never allowed is what keeps a project from dying on a single anecdote.
+If "good enough" is not written down before building, it will be defined after, by the one bad call the client happens to hear. AI systems always have some failures. Agreeing in advance which ones are acceptable and which are never allowed is what keeps a project from dying on a single anecdote.
 </Callout>
 
 ## The Same Method, at Platform Scale
@@ -176,7 +176,7 @@ At TheGreyMatter.ai, I work on the platform behind a family of vertical AI apps,
 
 The method transfers almost unchanged. The deterministic pile at platform scale is shared services: auth, file handling, notifications, connectors, RBAC, audit logging. Those I estimate with confidence, because they are well-understood engineering. The uncertain pile is things like how well an agent extracts structure from a new kind of document, or how reliably an analysis holds up across different companies' data. Those get spikes, ranges, and a written bar, just like the voice agent did.
 
-The vocabulary changes. The memo gets a more formal template. But the shape — two piles, a spike with a decision, a range with a narrowing date, and good-enough written down — is the same one I learned on that phone call years ago.
+The vocabulary changes. The memo gets a more formal template. But the shape (two piles, a spike with a decision, a range with a narrowing date, and good-enough written down) is the same one I learned on that phone call years ago.
 
 ## A One-Page Scope I Actually Send
 

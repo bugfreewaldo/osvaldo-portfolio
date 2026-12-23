@@ -16,16 +16,16 @@ const experience = [
     period: "Mar 2026 - Present",
     location: "Orlando, FL (Remote)",
     type: "current",
-    description: "Architect and build the platform backbone for a multi-product AI SaaS ecosystem — 17+ vertical apps, shared identity and file services, MCP servers, agentic workflows, and native mobile clients, all orchestrated by a central AI brain.",
+    description: "Architect and build the platform backbone for a multi-product AI SaaS ecosystem: 17+ vertical apps, shared identity and file services, MCP servers, agentic workflows, and native mobile clients, all orchestrated by a central AI brain.",
     highlights: [
-      "Architect and develop GreyMatter 3.0 — the core platform backbone with OAuth 2.0 + JWT federation, multi-tier billing (Free / Professional / Enterprise), AES-256-GCM envelope document encryption, and Claude-powered conversation and agent orchestration",
+      "Architect and develop GreyMatter 3.0: the core platform backbone with OAuth 2.0 + JWT federation, multi-tier billing (Free / Professional / Enterprise), AES-256-GCM envelope document encryption, and Claude-powered conversation and agent orchestration",
       "Design and lead delivery of 17+ ecosystem apps on a shared stack (React 18 + TypeScript, Azure Functions v4, Cosmos DB, Claude API): DueDiligence9, Forecast9, Contracts9, Culture9, OrgDesign9, Pipeline9, SupplyChain9, Board9, SWOTAnalysis9, Operate9, ExitReady9, Integration9, NPS9, DDQ9, Interview9, and more",
       "Build the shared services layer consumed by every product: OAuth SSO + JWKS auth service with a TypeScript client SDK, centralized file service (envelope encryption + HMAC webhooks), templated communications service, and external connector service (Salesforce, HubSpot, QuickBooks)",
       "Build Model Context Protocol (MCP) servers exposing Snapshot9, 9Vectors, and Measurement13 APIs directly to Claude agents with auth, rate limiting, observability, and audit logging",
-      "Develop agentic AI systems — The Fixer (compliance audit remediation), Vector_10 (9-vector ontology agent), and TheHacker (automated security and vulnerability scanning)",
+      "Develop agentic AI systems: The Fixer (compliance audit remediation), Vector_10 (9-vector ontology agent), and TheHacker (automated security and vulnerability scanning)",
       "Ship native mobile clients: iOS (Swift + SwiftUI) and Android (Kotlin) with OAuth federation against the central identity layer",
       "Implement deal- and company-level RBAC, audit logging on every mutation, field-level PII encryption via Azure Key Vault, and event-driven ingestion (file upload → extraction → AI analysis → notifications)",
-      "Define the federation and data-ownership model: each ecosystem app owns its Cosmos DB; data sharing happens only through APIs and the shared identity / file layer — never cross-app direct reads",
+      "Define the federation and data-ownership model: each ecosystem app owns its Cosmos DB; data sharing happens only through APIs and the shared identity / file layer, never cross-app direct reads",
       "Own technology strategy and engineering for the ecosystem: architecture, data models, scalability, security, and the QA harness (Playwright + Vitest) that gates every release",
     ],
     skills: ["Python", "FastAPI", "TypeScript", "Node.js", "React", "Azure", "Cosmos DB", "Redis", "Docker", "Claude", "MCP", "Swift", "Kotlin"],
@@ -36,7 +36,7 @@ const experience = [
     role: "Artificial Intelligence Engineer",
     period: "Nov 2025 - Mar 2026",
     location: "Orlando, FL (Remote)",
-    description: "Joined to architect GreyMatter 3.0 — the platform backbone behind the AI SaaS ecosystem — before stepping into the CTO role.",
+    description: "Joined to architect GreyMatter 3.0, the platform backbone behind the AI SaaS ecosystem, before stepping into the CTO role.",
     highlights: [
       "Designed the core platform backbone: OAuth 2.0 + JWT federation, shared identity and file services, and Claude-powered agent orchestration",
       "Collaborated with the CTO and product leadership on architecture, data models, and scalability",
@@ -229,7 +229,7 @@ const languages = [
 
 // ---------- Highlights ----------
 const highlights = [
-  "Architecting GreyMatter 3.0 — the platform backbone powering 17+ vertical AI apps, shared services, MCP servers, agentic systems, and iOS + Android clients",
+  "Architecting GreyMatter 3.0: the platform backbone powering 17+ vertical AI apps, shared services, MCP servers, agentic systems, and iOS + Android clients",
   "Built MCP servers and agentic AI systems (The Fixer, Vector_10, TheHacker) that let Claude safely query, assess, and act on enterprise data",
   "Built AI-powered voice assistants handling real-time calls with Twilio, Whisper, GPT-4, and ElevenLabs",
   "Automated workflows reducing manual accounting work by 70%+ through QuickBooks/Stripe integration",
@@ -444,7 +444,7 @@ export default function AboutPage() {
             </h1>
             <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl">
               Full Stack AI Engineer specializing in production LLM systems, autonomous agents, and cloud-native platforms.
-              Currently CTO of TheGreyMatter.ai (since March 2026), where I lead the technology behind a multi-product SaaS ecosystem — 17+ vertical AI apps,
+              Currently CTO of TheGreyMatter.ai (since March 2026), where I lead the technology behind a multi-product SaaS ecosystem: 17+ vertical AI apps,
               shared identity and file services, MCP servers, agentic workflows, and native mobile clients, all orchestrated by a central AI brain.
               10+ years shipping software, 4+ focused on applied AI, serving clients across the US, Canada, Europe, and Latin America.
             </p>
@@ -665,7 +665,7 @@ export default function AboutPage() {
                 className="px-5 py-3 rounded-xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm border border-zinc-200 dark:border-zinc-800"
               >
                 <span className="font-semibold text-zinc-900 dark:text-white">{lang.name}</span>
-                <span className="text-zinc-600 dark:text-zinc-400 ml-2">— {lang.level}</span>
+                <span className="text-zinc-600 dark:text-zinc-400 ml-2">· {lang.level}</span>
               </div>
             ))}
           </Reveal>

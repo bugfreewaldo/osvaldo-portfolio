@@ -5,7 +5,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const meta = PROJECT_META[slug]?.en;
   const path = `/projects/${slug}`;
-  const title = meta ? `${meta.title} — ${meta.subtitle}` : slug;
+  const title = meta ? `${meta.title}: ${meta.subtitle}` : slug;
   return {
     title,
     description: meta?.subtitle,

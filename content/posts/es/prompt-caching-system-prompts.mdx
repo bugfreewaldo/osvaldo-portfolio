@@ -7,14 +7,14 @@ category: "Ingeniería de IA"
 tags: ["Prompt Engineering", "Caching", "Optimización de Costos", "LLM", "Ingeniería de IA"]
 author: "Osvaldo Restrepo"
 translationOf: "prompt-caching-system-prompts"
-tldr: "El prompt caching recompensa un prompt cuyo inicio nunca cambia y cuyos cambios viven todos al final. Así que ahora diseño cada prompt como dos zonas: un prefijo estable (instrucciones del sistema, definiciones de herramientas, ejemplos few-shot) que es idéntico entre requests y se cachea, y un sufijo volátil (el turno del usuario, contexto recuperado, timestamps) que varía. La regla es simple e implacable — ordena de más-estable a más-volátil, y nunca dejes que un valor dinámico se filtre al prefijo. Un solo timestamp interpolado arriba puede bajar tu hit rate de 90% a casi cero y multiplicar tu factura en silencio. Mide el hit rate como mides la latencia, porque ahora es latencia y costo."
+tldr: "El prompt caching recompensa un prompt cuyo inicio nunca cambia y cuyos cambios viven todos al final. Así que ahora diseño cada prompt como dos zonas: un prefijo estable (instrucciones del sistema, definiciones de herramientas, ejemplos few-shot) que es idéntico entre requests y se cachea, y un sufijo volátil (el turno del usuario, contexto recuperado, timestamps) que varía. La regla es simple e implacable: ordena de más-estable a más-volátil, y nunca dejes que un valor dinámico se filtre al prefijo. Un solo timestamp interpolado arriba puede bajar tu hit rate de 90% a casi cero y multiplicar tu factura en silencio. Mide el hit rate como mides la latencia, porque ahora es latencia y costo."
 faqs:
   - question: "¿Cuánto puede ahorrar realmente el prompt caching?"
-    answer: "En una feature con un prefijo estable grande — un system prompt largo más definiciones de herramientas más ejemplos few-shot — los tokens de entrada cacheados cuestan una fracción de los frescos y se saltan la mayor parte de la latencia de prefill. Para un chatbot que reenvía un system prompt de 4,000 tokens cada turno, eso es la mayoría de tu costo de entrada volviéndose casi gratis, y un time-to-first-token notablemente más rápido. Mientras más grande y estable el prefijo, más grande la ganancia."
+    answer: "En una feature con un prefijo estable grande, un system prompt largo más definiciones de herramientas más ejemplos few-shot, los tokens de entrada cacheados cuestan una fracción de los frescos y se saltan la mayor parte de la latencia de prefill. Para un chatbot que reenvía un system prompt de 4,000 tokens cada turno, eso es la mayoría de tu costo de entrada volviéndose casi gratis, y un time-to-first-token notablemente más rápido. Mientras más grande y estable el prefijo, más grande la ganancia."
   - question: "¿Qué es lo más común que rompe el cache en silencio?"
     answer: "Un valor dinámico sentado en el prefijo: el timestamp actual, un request ID, un saludo por usuario, o 'hoy es {fecha}' arriba del system prompt. El cache empareja con un prefijo exacto, así que un carácter que cambia por request invalida todo lo que viene después. El arreglo es mover ese valor abajo al sufijo volátil donde pertenece."
   - question: "¿El caching cambia cómo debo escribir las instrucciones?"
-    answer: "Cambia dónde van, no qué dicen. Mantén la redacción que escribirías de todas formas, pero comprométete a un orden: instrucciones invariantes y defs de herramientas primero, luego lo que rota ocasionalmente, luego el contenido por request al final. No escribes para el vocabulario del cache — escribes para su frontera."
+    answer: "Cambia dónde van, no qué dicen. Mantén la redacción que escribirías de todas formas, pero comprométete a un orden: instrucciones invariantes y defs de herramientas primero, luego lo que rota ocasionalmente, luego el contenido por request al final. No escribes para el vocabulario del cache, escribes para su frontera."
 relatedPosts: ["daily-prompt-audit-llm-cost-control", "prompt-engineering-production-llms", "caching-strategies-production"]
 ---
 
@@ -32,7 +32,7 @@ Así que cada prompt ahora tiene exactamente dos zonas en mi cabeza:
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│  PREFIJO ESTABLE  (cachea esto — idéntico cada request)       │
+│  PREFIJO ESTABLE  (cachea esto - idéntico cada request)       │
 │  ────────────────────────────────────────────────────         │
 │   • Instrucciones del sistema / persona                       │
 │   • Definiciones de herramientas y funciones                  │
@@ -41,7 +41,7 @@ Así que cada prompt ahora tiene exactamente dos zonas en mi cabeza:
 │                                                                │
 │  ─────────────  ← frontera del cache  ─────────────            │
 │                                                                │
-│  SUFIJO VOLÁTIL  (cambia cada request — nunca cacheado)       │
+│  SUFIJO VOLÁTIL  (cambia cada request - nunca cacheado)       │
 │  ────────────────────────────────────────────────────         │
 │   • Contexto recuperado (chunks de RAG)                       │
 │   • El turno actual del usuario                               │
@@ -74,10 +74,10 @@ hit rate: ~0%                                hit rate: ~90%+
  invalidando todo el prefijo)                 abajo de la frontera)
 ```
 
-Mismas palabras. Mismas instrucciones. El único cambio es *dónde vive la línea dinámica* — y ese cambio es la diferencia entre cachear nada y cachear casi todo.
+Mismas palabras. Mismas instrucciones. El único cambio es *dónde vive la línea dinámica*, y ese cambio es la diferencia entre cachear nada y cachear casi todo.
 
 <Callout type="warning" title="El timestamp es el clásico asesino de cache">
-'Hoy es {now}' arriba de un system prompt se siente inofensivo y útil. No es ninguna de las dos. Muta el prefijo en cada request e invalida todo el cache detrás de él. Si el modelo necesita la hora actual, ponla en el sufijo volátil junto al turno del usuario — nunca en el prefijo. He visto esta sola línea bajar un hit rate de 94% a un solo dígito.
+'Hoy es {now}' arriba de un system prompt se siente inofensivo y útil. No es ninguna de las dos. Muta el prefijo en cada request e invalida todo el cache detrás de él. Si el modelo necesita la hora actual, ponla en el sufijo volátil junto al turno del usuario, nunca en el prefijo. He visto esta sola línea bajar un hit rate de 94% a un solo dígito.
 </Callout>
 
 ## Qué Más lo Rompe en Silencio
@@ -93,12 +93,12 @@ El timestamp es el famoso, pero tiene primos. Cualquier cosa que varíe por requ
 Lo insidioso es que todos estos se ven razonables y ninguno lanza un error. La feature funciona perfectamente. Solo cuesta en silencio tres veces más de lo que debería, y no lo verás hasta que mires el hit rate.
 
 <Callout type="tip" title="Congela la serialización de tus herramientas">
-Si construyes definiciones de herramientas desde un dict en runtime, asegúrate de que la serialización sea determinista — claves ordenadas, espacios estables, orden fijo. Un serializador de JSON que no garantiza el orden de las claves puede producir un prefijo diferente en bytes en cada deploy, o incluso cada request, reduciendo a la mitad tus cache hits en silencio sin código que se vea mal.
+Si construyes definiciones de herramientas desde un dict en runtime, asegúrate de que la serialización sea determinista: claves ordenadas, espacios estables, orden fijo. Un serializador de JSON que no garantiza el orden de las claves puede producir un prefijo diferente en bytes en cada deploy, o incluso cada request, reduciendo a la mitad tus cache hits en silencio sin código que se vea mal.
 </Callout>
 
-## Mide el Hit Rate Como Si Fuera Latencia — Porque lo Es
+## Mide el Hit Rate Como Si Fuera Latencia, Porque lo Es
 
-El cache hit rate solía ser una métrica que estaría bien tener. Con el prompt caching, es de primera clase, sentada justo al lado de la latencia y el costo — porque directamente *es* ambos. Un hit rate alto significa tokens de entrada más baratos y un time-to-first-token más rápido; un hit rate que colapsa significa que estás pagando precio completo y esperando el prefill completo en cada call.
+El cache hit rate solía ser una métrica que estaría bien tener. Con el prompt caching, es de primera clase, sentada justo al lado de la latencia y el costo, porque directamente *es* ambos. Un hit rate alto significa tokens de entrada más baratos y un time-to-first-token más rápido; un hit rate que colapsa significa que estás pagando precio completo y esperando el prefill completo en cada call.
 
 Esto se integra directo en el pulso diario de costos que ya corro. El cache hit rate es uno de los cuatro números que reviso cada mañana, precisamente porque el modo de falla es invisible en el happy path: la feature sigue funcionando cuando el cache se rompe, así que nada alerta. La única señal es el hit rate cayendo en silencio y el costo subiendo en silencio.
 
@@ -118,4 +118,4 @@ Cuando ese número baja de la noche a la mañana, alguien filtró un valor diná
 
 El reencuadre que hizo todo esto automático: **deja de escribir system prompts para un lector, empieza a escribirlos para una frontera.** Imagina la línea horizontal que separa lo estable de lo volátil, y pregúntate de cada token, "¿a qué lado pertenece esto?". Las instrucciones invariantes, las definiciones de herramientas y los ejemplos few-shot van arriba y se ganan su cache. El turno del usuario, los chunks recuperados, y cualquier cosa con un reloj van abajo.
 
-Acierta esa frontera y las recompensas llegan sin ninguna astucia en la redacción: menor costo en cada request repetido, respuestas más rápidas que tus usuarios pueden sentir, y un system prompt que escala a miles de calls por hora sin que la factura escale con él. La arquitectura del prompt se volvió arquitectura de cache para mí el día que moví un timestamp — y no he vuelto a escribir prompts de arriba hacia abajo para el lector desde entonces.
+Acierta esa frontera y las recompensas llegan sin ninguna astucia en la redacción: menor costo en cada request repetido, respuestas más rápidas que tus usuarios pueden sentir, y un system prompt que escala a miles de calls por hora sin que la factura escale con él. La arquitectura del prompt se volvió arquitectura de cache para mí el día que moví un timestamp, y no he vuelto a escribir prompts de arriba hacia abajo para el lector desde entonces.

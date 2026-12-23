@@ -11,7 +11,7 @@ faqs:
   - question: "Why build an SDK instead of just documenting the OAuth and JWKS endpoints well?"
     answer: "Because good documentation describes correct behavior, and an SDK enforces it. Token refresh races, key rotation, clock skew, and audience checks are all things a careful developer can get right from documentation, but across many teams and many apps, someone will get each of them slightly wrong. An SDK puts the correct behavior in one place, tests it once, and makes the safe path the default path for every consumer."
   - question: "What should not go into an auth SDK?"
-    answer: "Application authorization logic. The SDK should verify identity and surface claims reliably, but deciding what a user may do in a specific app — which deals, which companies, which records — belongs to that app. Pushing business permissions into a shared SDK couples every app to every other app's rules and turns a small security library into a release bottleneck."
+    answer: "Application authorization logic. The SDK should verify identity and surface claims reliably, but deciding what a user may do in a specific app (which deals, which companies, which records) belongs to that app. Pushing business permissions into a shared SDK couples every app to every other app's rules and turns a small security library into a release bottleneck."
   - question: "How do you deprecate something in an SDK that many apps depend on?"
     answer: "Treat it as a feature with a timeline. Mark it deprecated in types so editors show it, log a structured warning once per process at runtime, keep the old path working for an announced window, give a one-line migration in the warning itself, and track which apps still call it. Removal happens only after usage reaches zero or every remaining owner has a date. Surprise removals are what make teams pin old versions forever."
 relatedPosts: ["authentication-patterns-modern-apps", "api-design-lessons-learned", "one-database-per-app-federation"]
@@ -53,7 +53,7 @@ The service still matters. Its endpoints still need to be clean, versioned, and 
 
 The single most common bug I found was the refresh race.
 
-An access token expires. Three parts of a React app — a data loader, a background poll, a user click — all notice at roughly the same moment. Each one calls refresh. Depending on how the refresh token is handled, you get anything from wasted requests to one refresh invalidating another's result, which shows up as a user getting randomly logged out at the worst possible moment. These bugs are miserable to reproduce, because they depend on timing.
+An access token expires. Three parts of a React app (a data loader, a background poll, a user click) all notice at roughly the same moment. Each one calls refresh. Depending on how the refresh token is handled, you get anything from wasted requests to one refresh invalidating another's result, which shows up as a user getting randomly logged out at the worst possible moment. These bugs are miserable to reproduce, because they depend on timing.
 
 The fix is boring and belongs in exactly one place: a single-flight refresh. Everyone who needs a token while a refresh is in progress waits for the same promise.
 
@@ -106,7 +106,7 @@ On the verification side, the classic mistakes come in a matched pair.
 
 **Fetch every time**, and you have turned your auth service into a dependency of every request on every app, with latency and availability to match. **Cache forever**, and the first key rotation silently breaks verification everywhere until someone restarts a process.
 
-The SDK does what a careful implementation should: cache the key set with a reasonable lifetime, and when a token arrives signed with a key ID the cache does not know, treat that as a signal that rotation may have happened and refetch — but at most once within a cooldown window, so a flood of garbage tokens cannot turn into a flood of requests against the key endpoint.
+The SDK does what a careful implementation should: cache the key set with a reasonable lifetime, and when a token arrives signed with a key ID the cache does not know, treat that as a signal that rotation may have happened and refetch, but at most once within a cooldown window, so a flood of garbage tokens cannot turn into a flood of requests against the key endpoint.
 
 ```
 token arrives with kid = "k7"
@@ -128,7 +128,7 @@ token arrives with kid = "k7"
           no ──▶ reject: unknown_key
 ```
 
-For the cryptography itself, the SDK leans on a well-established JOSE library rather than anything hand-written. That is a rule I would defend in any code review: the SDK owns the *policy* — caching, cooldowns, which claims are required, what skew is acceptable — and delegates the *math* to code that thousands of other projects have already battle-tested. I talk more about the general shape of token-based auth in [authentication patterns for modern apps](/blog/authentication-patterns-modern-apps).
+For the cryptography itself, the SDK leans on a well-established JOSE library rather than anything hand-written. That is a rule I would defend in any code review: the SDK owns the *policy* (caching, cooldowns, which claims are required, what skew is acceptable) and delegates the *math* to code that thousands of other projects have already battle-tested. I talk more about the general shape of token-based auth in [authentication patterns for modern apps](/blog/authentication-patterns-modern-apps).
 
 ## 4. Errors Are Part of the Interface
 
@@ -156,7 +156,7 @@ export class AuthError extends Error {
 }
 ```
 
-The value is not the class. It is the *closed* union. A developer handling auth errors can switch over six cases, TypeScript tells them if they missed one, and the distinction that matters most in practice — "the user needs to log in again" versus "something is temporarily wrong, try again" — is explicit instead of inferred from a status code.
+The value is not the class. It is the *closed* union. A developer handling auth errors can switch over six cases, TypeScript tells them if they missed one, and the distinction that matters most in practice ("the user needs to log in again" versus "something is temporarily wrong, try again") is explicit instead of inferred from a status code.
 
 That distinction alone eliminated a whole family of bugs where a brief network hiccup on the auth service logged users out of an app, or, worse, where a genuinely expired session got retried in a loop.
 
@@ -212,7 +212,7 @@ The last lesson is about restraint.
 
 Once an SDK is in every app, it becomes tempting to put everything shared into it. Permission helpers. App-specific role logic. A convenience function that checks whether a user can see a particular deal. Every one of those requests sounds reasonable in isolation.
 
-I kept saying no to most of them. The platform's federation rule is that each app owns its data and shares through APIs, a pattern I wrote about in [one database per app](/blog/one-database-per-app-federation). Authorization — which deals, which companies, which records a user may touch — belongs to each app, because each app owns the data it protects. The auth SDK's job is narrower and more important: tell the app, reliably, *who* this is and what the identity provider asserted about them. What that person is allowed to do is the app's decision.
+I kept saying no to most of them. The platform's federation rule is that each app owns its data and shares through APIs, a pattern I wrote about in [one database per app](/blog/one-database-per-app-federation). Authorization (which deals, which companies, which records a user may touch) belongs to each app, because each app owns the data it protects. The auth SDK's job is narrower and more important: tell the app, reliably, *who* this is and what the identity provider asserted about them. What that person is allowed to do is the app's decision.
 
 Keeping that line clean keeps the SDK small, which keeps it auditable, which keeps it trustworthy. A security library that grows into a business-logic library becomes a release bottleneck for every team and a review nightmare for whoever owns it.
 
@@ -220,7 +220,7 @@ Keeping that line clean keeps the SDK small, which keeps it auditable, which kee
 
 If I compress all of this into one sentence: **for a shared service, the SDK is the API, and its job is to make the correct path the only easy one.**
 
-The endpoints define what is possible. The SDK defines what actually happens in production, across every app and every team, on the busiest day and the worst network. Single-flight refresh, rotation-aware key caching, a closed set of errors, safe defaults, slow and loud deprecations, and a firm line around what does not belong — none of it is glamorous. All of it is the difference between one auth implementation and seventeen.
+The endpoints define what is possible. The SDK defines what actually happens in production, across every app and every team, on the busiest day and the worst network. Single-flight refresh, rotation-aware key caching, a closed set of errors, safe defaults, slow and loud deprecations, and a firm line around what does not belong, none of it is glamorous. All of it is the difference between one auth implementation and seventeen.
 
 The best compliment that SDK ever got was silence. The auth bugs stopped showing up in app after app, not because every team got more careful, but because there was no longer anywhere for those bugs to live.
 

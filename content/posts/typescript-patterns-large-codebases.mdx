@@ -1,6 +1,6 @@
 ---
 title: "TypeScript Patterns That Scale: Lessons from Large Codebases"
-description: "Hard-won TypeScript patterns from years of debugging production meltdowns — discriminated unions, branded types, const assertions, the satisfies operator, Zod validation, and module boundaries. Written by someone who learned all of this the hard way."
+description: "Hard-won TypeScript patterns from years of debugging production meltdowns: discriminated unions, branded types, const assertions, the satisfies operator, Zod validation, and module boundaries. Written by someone who learned all of this the hard way."
 date: 2026-02-10
 published: true
 category: "Web Development"
@@ -51,7 +51,7 @@ Every team goes through these phases. It's like the stages of grief, except the 
 Phase 3 is where the hubris peaks. I've been there. I once wrote a conditional mapped type so nested that the TypeScript compiler literally gave up and showed `any`. I was PROUD of it. "Look at this beautiful type!" I said to my teammate. He squinted at it for 30 seconds and said, "What does it do?" I couldn't explain it. That was the moment I started my journey toward Phase 4.
 
 <Callout type="tip" title="Where You Want to Be">
-Phase 4 is where experienced teams land. You stop trying to encode every invariant in the type system and focus types where they prevent real bugs — at boundaries, state transitions, and ID handling. The goal is not "impressive types." The goal is "nobody gets paged at 2 AM."
+Phase 4 is where experienced teams land. You stop trying to encode every invariant in the type system and focus types where they prevent real bugs: at boundaries, state transitions, and ID handling. The goal is not "impressive types." The goal is "nobody gets paged at 2 AM."
 </Callout>
 
 ## Discriminated Unions for State Machines
@@ -112,7 +112,7 @@ function UserList({ state }: { state: RequestState }) {
 
 See what happened there? It's literally impossible to have `data` and `error` at the same time. The type system won't let you. You can't construct a value that's both `loading` and `error` simultaneously. The impossible state is *unrepresentable*.
 
-I use this pattern everywhere — API responses, form states, authentication flows, multi-step wizards. Every. Single. State. Machine. The exhaustive switch gives you compile-time guarantees that you've handled every case, which means when some future developer (probably also you) adds a new state, the compiler tells them exactly where to handle it.
+I use this pattern everywhere: API responses, form states, authentication flows, multi-step wizards. Every. Single. State. Machine. The exhaustive switch gives you compile-time guarantees that you've handled every case, which means when some future developer (probably also you) adds a new state, the compiler tells them exactly where to handle it.
 
 ### Exhaustiveness Checking
 
@@ -136,7 +136,7 @@ function getStatusMessage(state: RequestState): string {
 }
 ```
 
-I cannot overstate how many bugs this pattern prevents. Future you adds a `'retrying'` status to the union? Boom — every switch statement that doesn't handle it lights up red. No more "oh, we forgot to handle that case" in production. (Ask me how I know.)
+I cannot overstate how many bugs this pattern prevents. Future you adds a `'retrying'` status to the union? Boom, every switch statement that doesn't handle it lights up red. No more "oh, we forgot to handle that case" in production. (Ask me how I know.)
 
 <Callout type="warning" title="Watch Out">
 If you use a default clause without `assertNever`, you lose exhaustiveness checking. New union members will silently fall through to the default instead of causing a compile error. This is one of those "seems fine until it's 2 AM and you're debugging why the retry state shows a blank screen" situations.
@@ -144,7 +144,7 @@ If you use a default clause without `assertNever`, you lose exhaustiveness check
 
 ## Branded Types for ID Safety
 
-OK, story time. I once spent three days — THREE DAYS — debugging a data corruption issue in production. Orders were showing up with the wrong customer information. The billing was wrong. It was a nightmare.
+OK, story time. I once spent three days, THREE DAYS, debugging a data corruption issue in production. Orders were showing up with the wrong customer information. The billing was wrong. It was a nightmare.
 
 The root cause? Somewhere deep in the codebase, someone was passing a `userId` where an `orderId` was expected. They're both strings. They both look like UUIDs. TypeScript said "yep, string equals string, ship it!" And ship it we did. Straight into production data corruption.
 
@@ -183,14 +183,14 @@ getOrder(userId);   // Compile error! Type 'UserId' is not assignable to 'OrderI
 
 Here's the beautiful part: this costs ZERO at runtime. Nothing. Nada. The brands are completely erased during compilation. It's purely a compile-time safety net. You get the bug prevention for free. FREE.
 
-In a Next.js app, I define these in a shared `types/ids.ts` file and use them across the entire stack. Server components, API routes, client components — everywhere an ID gets passed, it's branded. The three-day debugging session became a two-second compile error. That's the kind of trade-off I live for.
+In a Next.js app, I define these in a shared `types/ids.ts` file and use them across the entire stack. Server components, API routes, client components: everywhere an ID gets passed, it's branded. The three-day debugging session became a two-second compile error. That's the kind of trade-off I live for.
 
 ## Const Assertions and Config Objects
 
 Controversial opinion: `as const` is the most underappreciated feature in TypeScript. Most people learn it, think "oh, that's neat," and never use it. Those people are missing out on some genuinely beautiful type inference.
 
 ```typescript
-// Without as const — types are wide
+// Without as const - types are wide
 const ROUTES = {
   home: '/',
   dashboard: '/dashboard',
@@ -198,7 +198,7 @@ const ROUTES = {
 };
 // type: { home: string; dashboard: string; settings: string }
 
-// With as const — types are narrow and exact
+// With as const - types are narrow and exact
 const ROUTES = {
   home: '/',
   dashboard: '/dashboard',
@@ -211,7 +211,7 @@ type Route = typeof ROUTES[keyof typeof ROUTES];
 // type Route = "/" | "/dashboard" | "/settings/profile"
 ```
 
-See the difference? Without `as const`, TypeScript sees `string`. With it, TypeScript sees `"/"` — the actual literal value. This sounds like a small thing until you realize you can derive entire union types from your config objects. Define the truth once, derive everything else. No more keeping a `type Route = ...` union manually in sync with your `ROUTES` object. They literally can't drift apart.
+See the difference? Without `as const`, TypeScript sees `string`. With it, TypeScript sees `"/"`: the actual literal value. This sounds like a small thing until you realize you can derive entire union types from your config objects. Define the truth once, derive everything else. No more keeping a `type Route = ...` union manually in sync with your `ROUTES` object. They literally can't drift apart.
 
 I use this constantly for configuration objects, event names, and API endpoint maps. It's one of those patterns where once you start seeing the applications, you can't stop.
 
@@ -244,10 +244,10 @@ const BAD_ROUTES = {
 } as const satisfies RouteConfig;
 ```
 
-Before `satisfies`, you had to choose: either annotate the type (and lose literal inference) or don't annotate (and lose validation). It was genuinely annoying. `satisfies` gives you both. I remember the day it shipped — I went through three projects and refactored every config object. My teammates thought I was unhinged. They came around.
+Before `satisfies`, you had to choose: either annotate the type (and lose literal inference) or don't annotate (and lose validation). It was genuinely annoying. `satisfies` gives you both. I remember the day it shipped: I went through three projects and refactored every config object. My teammates thought I was unhinged. They came around.
 
 <Callout type="tip" title="When to Use satisfies">
-Use `satisfies` whenever you have a config object that should match a shape but where you also want literal type inference. Navigation configs, theme tokens, feature flags, permission maps — all perfect candidates. If you're annotating a variable with a type and then frustrated you lost literal inference, `satisfies` is your answer.
+Use `satisfies` whenever you have a config object that should match a shape but where you also want literal type inference. Navigation configs, theme tokens, feature flags, permission maps, all perfect candidates. If you're annotating a variable with a type and then frustrated you lost literal inference, `satisfies` is your answer.
 </Callout>
 
 ## Template Literal Types
@@ -278,13 +278,13 @@ emitEvent('order.placed', { orderId: '123' });  // OK
 emitEvent('order.pending', { orderId: '123' });  // Compile error
 ```
 
-I had a junior developer try to emit `'order.pending'` once. TypeScript caught it immediately. Without this pattern, it would've been a silent no-op in production — the event would fire, nothing would listen, and we'd spend hours figuring out why the order confirmation email never sent. Guess how I know this is a real scenario. Go on, guess.
+I had a junior developer try to emit `'order.pending'` once. TypeScript caught it immediately. Without this pattern, it would've been a silent no-op in production: the event would fire, nothing would listen, and we'd spend hours figuring out why the order confirmation email never sent. Guess how I know this is a real scenario. Go on, guess.
 
 ## Zod for Runtime Validation
 
 Here's what nobody warns you about TypeScript: **your types are lies**. Well, not exactly lies, but they vanish. Completely. At runtime, TypeScript doesn't exist. Your beautifully typed `User` object? At runtime, it's just a JavaScript object, and it could contain literally anything.
 
-This is fine for internal code — you control the types, the compiler checks them, everything's great. But the moment data crosses a trust boundary — API responses, form inputs, URL params, environment variables, webhook payloads — your types are just wishful thinking. Hope. Prayers. (Narrator: the data was not what the types said it was.)
+This is fine for internal code: you control the types, the compiler checks them, everything's great. But the moment data crosses a trust boundary (API responses, form inputs, URL params, environment variables, webhook payloads) your types are just wishful thinking. Hope. Prayers. (Narrator: the data was not what the types said it was.)
 
 Zod fixes this by giving you a single source of truth for both runtime validation and TypeScript types:
 
@@ -316,17 +316,17 @@ async function fetchUser(id: string): Promise<User> {
   const response = await fetch(`/api/users/${id}`);
   const data = await response.json();
   return UserSchema.parse(data);
-  // Throws ZodError if the data doesn't match — no silent corruption
+  // Throws ZodError if the data doesn't match - no silent corruption
 }
 ```
 
-The magic is `z.infer` — you write the schema once, and Zod gives you the TypeScript type for free. No more maintaining a `type User` AND a validation function AND hoping they stay in sync. They literally can't drift apart because the type IS the schema. This is the kind of pattern that makes you wonder why you ever did it the old way.
+The magic is `z.infer`: you write the schema once, and Zod gives you the TypeScript type for free. No more maintaining a `type User` AND a validation function AND hoping they stay in sync. They literally can't drift apart because the type IS the schema. This is the kind of pattern that makes you wonder why you ever did it the old way.
 
 ### Environment Variable Validation
 
 This is one of my absolute favorite Zod patterns, and I'm going to explain why with a war story.
 
-I once deployed a service that worked perfectly in staging. Flawless. We shipped it to production on a Friday afternoon (I know, I KNOW). Everything looked fine. Then at 3 AM Saturday, transactions started failing silently. Root cause? The `STRIPE_SECRET_KEY` environment variable was set... to the staging key. TypeScript was perfectly happy — it's a string, after all! Who cares what's in it?
+I once deployed a service that worked perfectly in staging. Flawless. We shipped it to production on a Friday afternoon (I know, I KNOW). Everything looked fine. Then at 3 AM Saturday, transactions started failing silently. Root cause? The `STRIPE_SECRET_KEY` environment variable was set... to the staging key. TypeScript was perfectly happy: it's a string, after all! Who cares what's in it?
 
 Now I validate ALL env vars at startup, not when they're first accessed:
 
@@ -391,10 +391,10 @@ I learned the "cons" side the hard way. We had barrel files for every feature mo
 
 ### Explicit Module Contracts
 
-Instead of barrel files for features, I now define explicit public APIs. Think of it like the `pub` keyword in Rust or `public` in Java — you're being intentional about what's part of your module's contract:
+Instead of barrel files for features, I now define explicit public APIs. Think of it like the `pub` keyword in Rust or `public` in Java, you're being intentional about what's part of your module's contract:
 
 ```typescript
-// features/billing/public.ts — the contract
+// features/billing/public.ts - the contract
 export { BillingDashboard } from './components/BillingDashboard';
 export { useBillingStatus } from './hooks/useBillingStatus';
 export type { Invoice, BillingPlan, PaymentMethod } from './types';
@@ -404,7 +404,7 @@ export type { Invoice, BillingPlan, PaymentMethod } from './types';
 ```
 
 ```typescript
-// In another feature — clean, explicit imports
+// In another feature - clean, explicit imports
 import { BillingDashboard, type BillingPlan } from '@/features/billing/public';
 
 // This would be flagged by the linter:
@@ -440,7 +440,7 @@ If you're reading this and your project doesn't have path aliases configured, st
 TypeScript's built-in utility types are powerful, but here's what I've noticed: most teams use `Partial` and `Record` and then act like the utility types chapter is over. There are some seriously underused gems in here.
 
 ```typescript
-// Pick only what a component needs — not the entire entity
+// Pick only what a component needs - not the entire entity
 type UserCardProps = Pick<User, 'name' | 'email' | 'avatarUrl'>;
 
 // Make fields optional for patch/update operations
@@ -463,19 +463,19 @@ interface SignupForm {
 
 const errors: FormErrors<SignupForm> = {
   email: 'Invalid email format',
-  // password and name are optional — no error means no problem
+  // password and name are optional - no error means no problem
 };
 ```
 
 The `Pick` pattern for component props is something I wish I'd adopted years earlier. Passing entire entity objects to components that only need three fields is how you end up with components that re-render when unrelated fields change. Ask me how many performance bugs I've traced back to this. (The answer is "too many.")
 
 <Callout type="warning" title="Avoid Type Gymnastics">
-If your utility type requires more than two levels of nesting or conditional inference, stop. Seriously, just stop. Walk away from the keyboard. Write a simpler type or use runtime validation instead. I've reviewed PRs with five-level-deep conditional mapped types that NOBODY on the team could read, including the person who wrote them. Unreadable types are worse than `any` because they give false confidence — you THINK you're safe, but nobody can verify it.
+If your utility type requires more than two levels of nesting or conditional inference, stop. Seriously, just stop. Walk away from the keyboard. Write a simpler type or use runtime validation instead. I've reviewed PRs with five-level-deep conditional mapped types that NOBODY on the team could read, including the person who wrote them. Unreadable types are worse than `any` because they give false confidence: you THINK you're safe, but nobody can verify it.
 </Callout>
 
 ## Putting It All Together: A Next.js API Route
 
-Alright, theory's great, but let me show you how all of these patterns actually combine in a real Next.js API route. This is basically my template for every new route — discriminated unions for the response type, Zod for input validation, branded types for IDs, and `satisfies` to make sure the response matches the union:
+Alright, theory's great, but let me show you how all of these patterns actually combine in a real Next.js API route. This is basically my template for every new route, discriminated unions for the response type, Zod for input validation, branded types for IDs, and `satisfies` to make sure the response matches the union:
 
 ```typescript
 // app/api/orders/route.ts
@@ -543,14 +543,14 @@ Look at how `satisfies ApiResult` works on every response. If you accidentally r
 
 Experience has also taught me what to actively avoid. These are patterns I used to champion that I now steer teams away from:
 
-1. **Enums** — I'll die on this hill. Use `as const` objects or union types instead. Enums have surprising runtime behavior (they emit JavaScript objects!), don't tree-shake well, and have weird nominal typing that confuses everyone. I've lost count of the "wait, why doesn't this string match the enum?" questions I've fielded.
-2. **Namespace merging** — Sounds powerful in theory. In practice, it makes code navigation confusing and grep results misleading. Use explicit imports like a normal person.
-3. **Complex conditional types in application code** — These are for library authors. Your application code should be readable by a mid-level engineer who hasn't memorized the TypeScript handbook. If they can't understand your type, your type is wrong.
-4. **`interface` for everything** — Hot take: use `type` by default. Interfaces have declaration merging, which is almost always a foot-gun in application code. You know what's fun? Having some random file extend your interface without you knowing. (Narrator: it was not fun.) Reserve `interface` for when you actually WANT extension.
+1. **Enums**: I'll die on this hill. Use `as const` objects or union types instead. Enums have surprising runtime behavior (they emit JavaScript objects!), don't tree-shake well, and have weird nominal typing that confuses everyone. I've lost count of the "wait, why doesn't this string match the enum?" questions I've fielded.
+2. **Namespace merging**: Sounds powerful in theory. In practice, it makes code navigation confusing and grep results misleading. Use explicit imports like a normal person.
+3. **Complex conditional types in application code**: These are for library authors. Your application code should be readable by a mid-level engineer who hasn't memorized the TypeScript handbook. If they can't understand your type, your type is wrong.
+4. **`interface` for everything**: Hot take: use `type` by default. Interfaces have declaration merging, which is almost always a foot-gun in application code. You know what's fun? Having some random file extend your interface without you knowing. (Narrator: it was not fun.) Reserve `interface` for when you actually WANT extension.
 
 ## Conclusion
 
-The TypeScript patterns that scale aren't the clever ones — they're the predictable, boring ones. Discriminated unions, branded types, `satisfies`, and Zod give you real safety at the boundaries where bugs actually happen. Everything else is about discipline: explicit module contracts, validated configs, and resisting the urge to encode every business rule in the type system.
+The TypeScript patterns that scale aren't the clever ones, they're the predictable, boring ones. Discriminated unions, branded types, `satisfies`, and Zod give you real safety at the boundaries where bugs actually happen. Everything else is about discipline: explicit module contracts, validated configs, and resisting the urge to encode every business rule in the type system.
 
 The best TypeScript codebase I've ever worked on had almost no advanced generics. It had discriminated unions everywhere, Zod at every API boundary, and strict module contracts. New developers could read and understand the types on their first day. It was boring. It was reliable. Nobody got paged at 3 AM because of a type-level bug.
 

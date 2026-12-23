@@ -7,12 +7,12 @@ published: true
 category: "AI Ethics"
 tags: ["AI Ethics", "Responsible AI", "Fairness", "Machine Learning", "Bias", "Explainability"]
 author: "Osvaldo Restrepo"
-tldr: "Responsible AI requires proactive measures: diverse training data, bias testing across demographic groups, explainable outputs, human oversight for high-stakes decisions, and continuous monitoring. Ethics isn't a feature—it's a development practice."
+tldr: "Responsible AI requires proactive measures: diverse training data, bias testing across demographic groups, explainable outputs, human oversight for high-stakes decisions, and continuous monitoring. Ethics isn't a feature, it's a development practice."
 faqs:
   - question: "What is AI bias and where does it come from?"
     answer: "AI bias occurs when models produce systematically unfair outcomes for certain groups. It primarily comes from biased training data (reflecting historical discrimination), biased feature selection (using proxies for protected attributes), and biased labeling (human prejudice in annotations)."
   - question: "How do you measure fairness in machine learning?"
-    answer: "Common metrics include demographic parity (equal positive prediction rates), equalized odds (equal true/false positive rates across groups), and individual fairness (similar individuals get similar outcomes). The right metric depends on context—no single measure fits all situations."
+    answer: "Common metrics include demographic parity (equal positive prediction rates), equalized odds (equal true/false positive rates across groups), and individual fairness (similar individuals get similar outcomes). The right metric depends on context, no single measure fits all situations."
   - question: "What is explainable AI (XAI)?"
     answer: "Explainable AI refers to techniques that make ML model decisions understandable to humans. Methods include SHAP values, LIME, attention visualization, and inherently interpretable models. Explainability is crucial for building trust and identifying errors."
   - question: "When should humans be in the loop for AI decisions?"
@@ -20,7 +20,7 @@ faqs:
 relatedPosts: ["building-production-rag-systems", "prompt-engineering-production-llms"]
 ---
 
-As AI systems increasingly influence consequential decisions—hiring, lending, healthcare, criminal justice—building them responsibly isn't optional. It's an engineering requirement. This guide provides practical approaches that work in production systems.
+As AI systems increasingly influence consequential decisions (hiring, lending, healthcare, criminal justice) building them responsibly isn't optional. It's an engineering requirement. This guide provides practical approaches that work in production systems.
 
 ## The Responsible AI Framework
 
@@ -483,7 +483,7 @@ class DecisionAuditLog:
 
 ## Conclusion
 
-Responsible AI isn't a checkbox—it's a continuous practice:
+Responsible AI isn't a checkbox, it's a continuous practice:
 
 1. **Understand impact** - Know who your system affects and how
 2. **Test for bias** - Proactively measure fairness across groups
@@ -492,7 +492,7 @@ Responsible AI isn't a checkbox—it's a continuous practice:
 5. **Monitor continuously** - Fairness can degrade over time
 6. **Document everything** - Model cards and audit trails
 
-The goal isn't perfect fairness—that's often mathematically impossible. The goal is demonstrated diligence: showing you've thought carefully about impacts and taken reasonable steps to mitigate harms.
+The goal isn't perfect fairness, that's often mathematically impossible. The goal is demonstrated diligence: showing you've thought carefully about impacts and taken reasonable steps to mitigate harms.
 
 ---
 

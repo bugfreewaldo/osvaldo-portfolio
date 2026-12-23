@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     images: ["/og.png"],
-    title: "Casos de estudio — Osvaldo Restrepo",
+    title: "Casos de estudio | Osvaldo Restrepo",
     description:
       "Análisis detallados de sistemas de IA en producción: el problema, el enfoque, la arquitectura y los resultados medibles.",
     url: "/es/case-studies",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 const caseStudies = [
   {
     slug: "mila-neonatal-llm",
-    title: "MILA — Asistente LLM neonatal",
+    title: "MILA: Asistente LLM neonatal",
     client: "Sistema hospitalario (Panamá)",
     duration: "4 meses",
     category: "IA en salud",
@@ -43,7 +43,7 @@ const caseStudies = [
       "Construí un pipeline RAG sobre las políticas y protocolos del hospital con LangChain + Pinecone",
       "Creé una interfaz sencilla para que el personal clínico redacte mensajes con verificaciones automáticas de claridad",
       "Implementé acceso basado en roles con trazabilidad completa para cumplimiento normativo en salud",
-      "Agregué un paso obligatorio de aprobación humana — ninguna comunicación con pacientes es totalmente automática",
+      "Agregué un paso obligatorio de aprobación humana: ninguna comunicación con pacientes es totalmente automática",
     ],
     results: [
       { metric: "42%", label: "Redacción de actualizaciones más rápida", icon: Clock },
@@ -53,21 +53,21 @@ const caseStudies = [
     ],
     stack: ["Python", "LangChain", "Pinecone", "FastAPI", "OpenAI", "PostgreSQL", "Next.js"],
     lesson:
-      "El mayor reto no fue la IA — fue ganarse la confianza de un personal clínico escéptico ante la idea de que la IA tocara la comunicación con pacientes. El paso obligatorio de aprobación humana fue la clave de la adopción.",
+      "El mayor reto no fue la IA, fue ganarse la confianza de un personal clínico escéptico ante la idea de que la IA tocara la comunicación con pacientes. El paso obligatorio de aprobación humana fue la clave de la adopción.",
   },
   {
     slug: "ai-voice-agent",
-    title: "Agente de voz — Shining Image",
+    title: "Agente de voz: Shining Image",
     client: "Shining Image of Texas (pequeña empresa)",
     duration: "3 meses",
     category: "IA de voz",
     gradient: "from-accent to-accent-soft",
     problem:
-      "Una empresa de limpieza de ventanas perdía el 30-40% de las llamadas al buzón de voz — quienes llamaban durante los trabajos, fuera de horario o los fines de semana simplemente llamaban a la siguiente empresa. Cada llamada perdida eran $200-500 en ingresos perdidos.",
+      "Una empresa de limpieza de ventanas perdía el 30-40% de las llamadas al buzón de voz: quienes llamaban durante los trabajos, fuera de horario o los fines de semana simplemente llamaban a la siguiente empresa. Cada llamada perdida eran $200-500 en ingresos perdidos.",
     approach: [
       "Construí un agente de voz sobre Twilio que contesta las llamadas como una recepcionista real",
       "Lo entrené con preguntas frecuentes, precios y disponibilidad usando una base de conocimiento propia",
-      "Agregué agendamiento real — la IA programa citas de verdad, no solo toma mensajes",
+      "Agregué agendamiento real: la IA programa citas de verdad, no solo toma mensajes",
       "Implementé un traspaso inteligente: las llamadas complejas o emocionales pasan a una persona con todo el contexto",
     ],
     results: [
@@ -78,11 +78,11 @@ const caseStudies = [
     ],
     stack: ["Python", "Twilio", "Whisper", "GPT-4", "ElevenLabs", "WebSockets", "PostgreSQL"],
     lesson:
-      "El 'traspaso inteligente' fue la funcionalidad más importante. Saber CUÁNDO transferir a una persona — detectar frustración, preguntas complejas u oportunidades de alto valor — marcó la diferencia entre una herramienta útil y un robot molesto.",
+      "El 'traspaso inteligente' fue la funcionalidad más importante. Saber CUÁNDO transferir a una persona (detectar frustración, preguntas complejas u oportunidades de alto valor) marcó la diferencia entre una herramienta útil y un robot molesto.",
   },
   {
     slug: "stripe-qb-reconcile",
-    title: "Reconciler — de Stripe a QuickBooks",
+    title: "Reconciler: de Stripe a QuickBooks",
     client: "Shining Image of Texas",
     duration: "2 meses",
     category: "Automatización",

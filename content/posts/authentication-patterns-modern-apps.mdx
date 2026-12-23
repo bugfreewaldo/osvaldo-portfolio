@@ -1,12 +1,12 @@
 ---
 title: "Authentication Patterns for Modern Apps: What Actually Works"
-description: "A battle-scarred guide to authentication patterns that survive production — covering JWTs, sessions, OAuth 2.0, PKCE, refresh token rotation, NextAuth.js, middleware auth, RBAC, and every security footgun I've stepped on so you don't have to."
+description: "A battle-scarred guide to authentication patterns that survive production, covering JWTs, sessions, OAuth 2.0, PKCE, refresh token rotation, NextAuth.js, middleware auth, RBAC, and every security footgun I've stepped on so you don't have to."
 date: 2026-03-02
 published: true
 category: "Web Development"
 tags: ["Authentication", "Security", "JWT", "OAuth", "Next.js", "Full Stack"]
 author: "Osvaldo Restrepo"
-tldr: "There is no single 'best' auth pattern — and anyone who tells you otherwise is selling something. Session-based auth is simpler and safer for server-rendered apps, JWTs work for distributed systems but will bite you if you're careless. Use OAuth 2.0 with PKCE for SPAs, rotate your refresh tokens (please), and for the love of all that is holy, never store tokens in localStorage. Middleware-based auth in Next.js is the cleanest pattern I've found for protecting routes, and I will die on that hill."
+tldr: "There is no single 'best' auth pattern, and anyone who tells you otherwise is selling something. Session-based auth is simpler and safer for server-rendered apps, JWTs work for distributed systems but will bite you if you're careless. Use OAuth 2.0 with PKCE for SPAs, rotate your refresh tokens (please), and for the love of all that is holy, never store tokens in localStorage. Middleware-based auth in Next.js is the cleanest pattern I've found for protecting routes, and I will die on that hill."
 faqs:
   - question: "Should I use JWTs or session-based authentication?"
     answer: "It depends on your architecture. Session-based auth is simpler and more secure for monolithic or server-rendered apps because revocation is instant. JWTs work better for distributed systems and microservices where you need stateless verification, but they require refresh token rotation and short expiry times."
@@ -21,9 +21,9 @@ relatedPosts: ["react-server-components-architecture", "multi-tenant-saas-archit
 
 I once stored JWTs in localStorage because a Medium article told me to. Three months later, a penetration test found an XSS vulnerability and suddenly every token in the app was compromised. Fun times. I now have a personal vendetta against localStorage for anything security-related.
 
-Authentication is one of those things that every tutorial makes look straightforward. "Just add passport.js!" they say. "Just use JWT!" they say. And then you ship it to production, and at 2 AM on a Saturday you're staring at Datadog alerts because a token rotation edge case you never considered is locking out 15% of your users. The gap between tutorial auth and production auth is not a gap — it is a canyon, and at the bottom of that canyon are the broken dreams of engineers who thought `bcrypt` was all they needed to know.
+Authentication is one of those things that every tutorial makes look straightforward. "Just add passport.js!" they say. "Just use JWT!" they say. And then you ship it to production, and at 2 AM on a Saturday you're staring at Datadog alerts because a token rotation edge case you never considered is locking out 15% of your users. The gap between tutorial auth and production auth is not a gap, it is a canyon, and at the bottom of that canyon are the broken dreams of engineers who thought `bcrypt` was all they needed to know.
 
-This post covers what I've learned about authentication patterns that actually hold up — mostly by getting them wrong first.
+This post covers what I've learned about authentication patterns that actually hold up, mostly by getting them wrong first.
 
 ## The Session vs JWT Debate Is Nuanced (But People Love Yelling About It)
 
@@ -71,12 +71,12 @@ The reality? Both camps are right about the other side's weaknesses and wrong ab
 
 ### When Sessions Win
 
-Sessions are simpler. Sessions are safer. Sessions are what you should reach for first unless you have a *specific, articulable reason* not to. I cannot stress this enough. The server controls the session entirely — it's like having the keys to the building instead of handing out copies and hoping nobody makes a duplicate.
+Sessions are simpler. Sessions are safer. Sessions are what you should reach for first unless you have a *specific, articulable reason* not to. I cannot stress this enough. The server controls the session entirely: it's like having the keys to the building instead of handing out copies and hoping nobody makes a duplicate.
 
 Want to log a user out? Delete the session. Done. Instantly. No waiting for token expiry, no maintaining a blocklist, no prayer. Want to limit concurrent sessions? Count them. Want to see who's online right now? Query the session store. Try doing any of that cleanly with JWTs. (Spoiler: you end up building a session store anyway, which rather defeats the point.)
 
 ```typescript
-// Express session setup — simple and effective
+// Express session setup - simple and effective
 import session from 'express-session';
 import RedisStore from 'connect-redis';
 import { createClient } from 'redis';
@@ -128,7 +128,7 @@ function generateTokenPair(user: User) {
 ```
 
 <Callout type="warning" title="Never Store JWTs in localStorage">
-localStorage is accessible to any JavaScript on the page. A single XSS vulnerability exposes every token. I learned this the hard way — a third-party analytics script we included had a vulnerability, and suddenly our tokens were up for grabs. Use httpOnly cookies for token storage, or keep the access token in memory and the refresh token in an httpOnly cookie. No exceptions. I don't care what that blog post from 2019 told you.
+localStorage is accessible to any JavaScript on the page. A single XSS vulnerability exposes every token. I learned this the hard way: a third-party analytics script we included had a vulnerability, and suddenly our tokens were up for grabs. Use httpOnly cookies for token storage, or keep the access token in memory and the refresh token in an httpOnly cookie. No exceptions. I don't care what that blog post from 2019 told you.
 </Callout>
 
 ### The Hybrid Approach (A.K.A. What I Actually Do)
@@ -155,11 +155,11 @@ Session cookies for the web app because browsers handle cookies beautifully and 
 
 Here's a fun confession: the first time I implemented OAuth 2.0, I confused the Authorization Code flow with the Implicit flow and couldn't figure out why tokens were showing up in my URL bar. (Yes, the Implicit flow literally puts tokens in the URL fragment. Yes, this was considered acceptable at one point in history. No, I'm not over it.)
 
-OAuth 2.0 is an *authorization* framework, not an authentication protocol. OpenID Connect (OIDC) adds the authentication layer on top. This distinction matters way more than most tutorials let on — it's the difference between "this user gave your app permission to read their email" (authorization) and "this user is actually who they say they are" (authentication). Conflating the two is how you end up with security holes that make pen testers smile.
+OAuth 2.0 is an *authorization* framework, not an authentication protocol. OpenID Connect (OIDC) adds the authentication layer on top. This distinction matters way more than most tutorials let on: it's the difference between "this user gave your app permission to read their email" (authorization) and "this user is actually who they say they are" (authentication). Conflating the two is how you end up with security holes that make pen testers smile.
 
 ### Authorization Code Flow with PKCE
 
-For SPAs and mobile apps, the Authorization Code flow with PKCE (pronounced "pixy," and yes, that name was chosen by committee) is the standard. The old Implicit flow is deprecated for good reason — exposing tokens in URLs is about as safe as writing your bank PIN on a Post-it note stuck to your monitor.
+For SPAs and mobile apps, the Authorization Code flow with PKCE (pronounced "pixy," and yes, that name was chosen by committee) is the standard. The old Implicit flow is deprecated for good reason, exposing tokens in URLs is about as safe as writing your bank PIN on a Post-it note stuck to your monitor.
 
 ```typescript
 // PKCE implementation for a SPA
@@ -213,7 +213,7 @@ async function handleCallback(code: string) {
   });
 
   const tokens = await response.json();
-  // Store tokens securely — NOT in localStorage
+  // Store tokens securely - NOT in localStorage
   return tokens;
 }
 ```
@@ -224,7 +224,7 @@ Without PKCE, an attacker who intercepts the authorization code (via a malicious
 
 ## Refresh Token Rotation (Or: How I Learned to Stop Worrying and Detect Theft)
 
-I learned about refresh token rotation the way most people do — a security audit finding at 4pm on a Friday. The auditor's report was polite but devastating: "Refresh tokens are long-lived and not rotated, enabling persistent access if compromised." Translation: if someone steals a refresh token, they have the keys to the kingdom for seven days.
+I learned about refresh token rotation the way most people do: a security audit finding at 4pm on a Friday. The auditor's report was polite but devastating: "Refresh tokens are long-lived and not rotated, enabling persistent access if compromised." Translation: if someone steals a refresh token, they have the keys to the kingdom for seven days.
 
 Refresh token rotation mitigates this beautifully, and the theft detection mechanism is honestly one of my favorite patterns in all of security engineering. Here's how it works:
 
@@ -239,7 +239,7 @@ async function rotateRefreshToken(oldRefreshToken: string) {
   });
 
   if (!tokenRecord || tokenRecord.used) {
-    // Token reuse detected — possible theft!
+    // Token reuse detected - possible theft!
     // Invalidate the ENTIRE token family
     await db.refreshToken.updateMany({
       where: { family: decoded.tokenFamily },
@@ -272,7 +272,7 @@ async function rotateRefreshToken(oldRefreshToken: string) {
 }
 ```
 
-The key insight — and this is genuinely clever — is that if a refresh token is used twice, *someone stole it*. Think about it: the legitimate user and the attacker both have a copy of the same token. One of them will try to use it first and get new tokens. When the other tries, bam — reuse detected. You nuke the entire token family. The attacker loses access, and the legitimate user has to re-login (a small price for catching a breach in real-time).
+The key insight, and this is genuinely clever, is that if a refresh token is used twice, *someone stole it*. Think about it: the legitimate user and the attacker both have a copy of the same token. One of them will try to use it first and get new tokens. When the other tries, bam: reuse detected. You nuke the entire token family. The attacker loses access, and the legitimate user has to re-login (a small price for catching a breach in real-time).
 
 I once watched this mechanism catch an actual token theft in production. Our alerting picked up the "token reuse detected" error, we traced it back to a compromised CI/CD pipeline that was leaking environment variables, and we had it patched within hours. Without rotation detection, that attacker would have had persistent access for a week. Instead, they got exactly one API call before the family was revoked.
 
@@ -283,7 +283,7 @@ NextAuth.js (now Auth.js) is my go-to for Next.js applications, and I will evang
 Here's the thing tutorials don't tell you: OAuth has approximately four thousand edge cases around token refresh timing, provider-specific quirks, and session synchronization. Auth.js has already handled them. Your hand-rolled solution has not. Use the library.
 
 ```typescript
-// auth.ts — Auth.js v5 configuration
+// auth.ts - Auth.js v5 configuration
 import NextAuth from 'next-auth';
 import GitHub from 'next-auth/providers/github';
 import Google from 'next-auth/providers/google';
@@ -342,7 +342,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
 ## Middleware-Based Auth in Next.js (My Favorite Pattern)
 
-This is the pattern I reach for first, and honestly, it's the one I get most excited about when explaining auth to other engineers. (Yes, I get excited about middleware. This is my life now.) Next.js middleware runs at the edge *before* any page renders, which means unauthenticated users never even download your protected page's JavaScript. That's not just a security win — it's a performance win and a data leak prevention mechanism all in one.
+This is the pattern I reach for first, and honestly, it's the one I get most excited about when explaining auth to other engineers. (Yes, I get excited about middleware. This is my life now.) Next.js middleware runs at the edge *before* any page renders, which means unauthenticated users never even download your protected page's JavaScript. That's not just a security win, it's a performance win and a data leak prevention mechanism all in one.
 
 Before middleware-based auth became the standard, I used to do auth checks in `getServerSideProps` or at the component level. The problem? The page had already started rendering. The JavaScript bundle had already been sent. If your protected page accidentally fetched data in a `useEffect` before checking auth status... well, let's just say I've seen customer data briefly flash on screen before a redirect kicked in. Not my finest moment.
 
@@ -436,9 +436,9 @@ A mistake I made early in my career: checking roles instead of permissions in ap
 
 ## API Key Management (It's Scarier Than You Think)
 
-For machine-to-machine authentication, API keys are the standard. Simple, right? Generate a random string, store it, check it on requests. Except here's the thing — most implementations are *dangerously naive*.
+For machine-to-machine authentication, API keys are the standard. Simple, right? Generate a random string, store it, check it on requests. Except here's the thing: most implementations are *dangerously naive*.
 
-I once audited a codebase where API keys were stored in plain text in the database. No hashing. Just... sitting there. In a table called `api_keys` with a column called `key`. So if anyone got read access to the database — a SQL injection, a leaked backup, a disgruntled DBA — they had every API key in the system. I aged five years that day.
+I once audited a codebase where API keys were stored in plain text in the database. No hashing. Just... sitting there. In a table called `api_keys` with a column called `key`. So if anyone got read access to the database (a SQL injection, a leaked backup, a disgruntled DBA) they had every API key in the system. I aged five years that day.
 
 Treat API keys like passwords. Because that's what they are.
 
@@ -451,7 +451,7 @@ async function createApiKey(userId: string, name: string) {
   // Generate a cryptographically secure key
   const rawKey = `sk_live_${crypto.randomBytes(32).toString('hex')}`;
 
-  // Store only the hash — like a password
+  // Store only the hash - like a password
   const hashedKey = await bcrypt.hash(rawKey, 12);
 
   // Store a prefix for identification (non-secret)
@@ -467,7 +467,7 @@ async function createApiKey(userId: string, name: string) {
     },
   });
 
-  // Return the raw key ONCE — it cannot be recovered
+  // Return the raw key ONCE - it cannot be recovered
   return { key: rawKey, prefix };
 }
 
@@ -497,7 +497,7 @@ async function verifyApiKey(rawKey: string) {
 ```
 
 <Callout type="warning" title="Never Store Raw API Keys">
-Treat API keys like passwords. Hash them before storing. Show the full key to the user exactly once at creation time. If they lose it, they generate a new one. This is the same pattern Stripe uses, and there's a reason — Stripe handles billions in transactions and knows a thing or two about key security. Follow their lead.
+Treat API keys like passwords. Hash them before storing. Show the full key to the user exactly once at creation time. If they lose it, they generate a new one. This is the same pattern Stripe uses, and there's a reason: Stripe handles billions in transactions and knows a thing or two about key security. Follow their lead.
 </Callout>
 
 ## Secure Cookie Configuration (The Devil Is in the Details)
@@ -557,7 +557,7 @@ Quick story on the `sameSite: 'strict'` option: I once set every cookie to `stri
 
 ## Common Vulnerabilities and How to Prevent Them
 
-Let me walk you through the greatest hits of auth vulnerabilities I've encountered in production. These aren't theoretical — every single one of these has cost me sleep.
+Let me walk you through the greatest hits of auth vulnerabilities I've encountered in production. These aren't theoretical, every single one of these has cost me sleep.
 
 ### CSRF (Cross-Site Request Forgery)
 
@@ -589,13 +589,13 @@ function csrfMiddleware(req, res, next) {
 
 ### XSS and Token Theft
 
-The best defense against token theft via XSS is to never expose tokens to JavaScript in the first place. This is why I keep beating the httpOnly cookies drum — if your tokens live in httpOnly cookies, XSS can still make authenticated requests (session riding), but it *cannot exfiltrate the tokens themselves*. The attacker can cause mischief during the user's session, but they can't steal credentials for later use. That's a massive reduction in blast radius.
+The best defense against token theft via XSS is to never expose tokens to JavaScript in the first place. This is why I keep beating the httpOnly cookies drum: if your tokens live in httpOnly cookies, XSS can still make authenticated requests (session riding), but it *cannot exfiltrate the tokens themselves*. The attacker can cause mischief during the user's session, but they can't steal credentials for later use. That's a massive reduction in blast radius.
 
 This distinction matters more than people realize. Session riding requires the user to be actively on the compromised page. Token theft gives the attacker persistent, offline access. I'll take the former over the latter every day of the week.
 
 ### Token Replay and Session Fixation
 
-Session fixation is one of those attacks that's embarrassingly simple once you understand it. Attacker creates a session on your app, gets a session ID, tricks a victim into using that same session ID (via a crafted URL or injected cookie), victim logs in, and now the attacker's session is authenticated. The fix is equally simple — regenerate the session ID after login — but the number of apps that don't do this would astonish you.
+Session fixation is one of those attacks that's embarrassingly simple once you understand it. Attacker creates a session on your app, gets a session ID, tricks a victim into using that same session ID (via a crafted URL or injected cookie), victim logs in, and now the attacker's session is authenticated. The fix is equally simple, regenerate the session ID after login, but the number of apps that don't do this would astonish you.
 
 ```typescript
 // Regenerate session ID after login to prevent session fixation
@@ -655,17 +655,17 @@ Here's the auth architecture I reach for on most Next.js projects. It's not sexy
 └──────────────────────────────────────────────────────────────┘
 ```
 
-Each layer assumes the others might fail. Middleware checks the session, but API routes double-check permissions anyway. API routes enforce RBAC, but the database has row-level security as a last resort. This isn't paranoia — it's defense in depth, and I've seen every one of these layers individually save the day in production. The middleware caught an expired session that shouldn't have been possible. The RBAC check caught a privilege escalation from a broken role assignment. The database RLS caught a multi-tenant data leak from a missing `WHERE` clause. Three different incidents, three different layers doing their job.
+Each layer assumes the others might fail. Middleware checks the session, but API routes double-check permissions anyway. API routes enforce RBAC, but the database has row-level security as a last resort. This isn't paranoia, it's defense in depth, and I've seen every one of these layers individually save the day in production. The middleware caught an expired session that shouldn't have been possible. The RBAC check caught a privilege escalation from a broken role assignment. The database RLS caught a multi-tenant data leak from a missing `WHERE` clause. Three different incidents, three different layers doing their job.
 
 ## Lessons From Production (Paid for in Blood, Sweat, and 2 AM Pages)
 
-After years of building auth systems — some elegant, some held together with duct tape and prayers — here's what I keep coming back to:
+After years of building auth systems (some elegant, some held together with duct tape and prayers) here's what I keep coming back to:
 
 1. **Start with sessions** unless you have a concrete, specific, written-down reason for JWTs. "It's more modern" is not a reason. "We have 12 microservices that need stateless verification" is a reason.
-2. **Use a library.** Auth.js, Clerk, or Lucia — do not roll your own OAuth implementation. I have seen brilliant engineers spend months building something that's 80% as good as what Auth.js gives you in an afternoon. The edge cases will eat you alive. There are weird browser behaviors, provider-specific quirks, and race conditions that only surface under load. The libraries have already found and fixed them.
+2. **Use a library.** Auth.js, Clerk, or Lucia: do not roll your own OAuth implementation. I have seen brilliant engineers spend months building something that's 80% as good as what Auth.js gives you in an afternoon. The edge cases will eat you alive. There are weird browser behaviors, provider-specific quirks, and race conditions that only surface under load. The libraries have already found and fixed them.
 3. **Defense in depth.** Middleware checks the session. API routes check permissions. The database enforces row-level security. Each layer assumes the others might fail. Because in production, at some point, they will.
 4. **Short-lived access, long-lived refresh.** Fifteen-minute access tokens with seven-day refresh tokens and rotation is a good default. I've experimented with shorter and longer durations, and this balance minimizes both the security window and the user friction. If your access tokens live longer than 30 minutes, you're playing with fire.
-5. **Log everything.** Every login, logout, failed attempt, token rotation, and permission denial should be logged with timestamps, IPs, and user agents. When something goes wrong — and something *will* go wrong — you need the audit trail. I've solved auth incidents in 20 minutes with good logs that would have taken days without them.
+5. **Log everything.** Every login, logout, failed attempt, token rotation, and permission denial should be logged with timestamps, IPs, and user agents. When something goes wrong, and something *will* go wrong, you need the audit trail. I've solved auth incidents in 20 minutes with good logs that would have taken days without them.
 
 Authentication is never "done." It's not a feature you ship and forget. It's an ongoing practice of staying ahead of attack vectors while keeping the developer experience sane enough that your team doesn't start cutting corners out of frustration. Build on proven libraries, layer your defenses, never trust the client, and for the love of everything, stop storing tokens in localStorage.
 
@@ -675,7 +675,7 @@ Authentication is never "done." It's not a feature you ship and forget. It's an 
 
 Auth.js Team. (2024). *Auth.js documentation*. https://authjs.dev
 
-IETF. (2020). *RFC 7636 — Proof Key for Code Exchange (PKCE)*. https://datatracker.ietf.org/doc/html/rfc7636
+IETF. (2020). *RFC 7636: Proof Key for Code Exchange (PKCE)*. https://datatracker.ietf.org/doc/html/rfc7636
 
 OWASP. (2024). *Authentication Cheat Sheet*. https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
 

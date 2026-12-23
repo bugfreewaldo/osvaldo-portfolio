@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     "How Osvaldo Restrepo works on AI engineering projects: discovery, a working demo in 1-2 weeks, real testing, and production launch with ongoing support. No fluff, just results.",
   openGraph: {
     images: ["/og.png"],
-    title: "How I Work — Osvaldo Restrepo",
+    title: "How I Work | Osvaldo Restrepo",
     description:
       "Discovery, fast working demos, real testing, and production launch. No fluff, just results.",
     url: "/process",

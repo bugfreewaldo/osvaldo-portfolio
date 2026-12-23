@@ -46,7 +46,7 @@ const noBs = [
   "Overpromise and underdeliver",
   "Build AI for the sake of AI",
   "Disappear for weeks without updates",
-  "Ship and ghost — I stick around",
+  "Ship and ghost: I stick around",
   "Charge for research you don't need",
   "Hide behind jargon when things go wrong",
 ];
@@ -58,7 +58,7 @@ const deliverables = [
   "Clean handoff docs when we're done",
   "On-call support for critical launches",
   "Honest timeline estimates (padded for reality)",
-  "Direct access — no account managers in between",
+  "Direct access, no account managers in between",
 ];
 
 // Process phases - simplified and friendly
@@ -79,7 +79,7 @@ const phases = [
     icon: Code,
     step: "02",
     title: "Build Something Real, Fast",
-    description: "Within 1-2 weeks, you'll have something working to test. Not a PowerPoint — actual software.",
+    description: "Within 1-2 weeks, you'll have something working to test. Not a PowerPoint, actual software.",
     details: [
       "Minimum viable version of the core feature",
       "You can click it, test it, break it",
@@ -359,11 +359,11 @@ export default function ProcessPage() {
                 </h3>
                 <p className="text-zinc-600 dark:text-zinc-400 mt-3">
                   Let&apos;s be real: I&apos;m an AI engineer. Of course I use AI in my workflow.
-                  Copilot, Claude, GPT — they&apos;re in my toolkit every day. It would be absurd not to.
+                  Copilot, Claude, GPT: they&apos;re in my toolkit every day. It would be absurd not to.
                 </p>
                 <p className="text-zinc-600 dark:text-zinc-400 mt-3">
                   <strong className="text-zinc-900 dark:text-white">What this means for you:</strong> You get someone who actually knows how to leverage these tools
-                  to move faster without sacrificing quality. I don&apos;t blindly copy-paste AI output —
+                  to move faster without sacrificing quality. I don&apos;t blindly copy-paste AI output:
                   I review, test, and take full responsibility for every line of code that ships.
                 </p>
                 <div className="mt-6 grid sm:grid-cols-2 gap-4">
@@ -398,7 +398,7 @@ export default function ProcessPage() {
                 </div>
                 <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-6 pt-4 border-t border-zinc-200 dark:border-zinc-700">
                   If you want someone who pretends AI doesn&apos;t exist, I&apos;m not your guy.
-                  But if you want someone who knows how to use it <em>properly</em> to get you results faster — let&apos;s talk.
+                  But if you want someone who knows how to use it <em>properly</em> to get you results faster: let&apos;s talk.
                 </p>
               </div>
             </div>
