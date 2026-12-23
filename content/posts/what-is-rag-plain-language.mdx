@@ -1,0 +1,134 @@
+---
+title: "What Is RAG? Retrieval-Augmented Generation in Plain Language"
+description: "RAG is how an AI assistant answers questions about your own documents instead of guessing. This is a plain-language explanation of retrieval-augmented generation: the open-book exam idea behind it, the four steps, when you need it and when you do not, the ways it fails in practice, and the questions to ask anyone selling you a 'chat with your documents' product."
+date: 2026-11-29
+published: true
+category: "AI Engineering"
+tags: ["RAG", "AI Basics", "Explainer", "LLM", "Search"]
+author: "Osvaldo Restrepo"
+tldr: "RAG stands for retrieval-augmented generation. Instead of asking a language model to answer from memory, the system first searches your own documents for the passages most relevant to the question, pastes them into the prompt, and asks the model to answer using them. It is an open-book exam instead of a closed-book one. RAG is the right tool when the answer lives in information the model was never trained on: your policies, contracts, manuals, tickets. It does not make a model smarter, and it fails in predictable ways: the search finds the wrong passage, the documents are out of date, or the model ignores what it was given. Most of the work in a good RAG system is search quality and evaluation, not the model."
+faqs:
+  - question: "What does RAG stand for?"
+    answer: "RAG stands for retrieval-augmented generation. Retrieval means searching a collection of documents for relevant passages. Augmented means adding those passages to the question. Generation means the language model writes an answer using them."
+  - question: "Why do you need RAG if the model already knows so much?"
+    answer: "A language model only knows what was in its training data up to a certain date. It has never seen your company's documents, and it does not know what changed last week. RAG gives it the specific, current information it needs at the moment of the question, so it can answer from a source instead of from memory."
+  - question: "Does RAG stop AI from making things up?"
+    answer: "It reduces it, and it does not eliminate it. When the right passage is retrieved, the model usually answers from it. When the search returns the wrong passage or nothing useful, the model can still produce a confident answer. Good systems show citations, tell the model to say when the documents do not contain the answer, and measure how often retrieval finds the right source."
+  - question: "Is RAG the same as training a model on my data?"
+    answer: "No. Training or fine-tuning changes the model itself, which is slow and expensive and does not handle changing information well. RAG leaves the model unchanged and supplies your information at question time. When a document changes, you update the document, not the model."
+relatedPosts: ["building-production-rag-systems", "vector-databases-ai-apps", "what-is-an-llm-plain-language"]
+---
+
+If you have looked at any AI product for business in the last two years, you have met the letters RAG. "Chat with your documents." "An assistant that knows your company." "AI grounded in your data." Almost all of it is the same technique under different names.
+
+I have built a number of these systems, and I find the idea is easy to explain once you drop the jargon. This is how I explain it to people who do not write code.
+
+## The One-Sentence Version
+
+**RAG means the system looks up the relevant information first, and only then asks the model to answer.**
+
+The name is retrieval-augmented generation:
+
+- **Retrieval:** search a collection of documents for the passages that matter for this question.
+- **Augmented:** add those passages to the question.
+- **Generation:** the language model writes the answer using them.
+
+## The Open-Book Exam
+
+A language model answering from memory is taking a closed-book exam. It knows a great deal, but only what it absorbed during training, and it has never seen your company's documents. I explained why in [what an LLM is](/blog/what-is-an-llm-plain-language).
+
+RAG turns it into an open-book exam. Before answering, the student is handed the three pages of the textbook that deal with the question.
+
+Two things follow from that picture, and they hold in real systems:
+
+1. The answer can only be as good as the pages you hand over.
+2. A student who is handed the wrong pages will still write something.
+
+## The Four Steps
+
+```
+BEFORE ANY QUESTION (done once, then kept up to date)
+  1. PREPARE    Split your documents into passages and index them
+                so they can be searched by meaning.
+
+FOR EVERY QUESTION
+  2. RETRIEVE   Search the index for the passages closest
+                to the question.
+  3. AUGMENT    Put those passages into the prompt, with
+                instructions: "Answer using only these sources."
+  4. GENERATE   The model writes the answer, ideally with
+                citations back to the passages.
+```
+
+The search in step 2 is usually a search by meaning, not by exact words. A question about "time off" should find the passage titled "vacation policy". This is what vector databases are for, and I compared the options in [vector databases demystified](/blog/vector-databases-ai-apps).
+
+## When You Need It
+
+RAG is the right tool when the answer lives in information the model was never trained on:
+
+| Situation | Example |
+|---|---|
+| Internal knowledge | "What is our refund policy for annual plans?" |
+| Long or many documents | "Which of these 200 contracts have a renewal clause?" |
+| Information that changes | "What is the current price list?" |
+| Answers that need a source | "Show me where the manual says that." |
+
+The last row matters more than it looks. In fields where a wrong answer is expensive, being able to click through to the exact passage is what makes the system trustworthy.
+
+## When You Do Not
+
+RAG is not always the answer, and I see teams reach for it too early.
+
+- **The model already knows it.** General writing, summarizing a text you paste in, translating, brainstorming. No retrieval needed.
+- **The whole document fits in the prompt.** If you are asking about one ten-page file, paste the file. Modern context windows are large.
+- **The answer is a number in a database.** "How many orders shipped last month?" is a database query, not a document search. I wrote about that case in [when the answer is a SQL query](/blog/when-the-answer-is-a-sql-query).
+- **You want a different style or behavior.** That is a prompting or fine-tuning question, not a retrieval one.
+
+## How It Fails
+
+A demo of RAG nearly always works. Someone asks three questions they already know the answers to, and the system gets them right. Production is different, and the failures are predictable.
+
+**The search finds the wrong passage.** This is the most common failure by a wide margin. The right information exists, and the system retrieved something merely similar. The model then answers confidently from the wrong page.
+
+**The passage was cut in a bad place.** Documents are split into chunks. If a table is separated from its heading, or a rule from its exception, the retrieved piece is misleading on its own.
+
+**The documents are stale or contradict each other.** If your shared drive holds three versions of the same policy, the system will find all three. RAG exposes messy documentation. It does not fix it.
+
+**The model ignores the sources.** Sometimes it answers from general knowledge even though the passage says otherwise.
+
+**The question needs the whole picture.** "Summarize the main risks across all our contracts" cannot be answered from five retrieved passages. Structure matters here, which is the argument of [ontologies before embeddings](/blog/ontologies-before-embeddings).
+
+<Callout type="warning" title="RAG reduces made-up answers. It does not end them.">
+When the right passage is retrieved, the model usually uses it. When retrieval fails, the model can still write a fluent answer. A good system tells the model to say "the documents do not cover this", shows citations, and is measured on how often it finds the right source.
+</Callout>
+
+## Where the Work Really Is
+
+People assume the hard part is the AI model. In my experience the model is the easy part. The work is:
+
+1. **Getting the documents in order.** Current versions, clear ownership, readable formats.
+2. **Search quality.** How documents are split, how they are indexed, how results are ranked.
+3. **Permissions.** The assistant must never show someone a document they are not allowed to see.
+4. **Evaluation.** A set of real questions with known correct answers, run every time something changes. Without it, nobody can tell whether a change helped. I treat [the eval set as the spec](/blog/eval-set-is-the-spec).
+
+I went through the engineering in detail in [building production RAG systems](/blog/building-production-rag-systems).
+
+## Five Questions to Ask a Vendor
+
+If someone is selling you a "chat with your documents" product, these questions separate a demo from a product.
+
+1. **Does every answer show its sources?** If not, you cannot check it.
+2. **What does it do when the documents do not contain the answer?** The right behavior is to say so.
+3. **How does it respect who is allowed to see what?**
+4. **How quickly does a changed document show up in answers?**
+5. **How do you measure accuracy on our own questions?** "It works well" is not a measurement.
+
+## The Throughline
+
+RAG is a simple idea: look it up, then answer. It lets a general model work with your specific, current information without retraining anything.
+
+It is also only as good as the documents behind it and the search in front of them. If your information is well organized, RAG will feel like magic. If it is not, RAG will show you exactly where the mess is, which is useful in its own way.
+
+---
+
+*If you are planning an assistant over your company's documents and want a realistic view of what it takes, [get in touch](/contact).*

@@ -1,0 +1,149 @@
+---
+title: "How to Write Better Prompts: A Practical Guide for People Who Do Not Code"
+description: "You do not need a course in prompt engineering to get good answers from ChatGPT, Claude or Gemini. You need to brief the assistant the way you would brief a capable new colleague. This guide gives six parts of a good prompt, a before-and-after example, the follow-up phrases that improve a weak answer, and the mistakes that waste the most time."
+date: 2026-12-19
+published: true
+category: "Tutorial"
+tags: ["Prompting", "ChatGPT", "Productivity", "AI Basics", "How-To"]
+author: "Osvaldo Restrepo"
+tldr: "A prompt is a briefing. The assistant only knows what you type, so most weak answers come from missing context, not from a weak model. A good prompt has up to six parts: who you are and who the result is for, the goal behind the request, the material to work from, the format you want, any constraints, and an example of what good looks like. Add one line that changes a lot: ask the assistant to ask you questions before it answers. Then treat the first answer as a draft and steer it with specific follow-ups. There are no magic words. Length is fine when it carries information. Write in the language you want the answer in, and check anything factual."
+faqs:
+  - question: "How do I write a good prompt?"
+    answer: "Write it as a briefing for a capable colleague who knows nothing about your situation. Say who you are and who the result is for, what you are trying to achieve, what material to use, what format you want, and any limits such as length or tone. Include an example if you have one. Then ask the assistant to ask you clarifying questions before answering."
+  - question: "Do I need to learn prompt engineering?"
+    answer: "Not for everyday use. Prompt engineering as a discipline matters when you build a product that sends the same prompt thousands of times. For personal use, clear communication is the skill: context, a goal, a format and a willingness to refine the first answer."
+  - question: "Should prompts be long or short?"
+    answer: "As long as needed to carry the context. A short prompt forces the assistant to guess, and it will guess the most generic interpretation. A longer prompt with relevant details produces a more specific answer. Length that adds no information does not help."
+  - question: "Do I get better answers if I write in English?"
+    answer: "For most everyday tasks, write in the language you want the answer in. Modern assistants handle Spanish and other major languages well. If the result is for a Spanish-speaking audience, writing the prompt in Spanish usually produces more natural Spanish than translating afterwards."
+relatedPosts: ["prompt-engineering-production-llms", "why-ai-makes-things-up-hallucinations", "what-is-an-llm-plain-language"]
+---
+
+Two people can use the same AI assistant on the same day and come away with opposite opinions. One says it is useless. The other says it saves them hours a week.
+
+The difference is rarely the tool. It is what they typed.
+
+I write prompts for a living, the kind that run thousands of times inside products. The advice for everyday use is much simpler than the professional version, and it comes down to one idea.
+
+## The One Idea: A Prompt Is a Briefing
+
+Imagine a capable new colleague on their first day. Smart, well educated, a fast writer. They know nothing about your company, your customer or what you did yesterday.
+
+If you said to that person "write an email to the client about the delay", you would get something generic. Not because they are bad at their job. Because you told them almost nothing.
+
+An AI assistant is in the same position every single time. It only knows what is on the screen, which I explained in [what an LLM is](/blog/what-is-an-llm-plain-language). When an answer is vague, the cause is usually missing context.
+
+## Six Parts of a Good Prompt
+
+You will not need all six every time. The more that is at stake, the more of them you should include.
+
+| Part | The question it answers | Example |
+|---|---|---|
+| **1. Who** | Who are you, and who is this for? | "I run a small accounting firm. This is for a client who is not a finance person." |
+| **2. Goal** | What are you trying to achieve? | "I want them to send the missing documents this week without feeling scolded." |
+| **3. Material** | What should it work from? | Paste the notes, the email thread, the data |
+| **4. Format** | What should the result look like? | "An email under 120 words with a short list of the three documents." |
+| **5. Constraints** | What must it do or avoid? | "Friendly and direct. Do not mention the late fee." |
+| **6. Example** | What does good look like? | Paste an earlier email you were happy with |
+
+Part 2 is the one people skip most, and it matters most. "Write an email about the delay" is a task. "I need the client to stay calm and agree to the new date" is a goal. The same task produces a very different email once the goal is known.
+
+## Before and After
+
+**Before:**
+
+```
+Write a post about our new service.
+```
+
+**After:**
+
+```
+I own a dental clinic in Panama City. We just started offering
+appointments on Saturday mornings.
+
+Write an Instagram post announcing it. The audience is working
+parents who cannot come on weekdays.
+
+Goal: get people to book through the WhatsApp link in our bio.
+
+Format: 3 short lines, a clear call to action, no more than
+2 emojis. Write it in Spanish, in a warm and simple tone.
+
+Avoid: discounts or promises about prices.
+
+Before you write, ask me anything you need to know.
+```
+
+The second version takes one more minute to type. It saves the five rounds of "no, shorter", "no, in Spanish", "no, do not mention prices".
+
+## The Line That Changes the Most
+
+Add this at the end of any important request:
+
+> Before you answer, ask me any questions you need.
+
+A good assistant will come back with three or four questions you had not thought to answer. Your replies become the context that was missing. If I could teach only one habit, it would be this one.
+
+## The First Answer Is a Draft
+
+People who get the most from these tools treat the first answer as the start of a conversation. Useful follow-ups are specific:
+
+- "Shorter. Cut it to half."
+- "The second paragraph is too formal. Make it sound like the first."
+- "Give me three versions with different openings."
+- "What is the weakest part of this? Fix that."
+- "You assumed X. That is wrong, it is Y. Redo it."
+- "Explain why you chose this approach."
+
+"Make it better" is not a useful follow-up. Better how? Say what is wrong and it can fix it.
+
+<Callout type="tip" title="Show, do not describe">
+If you want a certain style, paste an example of it. "Write it like this" with a real sample works far better than three adjectives. The same goes for format: paste the table or the template you want filled.
+</Callout>
+
+## Asking for Facts
+
+When the request is about facts and not writing, add three habits. They reduce invented answers considerably, for reasons I explained in [why AI makes things up](/blog/why-ai-makes-things-up-hallucinations).
+
+1. **Give it the source.** Paste the document and say "answer only from this text".
+2. **Allow uncertainty.** "If you are not sure, say so."
+3. **Ask for the evidence.** "Quote the sentence that supports each point."
+
+Then check anything you will act on.
+
+## Mistakes That Waste the Most Time
+
+**Asking for everything at once.** "Analyze this report, write a summary, draft the email and prepare the slides" produces four mediocre things. Ask for one, review it, then the next.
+
+**Assuming it remembers.** A new conversation starts from zero unless the product has a memory feature turned on. Bring the context with you.
+
+**Hunting for magic words.** There is no phrase that unlocks hidden quality. Telling it you will pay a tip or that your job depends on it is folklore. Clear information works. Tricks do not last.
+
+**Being polite instead of clear.** Politeness does no harm. It also does not replace the details.
+
+**Continuing a conversation that has gone wrong.** If the assistant has misunderstood three times, stop correcting it. Start a new conversation with a better first message. Long, confused threads get worse, not better.
+
+**Pasting things you should not.** Customer data, passwords and confidential documents do not belong in a tool whose data settings you have not checked.
+
+## A Note on Language
+
+For most everyday tasks, write in the language you want the answer in. If the result is for a Spanish-speaking audience, a prompt in Spanish usually gives more natural Spanish than writing in English and translating at the end.
+
+It is also fine to mix: instructions in the language you think in, with "answer in Spanish for readers in Panama" at the end. Name the audience. Spanish for Madrid and Spanish for Panama City are not the same.
+
+## Save What Works
+
+When a prompt gives you a result you are happy with, save it. A note with your five best prompts (the weekly report, the client reply, the meeting summary) turns a clever trick into a routine. Next time you fill in the details and go.
+
+This is the small-scale version of something engineers do in products, where a prompt is treated as a piece of the system that is versioned and tested. I wrote about that discipline in [prompt engineering for production](/blog/prompt-engineering-production-llms).
+
+## The Throughline
+
+Writing a good prompt is not a technical skill. It is the skill of explaining what you want to someone intelligent who was not in the room.
+
+Give context. State the goal. Show an example. Ask it to ask you questions. Refine the draft. People who already brief colleagues well tend to be good at this immediately, and people who are not find it is useful practice for both.
+
+---
+
+*If your team is using AI assistants every day and wants a shared set of prompts and habits that fit your work, [get in touch](/contact).*

@@ -1,0 +1,98 @@
+---
+title: "Why AI Makes Things Up: Hallucinations Explained, and How to Reduce Them"
+description: "An AI assistant can invent a quote, a statistic or a legal case and present it with total confidence. This explains why that happens, in plain language: the mechanism behind hallucinations, the four forms they take, eight habits that reduce them when you use an assistant, what engineers do about them when building products, and why the honest goal is fewer and visible, not zero."
+date: 2026-12-11
+published: true
+category: "AI Engineering"
+tags: ["Hallucinations", "AI Basics", "LLM", "Reliability", "Explainer"]
+author: "Osvaldo Restrepo"
+tldr: "A language model writes the most plausible continuation of the text in front of it. It has no built-in step that checks whether a statement is true, so when it lacks the information it can produce an answer that reads perfectly and is false. That is a hallucination. It shows up as invented facts and sources, wrong numbers, outdated information stated as current, and misreadings of a document you provided. You can reduce it a great deal: give the model the source material, ask for exact quotes, tell it that 'I don't know' is an acceptable answer, ask for one thing at a time, and verify anything you will act on. Builders reduce it with retrieval, citations, validation in code and evaluation. It gets rarer as systems improve. It does not reach zero, so the sensible approach is to design for it."
+faqs:
+  - question: "What is an AI hallucination?"
+    answer: "A hallucination is when an AI model states something false as if it were true: an invented fact, a quote nobody said, a source that does not exist, or a wrong number. The answer usually reads fluently and confidently, which is what makes it hard to spot."
+  - question: "Why does AI make things up?"
+    answer: "A language model generates text by predicting what is likely to come next. It does not look facts up and it has no internal check for truth. When it lacks the information to answer, the most plausible continuation is often still a confident-sounding answer, so that is what it writes."
+  - question: "How can I stop ChatGPT or another assistant from making things up?"
+    answer: "You cannot stop it completely, but you can reduce it a lot. Paste in the source material and ask it to answer only from that. Ask for exact quotes. Tell it that saying it does not know is acceptable. Turn on web search when the question is about recent facts. Ask for one thing at a time. Then check anything important against the original source."
+  - question: "Will AI hallucinations ever be solved?"
+    answer: "They are becoming less frequent as models and the systems around them improve, and techniques like retrieval and citations help considerably. Because of how these models produce text, the risk is unlikely to reach zero. The practical approach is to make errors rare, visible and cheap to catch."
+relatedPosts: ["when-models-should-say-i-dont-know", "what-is-rag-plain-language", "two-tones-of-wrong-clinical-ai"]
+---
+
+Ask an AI assistant for the source of a statistic and it may give you a title, an author and a year. The reference looks right. Sometimes the document does not exist.
+
+This behavior has a name, hallucination, and it is the most important thing to understand before you rely on AI for anything that matters. The name is a little misleading. The model is not seeing things. It is doing what it always does, and this time the result happens to be false.
+
+## Why It Happens
+
+A language model writes by predicting what is likely to come next, one small piece at a time. I explained the mechanism in [what an LLM is](/blog/what-is-an-llm-plain-language). Two consequences follow.
+
+**There is no step where it checks a fact.** It does not look anything up unless a product gives it a search tool. It produces text that fits.
+
+**A confident answer is usually the most plausible continuation.** In the text these models learned from, questions are followed by answers. "I am not sure" is rare. So when the model lacks the information, the likely next words are still an answer, written in the same assured tone as a correct one.
+
+That second point is the dangerous one. A person who is guessing usually sounds like they are guessing. A model does not.
+
+## The Four Forms It Takes
+
+| Form | Example | Why it is hard to notice |
+|---|---|---|
+| **Invented facts and sources** | A study, quote, court case or web address that does not exist | It has the right shape: plausible names, dates and titles |
+| **Wrong numbers** | A total that does not add up, a percentage slightly off | Numbers look precise, so they get trusted |
+| **Outdated information** | A price, a law or a job title that changed after training | The model does not know what it does not know |
+| **Misreading your document** | A summary that states something the document does not say | You provided the source, so you assume the answer came from it |
+
+The last form surprises people. Giving the model a document helps a great deal, and it can still blend what the document says with what it expects such a document to say.
+
+## Eight Habits That Reduce It
+
+You can cut hallucinations sharply through how you ask.
+
+1. **Give it the source.** Paste the contract, the report, the email thread. A model answering from text in front of it is far more reliable than one answering from memory.
+2. **Tell it to stay inside the source.** "Answer only from the text below. If the answer is not there, say so."
+3. **Ask for exact quotes.** "Quote the sentence that supports each point." Invented claims have nothing to quote.
+4. **Make "I don't know" acceptable.** Say it directly: "If you are not sure, tell me." It sounds too simple to work, and it works.
+5. **Use search for anything recent.** If the assistant has web search, turn it on for facts, prices and news, and open the links it cites.
+6. **Ask one thing at a time.** Long, multi-part requests give errors more places to hide.
+7. **Ask it to check its own work.** "Review your answer and list anything you are not certain of." This catches some errors, not all.
+8. **Verify what you will act on.** Names, numbers, dates, citations, anything legal or medical. Check the original.
+
+<Callout type="warning" title="Fluency is not evidence">
+The quality of the writing tells you nothing about whether the content is true. A hallucinated answer is typically as well written as a correct one. Judge by sources, not by tone.
+</Callout>
+
+## What Builders Do About It
+
+When I build a product on top of a model, I assume hallucination will happen and design around it. These are the main tools.
+
+**Retrieval.** Look up the relevant information first and give it to the model, so it answers from a source instead of from memory. This is RAG, which I explained in [plain language](/blog/what-is-rag-plain-language).
+
+**Citations the user can click.** If every claim links to the passage it came from, a person can verify it in seconds. An answer without a source is an opinion.
+
+**Permission to abstain.** The system is told what to do when it lacks the information, and "I could not find that" is a designed outcome with its own wording. I wrote about this in [when models should say "I don't know"](/blog/when-models-should-say-i-dont-know).
+
+**Code for anything exact.** Arithmetic, dates, totals and lookups should be done by ordinary software, with the model explaining the result. The model narrates. It does not calculate.
+
+**Validation.** If the model says an order number or a medication name, the system checks that it exists before showing it. I treat the format of a model's output as [a contract](/blog/structured-outputs-are-a-contract) that code enforces.
+
+**Evaluation.** A set of real questions with known answers, run on every change, so you know your error rate instead of guessing. This is what [the eval set](/blog/eval-set-is-the-spec) is for.
+
+**A person in the loop where it matters.** In the clinical assistant I built, every message to a patient's family goes through a clinician's approval before it is sent. In that setting the tone of a wrong answer matters as much as the fact of it, which I described in [two tones of wrong](/blog/two-tones-of-wrong-clinical-ai).
+
+## Will It Be Solved?
+
+It is getting better. Newer models make fewer of these errors, and products built with search and citations make fewer still.
+
+I do not expect it to reach zero, because the cause is the same mechanism that makes these models useful. A system that generates plausible text will occasionally generate plausible text that is wrong.
+
+So the realistic goal is different. Make errors rare. Make them visible when they happen, through sources a person can check. Make them cheap, by keeping a human between the model and any decision that is hard to undo.
+
+## The Throughline
+
+An AI assistant does not lie in the human sense. It writes what fits. Most of the time what fits is true, and the result saves you real time. Sometimes it is not, and nothing in the tone will warn you.
+
+Use it the way you would use a fast, well-read assistant whose work you still sign: give it the material, ask for its sources, and check before your name goes on it.
+
+---
+
+*If you are building a product where a wrong answer is expensive and want help designing for it, [get in touch](/contact).*

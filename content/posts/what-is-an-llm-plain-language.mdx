@@ -1,0 +1,119 @@
+---
+title: "What Is an LLM? How Language Models Work, Without the Math"
+description: "LLM is the term behind ChatGPT, Claude and Gemini, and most explanations of it are either marketing or mathematics. This is the version I give to clients and family: what a large language model is, how it produces an answer, what tokens and context windows are, why it can sound certain and be wrong, and what it cannot do unless someone builds the rest of the system around it."
+date: 2026-11-26
+published: true
+category: "AI Engineering"
+tags: ["LLM", "AI Basics", "Explainer", "ChatGPT", "AI Engineering"]
+author: "Osvaldo Restrepo"
+tldr: "A large language model (LLM) is a program trained on a huge amount of text to predict what comes next. It writes an answer one small piece (a token) at a time, each time choosing a likely continuation of everything it has read so far. That simple mechanism produces surprisingly capable writing, reasoning and coding. It also explains the limits: the model has no built-in fact checker, knows nothing after its training date unless you give it the information, forgets everything outside its context window, and cannot act in the world unless software around it gives it tools. ChatGPT, Claude and Gemini are products built around LLMs. Understanding the difference between the model and the product is the most useful thing a non-engineer can learn about AI."
+faqs:
+  - question: "What is an LLM in simple terms?"
+    answer: "An LLM, or large language model, is a program trained on a very large amount of text to predict what comes next. When you ask it something, it writes the answer piece by piece, each time picking a likely continuation. Because it learned from so much human writing, the result can explain, summarize, translate, write code and reason through problems."
+  - question: "Is ChatGPT an LLM?"
+    answer: "ChatGPT is a product built around an LLM. The model is the engine that generates text. The product adds everything else: the chat interface, memory of earlier messages, web search, file uploads, safety rules and tools. The same is true of Claude and Gemini."
+  - question: "Does an LLM actually understand what it says?"
+    answer: "That is debated, and the practical answer matters more than the philosophical one. An LLM captures a great deal of structure about language and the world, enough to solve problems it has not seen before. It also has no awareness of whether a statement is true and can produce a confident, wrong answer. Treat it as very capable and not self-checking."
+  - question: "What is a token and what is a context window?"
+    answer: "A token is the small unit of text a model reads and writes, roughly a short word or a piece of a longer word. The context window is the maximum number of tokens the model can consider at one time, including your question, any documents you provide and its own answer. Anything outside the window does not exist for the model."
+relatedPosts: ["context-windows-are-a-budget", "when-models-should-say-i-dont-know", "prompt-engineering-production-llms"]
+---
+
+Three letters sit behind almost every AI product released in the last few years: LLM. ChatGPT is built on one. So are Claude, Gemini, and the assistant inside your email or your phone.
+
+Most explanations of what an LLM is fall into two groups. One says it is "like a brain", which is not helpful. The other starts with linear algebra. This post is the explanation I give to clients and to my own family, and it needs neither.
+
+## The One-Sentence Version
+
+**A large language model is a program trained on a huge amount of text to predict what comes next.**
+
+That is the whole trick. You give it some text. It works out which small piece of text is likely to follow. It adds that piece, looks at everything again, and predicts the next one. It repeats this until the answer is finished.
+
+Your phone's keyboard does a tiny version of this when it suggests the next word. An LLM does the same job with a model that is enormously larger and was trained on a large share of the text people have published.
+
+## How Does Predicting the Next Word Become an Answer?
+
+This is the part that surprises people, and it surprised researchers too.
+
+To predict the next word well across billions of sentences, a model has to pick up much more than vocabulary. To continue "The capital of France is", it helps to have absorbed geography. To continue a half-written function, it helps to have absorbed how code works. To continue an argument, it helps to have absorbed how reasoning usually goes.
+
+Nobody programmed those abilities in one by one. They appeared because being good at prediction required them.
+
+```
+You type:      "Explain photosynthesis to a ten year old."
+                              |
+The model reads everything so far
+                              |
+It predicts one likely next piece:   "Plants"
+                              |
+It reads everything again, including "Plants"
+                              |
+It predicts the next piece:          " make"
+                              |
+            ...repeats until the answer is complete
+```
+
+There is no database lookup in that loop and no step where the model checks a fact. It produces text that is likely, given what it learned. Usually likely and true are the same thing. Sometimes they are not, and that gap is where most AI problems live.
+
+## Four Terms Worth Knowing
+
+| Term | What it means | Why you should care |
+|---|---|---|
+| **Token** | The small unit of text a model reads and writes: a short word or part of a longer one | Cost and limits are counted in tokens |
+| **Training** | The one-time process where the model learns from a very large body of text | The model knows nothing after its training date |
+| **Context window** | Everything the model can see at once: your message, attached documents, its own reply | What is outside the window does not exist for it |
+| **Prompt** | The text you give the model | Clearer input produces better output |
+
+The context window deserves a second look. A model does not remember your last conversation the way a person does. Inside one conversation, the product resends the earlier messages every time so the model can read them again. When a conversation gets too long, the oldest parts fall out. I wrote about why this matters when you build products in [context windows are a budget](/blog/context-windows-are-a-budget).
+
+## The Model Is Not the Product
+
+This is the most useful distinction for anyone who is not an engineer.
+
+**The model** is the engine that turns text into more text. On its own it cannot search the web, open a file, remember you, or send an email.
+
+**The product** is everything built around the model: the chat window, the memory, the search, the file uploads, the rules about what it will and will not do.
+
+When ChatGPT looks something up online, the model did not browse the internet. The product ran a search, pasted the results into the context window, and the model read them. When an assistant "remembers" your name next week, the product stored it and inserted it into the conversation again.
+
+Engineers call the ability to trigger outside actions **tool use**, and I described how it works in [the boring magic of tool-use loops](/blog/boring-magic-tool-use-loops). Giving a model your own documents at the right moment is called retrieval, which I covered in [building production RAG systems](/blog/building-production-rag-systems).
+
+This matters because two products using the very same model can behave completely differently. When someone tells you one assistant is smarter than another, they are often comparing the products, not the models.
+
+## What an LLM Cannot Do by Itself
+
+Once you know the mechanism, the limits stop being mysterious.
+
+**It cannot check whether it is right.** It generates plausible text. When it lacks the information, it can still produce something that reads perfectly. A well-built system has to make room for the answer "I am not sure", which I argued in [when models should say "I don't know"](/blog/when-models-should-say-i-dont-know).
+
+**It does not know recent events.** Training ends on a certain date. Anything after that has to be supplied through search or documents.
+
+**It does not know your business.** Your prices, your policies and your customers were not in its training data. You have to provide them.
+
+**It forgets what is outside the window.** Long conversations and large documents get cut off.
+
+**It is not a calculator.** It can reason about numbers and often gets arithmetic right, but it is predicting digits, not computing them. Serious products hand calculations to real code.
+
+**It cannot act.** Without tools, it can only write.
+
+<Callout type="tip" title="A useful mental model">
+Think of an LLM as an extremely well-read colleague with no memory of yesterday, no access to your files unless you hand them over, and a habit of never admitting uncertainty. Brilliant at drafting, explaining and transforming text. Needs supervision on facts.
+</Callout>
+
+## Does It Understand?
+
+People argue about this, and I do not think the argument is settled. Here is the practical position I work from.
+
+An LLM has captured enough structure about language and the world to solve problems it has never seen, in ways that go well beyond copying. I rely on that every day. It also has no sense of whether what it just wrote is true.
+
+Both are real. If you only remember the first, you will trust it too much. If you only remember the second, you will dismiss a tool that could save you hours.
+
+## Why This Is Worth Knowing
+
+You do not need to understand how an engine works to drive a car. You do need to know that it needs fuel and that it will not steer for you.
+
+The same applies here. Once you know that a model predicts text from what is in front of it, good habits follow on their own: give it the information it needs, tell it clearly what you want, and check anything that matters. Most disappointing results I see come from expecting the model to know something it was never shown.
+
+---
+
+*If your team is deciding how to use language models and wants a plain explanation of what is realistic, [get in touch](/contact).*

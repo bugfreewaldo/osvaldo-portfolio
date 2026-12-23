@@ -1,0 +1,151 @@
+---
+title: "Cómo Escribir Mejores Prompts: Una Guía Práctica Para Quienes No Programan"
+description: "No necesitas un curso de ingeniería de prompts para obtener buenas respuestas de ChatGPT, Claude o Gemini. Necesitas darle instrucciones al asistente como se las darías a un colega nuevo y capaz. Esta guía trae las seis partes de un buen prompt, un ejemplo de antes y después, las frases de seguimiento que mejoran una respuesta floja y los errores que más tiempo hacen perder."
+date: 2026-12-19
+published: true
+category: "Tutorial"
+tags: ["Prompts", "ChatGPT", "Productividad", "Fundamentos de IA", "Guía Práctica"]
+author: "Osvaldo Restrepo"
+translationOf: "how-to-write-better-prompts"
+tldr: "Un prompt es un encargo bien explicado. El asistente solo sabe lo que escribes, así que la mayoría de las respuestas flojas vienen de contexto faltante, no de un modelo flojo. Un buen prompt tiene hasta seis partes: quién eres y para quién es el resultado, el objetivo detrás de la solicitud, el material con el que debe trabajar, el formato que quieres, las restricciones y un ejemplo de cómo se ve algo bueno. Agrega una línea que cambia mucho: pídele al asistente que te haga preguntas antes de responder. Después trata la primera respuesta como un borrador y dirígela con indicaciones específicas. No hay palabras mágicas. La longitud está bien cuando aporta información. Escribe en el idioma en el que quieres la respuesta, y revisa todo lo que sea un dato."
+faqs:
+  - question: "¿Cómo escribo un buen prompt?"
+    answer: "Escríbelo como un encargo para un colega capaz que no sabe nada de tu situación. Di quién eres y para quién es el resultado, qué quieres lograr, qué material debe usar, qué formato quieres y los límites, como la extensión o el tono. Incluye un ejemplo si lo tienes. Después pídele al asistente que te haga preguntas de aclaración antes de responder."
+  - question: "¿Necesito aprender ingeniería de prompts?"
+    answer: "Para el uso diario, no. La ingeniería de prompts como disciplina importa cuando construyes un producto que envía el mismo prompt miles de veces. Para el uso personal, la habilidad es comunicar con claridad: contexto, un objetivo, un formato y disposición para afinar la primera respuesta."
+  - question: "¿Los prompts deben ser largos o cortos?"
+    answer: "Tan largos como haga falta para llevar el contexto. Un prompt corto obliga al asistente a adivinar, y va a adivinar la interpretación más genérica. Un prompt más largo, con detalles relevantes, produce una respuesta más específica. La longitud que no agrega información no ayuda."
+  - question: "¿Obtengo mejores respuestas si escribo en inglés?"
+    answer: "Para la mayoría de las tareas diarias, escribe en el idioma en el que quieres la respuesta. Los asistentes modernos manejan bien el español y otros idiomas principales. Si el resultado es para un público hispanohablante, escribir el prompt en español suele producir un español más natural que traducir después."
+relatedPosts: ["prompt-engineering-production-llms", "why-ai-makes-things-up-hallucinations", "what-is-an-llm-plain-language"]
+---
+
+Dos personas pueden usar el mismo asistente de IA el mismo día y salir con opiniones opuestas. Una dice que no sirve. La otra dice que le ahorra horas a la semana.
+
+La diferencia rara vez es la herramienta. Es lo que escribieron.
+
+Me gano la vida escribiendo prompts, de los que se ejecutan miles de veces dentro de productos. El consejo para el uso diario es mucho más simple que la versión profesional, y se resume en una idea.
+
+## La Idea Central: un Prompt Es un Encargo Bien Explicado
+
+Imagina a un colega nuevo y capaz en su primer día. Inteligente, bien formado, rápido para escribir. No sabe nada de tu empresa, de tu cliente ni de lo que hiciste ayer.
+
+Si le dijeras a esa persona "escríbele un correo al cliente sobre el retraso", recibirías algo genérico. No porque sea mala en su trabajo. Porque casi no le dijiste nada.
+
+Un asistente de IA está en esa misma posición todas las veces. Solo sabe lo que hay en la pantalla, como expliqué en [qué es un LLM](/es/blog/what-is-an-llm-plain-language). Cuando una respuesta sale vaga, la causa normalmente es contexto que falta.
+
+## Las Seis Partes de un Buen Prompt
+
+No vas a necesitar las seis todas las veces. Mientras más haya en juego, más de ellas deberías incluir.
+
+| Parte | La pregunta que responde | Ejemplo |
+|---|---|---|
+| **1. Quién** | ¿Quién eres y para quién es esto? | "Tengo una firma contable pequeña. Esto es para un cliente que no es de finanzas." |
+| **2. Objetivo** | ¿Qué quieres lograr? | "Quiero que envíe los documentos que faltan esta semana sin sentirse regañado." |
+| **3. Material** | ¿Con qué debe trabajar? | Pega las notas, el hilo de correos, los datos |
+| **4. Formato** | ¿Cómo debe verse el resultado? | "Un correo de menos de 120 palabras con una lista corta de los tres documentos." |
+| **5. Restricciones** | ¿Qué debe hacer o evitar? | "Amable y directo. No menciones el recargo por mora." |
+| **6. Ejemplo** | ¿Cómo se ve algo bueno? | Pega un correo anterior con el que quedaste contento |
+
+La parte 2 es la que más se salta la gente, y es la que más importa. "Escribe un correo sobre el retraso" es una tarea. "Necesito que el cliente se mantenga tranquilo y acepte la nueva fecha" es un objetivo. La misma tarea produce un correo muy distinto cuando se conoce el objetivo.
+
+## Antes y Después
+
+**Antes:**
+
+```
+Escribe una publicación sobre nuestro nuevo servicio.
+```
+
+**Después:**
+
+```
+Tengo una clínica dental en Ciudad de Panamá. Acabamos de empezar
+a ofrecer citas los sábados por la mañana.
+
+Escribe una publicación de Instagram para anunciarlo. El público
+son padres y madres que trabajan y no pueden venir entre semana.
+
+Objetivo: que la gente agende por el enlace de WhatsApp de
+nuestro perfil.
+
+Formato: 3 líneas cortas, una llamada a la acción clara y máximo
+2 emojis. En español, con un tono cálido y sencillo.
+
+Evita: descuentos o promesas sobre precios.
+
+Antes de escribir, pregúntame lo que necesites saber.
+```
+
+La segunda versión toma un minuto más de escribir. Ahorra las cinco rondas de "no, más corto", "no, en español", "no, no menciones precios".
+
+## La Línea Que Más Cambia el Resultado
+
+Agrega esto al final de cualquier solicitud importante:
+
+> Antes de responder, hazme las preguntas que necesites.
+
+Un buen asistente va a volver con tres o cuatro preguntas que no se te había ocurrido responder. Tus respuestas se convierten en el contexto que faltaba. Si pudiera enseñar un solo hábito, sería este.
+
+## La Primera Respuesta Es un Borrador
+
+Quienes más provecho les sacan a estas herramientas tratan la primera respuesta como el inicio de una conversación. Las indicaciones útiles son específicas:
+
+- "Más corto. Redúcelo a la mitad."
+- "El segundo párrafo está demasiado formal. Que suene como el primero."
+- "Dame tres versiones con aperturas distintas."
+- "¿Cuál es la parte más débil de esto? Arréglala."
+- "Supusiste X. Está mal, es Y. Hazlo de nuevo."
+- "Explícame por qué elegiste este enfoque."
+
+"Mejóralo" no es una indicación útil. ¿Mejor en qué? Dile qué está mal y lo puede arreglar.
+
+<Callout type="tip" title="Muestra, no describas">
+Si quieres cierto estilo, pega un ejemplo. "Escríbelo así" con una muestra real funciona mucho mejor que tres adjetivos. Lo mismo aplica para el formato: pega la tabla o la plantilla que quieres que llene.
+</Callout>
+
+## Cuando Pides Datos
+
+Cuando la solicitud es sobre datos y no sobre redacción, agrega tres hábitos. Reducen bastante las respuestas inventadas, por las razones que expliqué en [por qué la IA inventa cosas](/es/blog/why-ai-makes-things-up-hallucinations).
+
+1. **Dale la fuente.** Pega el documento y di "responde solo con base en este texto".
+2. **Permite la duda.** "Si no estás seguro, dilo."
+3. **Pide la evidencia.** "Cita la frase que respalda cada punto."
+
+Después revisa todo lo que vayas a usar.
+
+## Los Errores Que Más Tiempo Hacen Perder
+
+**Pedirlo todo de una vez.** "Analiza este informe, escribe un resumen, redacta el correo y prepara las diapositivas" produce cuatro cosas mediocres. Pide una, revísala y sigue con la siguiente.
+
+**Suponer que recuerda.** Una conversación nueva empieza de cero, a menos que el producto tenga activada una función de memoria. Lleva el contexto contigo.
+
+**Buscar palabras mágicas.** No existe una frase que desbloquee una calidad oculta. Decirle que le vas a dar propina o que tu trabajo depende de eso es folclor. La información clara funciona. Los trucos no duran.
+
+**Ser amable en lugar de claro.** La amabilidad no hace daño. Tampoco reemplaza los detalles.
+
+**Seguir una conversación que ya se dañó.** Si el asistente entendió mal tres veces, deja de corregirlo. Empieza una conversación nueva con un mejor primer mensaje. Los hilos largos y confusos empeoran, no mejoran.
+
+**Pegar lo que no debes.** Los datos de clientes, las contraseñas y los documentos confidenciales no van en una herramienta cuya configuración de datos no has revisado.
+
+## Una Nota Sobre el Idioma
+
+Para la mayoría de las tareas diarias, escribe en el idioma en el que quieres la respuesta. Si el resultado es para un público hispanohablante, un prompt en español suele dar un español más natural que escribir en inglés y traducir al final.
+
+También está bien mezclar: las instrucciones en el idioma en el que piensas, con "responde en español para lectores de Panamá" al final. Nombra al público. El español de Madrid y el de Ciudad de Panamá no son iguales.
+
+## Guarda lo Que Funciona
+
+Cuando un prompt te dé un resultado que te guste, guárdalo. Una nota con tus cinco mejores prompts (el informe semanal, la respuesta al cliente, el resumen de la reunión) convierte un truco ingenioso en una rutina. La próxima vez llenas los detalles y listo.
+
+Esta es la versión a pequeña escala de algo que los ingenieros hacemos en los productos, donde un prompt se trata como una pieza del sistema que se versiona y se prueba. Escribí sobre esa disciplina en [ingeniería de prompts para producción](/es/blog/prompt-engineering-production-llms).
+
+## El Hilo Conductor
+
+Escribir un buen prompt no es una habilidad técnica. Es la habilidad de explicarle lo que quieres a alguien inteligente que no estaba en la sala.
+
+Da contexto. Di el objetivo. Muestra un ejemplo. Pídele que te haga preguntas. Afina el borrador. A quienes ya saben darles instrucciones claras a sus colegas esto les sale bien de inmediato, y a quienes no, les sirve de práctica para las dos cosas.
+
+---
+
+*Si tu equipo usa asistentes de IA todos los días y quiere un conjunto compartido de prompts y hábitos que encaje con su trabajo, [escríbeme](/es/contact).*

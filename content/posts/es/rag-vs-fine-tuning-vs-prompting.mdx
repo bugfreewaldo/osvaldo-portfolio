@@ -1,0 +1,126 @@
+---
+title: "RAG vs. Fine-Tuning vs. un Mejor Prompt: ¿Cuál Necesitas?"
+description: "Hay tres formas de lograr que un modelo de lenguaje haga lo que tu negocio necesita: escribir un mejor prompt, darle tu información en el momento de la pregunta (RAG) o reentrenarlo con ejemplos (fine-tuning). Los equipos suelen elegir primero la más cara. Este es el orden de decisión que uso, lo que cada opción cambia de verdad, el error más común y cómo saber qué problema tienes."
+date: 2026-12-13
+published: true
+category: "Ingeniería de IA"
+tags: ["RAG", "Fine-Tuning", "Ingeniería de Prompts", "LLM", "Arquitectura"]
+author: "Osvaldo Restrepo"
+translationOf: "rag-vs-fine-tuning-vs-prompting"
+tldr: "El prompt cambia las instrucciones. RAG cambia lo que el modelo sabe en el momento de la pregunta. El fine-tuning cambia los hábitos del modelo. Recórrelos en ese orden, porque cada uno es más barato y más rápido de cambiar que el siguiente. Si el modelo tiene el conocimiento y la capacidad pero hace lo incorrecto, arregla el prompt. Si le faltan datos sobre tu negocio o sobre algo reciente, agrega recuperación. Si sabe qué hacer y aun así no logra sostener un formato, un tono o un comportamiento especializado en miles de solicitudes, o necesitas que un modelo más pequeño y barato haga bien un trabajo acotado, haz fine-tuning. El error más común es hacer fine-tuning para enseñar datos. Los datos cambian, y un modelo con fine-tuning no puede citar de dónde salió una respuesta. La mayoría de los sistemas reales termina combinando un buen prompt con recuperación, y solo algunos necesitan fine-tuning."
+faqs:
+  - question: "¿Cuál es la diferencia entre RAG y fine-tuning?"
+    answer: "RAG le da al modelo tu información en el momento de cada pregunta: busca en tus documentos y agrega los pasajes relevantes al prompt. El modelo no cambia. El fine-tuning reentrena el modelo con ejemplos para que cambie su comportamiento por defecto. RAG es para el conocimiento. El fine-tuning es para el comportamiento."
+  - question: "¿Debería hacer fine-tuning de un modelo con los documentos de mi empresa?"
+    answer: "Normalmente no. El fine-tuning es una mala forma de enseñar datos: la información se desactualiza, el modelo no puede señalar su fuente y actualizarlo implica volver a entrenar. Para preguntas sobre tus documentos, la recuperación casi siempre es la mejor opción. Haz fine-tuning cuando necesites un estilo, un formato o un comportamiento especializado y consistente."
+  - question: "¿Cuándo basta con un mejor prompt?"
+    answer: "Cuando el modelo ya tiene el conocimiento y la capacidad, y el problema es que entiende mal la tarea, usa el formato o el tono equivocado, o se salta pasos. Instrucciones claras, unos pocos ejemplos y un formato de salida definido resuelven buena parte de estos casos sin ninguna otra técnica."
+  - question: "¿Se pueden combinar RAG y fine-tuning?"
+    answer: "Sí. Una combinación común es un modelo con fine-tuning que sigue de forma confiable un formato o un estilo de razonamiento, más recuperación para aportar los datos vigentes. Empieza con prompts y recuperación, mide, y agrega fine-tuning solo si queda una brecha específica y medida."
+relatedPosts: ["fine-tuning-llms-domain-specific", "what-is-rag-plain-language", "specializing-llm-business-judgment"]
+---
+
+Una pregunta que me hace casi todo equipo que empieza un proyecto de IA: "¿Deberíamos hacer fine-tuning de un modelo con nuestros datos?"
+
+La respuesta honesta suele ser "todavía no, y posiblemente nunca". El fine-tuning tiene su lugar. Es la tercera de tres opciones, y los equipos tienden a elegirla primero porque suena como la seria.
+
+Estas son las tres opciones, lo que cambia cada una y el orden en que las recorro.
+
+## Tres Palancas
+
+| | **Mejor prompt** | **RAG** | **Fine-tuning** |
+|---|---|---|---|
+| **Qué cambia** | Las instrucciones | Lo que el modelo sabe en ese momento | Los hábitos del modelo |
+| **Sirve para** | Tarea, formato, tono, pasos | Tus documentos, datos recientes, respuestas con fuente | Estilo consistente, comportamiento especializado, modelos más pequeños y baratos |
+| **Tiempo para cambiarlo** | Minutos | Horas o días | Días o semanas |
+| **Cuando la información cambia** | Editas el texto | Actualizas el documento | Vuelves a entrenar |
+| **¿Puede citar una fuente?** | No | Sí | No |
+| **Riesgo principal** | Funciona con tus ejemplos y falla con otros | La búsqueda devuelve el pasaje equivocado | Caro de mantener, difícil de depurar |
+
+Una forma de recordarlo: **el prompt es decirle a un empleado lo que quieres. RAG es entregarle la carpeta correcta. El fine-tuning es enviarlo a un curso de capacitación.** No enviarías a alguien a un curso porque no sabía dónde estaba la lista de precios.
+
+## El Orden en Que Trabajo
+
+### 1. Empieza por el prompt
+
+Antes que nada, comprueba si el modelo ya puede hacer el trabajo cuando se le pide bien. Una cantidad sorprendente de "el modelo no es lo bastante bueno" resulta ser "las instrucciones eran vagas".
+
+Señales de que tu problema es el prompt:
+
+- El formato de salida varía de una solicitud a otra
+- Responde una pregunta un poco distinta de la que querías hacer
+- El tono no es el adecuado para tu público
+- Se salta un paso que para ti es obvio
+
+Instrucciones claras, tres o cuatro buenos ejemplos y un formato de salida definido arreglan la mayor parte de esto. Cubrí el lado de ingeniería en [ingeniería de prompts para producción](/es/blog/prompt-engineering-production-llms).
+
+### 2. Agrega recuperación cuando falta conocimiento
+
+Si las instrucciones son claras y las respuestas siguen saliendo mal porque el modelo no sabe algo, tienes un problema de conocimiento.
+
+Señales de que necesitas RAG:
+
+- Las preguntas son sobre tus propias políticas, productos, contratos o clientes
+- La información cambió después de que se entrenó el modelo
+- La gente necesita ver de dónde salió una respuesta
+- El modelo llena los vacíos con suposiciones seguras
+
+La recuperación le da al modelo los pasajes relevantes en el momento de la pregunta. Expliqué la idea en [qué es RAG](/es/blog/what-is-rag-plain-language) y la ingeniería en [sistemas RAG en producción](/es/blog/building-production-rag-systems).
+
+### 3. Haz fine-tuning cuando el comportamiento no se sostiene
+
+El fine-tuning justifica su costo cuando el modelo tiene el conocimiento, tiene instrucciones claras y aun así no se comporta como necesitas a escala.
+
+Señales de que el fine-tuning vale la pena:
+
+- Necesitas un estilo o una estructura muy específicos todas las veces, en miles de solicitudes
+- La tarea exige un tipo de criterio especializado que los ejemplos en un prompt no logran transmitir
+- Tu prompt creció enormemente por todos los ejemplos que carga
+- Quieres que un modelo pequeño, barato y rápido haga un trabajo acotado tan bien como uno grande
+
+Escribí una guía práctica de [fine-tuning para tareas de dominio específico](/es/blog/fine-tuning-llms-domain-specific), y sobre un caso en el que la meta era el criterio y no el vocabulario en [enseñarle a un modelo a razonar sobre negocios](/es/blog/specializing-llm-business-judgment).
+
+<Callout type="warning" title="El error más común">
+Hacer fine-tuning de un modelo para enseñarle datos. Parece lógico: "lo entrenamos con nuestros documentos y va a conocer nuestra empresa". En la práctica los datos se desactualizan al día siguiente del entrenamiento, el modelo no puede decirte de qué documento salió una respuesta y va a seguir llenando los vacíos con suposiciones. Usa recuperación para los datos. Usa fine-tuning para el comportamiento.
+</Callout>
+
+## ¿Qué Problema Tienes?
+
+Cuando un sistema da malas respuestas, me hago una pregunta antes de elegir la solución: **si le entregara a un empleado nuevo y capaz exactamente lo que recibió el modelo, ¿podría hacer la tarea?**
+
+```
+¿Una persona capaz podría hacerlo con lo que se le dio al modelo?
+│
+├── No, las instrucciones no eran claras
+│        → Arregla el PROMPT
+│
+├── No, necesitaría información que no se le entregó
+│        → Agrega RECUPERACIÓN
+│
+└── Sí, y aun así el modelo lo hace de forma inconsistente
+         → Considera el FINE-TUNING
+           (después de probar con un modelo más capaz)
+```
+
+Esa última nota importa. Antes de hacer fine-tuning, prueba un modelo más capaz con el mismo prompt. A veces la brecha se cierra de inmediato, y pagar un poco más por solicitud sale mucho más barato que mantener un pipeline de entrenamiento. Lo contrario también funciona: cuando un modelo grande ya hace bien el trabajo, a veces puedes hacer fine-tuning de uno pequeño para igualarlo en esa tarea acotada. Escribí sobre cómo elegir modelos por costo en [enrutamiento de modelos](/es/blog/model-routing-cheap-models-first).
+
+## Con Qué Termina la Mayoría de los Sistemas
+
+En los productos en los que trabajo, el resultado habitual es:
+
+- Un prompt escrito con cuidado, versionado y probado como código
+- Recuperación para todo lo específico del cliente o reciente
+- Código común para todo lo exacto, como cálculos y consultas
+- Fine-tuning en unos pocos lugares donde quedó una brecha medida
+
+La palabra "medida" es la que carga el peso. Ninguna de estas decisiones se toma bien por intuición. Necesitas un conjunto de ejemplos reales con buenas respuestas conocidas, y necesitas ejecutarlo después de cada cambio. De lo contrario estás comparando impresiones. Por eso insisto en que [el conjunto de evaluación es la especificación](/es/blog/eval-set-is-the-spec).
+
+## El Hilo Conductor
+
+Primero el prompt, porque cuesta minutos. Después la recuperación, porque la mayoría de los problemas de negocio son de conocimiento faltante. Al final el fine-tuning, cuando puedas señalar una brecha específica que los dos primeros no cerraron.
+
+Los equipos que siguen este orden entregan antes y gastan menos. Los que empiezan por el fine-tuning normalmente terminan volviendo al prompt.
+
+---
+
+*Si estás decidiendo cómo adaptar un modelo a tu negocio y quieres una segunda opinión antes de comprometer presupuesto, [escríbeme](/es/contact).*

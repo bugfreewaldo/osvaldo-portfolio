@@ -1,0 +1,99 @@
+---
+title: "Por Qué la IA Inventa Cosas: las Alucinaciones Explicadas y Cómo Reducirlas"
+description: "Un asistente de IA puede inventar una cita, una estadística o un caso legal y presentarlo con total seguridad. Aquí explico por qué pasa, en lenguaje sencillo: el mecanismo detrás de las alucinaciones, las cuatro formas que toman, ocho hábitos que las reducen cuando usas un asistente, qué hacemos los ingenieros al construir productos y por qué la meta honesta es que sean menos y visibles, no cero."
+date: 2026-12-11
+published: true
+category: "Ingeniería de IA"
+tags: ["Alucinaciones", "Fundamentos de IA", "LLM", "Confiabilidad", "Explicación"]
+author: "Osvaldo Restrepo"
+translationOf: "why-ai-makes-things-up-hallucinations"
+tldr: "Un modelo de lenguaje escribe la continuación más plausible del texto que tiene delante. No tiene un paso interno que verifique si una afirmación es verdadera, así que cuando le falta la información puede producir una respuesta que se lee perfecto y es falsa. Eso es una alucinación. Aparece como datos y fuentes inventados, números equivocados, información desactualizada presentada como vigente y malas lecturas de un documento que tú le diste. Se puede reducir muchísimo: dale al modelo el material de origen, pídele citas textuales, dile que 'no sé' es una respuesta aceptable, pídele una cosa a la vez y verifica todo lo que vayas a usar. Quienes construimos productos la reducimos con recuperación, citas, validación en código y evaluación. Se vuelve más rara a medida que los sistemas mejoran. No llega a cero, así que lo sensato es diseñar contando con ella."
+faqs:
+  - question: "¿Qué es una alucinación de la IA?"
+    answer: "Una alucinación ocurre cuando un modelo de IA afirma algo falso como si fuera verdadero: un dato inventado, una cita que nadie dijo, una fuente que no existe o un número equivocado. La respuesta normalmente se lee fluida y segura, y eso es lo que la hace difícil de detectar."
+  - question: "¿Por qué la IA inventa cosas?"
+    answer: "Un modelo de lenguaje genera texto prediciendo lo que es probable que venga después. No consulta datos y no tiene una verificación interna de la verdad. Cuando le falta información para responder, la continuación más plausible muchas veces sigue siendo una respuesta que suena segura, así que eso es lo que escribe."
+  - question: "¿Cómo evito que ChatGPT u otro asistente invente cosas?"
+    answer: "No se puede evitar por completo, pero sí reducir mucho. Pega el material de origen y pídele que responda solo con base en él. Pide citas textuales. Dile que es aceptable decir que no sabe. Activa la búsqueda web cuando la pregunta sea sobre hechos recientes. Pide una cosa a la vez. Después revisa todo lo importante contra la fuente original."
+  - question: "¿Se van a resolver algún día las alucinaciones de la IA?"
+    answer: "Son cada vez menos frecuentes a medida que mejoran los modelos y los sistemas que los rodean, y técnicas como la recuperación y las citas ayudan bastante. Por la forma en que estos modelos producen texto, es poco probable que el riesgo llegue a cero. El enfoque práctico es lograr que los errores sean raros, visibles y baratos de detectar."
+relatedPosts: ["when-models-should-say-i-dont-know", "what-is-rag-plain-language", "two-tones-of-wrong-clinical-ai"]
+---
+
+Pídele a un asistente de IA la fuente de una estadística y puede darte un título, un autor y un año. La referencia se ve bien. A veces el documento no existe.
+
+Este comportamiento tiene nombre, alucinación, y es lo más importante que hay que entender antes de depender de la IA para algo que importe. El nombre engaña un poco. El modelo no está viendo cosas. Está haciendo lo que hace siempre, y esta vez el resultado es falso.
+
+## Por Qué Pasa
+
+Un modelo de lenguaje escribe prediciendo lo que es probable que venga después, un pedacito a la vez. Expliqué el mecanismo en [qué es un LLM](/es/blog/what-is-an-llm-plain-language). De ahí salen dos consecuencias.
+
+**No hay un paso en el que verifique un dato.** No consulta nada a menos que un producto le dé una herramienta de búsqueda. Produce texto que encaja.
+
+**Una respuesta segura suele ser la continuación más plausible.** En los textos de los que aprendieron estos modelos, a las preguntas les siguen respuestas. "No estoy seguro" es raro. Así que cuando al modelo le falta la información, las palabras probables siguen siendo una respuesta, escrita con el mismo tono firme que una correcta.
+
+Ese segundo punto es el peligroso. Una persona que está adivinando normalmente suena como alguien que adivina. Un modelo no.
+
+## Las Cuatro Formas Que Toma
+
+| Forma | Ejemplo | Por qué cuesta notarla |
+|---|---|---|
+| **Datos y fuentes inventados** | Un estudio, una cita, un caso judicial o una dirección web que no existe | Tiene la forma correcta: nombres, fechas y títulos plausibles |
+| **Números equivocados** | Un total que no cuadra, un porcentaje un poco desviado | Los números se ven precisos, así que se les cree |
+| **Información desactualizada** | Un precio, una ley o un cargo que cambió después del entrenamiento | El modelo no sabe lo que no sabe |
+| **Mala lectura de tu documento** | Un resumen que afirma algo que el documento no dice | Tú diste la fuente, así que supones que la respuesta salió de ahí |
+
+La última forma sorprende a la gente. Darle un documento al modelo ayuda muchísimo, y aun así puede mezclar lo que el documento dice con lo que espera que diga un documento de ese tipo.
+
+## Ocho Hábitos Que la Reducen
+
+Puedes bajar mucho las alucinaciones con la forma en que preguntas.
+
+1. **Dale la fuente.** Pega el contrato, el informe, el hilo de correos. Un modelo que responde con el texto delante es mucho más confiable que uno que responde de memoria.
+2. **Dile que se quede dentro de la fuente.** "Responde solo con base en el texto de abajo. Si la respuesta no está ahí, dilo."
+3. **Pide citas textuales.** "Cita la frase que respalda cada punto." Las afirmaciones inventadas no tienen qué citar.
+4. **Haz que "no sé" sea aceptable.** Dilo directamente: "Si no estás seguro, dímelo." Suena demasiado simple para funcionar, y funciona.
+5. **Usa la búsqueda para todo lo reciente.** Si el asistente tiene búsqueda web, actívala para datos, precios y noticias, y abre los enlaces que cite.
+6. **Pide una cosa a la vez.** Las solicitudes largas y con muchas partes les dan más escondites a los errores.
+7. **Pídele que revise su propio trabajo.** "Revisa tu respuesta y enumera todo aquello de lo que no estés seguro." Esto atrapa algunos errores, no todos.
+8. **Verifica lo que vayas a usar.** Nombres, números, fechas, citas, todo lo legal o médico. Revisa el original.
+
+<Callout type="warning" title="La fluidez no es evidencia">
+La calidad de la redacción no te dice nada sobre si el contenido es verdadero. Una respuesta alucinada suele estar tan bien escrita como una correcta. Juzga por las fuentes, no por el tono.
+</Callout>
+
+## Qué Hacemos Quienes Construimos
+
+Cuando construyo un producto sobre un modelo, doy por hecho que va a alucinar y diseño alrededor de eso. Estas son las herramientas principales.
+
+**Recuperación.** Buscar primero la información relevante y dársela al modelo, para que responda desde una fuente y no de memoria. Esto es RAG, y lo expliqué en [lenguaje sencillo](/es/blog/what-is-rag-plain-language).
+
+**Citas en las que el usuario puede hacer clic.** Si cada afirmación enlaza al pasaje del que salió, una persona puede verificarla en segundos. Una respuesta sin fuente es una opinión.
+
+**Permiso para abstenerse.** Al sistema se le dice qué hacer cuando le falta la información, y "no encontré eso" es un resultado diseñado, con su propia redacción. Escribí sobre esto en [cuándo el modelo debería decir "no sé"](/es/blog/when-models-should-say-i-dont-know).
+
+**Código para todo lo exacto.** La aritmética, las fechas, los totales y las consultas debe hacerlos software común, y el modelo explica el resultado. El modelo narra. No calcula.
+
+**Validación.** Si el modelo menciona un número de pedido o el nombre de un medicamento, el sistema comprueba que exista antes de mostrarlo. Trato el formato de salida de un modelo como [un contrato](/es/blog/structured-outputs-are-a-contract) que el código hace cumplir.
+
+**Evaluación.** Un conjunto de preguntas reales con respuestas conocidas, que se ejecuta con cada cambio, para conocer tu tasa de error en lugar de adivinarla. Para eso sirve [el conjunto de evaluación](/es/blog/eval-set-is-the-spec).
+
+**Una persona en el ciclo donde importa.** En el asistente clínico que construí, cada mensaje para la familia de un paciente pasa por la aprobación de un profesional clínico antes de enviarse. En ese contexto el tono de una respuesta equivocada importa tanto como el error mismo, como describí en [dos tonos de equivocado](/es/blog/two-tones-of-wrong-clinical-ai).
+
+## ¿Se Va a Resolver?
+
+Está mejorando. Los modelos más nuevos cometen menos errores de este tipo, y los productos construidos con búsqueda y citas cometen todavía menos.
+
+No espero que llegue a cero, porque la causa es el mismo mecanismo que vuelve útiles a estos modelos. Un sistema que genera texto plausible de vez en cuando va a generar texto plausible que está mal.
+
+Así que la meta realista es otra. Que los errores sean raros. Que sean visibles cuando ocurran, mediante fuentes que una persona pueda revisar. Que sean baratos, manteniendo a un humano entre el modelo y cualquier decisión difícil de deshacer.
+
+## El Hilo Conductor
+
+Un asistente de IA no miente en el sentido humano. Escribe lo que encaja. La mayor parte del tiempo lo que encaja es verdad, y el resultado te ahorra tiempo real. A veces no lo es, y nada en el tono te va a avisar.
+
+Úsalo como usarías a un asistente rápido y muy leído cuyo trabajo igual firmas tú: dale el material, pídele sus fuentes y revisa antes de poner tu nombre.
+
+---
+
+*Si estás construyendo un producto en el que una respuesta equivocada sale cara y quieres ayuda para diseñarlo con eso en mente, [escríbeme](/es/contact).*

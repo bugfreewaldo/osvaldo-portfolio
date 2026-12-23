@@ -1,0 +1,125 @@
+---
+title: "RAG vs Fine-Tuning vs a Better Prompt: Which One Do You Need?"
+description: "There are three ways to get a language model to do what your business needs: write a better prompt, give it your information at question time (RAG), or retrain it on examples (fine-tuning). Teams regularly pick the most expensive one first. This is the decision order I use, what each option really changes, the most common mistake, and how to tell which problem you have."
+date: 2026-12-13
+published: true
+category: "AI Engineering"
+tags: ["RAG", "Fine-Tuning", "Prompt Engineering", "LLM", "Architecture"]
+author: "Osvaldo Restrepo"
+tldr: "Prompting changes the instructions. RAG changes what the model knows at the moment of the question. Fine-tuning changes the model's habits. Work through them in that order, because each is cheaper and faster to change than the next. If the model has the knowledge and the ability but does the wrong thing, fix the prompt. If it lacks facts about your business or about anything recent, add retrieval. If it knows what to do and still cannot hold a format, tone or specialized behavior across thousands of requests, or you need a smaller and cheaper model to do a narrow job well, fine-tune. The most common mistake is fine-tuning to teach facts. Facts change, and a fine-tuned model cannot cite where an answer came from. Most real systems end up combining a good prompt with retrieval, and only some need fine-tuning."
+faqs:
+  - question: "What is the difference between RAG and fine-tuning?"
+    answer: "RAG gives the model your information at the moment of each question by searching your documents and adding the relevant passages to the prompt. The model itself does not change. Fine-tuning retrains the model on examples so that its default behavior changes. RAG is for knowledge. Fine-tuning is for behavior."
+  - question: "Should I fine-tune a model on my company's documents?"
+    answer: "Usually not. Fine-tuning is a poor way to teach facts: the information goes out of date, the model cannot point to its source, and updating it means training again. For questions about your documents, retrieval is almost always the better choice. Fine-tune when you need a consistent style, format or specialized behavior."
+  - question: "When is a better prompt enough?"
+    answer: "When the model already has the knowledge and the capability, and the problem is that it misunderstands the task, uses the wrong format or tone, or skips steps. Clear instructions, a few examples and a defined output format solve a large share of these cases without any other technique."
+  - question: "Can you combine RAG and fine-tuning?"
+    answer: "Yes. A common combination is a fine-tuned model that reliably follows a format or reasoning style, plus retrieval to supply current facts. Start with prompting and retrieval, measure, and add fine-tuning only if a specific, measured gap remains."
+relatedPosts: ["fine-tuning-llms-domain-specific", "what-is-rag-plain-language", "specializing-llm-business-judgment"]
+---
+
+A question I get from almost every team starting an AI project: "Should we fine-tune a model on our data?"
+
+The honest answer is usually "not yet, and possibly never". Fine-tuning has a place. It is the third of three options, and teams tend to reach for it first because it sounds like the serious one.
+
+Here are the three options, what each one changes, and the order I work through them.
+
+## Three Levers
+
+| | **Better prompt** | **RAG** | **Fine-tuning** |
+|---|---|---|---|
+| **What it changes** | The instructions | What the model knows right now | The model's habits |
+| **Good for** | Task, format, tone, steps | Your documents, recent facts, answers with sources | Consistent style, specialized behavior, smaller cheaper models |
+| **Time to change** | Minutes | Hours to days | Days to weeks |
+| **When information changes** | Edit the text | Update the document | Train again |
+| **Can it cite a source?** | No | Yes | No |
+| **Main risk** | Works on your examples, fails on others | Search returns the wrong passage | Expensive to maintain, hard to debug |
+
+A way to remember it: **prompting is telling an employee what you want. RAG is handing them the right folder. Fine-tuning is sending them to a training course.** You would not send someone on a course because they did not know where the price list was.
+
+## The Order I Work In
+
+### 1. Start with the prompt
+
+Before anything else, check whether the model already can do the job when it is asked properly. A surprising amount of "the model is not good enough" turns out to be "the instructions were vague".
+
+Signs that the prompt is your problem:
+
+- The output format varies from one request to the next
+- It answers a slightly different question from the one you meant
+- The tone is wrong for your audience
+- It skips a step you consider obvious
+
+Clear instructions, three or four good examples and a defined output format fix most of this. I covered the engineering side in [prompt engineering for production](/blog/prompt-engineering-production-llms).
+
+### 2. Add retrieval when knowledge is missing
+
+If the instructions are clear and the answers are still wrong because the model does not know something, you have a knowledge problem.
+
+Signs that you need RAG:
+
+- Questions are about your own policies, products, contracts or customers
+- The information changed after the model was trained
+- People need to see where an answer came from
+- The model fills gaps with confident guesses
+
+Retrieval gives the model the relevant passages at question time. I explained the idea in [what RAG is](/blog/what-is-rag-plain-language) and the engineering in [building production RAG systems](/blog/building-production-rag-systems).
+
+### 3. Fine-tune when behavior will not hold
+
+Fine-tuning earns its cost when the model has the knowledge, has clear instructions, and still does not behave the way you need at scale.
+
+Signs that fine-tuning is worth it:
+
+- You need a very specific style or structure every single time, across thousands of requests
+- The task needs a specialized kind of judgment that examples in a prompt cannot convey
+- Your prompt has grown enormous because of all the examples it carries
+- You want a small, cheap, fast model to do one narrow job as well as a large one
+
+I wrote a practical guide to [fine-tuning for domain-specific tasks](/blog/fine-tuning-llms-domain-specific), and about a case where the goal was judgment and not vocabulary in [teaching a model to reason about business](/blog/specializing-llm-business-judgment).
+
+<Callout type="warning" title="The most common mistake">
+Fine-tuning a model to teach it facts. It seems logical: "train it on our documents and it will know our company". In practice the facts go stale the day after training, the model cannot tell you which document an answer came from, and it will still fill gaps with guesses. Use retrieval for facts. Use fine-tuning for behavior.
+</Callout>
+
+## Which Problem Do You Have?
+
+When a system gives bad answers, I ask one question before choosing a fix: **if I handed a capable new employee exactly what the model received, could they do the task?**
+
+```
+Could a capable person do it with what the model was given?
+│
+├── No, the instructions were unclear
+│        → Fix the PROMPT
+│
+├── No, they would need information that was not provided
+│        → Add RETRIEVAL
+│
+└── Yes, and the model still does it inconsistently
+         → Consider FINE-TUNING
+           (after checking a stronger model first)
+```
+
+That last note matters. Before you fine-tune, try a more capable model with the same prompt. Sometimes the gap closes immediately, and paying a little more per request is far cheaper than owning a training pipeline. The reverse also works: once a large model does the job well, you can sometimes fine-tune a small one to match it on that narrow task. I wrote about choosing models by cost in [model routing](/blog/model-routing-cheap-models-first).
+
+## What Most Systems End Up With
+
+In the products I work on, the usual result is:
+
+- A carefully written prompt, versioned and tested like code
+- Retrieval for anything specific to the customer or recent
+- Ordinary code for anything exact, such as calculations and lookups
+- Fine-tuning in a small number of places where a measured gap remained
+
+The word "measured" carries the weight there. None of these choices can be made well by intuition. You need a set of real examples with known good answers, and you need to run it after every change. Otherwise you are comparing impressions. That is why I keep saying [the eval set is the spec](/blog/eval-set-is-the-spec).
+
+## The Throughline
+
+Prompt first, because it costs minutes. Retrieval second, because most business problems are missing knowledge. Fine-tuning third, when you can point to a specific gap that the first two did not close.
+
+Teams that follow this order ship sooner and spend less. Teams that start with fine-tuning usually end up back at the prompt.
+
+---
+
+*If you are deciding how to adapt a model to your business and want a second opinion before committing budget, [get in touch](/contact).*

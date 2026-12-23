@@ -1,0 +1,120 @@
+---
+title: "¿Qué Es un LLM? Cómo Funcionan los Modelos de Lenguaje, Sin Matemáticas"
+description: "LLM es el término detrás de ChatGPT, Claude y Gemini, y casi todas las explicaciones son marketing o matemáticas. Esta es la versión que les doy a mis clientes y a mi familia: qué es un modelo de lenguaje grande, cómo produce una respuesta, qué son los tokens y la ventana de contexto, por qué puede sonar seguro y estar equivocado, y qué no puede hacer a menos que alguien construya el resto del sistema a su alrededor."
+date: 2026-11-26
+published: true
+category: "Ingeniería de IA"
+tags: ["LLM", "Fundamentos de IA", "Explicación", "ChatGPT", "Ingeniería de IA"]
+author: "Osvaldo Restrepo"
+translationOf: "what-is-an-llm-plain-language"
+tldr: "Un modelo de lenguaje grande (LLM) es un programa entrenado con una cantidad enorme de texto para predecir lo que sigue. Escribe una respuesta de pedacito en pedacito (un token a la vez), y cada vez elige una continuación probable de todo lo que ha leído hasta ese punto. Ese mecanismo tan simple produce una capacidad sorprendente para escribir, razonar y programar. También explica los límites: el modelo no trae un verificador de datos, no sabe nada posterior a su fecha de entrenamiento a menos que le des la información, olvida todo lo que queda fuera de su ventana de contexto y no puede actuar en el mundo a menos que el software que lo rodea le dé herramientas. ChatGPT, Claude y Gemini son productos construidos alrededor de un LLM. Entender la diferencia entre el modelo y el producto es lo más útil que alguien que no es ingeniero puede aprender sobre IA."
+faqs:
+  - question: "¿Qué es un LLM en palabras sencillas?"
+    answer: "Un LLM, o modelo de lenguaje grande, es un programa entrenado con una cantidad muy grande de texto para predecir lo que sigue. Cuando le preguntas algo, escribe la respuesta pieza por pieza, eligiendo cada vez una continuación probable. Como aprendió de tanta escritura humana, el resultado puede explicar, resumir, traducir, escribir código y razonar sobre problemas."
+  - question: "¿ChatGPT es un LLM?"
+    answer: "ChatGPT es un producto construido alrededor de un LLM. El modelo es el motor que genera texto. El producto agrega todo lo demás: la interfaz de chat, la memoria de los mensajes anteriores, la búsqueda web, la carga de archivos, las reglas de seguridad y las herramientas. Lo mismo pasa con Claude y Gemini."
+  - question: "¿Un LLM entiende de verdad lo que dice?"
+    answer: "Es un tema en debate, y la respuesta práctica importa más que la filosófica. Un LLM capta muchísima estructura sobre el lenguaje y el mundo, suficiente para resolver problemas que nunca había visto. Tampoco tiene conciencia de si una afirmación es verdadera, y puede dar una respuesta segura y equivocada. Trátalo como algo muy capaz que no se revisa a sí mismo."
+  - question: "¿Qué es un token y qué es la ventana de contexto?"
+    answer: "Un token es la unidad pequeña de texto que un modelo lee y escribe, más o menos una palabra corta o un pedazo de una más larga. La ventana de contexto es la cantidad máxima de tokens que el modelo puede considerar a la vez, incluidos tu pregunta, los documentos que le des y su propia respuesta. Lo que queda fuera de la ventana no existe para el modelo."
+relatedPosts: ["context-windows-are-a-budget", "when-models-should-say-i-dont-know", "prompt-engineering-production-llms"]
+---
+
+Hay tres letras detrás de casi todos los productos de IA lanzados en los últimos años: LLM. ChatGPT está construido sobre uno. También Claude, Gemini y el asistente que vive en tu correo o en tu teléfono.
+
+La mayoría de las explicaciones sobre qué es un LLM caen en dos grupos. Unas dicen que es "como un cerebro", lo cual no ayuda. Otras empiezan con álgebra lineal. Este artículo es la explicación que les doy a mis clientes y a mi propia familia, y no necesita ninguna de las dos.
+
+## La Versión de una Frase
+
+**Un modelo de lenguaje grande es un programa entrenado con una cantidad enorme de texto para predecir lo que sigue.**
+
+Ese es todo el truco. Le das un texto. Calcula qué pedacito de texto es probable que venga después. Agrega ese pedacito, vuelve a mirar todo y predice el siguiente. Repite esto hasta terminar la respuesta.
+
+El teclado de tu teléfono hace una versión diminuta de esto cuando te sugiere la siguiente palabra. Un LLM hace el mismo trabajo con un modelo enormemente más grande, entrenado con buena parte del texto que la humanidad ha publicado.
+
+## ¿Cómo se Convierte "Predecir la Siguiente Palabra" en una Respuesta?
+
+Esta es la parte que sorprende a la gente, y también sorprendió a los investigadores.
+
+Para predecir bien la siguiente palabra en miles de millones de frases, un modelo tiene que aprender mucho más que vocabulario. Para continuar "La capital de Francia es", ayuda haber absorbido geografía. Para continuar una función a medio escribir, ayuda haber absorbido cómo funciona el código. Para continuar un argumento, ayuda haber absorbido cómo suele avanzar un razonamiento.
+
+Nadie programó esas habilidades una por una. Aparecieron porque predecir bien las exigía.
+
+```
+Escribes:      "Explícale la fotosíntesis a un niño de diez años."
+                              |
+El modelo lee todo lo que hay hasta ahora
+                              |
+Predice una pieza probable:          "Las"
+                              |
+Vuelve a leer todo, incluido "Las"
+                              |
+Predice la siguiente pieza:          " plantas"
+                              |
+            ...repite hasta completar la respuesta
+```
+
+En ese ciclo no hay una consulta a una base de datos ni un paso en el que el modelo verifique un dato. Produce texto probable según lo que aprendió. Normalmente lo probable y lo verdadero coinciden. A veces no, y en esa diferencia vive la mayoría de los problemas de la IA.
+
+## Cuatro Términos Que Vale la Pena Conocer
+
+| Término | Qué significa | Por qué te importa |
+|---|---|---|
+| **Token** | La unidad pequeña de texto que un modelo lee y escribe: una palabra corta o parte de una más larga | El costo y los límites se cuentan en tokens |
+| **Entrenamiento** | El proceso, hecho una sola vez, en el que el modelo aprende de un cuerpo de texto muy grande | El modelo no sabe nada posterior a su fecha de entrenamiento |
+| **Ventana de contexto** | Todo lo que el modelo puede ver a la vez: tu mensaje, los documentos adjuntos, su propia respuesta | Lo que queda fuera de la ventana no existe para él |
+| **Prompt** | El texto que le das al modelo | Una entrada más clara produce una mejor salida |
+
+La ventana de contexto merece una segunda mirada. Un modelo no recuerda tu conversación anterior como lo haría una persona. Dentro de una conversación, el producto reenvía los mensajes anteriores cada vez para que el modelo los vuelva a leer. Cuando la conversación se hace demasiado larga, las partes más antiguas se caen. Escribí sobre por qué esto importa al construir productos en [las ventanas de contexto son un presupuesto](/es/blog/context-windows-are-a-budget).
+
+## El Modelo No Es el Producto
+
+Esta es la distinción más útil para quien no es ingeniero.
+
+**El modelo** es el motor que convierte texto en más texto. Por sí solo no puede buscar en la web, abrir un archivo, recordarte ni enviar un correo.
+
+**El producto** es todo lo que se construye alrededor del modelo: la ventana de chat, la memoria, la búsqueda, la carga de archivos, las reglas sobre lo que hace y lo que no.
+
+Cuando ChatGPT busca algo en internet, el modelo no navegó la web. El producto ejecutó una búsqueda, pegó los resultados en la ventana de contexto y el modelo los leyó. Cuando un asistente "recuerda" tu nombre la semana siguiente, el producto lo guardó y lo volvió a insertar en la conversación.
+
+Los ingenieros llamamos **uso de herramientas** a la capacidad de disparar acciones externas, y describí cómo funciona en [la magia aburrida de los ciclos de uso de herramientas](/es/blog/boring-magic-tool-use-loops). Darle a un modelo tus propios documentos en el momento correcto se llama recuperación, y lo cubrí en [sistemas RAG en producción](/es/blog/building-production-rag-systems).
+
+Esto importa porque dos productos que usan exactamente el mismo modelo pueden comportarse de forma completamente distinta. Cuando alguien te dice que un asistente es más inteligente que otro, muchas veces está comparando los productos, no los modelos.
+
+## Lo Que un LLM No Puede Hacer por Sí Solo
+
+Cuando conoces el mecanismo, los límites dejan de ser un misterio.
+
+**No puede comprobar si tiene razón.** Genera texto plausible. Cuando le falta la información, igual puede producir algo que se lee perfecto. Un sistema bien construido tiene que dejarle espacio a la respuesta "no estoy seguro", como argumenté en [cuándo el modelo debería decir "no sé"](/es/blog/when-models-should-say-i-dont-know).
+
+**No conoce los hechos recientes.** El entrenamiento termina en una fecha. Todo lo posterior hay que dárselo mediante búsqueda o documentos.
+
+**No conoce tu negocio.** Tus precios, tus políticas y tus clientes no estaban en sus datos de entrenamiento. Tienes que proporcionárselos.
+
+**Olvida lo que queda fuera de la ventana.** Las conversaciones largas y los documentos grandes se recortan.
+
+**No es una calculadora.** Puede razonar sobre números y muchas veces acierta en aritmética, pero está prediciendo dígitos, no calculándolos. Los productos serios le pasan los cálculos a código de verdad.
+
+**No puede actuar.** Sin herramientas, solo puede escribir.
+
+<Callout type="tip" title="Un modelo mental útil">
+Piensa en un LLM como un colega extremadamente leído, sin memoria de ayer, sin acceso a tus archivos a menos que se los entregues, y con la costumbre de no admitir nunca que duda. Brillante para redactar, explicar y transformar texto. Necesita supervisión con los datos.
+</Callout>
+
+## ¿Entiende?
+
+La gente discute sobre esto, y no creo que la discusión esté cerrada. Esta es la posición práctica desde la que trabajo.
+
+Un LLM ha captado suficiente estructura sobre el lenguaje y el mundo como para resolver problemas que nunca había visto, de maneras que van mucho más allá de copiar. Dependo de eso todos los días. Tampoco tiene noción de si lo que acaba de escribir es verdad.
+
+Las dos cosas son reales. Si solo recuerdas la primera, vas a confiar demasiado. Si solo recuerdas la segunda, vas a descartar una herramienta que podría ahorrarte horas.
+
+## Por Qué Vale la Pena Saber Esto
+
+No necesitas entender cómo funciona un motor para manejar un carro. Sí necesitas saber que le hace falta combustible y que no va a girar el volante por ti.
+
+Aquí pasa lo mismo. Cuando sabes que un modelo predice texto a partir de lo que tiene delante, los buenos hábitos salen solos: dale la información que necesita, dile con claridad lo que quieres y revisa todo lo que importa. La mayoría de los resultados decepcionantes que veo vienen de esperar que el modelo sepa algo que nunca se le mostró.
+
+---
+
+*Si tu equipo está decidiendo cómo usar modelos de lenguaje y quiere una explicación sencilla de lo que es realista, [escríbeme](/es/contact).*

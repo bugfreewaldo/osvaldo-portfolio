@@ -1,0 +1,141 @@
+---
+title: "AI Phone Agents for Business: How an AI Receptionist Really Works"
+description: "An AI phone agent answers your business line, talks to the caller, books the appointment and hands over to a person when it should. I built one for a service business and learned which parts are easy and which decide whether callers hang up. This covers how it works step by step, what it handles well, where it fails, what results to expect, and the questions to ask before you buy or build one."
+date: 2026-12-17
+published: true
+category: "AI Product"
+tags: ["Voice AI", "AI Agents", "Small Business", "Customer Service", "Phone Agents"]
+author: "Osvaldo Restrepo"
+tldr: "An AI phone agent is a chain: a phone number, speech turned into text, a language model that decides what to say and do, tools such as your calendar, and text turned back into a voice. The model's answers are rarely the hard part. What decides whether callers stay on the line is speed, knowing when the caller has finished speaking, handling interruptions, and handing over to a person at the right moment. It fits businesses that miss calls: after hours, during jobs, at peak times. It is good at common questions, taking details and booking. It should transfer anything emotional, complex or high-value. For the window cleaning business I built one for, missed calls fell by 62% and the booking rate rose from 24% to 39%. Before buying, call the demo yourself, interrupt it, and ask what happens when it does not know."
+faqs:
+  - question: "What is an AI phone agent?"
+    answer: "An AI phone agent, sometimes called an AI receptionist or voice agent, is software that answers phone calls, understands what the caller says, replies in a natural voice and can take actions such as booking an appointment or taking a message. It transfers the call to a person when the request is outside what it should handle."
+  - question: "How does an AI receptionist work?"
+    answer: "The call arrives at a phone number connected to the system. The caller's speech is converted into text. A language model reads the text, decides what to say and whether to use a tool such as a calendar. The reply is converted into a spoken voice and played to the caller. This loop repeats several times per minute and has to feel instant."
+  - question: "Can callers tell they are talking to an AI?"
+    answer: "Often yes, and they should be told. Callers react better to an agent that says it is an automated assistant and is quick and useful than to one that pretends to be a person. What callers punish is slowness, being talked over and being trapped without a way to reach a human."
+  - question: "Is an AI phone agent worth it for a small business?"
+    answer: "It is worth considering if you regularly miss calls and each missed call is a potential sale. It is less useful if calls are rare, if every call is complex, or if your customers call specifically to talk to you. Measure how many calls you miss today before deciding."
+relatedPosts: ["voice-agents-turn-taking", "what-is-an-ai-agent-plain-language", "ai-for-small-business-practical-uses"]
+---
+
+A service business loses money in a very specific way: the phone rings while everyone is busy. The caller hears voicemail, hangs up, and calls the next company on the list.
+
+I built an AI phone agent for a window cleaning business with exactly this problem. This post explains how these systems work, what I learned about where they succeed and fail, and what to check before you put one on your own line.
+
+## What It Is
+
+An AI phone agent answers a call, understands what the caller says, replies in a natural voice, and can do things: check availability, book the job, take a message, transfer to a person.
+
+It is an [AI agent](/blog/what-is-an-ai-agent-plain-language) in the full sense: a language model that can take actions, working toward a goal, with limits. The difference from a chat agent is that everything happens out loud and in real time, and that changes what is hard about it.
+
+## How a Call Flows
+
+```
+ Caller speaks
+      |
+ 1. PHONE LINE        The call reaches a number connected to the system
+      |
+ 2. SPEECH TO TEXT    The caller's words become text
+      |
+ 3. THE MODEL         Reads the conversation so far and decides:
+      |               answer, ask a question, or use a tool
+      |
+ 4. TOOLS             Check the calendar, create the booking,
+      |               look up a price, transfer the call
+      |
+ 5. TEXT TO SPEECH    The reply becomes a voice
+      |
+ Caller hears the answer        ...and the loop repeats
+```
+
+Every turn of the conversation runs through all five steps. For the conversation to feel natural, the whole loop has to finish in about the time a person takes to reply.
+
+## The Hard Part Is Not What You Expect
+
+When I started, I assumed the work would be in what the agent says: the prompt and the knowledge about the business. That part was good within the first week.
+
+What decided whether callers stayed on the line was something else:
+
+- **Speed.** A pause of two seconds before every reply feels broken. People start saying "hello?".
+- **Knowing when the caller has finished.** People pause in the middle of sentences. Reply too early and you cut them off. Wait too long and there is dead air.
+- **Interruptions.** Callers talk over the agent. It has to stop speaking and listen, the way a person would.
+- **Noise.** Calls come from cars, kitchens and job sites.
+
+I wrote about this in detail in [the hard part of voice agents is turn-taking](/blog/voice-agents-turn-taking). The short version for a buyer: a transcript of a call tells you very little. You have to listen to it.
+
+## What It Handles Well
+
+| Task | Why it works |
+|---|---|
+| Common questions | Hours, service area, what is included, rough pricing |
+| Taking details | Name, address, what the caller needs, preferred time |
+| Booking | It can see the calendar and create the appointment |
+| After hours and peak times | It answers every call, at any hour, at once |
+| Messages | A written summary reaches you immediately |
+
+Booking is the line between a useful agent and an answering machine. An agent that can only say "someone will call you back" has done half the job. One that puts the appointment in the calendar has closed the sale.
+
+## What It Should Hand Over
+
+The most important feature I built was the handoff. An agent has to recognize when it should stop and pass the call to a person, with the context, so the caller does not repeat everything.
+
+It should transfer when:
+
+- **The caller is upset.** Complaints need a person.
+- **The request is unusual.** Anything outside the standard services.
+- **The job is large.** A high-value opportunity deserves the owner's attention.
+- **It does not understand after two attempts.** Looping is worse than transferring.
+- **The caller asks for a person.** Always, immediately.
+
+<Callout type="warning" title="Never trap the caller">
+The fastest way to make customers hate an AI phone agent is to leave them with no way out. "Press zero for a person" or "I can transfer you" must work every time. If nobody is available, it should take a message and say when someone will call back.
+</Callout>
+
+## What Results to Expect
+
+I can only give real numbers for the system I built, and yours will depend on how many calls you miss today.
+
+For that business, the results published in my [case studies](/case-studies) were:
+
+- Missed calls down by 62%
+- Calls that ended in a booking up from 24% to 39%
+- 68% of calls handled completely by the agent, without a person
+
+The third number is worth reading the other way round too: about a third of calls still needed a human. That is the design working, not a failure. The agent took the routine calls so that people could take the ones that needed them.
+
+## Is It Right for Your Business?
+
+**A good fit if:**
+- You miss calls regularly, and a missed call is a lost sale
+- Most calls ask for the same handful of things
+- You have, or can set up, a calendar or booking system it can connect to
+
+**A poor fit if:**
+- You receive few calls, and each one is different
+- Customers call because they want to talk to you personally
+- Calls involve sensitive matters where a wrong answer has serious consequences
+
+Before deciding, count. For two weeks, note how many calls you miss and when. That number tells you whether there is a problem worth solving.
+
+## Seven Things to Check Before You Buy or Build
+
+1. **Call the demo yourself.** Do not read about it. Listen.
+2. **Interrupt it.** Talk over it mid-sentence and see whether it stops.
+3. **Ask something it cannot know.** The right behavior is to say so and offer a person or a message.
+4. **Ask for a human.** Time how long it takes.
+5. **Test it in your language and accent.** Many products are built for English first and handle Spanish worse. I wrote about that gap in [Spanish-first AI products](/blog/spanish-first-ai-products).
+6. **Ask what it connects to.** If it cannot reach your calendar, it cannot book.
+7. **Ask what you can review.** You should be able to see call summaries and listen to recordings, and you should know how long recordings are kept and who can hear them.
+
+One more thing: tell callers they are speaking with an automated assistant. People accept an honest, fast assistant far more readily than one that pretends. In some places disclosure and consent to record are legal requirements, so check the rules where you operate.
+
+## The Throughline
+
+An AI phone agent is a narrow tool that does one job: it makes sure the phone gets answered. When that is your problem, it pays for itself quickly. When it is not, it is a gadget.
+
+The technology that matters most is not the intelligence of the answers. It is the pace of the conversation and the judgment about when to bring in a person.
+
+---
+
+*If your business is missing calls and you want to know whether a phone agent would help, [get in touch](/contact). I am happy to look at your numbers with you.*
