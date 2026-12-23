@@ -40,7 +40,7 @@ export default function NowPage() {
             </div>
             <div className="space-y-3 text-zinc-600 dark:text-zinc-400 leading-relaxed">
               <p>
-                CTO of <strong className="text-zinc-900 dark:text-white">TheGreyMatter.ai</strong> (since March 2026), leading <strong className="text-zinc-900 dark:text-white">GreyMatter 3.0</strong>, the platform backbone behind 17+ vertical AI apps (DueDiligence9, Forecast9, Contracts9, Culture9, OrgDesign9, Pipeline9, SupplyChain9, Board9, and more). Building the shared identity, file, and communications services; MCP servers that expose Snapshot9 / 9Vectors / Measurement13 to Claude; agentic systems (The Fixer, Vector_10, TheHacker); and native iOS + Android clients.
+                CTO of <strong className="text-zinc-900 dark:text-white">TheGreyMatter.ai</strong> (since March 2026), leading the technology behind <strong className="text-zinc-900 dark:text-white">The Grey Matter</strong>, an executive decision platform built on the patented 9Vectors framework. Most of my time goes to TGM&apos;s own models: TGM Nano 5.0, TGM Keel 5.0 (our conversational model on an open-weights base, trained and evaluated against Claude in a nightly loop) and the LoLM, a private Local Language Model per company. I am also shipping the MCP connector for Claude, the install into a customer&apos;s own Azure subscription, and the native apps.
               </p>
               <p>
                 On the side, I continue maintaining and evolving <strong className="text-zinc-900 dark:text-white">MILA</strong>, an AI assistant for NICU families, and <strong className="text-zinc-900 dark:text-white">BudgetCopilot</strong>, a personal AI finance agent.

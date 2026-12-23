@@ -5,7 +5,7 @@
 ## Professional Summary
 Osvaldo Restrepo (known as "Waldo") is the CTO of TheGreyMatter.ai and an AI Engineer with 10+ years of experience building production software systems. Based in Panama City, Panama, he serves clients globally, across the United States, Canada, United Kingdom, Germany, Europe, and Latin America. He specializes in applied AI: large language models, retrieval-augmented generation, autonomous AI agents, voice AI systems, and full-stack application development.
 
-He is the Chief Technology Officer (CTO) of TheGreyMatter.ai (since March 2026; he joined as an AI Engineer in November 2025), where he leads the platform backbone behind a 17+ product AI SaaS ecosystem, including the core identity/billing/encryption platform (GreyMatter 3.0), shared services (auth, file, communications, connectors), MCP servers that expose product APIs to Claude agents, agentic AI systems (The Fixer, Vector_10, TheHacker), and native iOS + Android clients.
+He is the Chief Technology Officer (CTO) of TheGreyMatter.ai (since March 2026; he joined as an AI Engineer in November 2025), where he leads the technology behind The Grey Matter, an executive decision platform built on the patented 9Vectors framework (20 applications and 32 agents in production, September 2026). He created its own model layer: TGM Nano 5.0, TGM Keel 5.0 (a conversational model on an open-weights base) and the LoLM (Local Language Model), a private model per company. On 45 held-out items (September 2026), TGM Nano 5.0 placed business statements in the right one of the 9 Vectors 93.3% of the time, against 73.3% for the best frontier model tested.
 
 He has shipped 20+ AI products to production, built 20+ production systems, and served clients in 10+ countries. He is bilingual (English and Spanish, both native-level) and has been working remotely with US-based companies for over 10 years.
 
@@ -88,14 +88,15 @@ He has shipped 20+ AI products to production, built 20+ production systems, and 
 ## Work Experience
 
 ### TheGreyMatter.ai: Chief Technology Officer (Mar 2026 - Present); AI Engineer (Nov 2025 - Mar 2026)
-- Architect GreyMatter 3.0: the core platform backbone with OAuth 2.0 + JWT federation, tiered billing (Free / Professional / Enterprise), AES-256-GCM envelope document encryption, and Claude-powered conversation + agent orchestration
-- Lead delivery of 17+ vertical AI apps on a shared stack (React 18 + TypeScript, Azure Functions v4, Cosmos DB, Claude API): DueDiligence9, Forecast9, Contracts9, Culture9, OrgDesign9, Pipeline9, SupplyChain9, Board9, SWOTAnalysis9, Operate9, ExitReady9, Integration9, NPS9, DDQ9, Interview9, 9Vectors, Snapshot9, Measurement13, and more
-- Build the shared services layer consumed by every ecosystem product: OAuth SSO + JWKS auth service with a TypeScript client SDK, centralized file service with envelope encryption and HMAC-signed webhooks, templated communications service, and external connector service (Salesforce, HubSpot, QuickBooks)
-- Build Model Context Protocol (MCP) servers exposing Snapshot9, 9Vectors, and Measurement13 APIs directly to Claude agents with auth, rate limiting, observability, and audit logging
-- Develop agentic AI systems: The Fixer (compliance audit remediation), Vector_10 (9-vector ontology agent), TheHacker (automated security and vulnerability scanning)
-- Ship native mobile clients: iOS (Swift + SwiftUI) and Android (Kotlin) with OAuth federation against the central identity layer
-- Enforce deal- and company-level RBAC, full audit logging on mutations, field-level PII encryption via Azure Key Vault, and event-driven ingestion pipelines (file upload → AI extraction → analysis → notifications)
-- Collaborate with the CTO and product leadership on architecture, data models, federation strategy, and the QA harness (Playwright + Vitest) that gates releases across the ecosystem
+- Lead technology for The Grey Matter, an executive decision platform that gives frontier AI models what a company knows: every document, question and decision is filed against the patented 9Vectors framework (U.S. Patent No. 9,489,419: 9 vectors, 37 sub-vectors, 571 themes)
+- Created TGM's own model layer, each model with one job: TGM Nano 5.0 (small models that sort documents, tag the 9 Vectors and find evidence), TGM Keel 5.0 (TGM's conversational model, on an open-weights base) and LoLM 5.0 (Local Language Model: a private model per company that learns from its own approved work)
+- Benchmarked TGM Nano 5.0 against frontier models on its core task, placing a business statement in the right one of the 9 Vectors: 93.3% correct on 45 held-out items (September 2026), against 73.3% for the best frontier model in the same run
+- Built TGM Keel 5.0 end to end: QLoRA fine-tuning on an Apache-2.0 open base, a nightly training and evaluation loop scored against Claude on frozen and fresh held-out sets, GGUF quantization and CPU serving with llama.cpp
+- Run the platform in production: 20 applications and 32 agents (September 2026) on a Python/FastAPI backend and a React + TypeScript frontend on Azure Container Apps, with org-scoped multi-tenancy, permission-filtered retrieval and cited sources
+- Ship The Grey Matter where customers work: an MCP connector with OAuth for Claude, a one-template install into a customer's own Azure subscription, connectors (Salesforce, HubSpot, QuickBooks, SharePoint, OneDrive) and native apps (Windows live; Apple and Android on the way)
+- Built an autonomous engineering fleet: coding agents that build and fix the platform against deterministic release gates (The Fleet), plus The Fixer, a cross-repo diagnostic and repair agent
+- Enforce RBAC, audit logging on every mutation, AES-256-GCM envelope encryption and field-level PII encryption (Azure Key Vault) across the platform
+- Joined as AI Engineer (Nov 2025 - Mar 2026) to architect GreyMatter 3.0, the platform backbone, before stepping into the CTO role
 
 ### Shining Image of Texas: AI Engineer (Nov 2021 - Nov 2025)
 - Built AI voice assistants for real-time call handling (Twilio, Whisper, GPT-4, ElevenLabs)
@@ -119,8 +120,8 @@ He has shipped 20+ AI products to production, built 20+ production systems, and 
 2. Voice Agent, Shining Image (24/7 AI phone agent, https://www.osvaldorestrepo.dev/projects/ai-voice-agent)
 3. Stripe-QuickBooks Reconciler (Financial automation, https://www.osvaldorestrepo.dev/projects/stripe-qb-reconcile)
 
-### TheGreyMatter.ai Ecosystem (17+ products)
-4. TheGreyMatter.ai, Central AI Platform / GreyMatter 3.0 backbone (https://thegreymatter.ai)
+### TheGreyMatter.ai Ecosystem (20 applications in production)
+4. TheGreyMatter.ai, executive decision platform built on the 9Vectors framework (https://thegreymatter.ai)
 5. 9Vectors.ai, Strategic Assessment (https://www.osvaldorestrepo.dev/projects/9vectors)
 6. Snapshot9.ai, Business Transformation (https://www.osvaldorestrepo.dev/projects/snapshot9)
 7. Measurement13.ai, Leadership Assessment: 13 core attributes, 360° feedback, 9-Box positioning (https://www.osvaldorestrepo.dev/projects/measurement13)
@@ -153,10 +154,12 @@ He has shipped 20+ AI products to production, built 20+ production systems, and 
 - 9Vectors MCP, Tools for business assessment and vector scoring
 - Measurement13 MCP, Tools for leadership 360 feedback and 9-Box positioning
 
-### TheGreyMatter.ai Agentic AI Systems
-- The Fixer, Compliance audit remediation agent
-- Vector_10, Multi-dimensional 9-vector ontology agent
-- TheHacker, Automated security and vulnerability scanning agent
+### TheGreyMatter.ai Models and Agents
+- TGM Nano 5.0, small models that sort documents, tag the 9 Vectors and find evidence
+- TGM Keel 5.0, conversational model on an open-weights base
+- LoLM 5.0 (Local Language Model), a private model per company
+- The Fleet, autonomous coding agents that build and fix the platform against release gates
+- The Fixer, cross-repo diagnostic and repair agent
 
 ### TheGreyMatter.ai Mobile Clients
 - iOS native app, Swift + SwiftUI with OAuth federation

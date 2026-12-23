@@ -44,15 +44,16 @@ const experience = [
     period: "mar 2026 - presente",
     location: "Orlando, FL (remoto)",
     bullets: [
-      "Diseño GreyMatter 3.0: la columna vertebral de la plataforma (federación OAuth 2.0 + JWT, facturación por niveles, cifrado por sobre AES-256-GCM, orquestación de agentes con Claude) para un ecosistema SaaS de más de 17 apps",
-      "Lidero la entrega de más de 17 apps verticales de IA sobre un stack compartido (React + TypeScript, Azure Functions v4, Cosmos DB, Claude): DueDiligence9, Forecast9, Contracts9, Culture9, OrgDesign9, Pipeline9, SupplyChain9, Board9, SWOTAnalysis9, Operate9, ExitReady9, Integration9, NPS9, DDQ9, Interview9 y más",
-      "Construyo servicios compartidos: autenticación OAuth SSO + JWKS (con SDK cliente en TS), servicio centralizado de archivos con cifrado por sobre y webhooks HMAC, servicio de comunicaciones con plantillas y servicio de conectores externos (Salesforce, HubSpot, QuickBooks)",
-      "Construyo servidores MCP que exponen las APIs de Snapshot9, 9Vectors y Measurement13 a agentes de Claude, con autenticación, rate limiting, observabilidad y registros de auditoría",
-      "Desarrollo sistemas de IA agéntica: The Fixer (remediación de auditorías de cumplimiento), Vector_10 (agente de la ontología de 9 vectores), TheHacker (escaneo automatizado de seguridad)",
-      "Lanzo clientes móviles nativos: iOS (Swift + SwiftUI) y Android (Kotlin) con federación OAuth contra la capa central de identidad",
-      "Aplico RBAC, registro completo de auditoría, cifrado de PII a nivel de campo (Azure Key Vault) y pipelines de ingesta orientados a eventos en todo el ecosistema",
+      "Lidero la tecnología de The Grey Matter, una plataforma de decisiones ejecutivas que les da a los modelos de IA de frontera lo que la empresa sabe: cada documento, pregunta y decisión se archiva según el marco patentado 9Vectors (patente de EE. UU. n.º 9,489,419: 9 vectores, 37 subvectores, 571 temas)",
+      "Creé la capa de modelos propios de TGM, cada uno con una sola tarea: TGM Nano 5.0 (modelos pequeños que clasifican documentos, etiquetan los 9 Vectores y encuentran la evidencia), TGM Keel 5.0 (el modelo conversacional de TGM, sobre una base de pesos abiertos) y LoLM 5.0 (Local Language Model: un modelo privado por empresa que aprende de su propio trabajo aprobado)",
+      "Medí TGM Nano 5.0 contra modelos de frontera en su tarea central, ubicar una afirmación de negocio en el vector correcto de los 9 Vectores: 93.3% de aciertos en 45 casos reservados (septiembre de 2026), frente a 73.3% del mejor modelo de frontera en la misma corrida",
+      "Construí TGM Keel 5.0 de punta a punta: ajuste fino con QLoRA sobre una base abierta con licencia Apache-2.0, un ciclo nocturno de entrenamiento y evaluación comparado con Claude en conjuntos reservados fijos y nuevos, cuantización a GGUF y servicio en CPU con llama.cpp",
+      "Opero la plataforma en producción: 20 aplicaciones y 32 agentes (septiembre de 2026) sobre un backend en Python/FastAPI y un frontend en React + TypeScript en Azure Container Apps, con multi-tenencia por organización, recuperación filtrada por permisos y fuentes citadas",
+      "Llevo The Grey Matter a donde trabajan los clientes: un conector MCP con OAuth para Claude, una instalación de una sola plantilla en la suscripción de Azure del propio cliente, conectores (Salesforce, HubSpot, QuickBooks, SharePoint, OneDrive) y apps nativas (Windows ya disponible; Apple y Android en camino)",
+      "Construí una flota autónoma de ingeniería: agentes de código que construyen y corrigen la plataforma contra compuertas de release deterministas (The Fleet), más The Fixer, un agente de diagnóstico y reparación entre repositorios",
+      "Aplico RBAC, registro de auditoría en cada mutación, cifrado por sobre AES-256-GCM y cifrado de PII a nivel de campo (Azure Key Vault) en toda la plataforma",
     ],
-    skills: ["Python", "FastAPI", "TypeScript", "Node.js", "React", "Azure", "Cosmos DB", "Redis", "Docker", "Claude", "MCP", "Swift", "Kotlin"],
+    skills: ["Python", "FastAPI", "TypeScript", "React", "Azure Container Apps", "Cosmos DB", "Claude", "MCP", "QLoRA", "llama.cpp", "Docker", "Swift", "Kotlin"],
   },
   {
     company: "Shining Image Of Texas, Inc.",
@@ -164,7 +165,7 @@ export default function ResumePageEs() {
           {/* Summary */}
           <section className="mb-10">
             <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              CTO e ingeniero de IA hands-on, con más de 10 años construyendo software en producción y más de 4 enfocado en IA aplicada. Actualmente CTO de TheGreyMatter.ai, donde lidero la tecnología detrás de su ecosistema de IA (más de 17 apps verticales de IA, servicios compartidos de identidad, archivos y comunicaciones, servidores MCP, sistemas agénticos y clientes iOS + Android) sobre un stack unificado de Azure + Cosmos DB + Claude. Construyo LLMs, pipelines RAG, agentes de IA y sistemas de voz que funcionan en producción, no demos. Más de 20 productos de IA entregados en salud, fintech, SaaS y empresas. Candidato a doctor en IA con enfoque en investigación médica. Radicado en Panamá, con clientes en EE. UU., Canadá, Europa y Latinoamérica.
+              CTO e ingeniero de IA hands-on, con más de 10 años construyendo software en producción y más de 4 enfocado en IA aplicada. Actualmente CTO de TheGreyMatter.ai, una plataforma de decisiones ejecutivas construida sobre el marco patentado 9Vectors: lidero la plataforma (20 aplicaciones y 32 agentes en producción) y creé su capa de modelos propios, TGM Nano, TGM Keel y el LoLM (Local Language Model). Construyo LLMs, pipelines RAG, agentes de IA y sistemas de voz que funcionan en producción, no demos. Más de 20 productos de IA entregados en salud, fintech, SaaS y empresas. Candidato a doctor en IA con enfoque en investigación médica. Radicado en Panamá, con clientes en EE. UU., Canadá, Europa y Latinoamérica.
             </p>
           </section>
 

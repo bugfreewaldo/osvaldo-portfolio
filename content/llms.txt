@@ -48,13 +48,15 @@
 - Global (remote-first, timezone-flexible)
 
 ## Current Work at TheGreyMatter.ai
-Architecting the platform backbone for a multi-product AI SaaS ecosystem:
-- GreyMatter 3.0: core platform (OAuth 2.0 + JWT federation, tiered billing, envelope encryption, Claude-powered conversation & agent orchestration)
-- 17+ vertical AI apps on a shared stack (React + TypeScript, Azure Functions v4, Cosmos DB, Claude API): DueDiligence9, Forecast9, Contracts9, Culture9, OrgDesign9, Pipeline9, SupplyChain9, Board9, SWOTAnalysis9, Operate9, ExitReady9, Integration9, NPS9, DDQ9, Interview9, 9Vectors, Snapshot9, Measurement13, and more
-- Shared services layer: OAuth SSO auth service + TS client SDK, centralized file service with envelope encryption and HMAC webhooks, templated communications service, external connector service (Salesforce, HubSpot, QuickBooks)
-- MCP servers exposing Snapshot9, 9Vectors, and Measurement13 APIs to Claude agents (auth, rate limiting, observability, audit logging)
-- Agentic AI systems: The Fixer (compliance audit remediation), Vector_10 (9-vector ontology agent), TheHacker (automated security scanning)
-- Native mobile clients: iOS (Swift + SwiftUI) and Android (Kotlin) with OAuth federation against the central identity layer
+CTO of The Grey Matter, an executive decision platform built on the patented 9Vectors framework:
+- Lead technology for The Grey Matter, an executive decision platform that gives frontier AI models what a company knows: every document, question and decision is filed against the patented 9Vectors framework (U.S. Patent No. 9,489,419: 9 vectors, 37 sub-vectors, 571 themes)
+- Created TGM's own model layer, each model with one job: TGM Nano 5.0 (small models that sort documents, tag the 9 Vectors and find evidence), TGM Keel 5.0 (TGM's conversational model, on an open-weights base) and LoLM 5.0 (Local Language Model: a private model per company that learns from its own approved work)
+- Benchmarked TGM Nano 5.0 against frontier models on its core task, placing a business statement in the right one of the 9 Vectors: 93.3% correct on 45 held-out items (September 2026), against 73.3% for the best frontier model in the same run
+- Built TGM Keel 5.0 end to end: QLoRA fine-tuning on an Apache-2.0 open base, a nightly training and evaluation loop scored against Claude on frozen and fresh held-out sets, GGUF quantization and CPU serving with llama.cpp
+- Run the platform in production: 20 applications and 32 agents (September 2026) on a Python/FastAPI backend and a React + TypeScript frontend on Azure Container Apps, with org-scoped multi-tenancy, permission-filtered retrieval and cited sources
+- Ship The Grey Matter where customers work: an MCP connector with OAuth for Claude, a one-template install into a customer's own Azure subscription, connectors (Salesforce, HubSpot, QuickBooks, SharePoint, OneDrive) and native apps (Windows live; Apple and Android on the way)
+- Built an autonomous engineering fleet: coding agents that build and fix the platform against deterministic release gates (The Fleet), plus The Fixer, a cross-repo diagnostic and repair agent
+- Enforce RBAC, audit logging on every mutation, AES-256-GCM envelope encryption and field-level PII encryption (Azure Key Vault) across the platform
 
 ## Featured Projects
 
@@ -68,8 +70,8 @@ URL: https://www.osvaldorestrepo.dev/projects/mila-neonatal-llm
 Impact: 62% fewer missed calls, 68% full AI containment, $2-3K/month saved
 URL: https://www.osvaldorestrepo.dev/projects/ai-voice-agent
 
-### TheGreyMatter.ai Ecosystem (17+ products)
-AI-powered enterprise platform: Board9, Contracts9, DDQ9, OrgDesign9, Pipeline9, SWOTAnalysis9, Operate9, ExitReady9, Integration9, Forecast9, DueDiligence9, Culture9, SupplyChain9, NPS9, Interview9, BenchmarkedOutcomes, and more, all federated through the GreyMatter 3.0 backbone
+### TheGreyMatter.ai
+Executive decision platform built on the patented 9Vectors framework (U.S. Patent No. 9,489,419), with 20 applications and 32 agents in production (September 2026) and its own models: TGM Nano 5.0, TGM Keel 5.0 and the LoLM (Local Language Model)
 URL: https://www.osvaldorestrepo.dev/projects
 
 ### BudgetCopilot
