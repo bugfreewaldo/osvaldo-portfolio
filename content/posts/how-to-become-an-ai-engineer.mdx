@@ -1,0 +1,127 @@
+---
+title: "How to Become an AI Engineer in 2027: A Roadmap Without the Hype"
+description: "AI engineer has been the fastest-growing job title in the US on LinkedIn's list, and most advice on how to become one is a list of courses. This is the roadmap I would follow today: what the job really is, the six skills in the order I would learn them, a six-month plan built around three projects, what a hiring manager looks for in a portfolio, and whether you need a degree."
+date: 2026-12-04
+published: true
+category: "Career"
+tags: ["Career", "AI Engineering", "Learning", "Hiring", "Latin America"]
+author: "Osvaldo Restrepo"
+tldr: "An AI engineer builds products on top of language models. It is a software engineering job first: most of the work is the system around the model, not the model. Learn in this order: solid programming in Python or TypeScript, calling model APIs with structured outputs and tool use, retrieval over your own data, evaluation, running it in production (cost, latency, logging, security), and explaining trade-offs to people who are not engineers. You do not need a PhD or to train models from scratch. You do need three finished projects that show judgment: one retrieval system with an eval set, one agent with limits and a handoff, and one thing a real person uses. Evaluation is the skill that separates candidates, and it is the one most roadmaps skip."
+faqs:
+  - question: "What does an AI engineer do?"
+    answer: "An AI engineer builds software products that use language models and other AI models. The daily work is connecting models to data and tools, writing and testing prompts, building retrieval, measuring quality with evaluation sets, and keeping cost, speed, and security under control in production. It is closer to software engineering than to research."
+  - question: "Do I need a degree or a PhD to become an AI engineer?"
+    answer: "No. A degree helps with fundamentals and with visas and some employers, but most AI engineering roles hire on demonstrated ability to ship working systems. A PhD matters for research roles that create new models. For building products with existing models, finished projects and sound engineering judgment matter more."
+  - question: "How long does it take to become an AI engineer?"
+    answer: "A working software developer can become productive in about six months of focused practice, because the hardest part, building reliable software, is already in place. Someone starting from zero should plan for a year and a half or more, with most of that time spent learning to program well."
+  - question: "What is the difference between an AI engineer and a machine learning engineer?"
+    answer: "A machine learning engineer usually trains and deploys models: data pipelines, training, tuning, serving. An AI engineer usually builds applications on top of models that already exist, through an API. The titles overlap and companies use them loosely, so read the job description, not the title."
+relatedPosts: ["hiring-an-ai-engineer-what-to-test", "eval-set-is-the-spec", "working-from-panama-building-global"]
+---
+
+When LinkedIn published its Jobs on the Rise list in January 2026, AI engineer was the fastest-growing role in the United States. [The coverage](https://www.dice.com/career-advice/ai-related-jobs-top-linkedins-fastest-growing-roles-list-for-2026) listed the most common skills for the title: LangChain, retrieval-augmented generation, and PyTorch.
+
+It is now the career question I hear most: how do I become one? It comes from students in Panama, from backend developers who want to move over, and from people in other careers entirely.
+
+I am on the other side of that question now. As CTO of TheGreyMatter.ai I interview people for this role, and before that I made the move myself, from full-stack work into AI. So this is the roadmap I would follow if I were starting today. It is shorter than most, because I have left out the parts that do not get people hired.
+
+## First, What the Job Actually Is
+
+An AI engineer builds products on top of language models. That is different from the two jobs people confuse it with.
+
+| Role | Main work | You spend your day on |
+|---|---|---|
+| **Data scientist** | Finding answers in data | Analysis, statistics, experiments |
+| **ML engineer** | Training and serving models | Data pipelines, training, tuning |
+| **AI engineer** | Building products with existing models | Prompts, retrieval, tools, evaluation, production |
+
+The titles overlap, and companies use them loosely. But the pattern holds: an AI engineer rarely trains a model. The model arrives through an API. The job is everything around it.
+
+That is the first thing to understand, because it changes what you should study. **It is a software engineering job first.** In the systems I run, the model call is a few lines. The retrieval, the permissions, the validation, the retries, the logging, the tests, and the interface are everything else. People who can only write prompts get stuck quickly. People who can build software and also understand models are the ones who get hired.
+
+## The Six Skills, in the Order I Would Learn Them
+
+### 1. Programming, properly
+
+Python or TypeScript, and ideally both over time. Not syntax: the ability to build a small service with an API, a database, tests, and version control, and to read other people's code. If you are not there yet, this is where most of your time should go. Nothing later works without it.
+
+### 2. Working with model APIs
+
+Call a model from code. Learn what a system prompt is, how tokens and context windows work, how to get **structured output** that your code can rely on, and how **tool use** lets a model ask your code to do something. These are the building blocks of every product. I wrote about why output format deserves to be treated as [a contract](/blog/structured-outputs-are-a-contract), and about the mechanics of tools in [what an AI agent actually is](/blog/what-is-an-ai-agent-plain-language).
+
+### 3. Retrieval
+
+Models do not know your company's documents. Retrieval is how you give them the right information at the right moment: chunking documents, searching them, and passing the best passages to the model. This is what people mean by RAG. Build one over documents you care about, and you will learn why it is harder than the tutorials suggest. My guide to [production RAG systems](/blog/building-production-rag-systems) covers the parts that break.
+
+### 4. Evaluation
+
+This is the skill that separates candidates, and the one most roadmaps skip.
+
+Anyone can make a demo work on three examples. The job is knowing whether it works on three hundred, and whether it still works after you change the prompt. That means writing an evaluation set: real inputs with known good outputs, and a way to score the system against them automatically. I treat [the eval set as the spec](/blog/eval-set-is-the-spec), and when I interview, the first thing I look for is whether a candidate defined success before building.
+
+### 5. Production
+
+Cost per request. Latency. Logging every model call so you can debug it. Handling failures and timeouts. Protecting user data. Preventing a user from talking the model into doing something it should not. None of this is glamorous, and all of it is what an employer is paying for.
+
+### 6. Explaining trade-offs
+
+You will often be the only person in the room who understands what the model can and cannot do. Being able to say "this will be right about nine times in ten, and here is what we do about the tenth" in plain language is a core part of the job, not a soft extra.
+
+<Callout type="tip" title="What I would skip at the start">
+Training a neural network from scratch, the mathematics of transformers, and collecting certificates. They are interesting, and some are worth doing later. None of them is what stops people from getting hired. Not being able to ship a working system is.
+</Callout>
+
+## A Six-Month Plan Built Around Three Projects
+
+Courses teach you to recognize ideas. Projects teach you to use them. If you already program, this is the plan I would follow.
+
+**Months 1 and 2: a retrieval system with an eval set.** Pick a set of documents you know well: your university's regulations, the manuals of a product you use, the laws of a field you worked in. Build a system that answers questions about them with citations. Then write fifty test questions with correct answers and measure how often your system gets them right. Change something, measure again. Publish the numbers, including the bad ones.
+
+**Months 3 and 4: an agent with limits.** Build something that takes several steps and acts on a real system: books a slot in a calendar, files and labels incoming email, reconciles two spreadsheets. Give it a step limit, a list of things it may not do, and a clear point where it hands over to a person. Write down the failures you found and how you fixed them.
+
+**Months 5 and 6: something a real person uses.** A tool for a family business, a clinic, a teacher, a local organization. One real user will teach you more than any course: they will type things you did not expect, ignore your instructions, and tell you what they actually needed. Deploy it, watch the logs, and fix what breaks.
+
+If you are starting from zero, put a year of programming in front of this plan. There is no shortcut around that part, and the people who try to skip it are the ones who stall.
+
+## What a Hiring Manager Looks for in a Portfolio
+
+Most portfolios I see show the same thing: a chatbot over PDFs, built from a tutorial, with a screenshot.
+
+The ones that stand out show judgment. Specifically:
+
+- **A number.** "Answers 43 of 50 test questions correctly, up from 31 before I changed the chunking." That one line tells me the candidate measures.
+- **A failure.** What went wrong and what you did about it. People who only show successes have usually not run their system long enough.
+- **A decision.** Why this model and not a cheaper one. Why you did not use an agent where a simple pipeline was enough.
+- **A user.** Evidence that someone other than you used it.
+
+I described what I test in interviews in [hiring an AI engineer: stop testing trivia, test judgment](/blog/hiring-an-ai-engineer-what-to-test). Read it from the candidate's side. It is the answer key.
+
+## Do You Need a Degree?
+
+No, with two honest caveats.
+
+I am finishing a PhD in artificial intelligence, so I am not against degrees. Mine has made me better at reading research, designing experiments, and being careful with claims. But the PhD is not what lets me ship products, and most of the best builders I work with do not have one.
+
+The caveats: a degree still matters for some employers and for work visas, and research roles that create new models do require graduate training. If your goal is to build products with existing models, finished work counts for more.
+
+## If You Are Starting From Latin America
+
+I have worked from Panama for teams in the United States for ten years, so a few things specific to our region.
+
+**English is part of the technical stack.** The documentation, the research, and most of the well-paid roles are in English. You do not need to sound native. You need to read fast and write clearly.
+
+**The time zone is an asset.** We share working hours with North America. That is a real advantage over other remote regions, and employers know it.
+
+**Spanish is an advantage too.** Most AI products are built in English first and work worse in Spanish. Someone who can test and fix that is solving a problem few people can. I wrote about it in [Spanish-first AI products](/blog/spanish-first-ai-products).
+
+**You can start local.** There are businesses in every city in the region that need exactly the third project in the plan above. Panama's own national AI strategy puts talent first for a reason: there are not enough people who can build.
+
+## The Throughline
+
+Become a good software engineer, then learn to build with models, then learn to measure what you built. Show three finished projects with numbers. That is the whole roadmap.
+
+The field changes every few months, and the tools I named here will be replaced. The order will not change: build, measure, ship, explain. People who can do those four things will be needed for a long time.
+
+---
+
+*If you are hiring your first AI engineer and want help defining the role or the interview, or you are an engineer in the region who wants a second opinion on a portfolio, [reach out](/contact).*

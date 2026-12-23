@@ -1,0 +1,138 @@
+---
+title: "Will AI Replace Programmers? What the 2026 Data Shows"
+description: "The question I get most from students, parents and junior developers is whether AI will replace programmers. The honest answer has two halves: the profession is projected to grow, and getting the first job has become much harder. Here is what the 2026 labor data says, what AI does and does not do well in real codebases, and what I would do about it at each stage of a career."
+date: 2026-12-15
+published: true
+category: "Career"
+tags: ["Career", "AI", "Software Engineering", "Hiring", "Junior Developers"]
+author: "Osvaldo Restrepo"
+tldr: "No, not as a profession, but the work is changing and the entry point is narrowing. The US Bureau of Labor Statistics projects software developer jobs to grow 10% from 2025 to 2035, while computer programmer jobs, the role closest to turning a written spec into code, are projected to fall 7%. The pain is at the start of the career: entry-level roles were 4.5% of software postings in early 2026, the lowest of any sector, and research from Stanford finds employment of 22 to 25 year olds in AI-exposed jobs about 19% below where it would otherwise be, mostly through fewer hires, not layoffs. AI writes a large share of routine code and still needs someone who can tell when it is wrong. The skills that hold their value are specifying, reviewing, testing and owning the result. The figures here are for the United States; the direction applies more widely."
+faqs:
+  - question: "Will AI replace programmers?"
+    answer: "Not as a profession. The US Bureau of Labor Statistics projects software developer employment to grow 10% from 2025 to 2035. What is shrinking is the narrow job of turning a written specification into code: computer programmer jobs are projected to fall 7% over the same period. The work is shifting from typing code to deciding what to build, reviewing what AI produces, and owning the result."
+  - question: "Is it still worth learning to code in 2027?"
+    answer: "Yes, but the goal has changed. Learning to code is now less about producing syntax and more about being able to read code, find what is wrong with it, test it, and design systems. Those skills are what let a person supervise AI tools, and they cannot be learned without writing code yourself first."
+  - question: "Why is it so hard to get a junior developer job?"
+    answer: "Companies are hiring fewer beginners. Entry-level roles were 4.5% of software development postings in the first quarter of 2026, the lowest share of any sector, while senior roles were 69.3%. Researchers at Stanford found the decline for workers aged 22 to 25 comes mainly from reduced hiring, not layoffs. AI now handles many of the routine tasks juniors used to learn on, and the hiring slowdown that began in 2022 also plays a part."
+  - question: "Which programming jobs are safest from AI?"
+    answer: "Roles built on judgment and responsibility: system design, security, reviewing and testing, integrating systems, and working directly with the people who have the problem. Roles that consist mostly of converting a clear specification into code are the most exposed."
+relatedPosts: ["junior-to-senior-engineer-growth", "reading-code-you-wont-write", "how-to-become-an-ai-engineer"]
+---
+
+Picture a parent whose daughter is about to choose a university degree. She likes computers. Does studying software still make sense, or will AI have taken those jobs by the time she graduates?
+
+That is the question I hear most about this profession, from parents, from students, and from junior developers who cannot get a first interview. It also comes from the other direction: founders asking whether they still need to hire engineers at all.
+
+I lead an engineering team and I use AI coding tools every working day, so I have opinions. But opinions on this topic are cheap. Let me start with the data and give you mine afterwards.
+
+<Callout type="info" title="About the numbers">
+Almost all of the reliable data on this question comes from the United States. I am using it because it is the best available, and because many developers in Latin America work for US companies. I do not have equivalent figures for our region, so I will not pretend to.
+</Callout>
+
+## The Short Answer
+
+No, AI is not replacing programmers as a profession. Two things are true at once:
+
+1. **The profession is projected to grow.**
+2. **Getting into it has become much harder.**
+
+Most arguments online happen because people quote one half and ignore the other.
+
+## What the Projections Say
+
+The US Bureau of Labor Statistics publishes ten-year employment projections. The figures below are from its 2025 to 2035 cycle, as compiled in [a detailed review by Extern](https://www.extern.com/post/will-ai-replace-software-engineers-guide) published in November 2026.
+
+| Occupation | Projected change, 2025 to 2035 |
+|---|---|
+| Software developers | +10% |
+| Computer programmers | -7% |
+| Average for all occupations | about +3.5% |
+
+Software developer jobs are projected to rise from about 1.72 million to about 1.89 million. That is roughly three times the average growth for all occupations.
+
+The second row is the interesting one. In the Bureau's classification, a **computer programmer** mostly turns a design someone else wrote into working code. A **software developer** decides what to build, designs it, and is responsible for it working. The first is shrinking, and the Bureau names AI as a reason. The second is growing.
+
+That one distinction explains most of what is happening. AI is very good at converting a clear specification into code. It is much weaker at knowing what the specification should be, noticing that it is wrong, and being accountable when the system fails at three in the morning.
+
+## The Real Problem Is the First Rung
+
+Here is the half of the story that the optimists skip.
+
+According to Indeed's Hiring Lab, cited in the same review, software development had the lowest share of entry-level postings of any sector in the first quarter of 2026:
+
+| Share of software development postings, Q1 2026 | |
+|---|---|
+| Senior roles | 69.3% |
+| Entry-level roles | 4.5% |
+
+Researchers at Stanford, working with payroll data, found that employment of 22 to 25 year olds in AI-exposed occupations is about 19% below where it would be if it had kept pace with less exposed peers. Software developers are one of their case studies. They are careful to call it a pattern, not proof of cause. They also found that the change is happening **through hiring, not firing**: companies are not laying off their junior engineers so much as hiring fewer new ones.
+
+AI is not the only reason. Software job postings peaked in early 2022, before ChatGPT existed, and part of the decline is the correction after the hiring boom of the pandemic years. But the direction is clear. The routine tasks that used to be given to beginners (small fixes, simple tests, boilerplate) are the tasks AI now does in seconds.
+
+This worries me more than anything else in the data. Those tasks were not glamorous, but they were how people learned a codebase without breaking anything important. Every senior engineer was once a junior that somebody took a chance on. An industry that stops hiring beginners is spending down its own future.
+
+## What AI Actually Does in a Codebase
+
+From daily use, here is my honest list.
+
+**It does well:**
+- Writing code from a clear, specific description
+- Explaining unfamiliar code
+- Writing tests for existing behavior
+- Mechanical changes across many files
+- First drafts of almost anything
+
+**It does poorly without supervision:**
+- Deciding what should be built
+- Noticing that the request itself is wrong
+- Respecting constraints nobody wrote down
+- Knowing when it does not know
+- Being responsible for the outcome
+
+The surveys match my experience. In Stack Overflow's 2025 developer survey, 84% of developers said they use or plan to use AI tools. In the same survey, 66% named "almost right" answers as their top frustration, and 46% said they do not trust the accuracy of the output.
+
+"Almost right" is the important phrase. Code that is obviously broken gets fixed. Code that looks correct and is subtly wrong gets shipped. Catching it requires someone who could have written it themselves. That is why I say the tools raise the value of experience instead of replacing it.
+
+<Callout type="warning" title="Be careful with productivity claims">
+You will see confident numbers in both directions. One widely shared 2025 study found experienced developers were 19% slower with AI on their own projects while believing they were faster, and the group that ran it now marks that result as out of date. Companies report large shares of their new code being AI-generated and then reviewed by engineers. Both can be true. How much code a tool writes says little about how much faster a product ships.
+</Callout>
+
+## How My Own Work Has Changed
+
+A few years ago, most of my day was writing code. Today most of it is deciding what to build, writing precise instructions, reading what comes back, and testing it.
+
+I type less and read far more. The skill I lean on hardest is one I wrote about in [reading code you will not write](/blog/reading-code-you-wont-write): judging quickly whether a change is correct, safe and consistent with the rest of the system. I keep changes small for the same reason, because [small commits can be reviewed properly](/blog/small-commits-deep-reviews) and large ones cannot.
+
+The tools let a small team ship more than it could before. They have not removed the need for the engineers on it. What has changed is who I look for: people who can take a vague problem, turn it into something precise, and tell me when the machine is wrong.
+
+## What I Would Do at Each Stage
+
+### If you are choosing what to study
+
+Software is still a good choice if you like solving problems. Study it for the thinking: how systems work, how data is organized, how to break a large problem into small ones. Those fundamentals are exactly what lets you supervise AI. Go in knowing that the first job takes more proof than it used to.
+
+### If you are learning now
+
+Write code yourself before you let a tool write it for you. You cannot review what you could not have written. I teach children to program, and the rule I use there applies to adults: [debug before you prompt](/blog/teaching-kids-to-debug-before-prompting). Use AI to explain and to check, not to skip the part where you struggle. The struggle is the learning.
+
+### If you are looking for your first job
+
+Show evidence, not a list of skills. Build something a real person uses, and write down what went wrong and how you found it. Being able to say "here is where the model was wrong and how I caught it" is worth more than any certificate. Look beyond the largest companies: small and mid-size firms, and local businesses, hire beginners more than the big names do. If the AI side interests you, I laid out [a roadmap for becoming an AI engineer](/blog/how-to-become-an-ai-engineer).
+
+### If you are already experienced
+
+Your judgment has become more valuable, and your typing speed less. Invest in the parts of the job that are hardest to specify: design, security, understanding the business, and communication. And hire a junior. Somebody did it for you.
+
+### If you run a company
+
+AI makes good engineers more productive. It does not remove the need for someone who understands what was built and is accountable for it. A product written entirely by tools that nobody on your team can read is a liability you have not discovered yet.
+
+## The Throughline
+
+The job called "programmer" is shrinking. The job of building software that works is growing. The hard part is the gap between them, and right now beginners are the ones being asked to jump it.
+
+So my answer to that parent is yes: if she likes it, she should study it. She should write a great deal of code by hand, learn to read other people's, and build something real before she graduates. The tools will keep changing. Someone will still need to know whether what they produced is right.
+
+---
+
+*If you are building an engineering team and working out what to hire for now, or you are early in your career in Latin America and want a second opinion on your direction, [get in touch](/contact).*

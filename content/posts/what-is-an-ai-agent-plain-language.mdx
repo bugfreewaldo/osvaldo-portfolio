@@ -1,0 +1,143 @@
+---
+title: "What Is an AI Agent? A Plain-Language Explanation From Someone Who Ships Them"
+description: "An AI agent is a language model working in a loop: it decides on a step, uses a tool, looks at the result, and repeats until the job is done or a limit stops it. This guide explains the difference between a chatbot, an assistant, and an agent, the four parts every agent has, what agents are good and bad at today, and three questions that tell you whether your business needs one."
+date: 2026-12-01
+published: true
+category: "AI Engineering"
+tags: ["AI Agents", "AI Engineering", "LLMs", "AI for Business", "Explainers"]
+author: "Osvaldo Restrepo"
+tldr: "An AI agent is a language model that works in a loop instead of answering once: it picks a step, uses a tool (search, a database, a calendar, an API), reads the result, and decides what to do next, until the task is finished or a limit stops it. A chatbot talks. An assistant talks and looks things up. An agent acts. Every agent has four parts: a model, tools, a loop, and limits. Agents do well on tasks with a clear finish line, tools that return facts, and mistakes that can be undone. They do badly when success is vague, when actions are irreversible, or when nobody is measuring the outcome. Before building one, check three things: can you describe 'done' in one sentence, can a wrong action be reversed, and do you know what the task costs today."
+faqs:
+  - question: "What is an AI agent in simple terms?"
+    answer: "An AI agent is a language model that can take actions, not just write text. You give it a goal and a set of tools, such as search, a database, or a calendar. It chooses a step, uses a tool, reads what came back, and repeats until the goal is met or a limit stops it."
+  - question: "What is the difference between a chatbot and an AI agent?"
+    answer: "A chatbot answers a message with text and stops. An agent works toward a goal across several steps and can act on other systems: look up an order, book an appointment, update a record, send a message. The difference is the loop and the tools, not the model. The same model can power both."
+  - question: "Are AI agents safe to use in a business?"
+    answer: "They are as safe as the limits you put around them. A well-built agent has a short list of permitted tools, a cap on steps and spending, a human approval step for anything that cannot be undone, and a log of every action. An agent with broad access and no limits is not safe, however good the model is."
+  - question: "Do I need an AI agent or just a chatbot?"
+    answer: "If the job is answering questions from known information, you need retrieval and a chatbot, which is cheaper and easier to control. You need an agent when the job requires several steps that depend on each other and actions in other systems, and when you can clearly say what a finished task looks like."
+relatedPosts: ["your-agent-needs-a-job-description", "boring-magic-tool-use-loops", "first-ai-feature-should-be-read-only"]
+---
+
+"What is an AI agent?" is the question I have been asked most this year. Clients ask it in the first meeting. Friends who do not work in tech ask it at dinner. A cousin asked me whether the "agent" his bank advertised was a person.
+
+It is a fair question, because the word is being used for almost everything. A chat window on a website is called an agent. So is a tool that writes code for an hour by itself. Those are very different things, and if you are deciding whether to pay for one, the difference matters.
+
+I build these systems for a living. At TheGreyMatter.ai we run agents that audit compliance, scan our own code for security problems, and answer questions over company data. Before that I built a phone agent for a service business that takes inbound calls and books jobs. So here is the explanation I give when someone asks, without the marketing.
+
+## The One-Sentence Version
+
+**An AI agent is a language model working in a loop: it decides on a step, uses a tool, looks at the result, and repeats until the job is done or something stops it.**
+
+That is the whole idea. The rest is detail.
+
+A normal chat exchange is one turn. You ask, the model writes an answer, and it stops. An agent does not stop after one answer. It gets a goal, and it keeps choosing the next step until it reaches the goal.
+
+```
+   goal
+    │
+    ▼
+┌─────────┐     ┌──────────┐     ┌──────────────┐
+│ decide  │ ──▶ │ use tool │ ──▶ │ read result  │
+│ a step  │     │          │     │              │
+└─────────┘     └──────────┘     └──────┬───────┘
+    ▲                                   │
+    └───────────── not done ────────────┘
+                                        │ done, or a limit was hit
+                                        ▼
+                                     answer
+```
+
+## Chatbot, Assistant, Agent
+
+These three words get mixed up, so here is how I separate them.
+
+| | What it does | Example |
+|---|---|---|
+| **Chatbot** | Answers with text from what it already knows | "What are your opening hours?" |
+| **Assistant** | Answers, and can look things up first | "What did we decide in last week's meeting?" |
+| **Agent** | Takes several steps and acts on other systems | "Reschedule Thursday's appointment and tell the customer" |
+
+A chatbot talks. An assistant talks and reads. An agent acts.
+
+The important thing to notice is that the model can be exactly the same in all three. What changes is what you connect it to and whether you let it keep going. That is why "which model does it use?" is a less useful question than "what is it allowed to do?"
+
+## The Four Parts of Every Agent
+
+Every agent I have built or reviewed has the same four parts.
+
+**1. A model.** The language model that reads the situation and chooses the next step. It is the part that gets the attention and, in my experience, the part that causes the fewest problems.
+
+**2. Tools.** The things the agent can do besides write text: search documents, query a database, read a calendar, call an API, send a message. Each tool is a function with a name, a description, and inputs. The model does not run the tool. It asks for it, your code runs it, and the result goes back to the model. I explained that mechanism step by step in [the boring magic of tool-use loops](/blog/boring-magic-tool-use-loops).
+
+**3. A loop.** The code that keeps the cycle going: send the situation to the model, run the tool it asked for, send back the result, repeat.
+
+**4. Limits.** A maximum number of steps. A spending cap. A list of what the agent may never do. A rule for when it must hand over to a person. This is the part that people leave for later, and it is the part that decides whether the agent can be trusted.
+
+Some agents also have **memory**, meaning notes they keep between sessions. It is useful, but it is optional. The four parts above are not.
+
+<Callout type="info" title="The tools are the product">
+When an agent does something wrong, the cause is usually not the model. It is a tool with a vague description, a tool that returns too much data, or a missing limit. If you are evaluating an agent product, ask to see the list of tools and the list of limits. That tells you more than the name of the model.
+</Callout>
+
+## A Real Example, Step by Step
+
+Here is roughly what happens when the phone agent I built gets a call. The customer says they want to move their Thursday appointment to next week.
+
+1. **Decide:** the agent needs to know who is calling. It asks for the phone number on the booking.
+2. **Tool:** it looks up the customer in the booking system and gets back one appointment on Thursday at 10:00.
+3. **Decide:** it needs open times next week.
+4. **Tool:** it asks the calendar for available slots and gets back three.
+5. **Decide:** it offers the three options and waits for the customer to choose.
+6. **Tool:** it moves the appointment to the chosen slot.
+7. **Tool:** it sends a confirmation text.
+8. **Done:** it confirms on the call and ends.
+
+No single step is impressive. Each one is a small decision followed by a small action. What makes it an agent is that nobody wrote those eight steps as a script. The agent chose them, and if the customer had said something different at step five, it would have chosen differently.
+
+There is also a ninth path that matters more than the other eight: if the customer is upset, asks for something outside the rules, or the agent fails to understand twice, it transfers the call to a person. That handoff is a feature, not a failure. I wrote about designing it in [your agent needs a job description](/blog/your-agent-needs-a-job-description).
+
+## What Agents Are Good At Today
+
+Agents work well when three things are true:
+
+- **The finish line is clear.** "The appointment is moved and the customer is notified" is clear. "Improve customer satisfaction" is not.
+- **The tools return facts.** A calendar says a slot is open or it is not. The agent is not guessing, it is reading.
+- **Mistakes can be undone.** A wrong draft can be discarded. A wrong booking can be moved again.
+
+Good fits I have seen in production: answering and routing inbound requests, collecting information from several systems into one report, first-pass review of documents against a checklist, keeping records in sync between two systems, and writing and testing code inside a repository with a test suite.
+
+## What They Are Still Bad At
+
+- **Vague goals.** If you cannot say what done looks like, the agent cannot either. It will keep going, or stop early, and both look like work.
+- **Irreversible actions.** Sending money, deleting data, emailing a thousand customers. An agent can prepare these. A person should approve them.
+- **Long tasks without checkpoints.** Small errors add up. An agent that is right 95% of the time on each step is right about 60% of the time after ten steps. Shorter tasks with checks in between do much better.
+- **Knowing when they are wrong.** A model that has made a mistake usually sounds exactly as confident as one that has not. The checks have to come from outside the model.
+
+That last point is why I am cautious about the forecasts. Gartner projected in 2025 that 40% of enterprise applications would include task-specific agents by the end of 2026, up from under 5%. Whatever the real number turns out to be, "includes an agent" and "the agent does the job reliably" are different claims. Most of the stalled projects I get called into have the first and not the second, for the reasons I described in [why AI pilots stall](/blog/why-ai-pilots-stall).
+
+## Three Questions Before You Build or Buy One
+
+When a client tells me they want an agent, I ask three questions before we talk about technology.
+
+**1. Can you describe "done" in one sentence?** If the answer takes a paragraph and includes the word "better," we are not ready. We need a task with a finish line.
+
+**2. Can a wrong action be undone?** If yes, the agent can act alone. If no, the agent prepares and a person approves. This one answer decides most of the design.
+
+**3. What does the task cost today?** Minutes per task, tasks per week, cost of an error. Without that number you cannot tell whether the agent is worth it, and you cannot tell later whether it is working. The right measure is [cost per successful task](/blog/cost-per-successful-task), not cost per call.
+
+If the honest answers are "not really," "no," and "we don't know," the right first project is usually not an agent. It is something that reads and suggests without acting. I made that case in [your first AI feature should be read-only](/blog/first-ai-feature-should-be-read-only), and I still start most clients there.
+
+<Callout type="tip" title="A quick test">
+Ask whether a new employee could do the task on their second day with a one-page instruction sheet and access to the same systems. If yes, an agent probably can too. If the task depends on judgment that takes months to learn, the agent will need a person in the loop for a long time.
+</Callout>
+
+## The Short Version
+
+An agent is not a smarter chatbot. It is a model that has been given tools and permission to keep going. The model decides, the tools act, the loop repeats, and the limits keep it safe.
+
+If you remember one thing: when someone offers you an AI agent, do not ask which model it uses. Ask what it can do, what it cannot do, what happens when it is unsure, and how you will know whether it worked.
+
+---
+
+*If you are trying to decide whether an agent is the right tool for a process in your business, or you have one that works in the demo and not in production, [reach out](/contact). I am taking on a few consulting and full-time conversations right now.*

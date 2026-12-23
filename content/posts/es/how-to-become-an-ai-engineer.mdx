@@ -1,0 +1,128 @@
+---
+title: "Cómo Ser Ingeniero de IA en 2027: Una Ruta Sin Humo"
+description: "Ingeniero de IA ha sido el puesto de mayor crecimiento en Estados Unidos según la lista de LinkedIn, y casi todos los consejos sobre cómo llegar ahí son una lista de cursos. Esta es la ruta que yo seguiría hoy: qué es realmente el trabajo, las seis habilidades en el orden en que las aprendería, un plan de seis meses basado en tres proyectos, qué busca quien contrata en un portafolio y si necesitas un título."
+date: 2026-12-04
+published: true
+category: "Carrera"
+tags: ["Carrera", "Ingeniería de IA", "Aprendizaje", "Contratación", "Latinoamérica"]
+author: "Osvaldo Restrepo"
+translationOf: "how-to-become-an-ai-engineer"
+tldr: "Un ingeniero de IA construye productos sobre modelos de lenguaje. Es primero un trabajo de ingeniería de software: la mayor parte del trabajo es el sistema alrededor del modelo, no el modelo. Aprende en este orden: programación sólida en Python o TypeScript, uso de las API de los modelos con salidas estructuradas y uso de herramientas, recuperación de información sobre tus propios datos, evaluación, operación en producción (costo, latencia, registros, seguridad) y explicar las decisiones a personas que no son ingenieras. No necesitas un doctorado ni entrenar modelos desde cero. Sí necesitas tres proyectos terminados que muestren criterio: un sistema de recuperación con un conjunto de evaluación, un agente con límites y traspaso a una persona, y algo que use una persona real. La evaluación es la habilidad que separa a los candidatos, y es la que casi todas las rutas se saltan."
+faqs:
+  - question: "¿Qué hace un ingeniero de IA?"
+    answer: "Un ingeniero de IA construye productos de software que usan modelos de lenguaje y otros modelos de IA. El trabajo diario consiste en conectar los modelos con datos y herramientas, escribir y probar prompts, construir la recuperación de información, medir la calidad con conjuntos de evaluación y mantener bajo control el costo, la velocidad y la seguridad en producción. Se parece más a la ingeniería de software que a la investigación."
+  - question: "¿Necesito un título o un doctorado para ser ingeniero de IA?"
+    answer: "No. Un título ayuda con los fundamentos, con las visas y con algunos empleadores, pero la mayoría de los puestos de ingeniería de IA contratan por la capacidad demostrada de entregar sistemas que funcionan. Un doctorado importa para puestos de investigación que crean modelos nuevos. Para construir productos con modelos existentes, pesan más los proyectos terminados y el buen criterio de ingeniería."
+  - question: "¿Cuánto tiempo toma convertirse en ingeniero de IA?"
+    answer: "Un desarrollador de software con experiencia puede ser productivo en unos seis meses de práctica enfocada, porque la parte más difícil, construir software confiable, ya la tiene. Quien empieza desde cero debería planear un año y medio o más, y la mayor parte de ese tiempo se va en aprender a programar bien."
+  - question: "¿Cuál es la diferencia entre un ingeniero de IA y un ingeniero de machine learning?"
+    answer: "Un ingeniero de machine learning normalmente entrena y despliega modelos: pipelines de datos, entrenamiento, ajuste, servicio. Un ingeniero de IA normalmente construye aplicaciones sobre modelos que ya existen, a través de una API. Los títulos se solapan y las empresas los usan sin mucho rigor, así que lee la descripción del puesto, no el título."
+relatedPosts: ["hiring-an-ai-engineer-what-to-test", "eval-set-is-the-spec", "working-from-panama-building-global"]
+---
+
+Cuando LinkedIn publicó su lista de empleos en auge en enero de 2026, ingeniero de IA fue el puesto de mayor crecimiento en Estados Unidos. [La cobertura](https://www.dice.com/career-advice/ai-related-jobs-top-linkedins-fastest-growing-roles-list-for-2026) mencionaba las habilidades más comunes para ese título: LangChain, generación aumentada por recuperación (RAG) y PyTorch.
+
+Hoy es la pregunta de carrera que más escucho: ¿cómo llego a ser uno? Viene de estudiantes en Panamá, de desarrolladores backend que quieren cambiarse y de personas de carreras completamente distintas.
+
+Ahora estoy del otro lado de esa pregunta. Como CTO de TheGreyMatter.ai entrevisto a personas para este puesto, y antes hice yo mismo el cambio, del desarrollo full-stack a la IA. Esta es la ruta que seguiría si empezara hoy. Es más corta que la mayoría, porque dejé fuera lo que no ayuda a que te contraten.
+
+## Primero, Qué Es Realmente el Trabajo
+
+Un ingeniero de IA construye productos sobre modelos de lenguaje. Eso es distinto de los dos trabajos con los que se confunde.
+
+| Puesto | Trabajo principal | En qué se te va el día |
+|---|---|---|
+| **Científico de datos** | Encontrar respuestas en los datos | Análisis, estadística, experimentos |
+| **Ingeniero de ML** | Entrenar y servir modelos | Pipelines de datos, entrenamiento, ajuste |
+| **Ingeniero de IA** | Construir productos con modelos existentes | Prompts, recuperación, herramientas, evaluación, producción |
+
+Los títulos se solapan y las empresas los usan sin mucho rigor. Pero el patrón se mantiene: un ingeniero de IA rara vez entrena un modelo. El modelo llega a través de una API. El trabajo es todo lo que lo rodea.
+
+Eso es lo primero que hay que entender, porque cambia lo que deberías estudiar. **Es primero un trabajo de ingeniería de software.** En los sistemas que opero, la llamada al modelo son unas pocas líneas. La recuperación, los permisos, la validación, los reintentos, los registros, las pruebas y la interfaz son todo lo demás. Quien solo sabe escribir prompts se estanca rápido. A quien sabe construir software y además entiende los modelos es a quien contratan.
+
+## Las Seis Habilidades, en el Orden en que las Aprendería
+
+### 1. Programar, de verdad
+
+Python o TypeScript, e idealmente los dos con el tiempo. No la sintaxis: la capacidad de construir un servicio pequeño con una API, una base de datos, pruebas y control de versiones, y de leer código de otras personas. Si todavía no estás ahí, aquí debería irse la mayor parte de tu tiempo. Nada de lo que sigue funciona sin esto.
+
+### 2. Trabajar con las API de los modelos
+
+Llama a un modelo desde código. Aprende qué es un prompt de sistema, cómo funcionan los tokens y las ventanas de contexto, cómo obtener una **salida estructurada** en la que tu código pueda confiar, y cómo el **uso de herramientas** le permite a un modelo pedirle a tu código que haga algo. Son las piezas básicas de todo producto. Escribí sobre por qué el formato de salida merece tratarse como [un contrato](/es/blog/structured-outputs-are-a-contract), y sobre la mecánica de las herramientas en [qué es realmente un agente de IA](/es/blog/what-is-an-ai-agent-plain-language).
+
+### 3. Recuperación de información
+
+Los modelos no conocen los documentos de tu empresa. La recuperación es la forma de darles la información correcta en el momento correcto: dividir los documentos, buscarlos y pasarle al modelo los mejores pasajes. A esto se refiere la gente cuando dice RAG. Construye uno sobre documentos que te importen y vas a aprender por qué es más difícil de lo que sugieren los tutoriales. Mi guía sobre [sistemas RAG en producción](/es/blog/building-production-rag-systems) cubre las partes que se rompen.
+
+### 4. Evaluación
+
+Esta es la habilidad que separa a los candidatos, y la que casi todas las rutas se saltan.
+
+Cualquiera logra que una demo funcione con tres ejemplos. El trabajo es saber si funciona con trescientos, y si sigue funcionando después de cambiar el prompt. Eso significa escribir un conjunto de evaluación: entradas reales con salidas correctas conocidas, y una forma de calificar el sistema contra ellas automáticamente. Yo trato [el conjunto de evaluación como la especificación](/es/blog/eval-set-is-the-spec), y cuando entrevisto, lo primero que busco es si la persona definió el éxito antes de construir.
+
+### 5. Producción
+
+Costo por solicitud. Latencia. Registrar cada llamada al modelo para poder depurarla. Manejar fallas y tiempos de espera. Proteger los datos de los usuarios. Evitar que un usuario convenza al modelo de hacer algo que no debe. Nada de esto es glamoroso, y todo esto es lo que paga un empleador.
+
+### 6. Explicar las decisiones
+
+Muchas veces vas a ser la única persona en la sala que entiende lo que el modelo puede y no puede hacer. Poder decir "esto va a acertar unas nueve veces de cada diez, y esto es lo que hacemos con la décima" en lenguaje sencillo es una parte central del trabajo, no un extra.
+
+<Callout type="tip" title="Lo que me saltaría al principio">
+Entrenar una red neuronal desde cero, las matemáticas de los transformers y coleccionar certificados. Son temas interesantes, y algunos valen la pena más adelante. Ninguno es lo que impide que contraten a alguien. No poder entregar un sistema que funcione, sí.
+</Callout>
+
+## Un Plan de Seis Meses Basado en Tres Proyectos
+
+Los cursos te enseñan a reconocer ideas. Los proyectos te enseñan a usarlas. Si ya programas, este es el plan que yo seguiría.
+
+**Meses 1 y 2: un sistema de recuperación con un conjunto de evaluación.** Elige documentos que conozcas bien: el reglamento de tu universidad, los manuales de un producto que usas, las leyes de un área en la que trabajaste. Construye un sistema que responda preguntas sobre ellos con citas. Después escribe cincuenta preguntas de prueba con sus respuestas correctas y mide cuántas acierta tu sistema. Cambia algo y vuelve a medir. Publica los números, incluidos los malos.
+
+**Meses 3 y 4: un agente con límites.** Construye algo que ejecute varios pasos y actúe sobre un sistema real: que reserve un espacio en un calendario, que clasifique y etiquete el correo entrante, que concilie dos hojas de cálculo. Ponle un límite de pasos, una lista de lo que no puede hacer y un punto claro en el que le pasa el caso a una persona. Escribe las fallas que encontraste y cómo las corregiste.
+
+**Meses 5 y 6: algo que use una persona real.** Una herramienta para un negocio familiar, una clínica, un docente, una organización local. Un solo usuario real te enseña más que cualquier curso: va a escribir cosas que no esperabas, va a ignorar tus instrucciones y te va a decir lo que de verdad necesitaba. Despliégalo, revisa los registros y arregla lo que se rompa.
+
+Si empiezas desde cero, pon un año de programación antes de este plan. No hay atajo para esa parte, y quienes intentan saltársela son los que se estancan.
+
+## Qué Busca Quien Contrata en un Portafolio
+
+La mayoría de los portafolios que veo muestra lo mismo: un chatbot sobre archivos PDF, hecho siguiendo un tutorial, con una captura de pantalla.
+
+Los que destacan muestran criterio. En concreto:
+
+- **Un número.** "Responde bien 43 de 50 preguntas de prueba, frente a 31 antes de cambiar la forma de dividir los documentos." Esa sola línea me dice que la persona mide.
+- **Una falla.** Qué salió mal y qué hiciste al respecto. Quien solo muestra éxitos normalmente no ha tenido su sistema funcionando el tiempo suficiente.
+- **Una decisión.** Por qué este modelo y no uno más barato. Por qué no usaste un agente donde bastaba un flujo simple.
+- **Un usuario.** Evidencia de que alguien más aparte de ti lo usó.
+
+Describí lo que evalúo en las entrevistas en [contratar a un ingeniero de IA: deja de evaluar trivia, evalúa criterio](/es/blog/hiring-an-ai-engineer-what-to-test). Léelo desde el lado del candidato. Es la hoja de respuestas.
+
+## ¿Necesitas un Título?
+
+No, con dos salvedades honestas.
+
+Estoy terminando un doctorado en inteligencia artificial, así que no estoy en contra de los títulos. El mío me ha hecho mejor para leer investigación, diseñar experimentos y ser cuidadoso con lo que afirmo. Pero el doctorado no es lo que me permite entregar productos, y la mayoría de los mejores constructores con los que trabajo no tienen uno.
+
+Las salvedades: un título todavía importa para algunos empleadores y para las visas de trabajo, y los puestos de investigación que crean modelos nuevos sí exigen formación de posgrado. Si tu meta es construir productos con modelos existentes, pesa más el trabajo terminado.
+
+## Si Empiezas Desde Latinoamérica
+
+Llevo diez años trabajando desde Panamá para equipos de Estados Unidos, así que van algunas cosas propias de nuestra región.
+
+**El inglés es parte de la pila técnica.** La documentación, la investigación y la mayoría de los puestos bien pagados están en inglés. No necesitas sonar nativo. Necesitas leer rápido y escribir claro.
+
+**La zona horaria es un activo.** Compartimos horario laboral con Norteamérica. Es una ventaja real frente a otras regiones de trabajo remoto, y los empleadores lo saben.
+
+**El español también es una ventaja.** La mayoría de los productos de IA se construyen primero en inglés y funcionan peor en español. Quien puede probar y corregir eso resuelve un problema que poca gente puede resolver. Escribí sobre eso en [productos de IA pensados primero en español](/es/blog/spanish-first-ai-products).
+
+**Puedes empezar en lo local.** En cada ciudad de la región hay negocios que necesitan exactamente el tercer proyecto del plan de arriba. La propia estrategia nacional de IA de Panamá pone el talento en primer lugar por una razón: no hay suficientes personas que sepan construir.
+
+## El Hilo Conductor
+
+Conviértete en un buen ingeniero de software, después aprende a construir con modelos, después aprende a medir lo que construiste. Muestra tres proyectos terminados con números. Esa es toda la ruta.
+
+El campo cambia cada pocos meses, y las herramientas que nombré aquí van a ser reemplazadas. El orden no va a cambiar: construir, medir, entregar, explicar. Las personas que pueden hacer esas cuatro cosas van a hacer falta durante mucho tiempo.
+
+---
+
+*Si estás contratando a tu primer ingeniero de IA y quieres ayuda para definir el puesto o la entrevista, o eres ingeniero en la región y quieres una segunda opinión sobre tu portafolio, [escríbeme](/es/contact).*

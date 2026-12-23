@@ -1,0 +1,132 @@
+---
+title: "Panama's National AI Strategy: What It Means for Companies and Engineers"
+description: "Panama presented its National AI Strategy in July 2026 and took it to the Adopt AI summit in Paris in December. I build AI products from Panama, so I read it as a practitioner: what the strategy bets on, where Panama stands in the regional AI index, the gaps commentators have pointed out, and what a company or an engineer in Panama can do now without waiting for the government."
+date: 2026-12-09
+published: true
+category: "AI Engineering"
+tags: ["Panama", "AI Strategy", "Latin America", "AI Engineering", "Tech in Panama"]
+author: "Osvaldo Restrepo"
+tldr: "Panama's National AI Strategy, presented by Senacyt in late July 2026, aims to make the country a trusted hub for AI innovation in Latin America. It does not try to compete in training large models. It bets on applying AI in sectors where Panama is already strong, such as logistics, financial services, health and tourism, and on trust: data protection, cybersecurity and governance. Panama scored 39.3 in the 2026 Latin American AI Index, in the 'adopters' group and well behind Chile, Brazil and Uruguay. Commentators have flagged the main gap: no assigned budget. For companies, the practical reading is that nothing in the strategy needs to arrive before you start. Pick one process in your business, get your data in order, and build something small that you can measure. For engineers, the scarce resource is people who can build, and that is the opportunity."
+faqs:
+  - question: "Does Panama have a national AI strategy?"
+    answer: "Yes. The National Secretariat of Science, Technology and Innovation (Senacyt) presented Panama's National AI Strategy in late July 2026. Its stated goal is to position Panama as a trusted hub for AI innovation in Latin America. In December 2026 Panama presented the strategy at the Adopt AI summit in Paris."
+  - question: "What does Panama's AI strategy focus on?"
+    answer: "According to published commentary on the document, it rests on six pillars: human capital, data governance, cybersecurity, ethics, investment, and applying AI in specific sectors. It favors building applications in areas where Panama already has advantages, such as logistics, financial services, health and tourism, instead of competing to train large models."
+  - question: "Where does Panama rank in AI in Latin America?"
+    answer: "In the 2026 Latin American AI Index (ILIA), prepared by Chile's National Center for Artificial Intelligence and ECLAC, Panama scored 39.3 points and was placed in the 'adopters' group. Chile (71.4), Brazil (68.4) and Uruguay (67.0) lead the region as 'pioneers'. Colombia (56.8) and Costa Rica (56.0) lead the adopters."
+  - question: "What should a company in Panama do about AI right now?"
+    answer: "Start with one process, not a company-wide program. Choose a task that is repetitive, has clear inputs and outputs, and is cheap to get wrong. Organize the data that task depends on, comply with Panama's personal data protection law, build a small version, and measure it against the way you do the work today. None of this depends on the national strategy being implemented first."
+relatedPosts: ["ai-engineering-panama", "working-from-panama-building-global", "spanish-first-ai-products"]
+---
+
+In late July 2026, Panama's National Secretariat of Science, Technology and Innovation (Senacyt) presented the country's first National AI Strategy. Last week it travelled: on December 3 and 4, Panama presented it at the Adopt AI summit in Paris, where, according to [La Estrella de Panamá](https://www.laestrella.com.pa/economia/panama-lleva-su-estrategia-de-ia-a-paris-y-apunta-a-liderar-la-region-IF27887942), the delegation met with UNESCO, Mistral AI and Université Paris-Saclay to talk about training talent and computing infrastructure.
+
+I build AI products from Panama for a living, so people here keep asking me the same two questions. Is the strategy any good? And what should I do about it?
+
+This post is my answer to both. I am an engineer, not a policy analyst, so I will stay close to what has been published and to what I know from building.
+
+## What the Strategy Says
+
+The stated goal is to position Panama as a trusted hub for AI innovation in Latin America, using the advantages the country already has: connectivity, stability, location and its platform of international services.
+
+According to [an analysis published in La Prensa](https://www.prensa.com/opinion/la-estrategia-nacional-de-inteligencia-artificial-de-panama-su-exito-dependera-de-la-implementacion/) a few days after the launch, the strategy rests on six pillars:
+
+| Pillar | In plain language |
+|---|---|
+| **Human capital** | Train people who can build and use AI |
+| **Data governance** | Clear rules for who holds data and how it may be used |
+| **Cybersecurity** | Protect systems and the data inside them |
+| **Ethics** | Limits on what AI should decide and how |
+| **Investment** | Attract and direct money toward AI |
+| **Sector application** | Use AI where Panama already competes |
+
+Two choices in it stand out to me.
+
+**It does not try to train giant models.** Commentators have noted that the strategy avoids the unrealistic promise of competing with the major powers on large models. It favors building solutions in areas where Panama already has an edge: logistics, financial services, health and tourism, with agriculture also named in the coverage. As an engineer I think this is the right call. Training a frontier model costs more than any country our size can justify. Applying existing models to problems that only we have, with data that only we hold, is where the value is.
+
+**It treats trust as the product.** The strategy stresses data protection, cybersecurity capacity and controlled testing spaces where companies can try new things under supervision. A country of fewer than five million people will not win on scale. It can win by being the place where a regional bank or a logistics operator feels safe running its AI workloads.
+
+<Callout type="info" title="How it was built">
+One of the published commentaries notes that the strategy drew on the participation of more than 6,700 citizens. That matters. A plan that people outside government helped shape has a better chance of surviving a change of administration.
+</Callout>
+
+## Where Panama Stands Today
+
+A strategy describes where a country wants to go. The Latin American AI Index (ILIA) describes where it is.
+
+The 2026 edition, prepared by Chile's National Center for Artificial Intelligence (Cenia) and ECLAC, was [covered by La Estrella in October](https://www.laestrella.com.pa/economia/que-lugar-ocupa-panama-en-inteligencia-artificial-KF26675069). It sorts twenty countries into pioneers, adopters and explorers.
+
+| Country | ILIA 2026 score | Group |
+|---|---|---|
+| Chile | 71.4 | Pioneer |
+| Brazil | 68.4 | Pioneer |
+| Uruguay | 67.0 | Pioneer |
+| Colombia | 56.8 | Adopter |
+| Costa Rica | 56.0 | Adopter |
+| **Panama** | **39.3** | **Adopter** |
+
+Panama sits in the adopters group, below seven other countries in the same group. The report points to gaps across the region in infrastructure, research, specialized talent and business adoption.
+
+The same report contains a finding that applies directly to us. Most countries in the index have a national AI strategy in force or in progress, but only Brazil and Colombia have a budget explicitly assigned in their national instruments. Writing the strategy is the easy part.
+
+## The Gaps People Have Pointed Out
+
+The strategy was well received. The private sector backed it: in [La Estrella's coverage](https://www.laestrella.com.pa/economia/banca-y-telecomunicaciones-ven-oportunidades-en-la-estrategia-de-ia-de-panama-KF25200280), executives from banking, telecommunications and cybersecurity called it well structured and said the next step is turning it into concrete action.
+
+The criticism has been consistent too, and I think it is fair:
+
+- **No assigned budget.** A [La Prensa column](https://www.prensa.com/opinion/la-estrategia-de-ia-y-la-cifra-que-falto/) pointed out that the strategy came without money attached, and that the document itself acknowledges Panama invests only 0.16% of GDP in research and development.
+- **No measurable targets.** The same column asked for goals with a baseline and a public timeline.
+- **Execution.** Every commentary I read ends in the same place: success depends on implementation, coordination between institutions, and continuity beyond one government.
+
+There is also a bill in the National Assembly, number 588, on adaptive governance of AI. How it ends up will shape what companies are allowed and required to do.
+
+I would add one gap from my own experience. **Cybersecurity maturity is low outside banking.** In the same La Estrella piece, the head of a major telecom put the country's cybersecurity maturity at around 46%, against about 65% for banks. AI systems read documents, hold conversations and call other systems. Each of those is a new door. A company that has not sorted out basic security will not fix it by adding AI.
+
+## What a Company in Panama Can Do Now
+
+Here is the part I care most about. **Nothing in the strategy has to arrive before you start.** The models are available today, to a company in Panama City or David on the same terms as one in Miami. What is missing is rarely technology.
+
+This is what I would do, in order.
+
+### 1. Pick one process, not a program
+
+Do not start with "an AI strategy for the company". Start with one task: answering the same twenty customer questions, reading invoices into your accounting system, classifying incoming requests, summarizing long documents for the person who has to decide.
+
+Good first tasks are repetitive, have clear inputs and outputs, and are cheap to get wrong. I wrote about why [your first AI feature should be read-only](/blog/first-ai-feature-should-be-read-only): let the system read and suggest before it is allowed to act.
+
+### 2. Get your data in order
+
+AI is only as useful as the information you can give it. If your procedures live in people's heads, your prices in a spreadsheet on one laptop and your customer history in a chat app, that is the first project. It is unglamorous work, and it pays off whether or not you ever use a model.
+
+Panama has had a personal data protection law, Law 81 of 2019, in force since 2021. Know what personal data you hold, why you hold it, and where it travels when you send it to an AI provider. The strategy's emphasis on trust means this will get stricter, not looser.
+
+### 3. Build in Spanish first
+
+Most AI products are designed in English and translated afterwards. They handle our vocabulary, our addresses, our way of writing dates and amounts, and the way people here actually speak worse than you would expect. Test with real messages from real customers. I covered what goes wrong in [Spanish-first AI products](/blog/spanish-first-ai-products).
+
+### 4. Measure against today
+
+Before you build, write down how the task is done now: how long it takes, how often it goes wrong, what it costs. Then measure the new system against that. Without a baseline you will not know whether the project worked, and neither will whoever approved the budget. This is the most common reason [AI pilots stall](/blog/why-ai-pilots-stall).
+
+<Callout type="tip" title="A realistic first project">
+A small business does not need an agent that runs the company. In my own work, one of the most useful things I have built for a small business is a voice agent that answers the phone, takes the booking and hands over to a person when it should. One process, clear limits, measurable result.
+</Callout>
+
+## What It Means for Engineers
+
+The first pillar is human capital, and it is first for a reason. Everyone quoted in the coverage, from government to banking to telecom, names talent as the constraint.
+
+If you are an engineer in Panama, that is the opportunity. A country that wants to apply AI in logistics, finance, health and tourism needs people who can build those applications, and there are not many of us. You do not need to leave to do serious work: I have worked from Panama for teams abroad for ten years, and I wrote about [what AI engineering in Panama looks like](/blog/ai-engineering-panama) and about [how to become an AI engineer](/blog/how-to-become-an-ai-engineer).
+
+The advice is the same as for companies. Do not wait for the program, the scholarship or the regulation. Build something for a real business near you and learn from what breaks.
+
+## The Throughline
+
+The strategy points in a sensible direction: apply AI where Panama is already strong, and make trust the selling point. The index shows how far there is to go. The missing budget is a real problem, and it is the government's to solve.
+
+The rest is ours. A strategy does not build anything. Companies that pick one process and engineers who ship one working system will do more for Panama's position than any document, and they can start this month.
+
+---
+
+*If you run a company in Panama and want to work out which process to start with, I am happy to talk it through. You can read more about [how I work with companies here](/ai-engineer-panama) or [get in touch](/contact).*
