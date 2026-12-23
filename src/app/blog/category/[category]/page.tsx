@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { format } from "date-fns";
+import { postDate } from "@/lib/dates";
 import { ArrowLeft, ArrowRight, Calendar, Clock, Tag } from "lucide-react";
 
 interface PageProps {
@@ -85,7 +86,7 @@ export default async function CategoryPage({ params }: PageProps) {
               <div className="mt-3 flex items-center gap-4 text-xs text-zinc-600 dark:text-zinc-400">
                 <span className="flex items-center gap-1">
                   <Calendar className="w-3 h-3" />
-                  {format(new Date(post.frontmatter.date), "MMM d, yyyy")}
+                  {format(postDate(post.frontmatter.date), "MMM d, yyyy")}
                 </span>
                 <span className="flex items-center gap-1">
                   <Clock className="w-3 h-3" />

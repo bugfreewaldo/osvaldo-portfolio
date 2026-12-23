@@ -1,5 +1,5 @@
 import { getAllPosts } from "@/lib/blog";
-import { BookOpen } from "lucide-react";
+import { BookOpen, Languages } from "lucide-react";
 import BlogPostsList from "./BlogPostsList";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -20,10 +20,6 @@ export default function BlogPage() {
 
   return (
     <main className="relative min-h-screen">
-      {/* Background effects */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      </div>
-
       {/* Header */}
       <section className="relative pt-16 pb-12 px-4">
         <div className="max-w-4xl mx-auto">
@@ -41,7 +37,7 @@ export default function BlogPage() {
               href="/es/blog"
               className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
             >
-              <span className="text-base">🇪🇸</span>
+              <Languages className="w-4 h-4" />
               Español
             </Link>
           </div>

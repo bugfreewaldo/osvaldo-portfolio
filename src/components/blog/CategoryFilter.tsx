@@ -1,109 +1,98 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Filter, ArrowUpDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 export type SortOption = "recent" | "oldest" | "title";
 
+export interface CategoryCount {
+  name: string;
+  count: number;
+}
+
+/** How many categories show before the rest fold behind "more". */
+const VISIBLE_CATEGORIES = 6;
+
 interface CategoryFilterProps {
-  categories: string[];
+  /** Categories with their post counts, largest first. */
+  categories: CategoryCount[];
+  totalPosts: number;
   selectedCategory: string | null;
   onCategoryChange: (category: string | null) => void;
-  sortBy: SortOption;
-  onSortChange: (sort: SortOption) => void;
   locale?: "en" | "es";
 }
 
+const chipBase =
+  "inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent";
+const chipOn = "bg-accent text-accent-fg";
+const chipOff =
+  "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700";
+
 export default function CategoryFilter({
   categories,
+  totalPosts,
   selectedCategory,
   onCategoryChange,
-  sortBy,
-  onSortChange,
   locale = "en",
 }: CategoryFilterProps) {
-  const allLabel = locale === "es" ? "Todos" : "All";
+  const [expanded, setExpanded] = useState(false);
+  const isEs = locale === "es";
 
-  const sortOptions: { value: SortOption; label: string }[] =
-    locale === "es"
-      ? [
-          { value: "recent", label: "Más reciente" },
-          { value: "oldest", label: "Más antiguo" },
-          { value: "title", label: "Título (A-Z)" },
-        ]
-      : [
-          { value: "recent", label: "Most Recent" },
-          { value: "oldest", label: "Oldest First" },
-          { value: "title", label: "Title (A-Z)" },
-        ];
+  const hiddenCount = Math.max(0, categories.length - VISIBLE_CATEGORIES);
+  const visible = expanded
+    ? categories
+    : categories.filter(
+        (c, i) => i < VISIBLE_CATEGORIES || c.name === selectedCategory
+      );
+
+  const chips: { key: string; label: string; count: number; value: string | null }[] = [
+    { key: "__all", label: isEs ? "Todos" : "All", count: totalPosts, value: null },
+    ...visible.map((c) => ({ key: c.name, label: c.name, count: c.count, value: c.name })),
+  ];
 
   return (
-    <div className="mb-8 space-y-4">
-      {/* Category Filter */}
-      <div>
-        <div className="flex items-center gap-2 mb-3">
-          <Filter className="w-4 h-4 text-zinc-600 dark:text-zinc-400" />
-          <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
-            {locale === "es" ? "Filtrar por categoría" : "Filter by category"}
-          </span>
-        </div>
-        <div className="flex flex-wrap gap-2">
+    <div
+      role="group"
+      aria-label={isEs ? "Filtrar por categoría" : "Filter by category"}
+      className="mb-8 flex flex-wrap items-center gap-2"
+    >
+      {chips.map((chip) => {
+        const active = selectedCategory === chip.value;
+        return (
           <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => onCategoryChange(null)}
-            className={`px-3 py-1.5 text-sm font-medium rounded-lg transition-colors ${
-              selectedCategory === null
-                ? "bg-accent text-accent-fg"
-                : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700"
-            }`}
+            key={chip.key}
+            type="button"
+            whileTap={{ scale: 0.97 }}
+            onClick={() => onCategoryChange(chip.value)}
+            aria-pressed={active}
+            className={`${chipBase} ${active ? chipOn : chipOff}`}
           >
-            {allLabel}
+            {chip.label}
+            <span className="text-xs tabular-nums opacity-60">{chip.count}</span>
           </motion.button>
-          {categories.map((category) => (
-            <motion.button
-              key={category}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => onCategoryChange(category)}
-              className={`px-3 py-1.5 text-sm font-medium rounded-lg transition-colors ${
-                selectedCategory === category
-                  ? "bg-accent text-accent-fg"
-                  : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700"
-              }`}
-            >
-              {category}
-            </motion.button>
-          ))}
-        </div>
-      </div>
+        );
+      })}
 
-      {/* Sort Options */}
-      <div>
-        <div className="flex items-center gap-2 mb-3">
-          <ArrowUpDown className="w-4 h-4 text-zinc-600 dark:text-zinc-400" />
-          <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
-            {locale === "es" ? "Ordenar por" : "Sort by"}
-          </span>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {sortOptions.map((option) => (
-            <motion.button
-              key={option.value}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => onSortChange(option.value)}
-              className={`px-3 py-1.5 text-sm font-medium rounded-lg transition-colors ${
-                sortBy === option.value
-                  ? "bg-accent text-accent-fg"
-                  : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700"
-              }`}
-            >
-              {option.label}
-            </motion.button>
-          ))}
-        </div>
-      </div>
+      {hiddenCount > 0 && (
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          aria-expanded={expanded}
+          className="inline-flex items-center gap-1 px-2 py-1.5 text-sm font-medium rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          {expanded
+            ? isEs
+              ? "Ver menos"
+              : "Show less"
+            : isEs
+              ? `${hiddenCount} más`
+              : `${hiddenCount} more`}
+          <ChevronDown
+            className={`w-4 h-4 transition-transform ${expanded ? "rotate-180" : ""}`}
+          />
+        </button>
+      )}
     </div>
   );
 }

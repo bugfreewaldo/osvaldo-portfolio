@@ -6,6 +6,7 @@ import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { Calendar, Clock, ArrowRight, Pin } from "lucide-react";
 import type { Post } from "@/lib/blog";
+import { postDate } from "@/lib/dates";
 
 interface PostCardProps {
   post: Post;
@@ -55,8 +56,8 @@ export default function PostCard({ post, index, locale = "en" }: PostCardProps) 
             <span className="flex items-center gap-1">
               <Calendar className="w-4 h-4" />
               {isEs
-                ? format(new Date(post.frontmatter.date), "d MMM yyyy", { locale: es })
-                : format(new Date(post.frontmatter.date), "MMM d, yyyy")}
+                ? format(postDate(post.frontmatter.date), "d MMM yyyy", { locale: es })
+                : format(postDate(post.frontmatter.date), "MMM d, yyyy")}
             </span>
             <span className="flex items-center gap-1">
               <Clock className="w-4 h-4" />
@@ -79,7 +80,7 @@ export default function PostCard({ post, index, locale = "en" }: PostCardProps) 
 
           <div className="mt-4 flex items-center gap-1 text-sm text-accent dark:text-accent-soft opacity-0 group-hover:opacity-100 transition-opacity">
             {isEs ? "Leer artículo" : "Read article"}
-            <ArrowRight className="w-4 h-4 group-hover:tranzinc-x-1 transition-transform" />
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </div>
         </div>
       </Link>

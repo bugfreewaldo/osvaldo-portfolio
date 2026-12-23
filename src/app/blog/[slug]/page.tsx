@@ -1,9 +1,10 @@
 import { getPostBySlug, getPostSlugs, getPostTranslation, getAllPosts } from "@/lib/blog";
 import { notFound } from "next/navigation";
 import { format } from "date-fns";
+import { postDate } from "@/lib/dates";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Calendar, Clock, Tag } from "lucide-react";
+import { ArrowLeft, Calendar, Clock, Tag, Languages } from "lucide-react";
 import PostContent from "@/components/blog/PostContent";
 import TableOfContents from "@/components/blog/TableOfContents";
 import FAQSection from "@/components/blog/FAQSection";
@@ -188,7 +189,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 href={spanishPost.url}
                 className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
               >
-                <span className="text-base">🇪🇸</span>
+                <Languages className="w-4 h-4" />
                 Leer en Español
               </Link>
             )}
@@ -221,7 +222,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-zinc-600 dark:text-zinc-400">
               <span className="flex items-center gap-1">
                 <Calendar className="w-4 h-4" />
-                {format(new Date(post.frontmatter.date), "MMMM d, yyyy")}
+                {format(postDate(post.frontmatter.date), "MMMM d, yyyy")}
               </span>
               <span className="flex items-center gap-1">
                 <Clock className="w-4 h-4" />

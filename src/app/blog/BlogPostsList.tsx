@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect } from "react";
 import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
+import { ArrowUpDown, ChevronDown, ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 import PostCard from "@/components/blog/PostCard";
 import CategoryFilter, {
   type SortOption,
@@ -25,16 +25,30 @@ export default function BlogPostsList({
   const [currentPage, setCurrentPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
 
-  // Extract unique categories from posts
+  // Categories with their post counts, largest first
   const categories = useMemo(() => {
-    const categorySet = new Set<string>();
+    const counts = new Map<string, number>();
     posts.forEach((post) => {
-      if (post.frontmatter.category) {
-        categorySet.add(post.frontmatter.category);
-      }
+      const category = post.frontmatter.category;
+      if (category) counts.set(category, (counts.get(category) ?? 0) + 1);
     });
-    return Array.from(categorySet).sort();
-  }, [posts]);
+    return Array.from(counts, ([name, count]) => ({ name, count })).sort(
+      (a, b) => b.count - a.count || a.name.localeCompare(b.name, locale)
+    );
+  }, [posts, locale]);
+
+  const sortOptions: { value: SortOption; label: string }[] =
+    locale === "es"
+      ? [
+          { value: "recent", label: "Más reciente" },
+          { value: "oldest", label: "Más antiguo" },
+          { value: "title", label: "Título (A-Z)" },
+        ]
+      : [
+          { value: "recent", label: "Most recent" },
+          { value: "oldest", label: "Oldest first" },
+          { value: "title", label: "Title (A-Z)" },
+        ];
 
   // Filter and sort posts
   const filteredAndSortedPosts = useMemo(() => {
@@ -115,34 +129,54 @@ export default function BlogPostsList({
 
   return (
     <div>
-      {/* Search Bar */}
-      <div className="relative mb-6">
-        <Search className="absolute left-3.5 top-1/2 -tranzinc-y-1/2 w-4 h-4 text-zinc-600 dark:text-zinc-400" />
-        <input
-          type="text"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder={locale === "es" ? "Buscar artículos..." : "Search articles..."}
-          className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all text-sm"
-        />
-        {searchQuery && (
-          <button
-            onClick={() => setSearchQuery("")}
-            aria-label={locale === "es" ? "Borrar búsqueda" : "Clear search"}
-            className="absolute right-3 top-1/2 -tranzinc-y-1/2 p-0.5 rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors"
+      {/* Search and sort */}
+      <div className="mb-4 flex flex-col gap-3 sm:flex-row">
+        <div className="relative flex-1">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 dark:text-zinc-400" />
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder={locale === "es" ? "Buscar artículos..." : "Search articles..."}
+            aria-label={locale === "es" ? "Buscar artículos" : "Search articles"}
+            className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all text-sm [&::-webkit-search-cancel-button]:appearance-none"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              aria-label={locale === "es" ? "Borrar búsqueda" : "Clear search"}
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-0.5 rounded-md text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+
+        <div className="relative sm:w-48">
+          <ArrowUpDown className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 dark:text-zinc-400" />
+          <select
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as SortOption)}
+            aria-label={locale === "es" ? "Ordenar por" : "Sort by"}
+            className="w-full appearance-none pl-10 pr-9 py-2.5 rounded-xl bg-white dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all text-sm cursor-pointer dark:[color-scheme:dark]"
           >
-            <X className="w-4 h-4" />
-          </button>
-        )}
+            {sortOptions.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+          <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 dark:text-zinc-400" />
+        </div>
       </div>
 
       {categories.length > 0 && (
         <CategoryFilter
           categories={categories}
+          totalPosts={posts.length}
           selectedCategory={selectedCategory}
           onCategoryChange={setSelectedCategory}
-          sortBy={sortBy}
-          onSortChange={setSortBy}
           locale={locale}
         />
       )}
